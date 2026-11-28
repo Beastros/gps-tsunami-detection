@@ -1,7 +1,19 @@
 {
-  "generated": "2026-11-28T09:55:09Z",
+  "generated": "2026-11-28T20:00:53Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
-  "count": 0,
-  "pings": []
+  "count": 1,
+  "pings": [
+    {
+      "usgs_id": "ci41581136",
+      "mag": 5.0,
+      "place": "5 km SW of Manhattan Beach, CA",
+      "time_ms": 1795887029730,
+      "lat": 33.857,
+      "lon": -118.46,
+      "depth": 12.8,
+      "dyfi_responses": 19747,
+      "dyfi_maxmmi": 5.3
+    }
+  ]
 }
