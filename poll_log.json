@@ -53776,10 +53776,24 @@
       "total_queued": 6,
       "pending": 0,
       "scored": 6
+    },
+    {
+      "ts": "2026-11-29T03:56:31.177774+00:00",
+      "new_candidates": 0,
+      "total_queued": 6,
+      "pending": 0,
+      "scored": 6
+    },
+    {
+      "ts": "2026-11-29T03:56:34.673369+00:00",
+      "new_candidates": 0,
+      "total_queued": 6,
+      "pending": 0,
+      "scored": 6
     }
   ],
-  "last_updated": "2026-11-28T23:36:38.963954+00:00",
-  "total_polls": 7989,
+  "last_updated": "2026-11-29T03:56:34.673369+00:00",
+  "total_polls": 7991,
   "recent_seismicity": [
     {
       "ts": "2026-06-20T03:49:06.278000+00:00",
