@@ -63,6 +63,15 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
 .stat-sub{font-size:11px;color:var(--dim)}
 .section-title{font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.hl-pill{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--dim);border-radius:4px;padding:10px 12px;min-width:0}
+.hl-name{font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.hl-state{font-family:var(--font-m);font-size:11px;font-weight:500}
+.hl-detail{font-family:var(--font-m);font-size:9.5px;color:var(--dim);margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+.hl-ok{border-left-color:var(--accent2)} .hl-ok .hl-state{color:var(--accent2)}
+.hl-warn{border-left-color:var(--warn)} .hl-warn .hl-state{color:var(--warn)}
+.hl-fail{border-left-color:var(--danger);background:rgba(255,74,74,.06)} .hl-fail .hl-state{color:var(--danger)}
+.hl-off .hl-state{color:var(--dim)}
+.live-badge.stale{color:var(--danger)} .live-badge.stale .pulse{background:var(--danger);box-shadow:0 0 8px var(--danger)}
 .val-panel{background:var(--surface);border:1px solid var(--border);border-radius:4px;margin-bottom:20px;overflow:hidden}
 .val-head{padding:12px 16px;font-size:12px;color:var(--dim);border-bottom:1px solid var(--border);background:var(--surface2)}
 .val-grid{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -171,7 +180,7 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
 @media(max-width:640px){#tab-about .about-sensor-grid{grid-template-columns:1fr}}
 /* Phones and narrow windows */
 @media(max-width:900px){
-  .sensor-grid{grid-template-columns:repeat(4,1fr)!important}
+  .sensor-grid{grid-template-columns:repeat(2,1fr)!important}
   .perf-grid{grid-template-columns:repeat(3,1fr)}
   .val-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -211,7 +220,7 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
     <h1>GPS TSUNAMI DETECTION</h1>
     <p>GPS/GLONASS/Galileo &middot; DART &middot; Digisonde foF2 &middot; Space weather &middot; 8-channel fusion &middot; Pacific basin</p>
   </div>
-  <div class="live-badge"><div class="pulse"></div>LIVE &middot; NEXT POLL</div>
+  <div class="live-badge" id="live-badge"><div class="pulse"></div><span id="live-text">LIVE &middot; NEXT POLL</span></div>
 </header>
 <div id="alert-banner" style="display:none">
   <div style="display:flex;align-items:center;gap:16px;max-width:1400px;margin:0 auto">
@@ -277,42 +286,9 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
   </div>
 
   <!-- Sensor Stack Summary -->
-  <div class="sensor-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:20px">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">GPS TEC</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● ACTIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">L1/L2 carrier</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">GLONASS/GAL</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● ACTIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">Multi-constellation</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">dTEC/dt</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● ACTIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">Wave-front rate</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Space Wx</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● LIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">4 NOAA feeds</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">DART</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● ACTIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">34 Pacific buoys</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Ionosonde</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● ACTIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">GIRO foF2 7-sta</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center">
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">ShakeMap</div>
-      <div style="font-family:var(--font-m);font-size:11px;color:var(--accent2)">● ACTIVE</div>
-      <div style="font-family:var(--font-m);font-size:9px;color:var(--dim);margin-top:4px">Focal mechanism</div>
-    </div>
+  <p class="section-title">System health &middot; live checks every 15 min</p>
+  <div class="sensor-grid" id="health-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">
+    <div class="hl-pill hl-off"><div class="hl-name">Loading</div><div class="hl-state">&#9679; checking</div><div class="hl-detail">reading health.json</div></div>
   </div>
 
   <p class="section-title">Pipeline Status</p>
@@ -1047,6 +1023,32 @@ setInterval(function(){
 // When the tab becomes active again, immediately refresh data.
 window.addEventListener('focus',function(){loadPipeline();loadSW();loadDyfi();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){loadPipeline();loadSW();loadDyfi();}});
+async function loadHealth(){
+  const grid=el('health-grid'); if(!grid) return;
+  let h=null;
+  try{const r=await fetch(BASE+'health.json',{cache:'no-store'}); if(r.ok) h=await r.json();}catch(e){}
+  const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000); return m<60?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' d';};
+  const pill=(name,status,state,detail)=>'<div class="hl-pill hl-'+status+'"><div class="hl-name">'+name+'</div><div class="hl-state">&#9679; '+state+'</div><div class="hl-detail">'+detail+'</div></div>';
+  const badge=el('live-badge'), txt=el('live-text');
+  if(!h){
+    grid.innerHTML=pill('Pipeline','fail','NO HEALTH DATA','health.json missing &mdash; pipeline has not reported');
+    if(badge){badge.classList.add('stale'); txt.textContent='NO STATUS';}
+    return;
+  }
+  const ageMin=(Date.now()-Date.parse(h.generated_utc))/60000;
+  const cyc=ageMin<=40?'ok':ageMin<=90?'warn':'fail';
+  let html=pill('Pipeline cycle',cyc,cyc==='ok'?'RUNNING':cyc==='warn'?'LATE':'STOPPED','last completed '+ago(h.generated_utc)+' ago');
+  const label={ok:'OK',warn:'DEGRADED',fail:'FAILING',off:'NOT CHECKED'};
+  for(const [k,c] of Object.entries(h.checks||{})){
+    const since=c.since_utc&&c.status!=='ok'?' &middot; since '+ago(c.since_utc)+' ago':'';
+    html+=pill(c.label||k,c.status,label[c.status]||c.status,(c.detail||'')+since);
+  }
+  grid.innerHTML=html;
+  if(badge){
+    if(cyc==='fail'){badge.classList.add('stale'); txt.textContent='PIPELINE STOPPED';}
+    else {badge.classList.remove('stale');}
+  }
+}
 async function loadValidation(){
   try{
     const r=await fetch(BASE+'studies/results.json',{cache:'no-store'});
@@ -1081,6 +1083,8 @@ async function loadDyfi(){try{const r=await fetch(BASE+'dyfi_pings.json');if(!r.
 setInterval(loadDyfi,5*60*1000);
 setInterval(loadSW,5*60*1000);
 loadValidation();
+loadHealth();
+setInterval(loadHealth,120000);
 initMap();
 
 // ── Leaflet Pacific Basin Map ─────────────────────────────────────
