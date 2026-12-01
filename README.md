@@ -170,8 +170,8 @@ rinex_downloader.py       # Downloads RINEX from NASA CDDIS (Earthdata session a
 detector_runner.py        # 8-channel fusion detector + zone constraints
 scorer.py                 # Scores predictions vs 4-station tide gauge network
 space_weather.py          # 4-channel NOAA SWPC space weather quality score
-dart_checker.py           # DART check: nearest 10 of 34 buoys, NOAA NDBC water column height, tide removed
-                          #   (M2,S2,N2,K1,O1 fit), >= 4 sigma and >= 1 cm in the expected arrival window
+dart_checker.py           # DART check: nearest 10 of 34 buoys, NOAA NDBC water column height; tide (M2,S2,N2,K1,O1)
+                          #   interpolated across the arrival window; >= 2 samples above max(5 sigma, 1.5x background, 1.5 cm)
 ionosonde_checker.py      # GIRO DIDBase foF2 anomaly detection (7 stations configured)
 notify.py                 # Gmail email alerts
 notify_discord.py         # Discord webhook — predictions, near-misses, pipeline errors
@@ -264,7 +264,7 @@ pip install -r requirements.txt requests
 
 **2026-12-01 — data path fixes (detection parameters unchanged)**
 - *RINEX 3 support.* Most IGS stations (MKEA, GUAM, AUCK, THTI, the Japanese sites, PIMO, POHN…) now publish only RINEX 3 long-name Hatanaka files. The downloader only recognised RINEX 2 names, so every live event since May reached the detector with 1–2 stations. It now converts RINEX 3 files to the names the detector expects and uses the IGS merged broadcast file for elevation masks. Re-running the 19 Jun 2026 Kamchatka Mw6.6 event: 2 → 11 stations, TEC detection on HNLC–GUAM, 3/3 constellation agreement, combined confidence 0.00 → 0.875, true positive.
-- *DART channel.* `dart_checker.py` had never been committed, so DART fusion was skipped in every GitHub run. It is now included.
+- *DART channel.* `dart_checker.py` had never been committed, so DART fusion was skipped in every GitHub run. It is now included (a new implementation). On the six 2026 events it confirms the two gauge-confirmed tsunamis (Ōfunato, Kamchatka) and is negative on the other four. Its thresholds were set while looking at these same six events, so treat that as a sanity check, not an independent validation.
 - *Western Aleutians.* The Alaska/Aleutian zone now spans 165°E–145°W; 165°E–180° was outside every zone.
 - *Phase selection.* With RINEX 3, the detector uses the L1/L2 signal with the most data, and Galileo uses E5b (L7) to match its frequency constant.
 - The six live events from 2026 were reprocessed with the fixed data path.
