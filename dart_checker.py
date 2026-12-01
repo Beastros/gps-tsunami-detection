@@ -10,14 +10,21 @@ column height record.
 Method, per buoy (nearest MAX_BUOYS within MAX_DISTANCE_KM of the epicenter):
   1. Fetch water column height from NOAA NDBC (realtime file, which covers about
      the last 45 days; older events fall back to NDBC's monthly/annual archives).
-  2. Remove the tide: least-squares fit of the five main constituents
-     (M2, S2, N2, K1, O1) plus offset and trend to the 48 h before the quake.
-  3. Noise = robust standard deviation (1.4826 x MAD) of the pre-quake residual.
-  4. Expected arrival = distance / 200 m/s (deep-ocean long-wave speed). The
+  2. Expected arrival = distance / 200 m/s (deep-ocean long-wave speed). The
      search window runs from 0.7x to 1.3x that time (+1.5 h), starting after the
      seismic surface waves have passed the buoy.
-  5. Detected when the peak |residual| in the window is >= SIGMA_K x noise and
-     >= MIN_AMPLITUDE_M.
+  3. Remove the tide: least-squares fit of the five main constituents
+     (M2, S2, N2, K1, O1) plus offset and trend to 7 days of data on BOTH sides
+     of the search window. The tide is interpolated across the window, never
+     extrapolated: a 15-minute record extrapolated a few hours past a short fit
+     drifts by several cm, which looks like a tsunami.
+  4. Background = the residual in quiet periods where no tsunami can be present
+     (the 24 h before the quake, and after the surface waves but before the
+     earliest possible arrival).
+  5. Detected when at least MIN_EXCEEDANCES samples in the window exceed
+     max(SIGMA_K x background noise, CONTROL_FACTOR x largest background
+     excursion, MIN_AMPLITUDE_M). Requiring two samples rejects single-sample
+     spikes.
 
 Result format (used by detector_runner.compute_dart_score and scorer.py):
   {buoys_checked, buoys_with_data, confirming_buoys, tsunami_detected,
@@ -51,11 +58,14 @@ MAX_DISTANCE_KM = 9000.0
 MAX_BUOYS = 10
 WAVE_SPEED_MS = 200.0           # deep-ocean long-wave speed (~sqrt(g * 4 km))
 SURFACE_WAVE_KMS = 3.0          # seismic surface waves; ignore data before they pass
-PRE_QUAKE_HOURS = 48
-POST_QUAKE_HOURS = 24
-SIGMA_K = 4.0
-MIN_AMPLITUDE_M = 0.01
+PRE_QUAKE_HOURS = 7 * 24
+POST_QUAKE_HOURS = 36
+SIGMA_K = 5.0
+CONTROL_FACTOR = 1.5
+MIN_AMPLITUDE_M = 0.015
+MIN_EXCEEDANCES = 2
 MIN_PRE_POINTS = 60
+MIN_POST_WINDOW_H = 3.0
 HTTP_TIMEOUT = 45
 
 # Tidal constituent periods (hours)
@@ -169,35 +179,46 @@ def analyse_buoy(series: list[tuple[datetime, float]], quake: datetime, dist_km:
     t = np.array([(ts - quake).total_seconds() / 3600 for ts, _ in series])
     h = np.array([v for _, v in series])
 
-    pre = t < -10 / 60
-    if pre.sum() < MIN_PRE_POINTS or t[pre].min() > -24:
-        return {"has_data": True, "detected": False, "detection": None,
-                "reason": "less than 24 h of pre-quake data for the tide fit"}
-
-    coef, *_ = np.linalg.lstsq(_design(t[pre]), h[pre], rcond=None)
-    resid = h - _design(t) @ coef
-    recent_pre = pre & (t >= -12)
-    base = resid[recent_pre] if recent_pre.sum() >= 12 else resid[pre]
-    noise = float(1.4826 * np.median(np.abs(base - np.median(base))))
-    noise = max(noise, 0.002)
-
     arrival_h = dist_km * 1000 / WAVE_SPEED_MS / 3600
-    start_h = max(0.7 * arrival_h - 0.25, dist_km / SURFACE_WAVE_KMS / 3600 + 10 / 60)
+    quiet_from_h = dist_km / SURFACE_WAVE_KMS / 3600 + 10 / 60
+    start_h = max(0.7 * arrival_h - 0.25, quiet_from_h)
     end_h = 1.3 * arrival_h + 1.5
-    win = (t >= start_h) & (t <= end_h)
-    if win.sum() < 2:
+    expected = (quake + timedelta(hours=arrival_h)).isoformat()
+
+    pre = t < -10 / 60
+    after = t > end_h + 1.0          # leave 1 h of margin for the tsunami coda
+    if pre.sum() < MIN_PRE_POINTS or t[pre].min() > -48:
         return {"has_data": True, "detected": False, "detection": None,
-                "reason": "no samples in the expected arrival window",
-                "expected_arrival_utc": (quake + timedelta(hours=arrival_h)).isoformat()}
+                "reason": "less than 48 h of pre-quake data for the tide fit", "expected_arrival_utc": expected}
+    if after.sum() < 4 or t[after].max() < end_h + MIN_POST_WINDOW_H:
+        return {"has_data": True, "detected": False, "detection": None,
+                "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+                "expected_arrival_utc": expected}
+
+    fit = pre | after
+    coef, *_ = np.linalg.lstsq(_design(t[fit]), h[fit], rcond=None)
+    resid = h - _design(t) @ coef
+
+    quiet = ((t >= -24) & pre) | ((t >= quiet_from_h) & (t < start_h))
+    base = resid[quiet]
+    noise = float(1.4826 * np.median(np.abs(base - np.median(base)))) if base.size else 0.0
+    noise = max(noise, 0.002)
+    ctrl_max = float(np.max(np.abs(base))) if base.size else 0.0
+
+    win = (t >= start_h) & (t <= end_h)
+    if win.sum() < MIN_EXCEEDANCES:
+        return {"has_data": True, "detected": False, "detection": None,
+                "reason": "no samples in the expected arrival window", "expected_arrival_utc": expected}
 
     w_t, w_r = t[win], resid[win]
     i_peak = int(np.argmax(np.abs(w_r)))
     peak = float(abs(w_r[i_peak]))
-    threshold = max(SIGMA_K * noise, MIN_AMPLITUDE_M)
-    detected = peak >= threshold
+    threshold = max(SIGMA_K * noise, CONTROL_FACTOR * ctrl_max, MIN_AMPLITUDE_M)
+    above = np.abs(w_r) >= threshold
+    detected = int(above.sum()) >= MIN_EXCEEDANCES
     detection = None
     if detected:
-        i_on = int(np.argmax(np.abs(w_r) >= threshold))
+        i_on = int(np.argmax(above))
         detection = {
             "onset_utc": (quake + timedelta(hours=float(w_t[i_on]))).isoformat(),
             "peak_utc": (quake + timedelta(hours=float(w_t[i_peak]))).isoformat(),
@@ -207,14 +228,19 @@ def analyse_buoy(series: list[tuple[datetime, float]], quake: datetime, dist_km:
         }
     return {
         "has_data": True,
+        "evaluated": True,
         "detected": detected,
         "detection": detection,
         "peak_m": round(peak, 4),
         "noise_m": round(noise, 4),
+        "background_max_m": round(ctrl_max, 4),
         "threshold_m": round(threshold, 4),
+        "samples_above": int(above.sum()),
         "samples_in_window": int(win.sum()),
-        "expected_arrival_utc": (quake + timedelta(hours=arrival_h)).isoformat(),
-        "reason": "signal above threshold" if detected else "no signal above threshold",
+        "expected_arrival_utc": expected,
+        "reason": "signal above threshold" if detected else
+                  ("single-sample spike rejected" if above.any() else
+                   f"no signal above threshold ({peak * 100:.1f} cm peak vs {threshold * 100:.1f} cm)"),
     }
 
 
@@ -244,15 +270,19 @@ def check_dart_network(quake_utc: str, epi_lat: float, epi_lon: float) -> dict:
                    f"{res['detection']['sigma_score']:.1f} sigma" if res["detected"] else res["reason"])
             )
 
-    with_data = sum(1 for r in results.values() if r.get("has_data"))
+    # Only buoys whose record could be fully analysed count. A buoy without data
+    # after the arrival window yet is "not determined", never "negative".
+    evaluated = sum(1 for r in results.values() if r.get("evaluated"))
     confirming = sum(1 for r in results.values() if r.get("detected"))
     return {
         "quake_utc": quake.isoformat(),
-        "buoys_checked": len(results),
-        "buoys_with_data": with_data,
+        "buoys_checked": evaluated,
+        "buoys_with_data": evaluated,
+        "buoys_considered": len(results),
         "confirming_buoys": confirming,
         "tsunami_detected": confirming > 0,
-        "method": f"harmonic detide (M2,S2,N2,K1,O1), >= {SIGMA_K:g} sigma and >= {MIN_AMPLITUDE_M * 100:g} cm",
+        "method": (f"harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= {MIN_EXCEEDANCES} samples "
+                   f"above max({SIGMA_K:g} sigma, {CONTROL_FACTOR:g}x background max, {MIN_AMPLITUDE_M * 100:g} cm)"),
         "results": results,
     }
 
