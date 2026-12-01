@@ -77,6 +77,7 @@ jobs:
             timeout 3000 python pipeline.py --once || echo "::warning::pipeline cycle failed"
             git add poll_log.json event_queue.json dyfi_pings.json running_log.json
             [ -f alert_state.json ] && git add alert_state.json
+            [ -f health.json ] && git add health.json
             if ! git diff --cached --quiet; then
               git commit -q -m "CI: pipeline JSON update $(date -u +%Y-%m-%dT%H:%MZ)"
               git restore .   # other files the pipeline touched

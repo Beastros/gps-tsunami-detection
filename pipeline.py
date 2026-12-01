@@ -39,6 +39,7 @@ import rinex_downloader
 import detector_runner
 import scorer
 import alerts
+import pipeline_health
 import notify_discord
 import dyfi_poller
 
@@ -144,6 +145,15 @@ def run_pipeline():
     # Step 5: DYFI shake ping map -- V8
     log.info("\n[DYFI] Updating shake ping map...")
     dyfi_poller.run()
+
+    # Step 6: live health checks -> health.json (dashboard lights + phone alert on failure)
+    log.info("\n[HEALTH] Checking every data source and the alert path...")
+    try:
+        _h = pipeline_health.run_checks()
+        for _k, _v in _h["checks"].items():
+            log.info(f"  {_v['status'].upper():5} {_v['label']}: {_v['detail']}")
+    except Exception as h_err:
+        log.warning("Health checks failed: %s", h_err)
 
     log.info("\nCycle complete.")
 

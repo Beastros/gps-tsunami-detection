@@ -164,6 +164,15 @@ def send(title: str, body: str, sms_text: str | None = None,
             log.error("Alert via %s failed: %s", ch, e)
             results[ch] = False
     log.info("Alert sent (%s): %s", ", ".join(f"{k}={'ok' if v else 'FAILED'}" for k, v in results.items()), title)
+    try:  # remembered for the dashboard's "Phone alerts" health light
+        from datetime import datetime, timezone
+        st = _load_state()
+        st["last_delivery"] = {"when": datetime.now(timezone.utc).isoformat(), "title": title,
+                               "ok": any(results.values()),
+                               "detail": ", ".join(f"{k}={'ok' if v else 'failed'}" for k, v in results.items())}
+        _save_state(st)
+    except Exception:
+        pass
     return results
 
 
@@ -261,6 +270,7 @@ def once(key: str, fn, *args) -> dict | None:
         return None
     res = fn(*args)
     if res and any(res.values()):
+        state = _load_state()  # send() may have updated it
         state.setdefault("sent", {})[key] = datetime.now(timezone.utc).isoformat()
         _save_state(state)
     return res

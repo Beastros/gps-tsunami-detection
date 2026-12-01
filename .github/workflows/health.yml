@@ -1,0 +1,54 @@
+# Watchdog: runs outside the pipeline loop, so it notices if the loop itself has
+# stopped (health.json not updated). A manual run also executes every live check
+# and prints the result.
+name: Health watchdog
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt requests
+      - name: Write .env from repository secrets
+        env:
+          EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+          EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          NOTIFY_APP_PASSWORD: ${{ secrets.NOTIFY_APP_PASSWORD }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM: ${{ secrets.TWILIO_FROM }}
+          SMS_TO: ${{ secrets.SMS_TO }}
+        run: python .github/scripts/write_env.py
+      - name: Is the pipeline still running?
+        shell: python
+        run: |
+          import json, sys
+          from datetime import datetime, timezone
+          sys.path.insert(0, ".")
+          import alerts
+          try:
+              h = json.load(open("health.json"))
+              age = (datetime.now(timezone.utc) - datetime.fromisoformat(h["generated_utc"])).total_seconds() / 60
+          except Exception:
+              h, age = {}, None
+          print("health.json age (min):", None if age is None else round(age))
+          if age is None or age > 75:
+              alerts.send("Pipeline stopped",
+                          f"The live pipeline has not completed a cycle for {'?' if age is None else round(age)} minutes. "
+                          "Check Actions -> 'Pipeline poll and push'.",
+                          "Tsunami pipeline stopped running.", priority="high", tags=["warning"])
+              sys.exit(1)
+      - name: Full live checks (manual runs)
+        if: github.event_name == 'workflow_dispatch'
+        run: python pipeline_health.py

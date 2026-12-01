@@ -89,6 +89,43 @@ def select_stations(epi_lat, epi_lon, max_dist_km=MAX_STATION_KM):
     return candidates
 
 
+GIRO_VALUES_API = "https://lgdc.uml.edu/common/DIDBGetValues"
+
+
+def _fetch_fof2_didb(ursi_code, start_dt, end_dt):
+    """GIRO DIDBase text service: lines of 'time  CS  foF2  QD'. Returns list or None."""
+    params = {
+        "ursiCode": ursi_code, "charName": "foF2", "DMUF": "3000",
+        "fromDate": start_dt.strftime("%Y/%m/%d %H:%M:%S"),
+        "toDate": end_dt.strftime("%Y/%m/%d %H:%M:%S"),
+    }
+    try:
+        r = requests.get(GIRO_VALUES_API, params=params, timeout=TIMEOUT,
+                         headers={"User-Agent": "gps-tsunami-detector"})
+        r.raise_for_status()
+    except Exception as exc:
+        log.debug(f"  GIRO DIDBGetValues failed for {ursi_code}: {exc}")
+        return None
+    series = []
+    for line in r.text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or line[0] not in "0123456789":
+            continue
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        try:
+            t = datetime.fromisoformat(parts[0].replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            fof2 = float(parts[2])
+        except ValueError:
+            continue
+        if 0 < fof2 <= 25:
+            series.append((t, fof2))
+    return series or None
+
+
 def fetch_fof2(ursi_code, quake_dt, hours_before=3, hours_after=22):
     """
     Fetch foF2 time series from GIRO DIDBase.
@@ -98,6 +135,12 @@ def fetch_fof2(ursi_code, quake_dt, hours_before=3, hours_after=22):
     """
     start_dt = quake_dt - timedelta(hours=hours_before)
     end_dt   = quake_dt + timedelta(hours=hours_after)
+
+    # Documented GIRO text service first; the JSON call below is the original
+    # implementation, kept as a fallback (it returned no data for every 2026 event).
+    series = _fetch_fof2_didb(ursi_code, start_dt, end_dt)
+    if series:
+        return series
 
     params = {
         "ursiCode":  ursi_code,
