@@ -26,6 +26,7 @@ Environment variables needed:
 Or create a .env file with those lines (never commit to GitHub).
 """
 
+import os
 import time
 import logging
 import argparse
@@ -161,6 +162,11 @@ def main(once=False):
                     _fast  = _state.get("active", False) and _exp > _dt.now(_tz.utc)
                 except Exception:
                     pass
+            if _fast and os.environ.get("PIPELINE_NO_FAST_POLL") == "1":
+                # CI: the next scheduled run picks the event up; looping here for up
+                # to 2 h would hold the runner and block the scheduled runs behind it.
+                log.info("Fast poll active, but PIPELINE_NO_FAST_POLL=1 -- exiting after one cycle.")
+                _fast = False
             if _fast:
                 _interval = _state.get("poll_interval_sec", 120)
                 _mag      = _state.get("trigger_mag","?")
