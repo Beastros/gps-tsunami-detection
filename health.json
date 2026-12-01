@@ -1,18 +1,18 @@
 {
- "generated_utc": "2026-12-01T20:46:09.672102+00:00",
+ "generated_utc": "2026-12-01T21:01:08.967163+00:00",
  "overall": "fail",
  "checks": {
   "usgs": {
    "status": "ok",
    "detail": "feed reachable, 107 M4.5+ quakes this week",
-   "checked_utc": "2026-12-01T20:46:03.035876+00:00",
+   "checked_utc": "2026-12-01T21:01:02.033850+00:00",
    "label": "USGS earthquake feed",
    "since_utc": "2026-12-01T17:45:59.696075+00:00"
   },
   "gps_archive": {
    "status": "ok",
    "detail": "16 corridor stations posting hourly data",
-   "checked_utc": "2026-12-01T20:46:06.858956+00:00",
+   "checked_utc": "2026-12-01T21:01:05.744134+00:00",
    "stations": [
     "abmf",
     "aira",
@@ -37,7 +37,7 @@
   "last_event": {
    "status": "ok",
    "detail": "last event us6000u4j2: 8 stations, 3 constellations",
-   "checked_utc": "2026-12-01T20:46:06.861126+00:00",
+   "checked_utc": "2026-12-01T21:01:05.746347+00:00",
    "event": "us6000u4j2",
    "n_stations": 8,
    "n_constellations": 3,
@@ -47,28 +47,28 @@
   "dart": {
    "status": "ok",
    "detail": "3/4 probe buoys reporting in the last 12 h",
-   "checked_utc": "2026-12-01T20:46:07.148324+00:00",
+   "checked_utc": "2026-12-01T21:01:06.102604+00:00",
    "label": "DART buoys (NOAA NDBC)",
    "since_utc": "2026-12-01T17:46:02.929124+00:00"
   },
   "space_weather": {
    "status": "ok",
    "detail": "NOAA SWPC Kp feed reachable (62 rows)",
-   "checked_utc": "2026-12-01T20:46:07.181556+00:00",
+   "checked_utc": "2026-12-01T21:01:06.157998+00:00",
    "label": "Space weather (NOAA SWPC)",
    "since_utc": "2026-12-01T17:46:03.071619+00:00"
   },
   "ionosonde": {
    "status": "fail",
    "detail": "0/4 ionosondes returned foF2 for the last 6 h",
-   "checked_utc": "2026-12-01T20:46:09.672030+00:00",
+   "checked_utc": "2026-12-01T21:01:08.967075+00:00",
    "label": "Ionosondes (GIRO)",
    "since_utc": "2026-12-01T17:46:06.578004+00:00"
   },
   "alerts": {
    "status": "ok",
    "detail": "channels: discord",
-   "checked_utc": "2026-12-01T20:46:09.672092+00:00",
+   "checked_utc": "2026-12-01T21:01:08.967153+00:00",
    "channels": [
     "discord"
    ],
