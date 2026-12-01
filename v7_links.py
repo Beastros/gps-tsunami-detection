@@ -209,7 +209,7 @@ def extract_links(obs_path, nav, sid, lat, lon, alt, keplerian_to_ecef):
 
 def _prepare(links, epi_lat, epi_lon, quake_utc):
     q = np.datetime64(pd.Timestamp(quake_utc).tz_convert(None))
-    T, D, Z, L, S = [], [], [], [], []
+    T, D, Z, L, S, LA, LO = [], [], [], [], [], [], []
     for li, lk in enumerate(links):
         th = (lk["t"] - q).astype("timedelta64[s]").astype(float) / 3600
         d = hav_km(epi_lat, epi_lon, lk["ipp_lat"], lk["ipp_lon"])
@@ -217,9 +217,11 @@ def _prepare(links, epi_lat, epi_lon, quake_utc):
         if m.sum() < MIN_SAMPLES_ON_FRONT:
             continue
         T.append(th[m]); D.append(d[m]); Z.append(lk["z"][m]); L.append(np.full(m.sum(), li)); S.append(lk["sid"])
+        LA.append(lk["ipp_lat"][m]); LO.append(lk["ipp_lon"][m])
     if not T:
         return None
     return {"t": np.concatenate(T), "d": np.concatenate(D), "z": np.concatenate(Z),
+            "lat": np.concatenate(LA), "lon": np.concatenate(LO),
             "link": np.concatenate(L), "link_sid": {i: links[i]["sid"] for i in range(len(links))},
             "seg_bounds": [len(x) for x in Z]}
 
@@ -277,6 +279,17 @@ def detect_front(links, epi_lat, epi_lon, quake_utc, seed=0):
         return out
     sids_on = sorted({prep["link_sid"][i] for i in on_links})
     out["stations_on_front"] = sids_on
+    # samples on the best front, for the event report (capped)
+    pred = d * 1000.0 / v / 3600.0 + tau / 60.0
+    on = np.abs(t - pred) <= FRONT_HALF_MIN / 60.0
+    out["front_samples"] = int(on.sum())
+    out["first_front_h"] = round(float(t[on].min()), 3) if on.any() else None
+    idx = np.where(on)[0]
+    if idx.size > 800:
+        idx = idx[np.argsort(-np.abs(z[idx]))[:800]]
+    out["front_points"] = [[round(float(prep["lat"][i]), 2), round(float(prep["lon"][i]), 2),
+                            round(float(t[i]), 3), round(float(d[i])), round(float(z[i]), 2),
+                            prep["link_sid"][int(link[i])]] for i in idx]
     # null: circular shift of each link's z within the link
     rng = np.random.default_rng(seed)
     order = np.argsort(link, kind="stable")

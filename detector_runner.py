@@ -865,6 +865,23 @@ def run_event(event, kp_override=None):
              f"v={v7.get('speed_ms')} tau={v7.get('tau_min')} S={v7.get('S')} p={v7.get('p_value')} -> "
              f"{'DETECTED' if v7.get('detected') else v7.get('reason')}")
 
+    # Compact TEC traces for the event report (5-min means, -2 h .. +22 h)
+    try:
+        _qt = pd.Timestamp(quake_utc)
+        _tr = {}
+        for _sid, _f in filts.items():
+            _w = _f[(_f.index >= _qt - pd.Timedelta(hours=2)) & (_f.index <= _qt + pd.Timedelta(hours=MAX_POST_QUAKE_H))]
+            _w = _w.resample("5min").mean().dropna()
+            if len(_w):
+                _tr[_sid] = {"t_h": [round((ts - _qt).total_seconds() / 3600, 3) for ts in _w.index],
+                             "tecu": [round(float(x), 4) for x in _w.values],
+                             "dist_km": round(haversine_km(epi_lat, epi_lon, STATIONS[_sid]["lat"], STATIONS[_sid]["lon"])),
+                             "lat": STATIONS[_sid]["lat"], "lon": STATIONS[_sid]["lon"]}
+        Path("reports").mkdir(exist_ok=True)
+        Path(f"reports/{event['usgs_id']}.tec.json").write_text(json.dumps(_tr), encoding="utf-8")
+    except Exception as _te:
+        log.warning(f"  TEC trace export failed: {_te}")
+
     v6 = detect_moveout(onsets, epi_lat, epi_lon, quake_utc)
     log.info(f"  v6 moveout: {v6.get('best_count', 0)} station(s) "
              f"v={v6.get('speed_ms')} tau={v6.get('tau_min')}min p={v6.get('p_value')} -> "
@@ -1152,6 +1169,7 @@ def main(event_id=None):
                 event.pop("discord_alerted", None)
             event.pop("nrt_prev_detected", None)
             event["prediction"] = prediction
+            event.setdefault("first_result_utc", prediction.get("run_utc"))
             event["detector_run"] = True
             event["detector_run_utc"] = datetime.now(timezone.utc).isoformat()
             event["status"] = "predicted"

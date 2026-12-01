@@ -1,0 +1,242 @@
+"""
+Event reports
+=============
+Builds reports/<usgs_id>.json for every processed event (and reports/index.json),
+read by report.html. Each report answers: did the system see a tsunami, and how
+much warning would that have given before the wave reached each coast?
+
+Times in a report are hours after the earthquake.
+  quake_alert_h     when the pipeline queued the quake and sent the quake alert
+                    (if a phone alert was recorded) - the earliest possible warning
+  signal_h          when the ionospheric signal was in the data (v7 front, else v5)
+  result_h          when the pipeline produced its first result for the event
+  gauges            observed wave arrival at each NOAA tide gauge (scorer), plus an
+                    estimated arrival from great-circle distance at 200 m/s
+  preparedness      for each gauge: arrival minus each of the times above
+                    (positive = warning before the wave arrived)
+
+    python report_builder.py            # rebuild every report
+    python report_builder.py <usgs_id>  # one event
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import math
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+log = logging.getLogger(__name__)
+
+REPORT_DIR = Path("reports")
+NOAA_API = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+GAUGES = {
+    "hilo":   {"name": "Hilo, HI", "id": "1617760", "lat": 19.730, "lon": -155.055},
+    "midway": {"name": "Midway Atoll", "id": "1619910", "lat": 28.212, "lon": -177.360},
+    "wake":   {"name": "Wake Island", "id": "1890000", "lat": 19.290, "lon": 166.618},
+    "pago":   {"name": "Pago Pago, AS", "id": "1770000", "lat": -14.280, "lon": -170.690},
+}
+TSUNAMI_SPEED_MS = 200.0
+
+
+def _hav_km(a, b, c, d):
+    a, b, c, d = map(math.radians, (a, b, c, d))
+    h = math.sin((c - a) / 2) ** 2 + math.cos(a) * math.cos(c) * math.sin((d - b) / 2) ** 2
+    return 6371.0 * 2 * math.asin(math.sqrt(min(1.0, h)))
+
+
+def _utc(s):
+    if not s:
+        return None
+    dt = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _hours(t, q):
+    return None if t is None else round((t - q).total_seconds() / 3600, 3)
+
+
+def _gauge_series(gid: str, q: datetime) -> dict | None:
+    """Water level minus tide prediction, 6-min, from -2 h to +24 h."""
+    b = (q - timedelta(hours=2)).strftime("%Y%m%d %H:%M")
+    e = (q + timedelta(hours=24)).strftime("%Y%m%d %H:%M")
+    base = {"application": "gps_tsunami_detector", "begin_date": b, "end_date": e, "station": gid,
+            "time_zone": "gmt", "units": "metric", "format": "json", "datum": "MSL"}
+    try:
+        wl = requests.get(NOAA_API, params={**base, "product": "water_level"}, timeout=30).json().get("data") or []
+        pr = requests.get(NOAA_API, params={**base, "product": "predictions", "interval": "6"},
+                          timeout=30).json().get("predictions") or []
+    except Exception as ex:
+        log.debug("gauge %s fetch failed: %s", gid, ex)
+        return None
+    pmap = {p["t"]: float(p["v"]) for p in pr if p.get("v") not in (None, "")}
+    t_h, res = [], []
+    for row in wl:
+        try:
+            v = float(row["v"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if row["t"] not in pmap:
+            continue
+        ts = datetime.strptime(row["t"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+        t_h.append(round((ts - q).total_seconds() / 3600, 3))
+        res.append(round(v - pmap[row["t"]], 3))
+    return {"t_h": t_h, "residual_m": res} if t_h else None
+
+
+def _alert_times(uid: str) -> dict:
+    try:
+        st = json.loads(Path("alert_state.json").read_text(encoding="utf-8")).get("sent", {})
+    except Exception:
+        return {}
+    out = {}
+    for k, v in st.items():
+        if k == f"queued:{uid}":
+            out["quake_alert"] = v
+        elif k.startswith(f"result:{uid}:"):
+            out.setdefault("result_alerts", []).append({"key": k.split(":", 2)[2], "when": v})
+    return out
+
+
+def build(ev: dict, fetch_gauges: bool = True) -> dict:
+    uid = ev["usgs_id"]
+    q = _utc(ev["quake_utc"])
+    p = ev.get("prediction") or {}
+    s = ev.get("score") or {}
+    v7 = p.get("v7") or {}
+    v6 = p.get("v6") or {}
+    det = p.get("detection") or {}
+    alerts = _alert_times(uid)
+
+    signal_h, signal_src = None, None
+    if v7.get("detected") and v7.get("first_front_h") is not None:
+        signal_h, signal_src = v7["first_front_h"], "v7 front"
+    elif v6.get("detected") and v6.get("onset_post_h") is not None:
+        signal_h, signal_src = v6["onset_post_h"], "v6 moveout"
+    result_utc = _utc(ev.get("first_result_utc") or p.get("run_utc") or ev.get("detector_run_utc"))
+    quake_alert_utc = _utc(alerts.get("quake_alert"))
+    queued_utc = _utc(ev.get("queued_utc") or ev.get("detected_utc"))
+
+    prev = {}
+    rp = REPORT_DIR / f"{uid}.json"
+    if rp.exists():
+        try:
+            prev = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:
+            prev = {}
+
+    gauges = {}
+    gnet = s.get("gauge_network") or {}
+    for key, g in GAUGES.items():
+        d = _hav_km(ev["lat"], ev["lon"], g["lat"], g["lon"])
+        obs = gnet.get(key) or {}
+        series = (prev.get("gauges", {}).get(key) or {}).get("series")
+        if series is None and fetch_gauges and (datetime.now(timezone.utc) - q) > timedelta(hours=3):
+            series = _gauge_series(g["id"], q)
+        gauges[key] = {
+            **g, "dist_km": round(d),
+            "est_arrival_h": round(d * 1000 / TSUNAMI_SPEED_MS / 3600, 2),
+            "observed": bool(obs.get("signal")),
+            "obs_arrival_h": obs.get("arrival_h"),
+            "obs_amplitude_m": obs.get("amplitude_m"),
+            "series": series,
+        }
+
+    def lead(arr_h, t_h):
+        return None if arr_h is None or t_h is None else round((arr_h - t_h) * 60)
+
+    times = {
+        "quake_alert_h": _hours(quake_alert_utc, q),
+        "queued_h": _hours(queued_utc, q),
+        "signal_h": signal_h, "signal_source": signal_src,
+        "result_h": _hours(result_utc, q),
+    }
+    if times["result_h"] is not None and times["result_h"] > 48 and not ev.get("first_result_utc"):
+        times["result_h"] = None
+        times["result_note"] = "reprocessed later; original run time not recorded"
+    if times["queued_h"] is not None and times["queued_h"] > 48:
+        times["queued_h"] = None
+    prep = {}
+    for key, g in gauges.items():
+        arr = g["obs_arrival_h"] if g["observed"] else g["est_arrival_h"]
+        prep[key] = {
+            "arrival_h": arr, "arrival_basis": "observed" if g["observed"] else "estimated",
+            "quake_alert_lead_min": lead(arr, times["quake_alert_h"] or times["queued_h"]),
+            "signal_lead_min": lead(arr, times["signal_h"]),
+            "result_lead_min": lead(arr, times["result_h"]),
+        }
+
+    try:
+        tec = json.loads((REPORT_DIR / f"{uid}.tec.json").read_text(encoding="utf-8"))
+    except Exception:
+        tec = prev.get("tec") or {}
+
+    dres = (p.get("dart_result") or {}).get("results") or {}
+    dart = [{"id": k, "name": r.get("name"), "distance_km": r.get("distance_km"),
+             "detected": bool(r.get("detected")), "amplitude_m": (r.get("detection") or {}).get("amplitude_m"),
+             "expected_arrival_utc": r.get("expected_arrival_utc"), "reason": r.get("reason")}
+            for k, r in dres.items()]
+
+    verdict = ("signal" if v7.get("detected") else "no_signal") if v7 else ("legacy" if p else "pending")
+    report = {
+        "usgs_id": uid, "built_utc": datetime.now(timezone.utc).isoformat(),
+        "event": {k: ev.get(k) for k in ("place", "magnitude", "depth_km", "lat", "lon", "quake_utc",
+                                          "status", "zones", "tsunamigenic_index")},
+        "focal": (ev.get("focal_mechanism") or {}).get("fault_type"),
+        "provisional": bool(p.get("provisional")),
+        "verdict": verdict,
+        "tsunami_observed": bool(s.get("gauge_tsunami") or s.get("any_gauge_tsunami")) if s else None,
+        "detectors": {
+            "v7": {k: v7.get(k) for k in ("detected", "p_value", "S", "speed_ms", "tau_min", "links_on_front",
+                                         "n_links", "stations_on_front", "reason", "first_front_h")},
+            "v6": {k: v6.get(k) for k in ("detected", "p_value", "best_count", "speed_ms", "reason")},
+            "v5": {"detected": p.get("detected"), "pair": det.get("pair"), "post_h": det.get("post_h"),
+                   "speed_ms": det.get("speed_ms"), "note": "fires on ~90% of quakes and quiet days (2016-2026 study)"},
+        },
+        "front_points": v7.get("front_points") or [],
+        "stations": sorted(p.get("stations_processed") or []),
+        "times": times, "alerts": alerts,
+        "gauges": gauges, "preparedness": prep,
+        "dart": dart,
+        "tec": tec,
+        "combined_confidence": p.get("combined_confidence"),
+        "outcome": s.get("outcome"),
+    }
+    REPORT_DIR.mkdir(exist_ok=True)
+    rp.write_text(json.dumps(report, separators=(",", ":")), encoding="utf-8")
+    return report
+
+
+def build_all(only: str | None = None, fetch_gauges: bool = True) -> int:
+    q = json.loads(Path("event_queue.json").read_text(encoding="utf-8"))
+    rows, n = [], 0
+    for ev in q.get("events", []):
+        if not ev.get("prediction"):
+            continue
+        if only and ev["usgs_id"] != only:
+            continue
+        try:
+            r = build(ev, fetch_gauges=fetch_gauges)
+            n += 1
+        except Exception as ex:
+            log.warning("report %s failed: %s", ev["usgs_id"], ex)
+            continue
+        best = min((v for v in r["preparedness"].values() if v["arrival_basis"] == "observed"),
+                   key=lambda v: v["arrival_h"], default=None)
+        rows.append({"usgs_id": ev["usgs_id"], "place": ev.get("place"), "magnitude": ev.get("magnitude"),
+                     "quake_utc": ev["quake_utc"], "verdict": r["verdict"], "provisional": r["provisional"],
+                     "tsunami_observed": r["tsunami_observed"], "first_observed_arrival_h": best and best["arrival_h"]})
+    if not only:
+        rows.sort(key=lambda x: x["quake_utc"], reverse=True)
+        (REPORT_DIR / "index.json").write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
+                                                          "events": rows}, indent=1), encoding="utf-8")
+    return n
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    print(build_all(sys.argv[1] if len(sys.argv) > 1 else None), "report(s) built")

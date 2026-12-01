@@ -44,7 +44,7 @@ CONTROL_OFFSETS_DAYS = (-7, -14, -21, 7, 14)
 FRESH_CONTROL_OFFSETS_DAYS = (-10, -17, 10, 17, -24, 24, -31)
 PIPELINE_FILES = [
     "rinex_downloader.py", "detector_runner.py", "scorer.py", "space_weather.py",
-    "ionosonde_checker.py", "dart_checker.py", "dyfi_checker.py", "retroactive_rinex.py",
+    "ionosonde_checker.py", "dart_checker.py", "dyfi_checker.py", "retroactive_rinex.py", "v7_links.py",
     "dart_stations_pacific.json", "igs_station_catalog.json", "rinex_station_aliases.json",
 ]
 
@@ -175,6 +175,15 @@ def run(events_file: Path, shard: int, shards: int, out: Path) -> None:
     for f in PIPELINE_FILES:
         if (REPO / f).exists():
             shutil.copy2(REPO / f, work / f)
+    import ast
+    for f in ("detector_runner.py", "rinex_downloader.py", "scorer.py"):
+        for node in ast.walk(ast.parse((REPO / f).read_text(encoding="utf-8"))):
+            mods = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                   [node.module] if isinstance(node, ast.ImportFrom) and node.module else []
+            for m in mods:
+                if (REPO / f"{m}.py").exists() and not (work / f"{m}.py").exists():
+                    shutil.copy2(REPO / f"{m}.py", work / f"{m}.py")
+                    print(f"  (copied missing pipeline module {m}.py)")
     env = {**os.environ, "RINEX_CACHE_DAYS": "0", "PYTHONWARNINGS": "ignore"}
     results = []
     for n, ev in enumerate(mine, 1):
