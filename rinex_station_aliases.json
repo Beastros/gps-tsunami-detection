@@ -1,24 +1,91 @@
 {
-  "_note": "Logical pipeline IDs -> alternate 4-char CDDIS filenames. Auto-updated when listing finds a match.",
-  "guam": ["guam", "gvim"],
-  "kwj1": ["kwj1", "kwj2"],
-  "mkea": ["mkea"],
-  "kokb": ["kokb"],
-  "hnlc": ["hnlc"],
-  "holb": ["holb"],
-  "noum": ["noum"],
-  "chat": ["chat"],
-  "auck": ["auck"],
-  "thti": ["thti", "thtg"],
-  "thtg": ["thtg", "thti"],
-  "mizu": ["mizu"],
-  "usud": ["usud"],
-  "aira": ["aira"],
-  "tskb": ["tskb", "tske"],
-  "yssz": ["yssz"],
-  "khaj": ["khaj"],
-  "pimo": ["pimo"],
-  "cnmr": ["cnmr", "tnml"],
-  "pohn": ["pohn"],
-  "gvim": ["gvim", "guam"]
+  "_note": "Logical pipeline IDs -> CDDIS 4-char codes (auto-updated).",
+  "abmf": [
+    "abmf"
+  ],
+  "aira": [
+    "aira"
+  ],
+  "areq": [
+    "areq"
+  ],
+  "auck": [
+    "auck"
+  ],
+  "chat": [
+    "chat"
+  ],
+  "cnmr": [
+    "cnmr",
+    "tnml"
+  ],
+  "cztg": [
+    "cztg"
+  ],
+  "dgar": [
+    "dgar"
+  ],
+  "guam": [
+    "guam",
+    "gvim"
+  ],
+  "gvim": [
+    "guam",
+    "gvim"
+  ],
+  "hnlc": [
+    "hnlc"
+  ],
+  "holb": [
+    "holb"
+  ],
+  "iqqe": [
+    "iqqe"
+  ],
+  "khaj": [
+    "khaj"
+  ],
+  "kokb": [
+    "kokb"
+  ],
+  "kwj1": [
+    "kwj1",
+    "kwj2"
+  ],
+  "mizu": [
+    "mizu"
+  ],
+  "mkea": [
+    "mkea"
+  ],
+  "noum": [
+    "noum"
+  ],
+  "pimo": [
+    "pimo"
+  ],
+  "pohn": [
+    "pohn"
+  ],
+  "sant": [
+    "sant"
+  ],
+  "thtg": [
+    "thtg",
+    "thti"
+  ],
+  "thti": [
+    "thtg",
+    "thti"
+  ],
+  "tskb": [
+    "tskb",
+    "tske"
+  ],
+  "usud": [
+    "usud"
+  ],
+  "yssz": [
+    "yssz"
+  ]
 }
