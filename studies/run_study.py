@@ -39,6 +39,9 @@ BACKTEST_START, BACKTEST_END = "2016-01-01", "2026-04-30"
 BACKTEST_MIN_MAG = 7.0
 CONTROL_QUIET_MAG = 6.0
 CONTROL_OFFSETS_DAYS = (-7, -14, -21, 7, 14)
+# A second, independent set of quiet days (never used in any earlier run),
+# for evaluating detector changes made after the first study.
+FRESH_CONTROL_OFFSETS_DAYS = (-10, -17, 10, 17, -24, 24, -31)
 PIPELINE_FILES = [
     "rinex_downloader.py", "detector_runner.py", "scorer.py", "space_weather.py",
     "ionosonde_checker.py", "dart_checker.py", "dyfi_checker.py", "retroactive_rinex.py",
@@ -82,36 +85,40 @@ def build(out: Path) -> None:
     print(f"Backtest events (live-pipeline filters): {len(backtest)}")
 
     live = json.loads((REPO / "event_queue.json").read_text(encoding="utf-8"))["events"]
-    controls = []
-    for src in backtest + live:
+    controls = make_controls(backtest + live, CONTROL_OFFSETS_DAYS, "control", "ctrl")
+    fresh = make_controls(backtest + live, FRESH_CONTROL_OFFSETS_DAYS, "control_fresh", "fresh")
+    print(f"Control days: {len(controls)}  fresh control days: {len(fresh)}")
+    controls += fresh
+    out.write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
+                               "events": backtest + controls}, indent=2), encoding="utf-8")
+
+
+def make_controls(sources: list[dict], offsets, study: str, prefix: str) -> list[dict]:
+    out = []
+    for src in sources:
         q = utc(src["quake_utc"])
-        for off in CONTROL_OFFSETS_DAYS:
+        for off in offsets:
             t = q + timedelta(days=off)
             if t > datetime.now(timezone.utc) - timedelta(days=3):
                 continue
-            nearby = fdsn({"starttime": (t - timedelta(days=2)).isoformat(),
-                           "endtime": (t + timedelta(days=2)).isoformat(),
-                           "minmagnitude": CONTROL_QUIET_MAG})
-            if nearby:
+            if fdsn({"starttime": (t - timedelta(days=2)).isoformat(),
+                     "endtime": (t + timedelta(days=2)).isoformat(),
+                     "minmagnitude": CONTROL_QUIET_MAG}):
                 continue
             ctrl = {k: src.get(k) for k in (
                 "magnitude", "depth_km", "lat", "lon", "zones", "primary_anchor", "anchor_note",
                 "detection_window", "focal_mechanism", "tsunamigenic_index")}
             ctrl.update({
-                "usgs_id": f"ctrl_{src['usgs_id']}_{off:+d}d",
-                "control_of": src["usgs_id"],
-                "quake_utc": t.isoformat(),
-                "place": f"CONTROL ({off:+d} d) for {src.get('place', '')}",
+                "usgs_id": f"{prefix}_{src['usgs_id']}_{off:+d}d", "control_of": src["usgs_id"],
+                "quake_utc": t.isoformat(), "place": f"CONTROL ({off:+d} d) for {src.get('place', '')}",
                 "status": "queued", "rinex_downloaded": False, "detector_run": False,
-                "scored": False, "result": None, "study": "control",
+                "scored": False, "result": None, "study": study,
             })
-            controls.append(ctrl)
-            print(f"  ~ control {ctrl['usgs_id']} {t.isoformat()[:16]}")
+            out.append(ctrl)
+            print(f"  ~ {study} {ctrl['usgs_id']} {t.isoformat()[:16]}")
             break
         time.sleep(0.5)
-    print(f"Control days: {len(controls)}")
-    out.write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
-                               "events": backtest + controls}, indent=2), encoding="utf-8")
+    return out
 
 
 # ── run ────────────────────────────────────────────────────────────────────
@@ -129,6 +136,13 @@ def summarise(e: dict) -> dict:
         "pair": det.get("pair"), "post_h": det.get("post_h"), "speed_ms": det.get("speed_ms"),
         "constellations": (p.get("constellation_agreement") or {}).get("agreement_label"),
         "dart_status": p.get("dart_status"), "combined_confidence": p.get("combined_confidence"),
+        "v6_detected": (p.get("v6") or {}).get("detected"),
+        "v6_count": (p.get("v6") or {}).get("best_count"),
+        "v6_p": (p.get("v6") or {}).get("p_value"),
+        "v6_speed_ms": (p.get("v6") or {}).get("speed_ms"),
+        "v6_reason": (p.get("v6") or {}).get("reason"),
+        "v6_onset_post_h": (p.get("v6") or {}).get("onset_post_h"),
+        "onsets_post_h": p.get("onsets_post_h"),
         "gauge_tsunami": s.get("gauge_tsunami"), "any_gauge_tsunami": s.get("any_gauge_tsunami"),
         "outcome": s.get("outcome"), "outcome_confidence": s.get("outcome_confidence"),
         "lead_time_min": s.get("lead_time_min"),
@@ -188,6 +202,7 @@ def report(inputs: list[Path], out_dir: Path) -> None:
             c[r["outcome"] or "NOT_SCORED"] = c.get(r["outcome"] or "NOT_SCORED", 0) + 1
         return c
 
+    ct_fresh = [r for r in rows if r["study"] == "control_fresh"]
     bt_u = [r for r in bt if usable(r)]
     tsu = [r for r in bt_u if r["gauge_tsunami"] or r["any_gauge_tsunami"]]
     non = [r for r in bt_u if not (r["gauge_tsunami"] or r["any_gauge_tsunami"])]
@@ -199,6 +214,19 @@ def report(inputs: list[Path], out_dir: Path) -> None:
     conf_fa = [r for r in non + ct_u if (r["combined_confidence"] or 0) >= 0.35]
     leads = sorted(r["lead_time_min"] for r in hits if r["lead_time_min"] is not None)
 
+    ctf_u = [r for r in ct_fresh if usable(r)]
+
+    def det_counts(key):
+        return {
+            "tsunamis_detected": sum(bool(r.get(key)) for r in tsu),
+            "false_alarms_nontsunami": sum(bool(r.get(key)) for r in non),
+            "false_alarms_control": sum(bool(r.get(key)) for r in ct_u),
+            "false_alarms_fresh_control": sum(bool(r.get(key)) for r in ctf_u),
+        }
+    comparison = {"v5": det_counts("tec_detected"), "v6": det_counts("v6_detected"),
+                  "n": {"tsunamis": len(tsu), "nontsunami": len(non),
+                        "control": len(ct_u), "fresh_control": len(ctf_u)}}
+
     summary = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "parameters_frozen": "2025-04-22",
@@ -207,6 +235,8 @@ def report(inputs: list[Path], out_dir: Path) -> None:
         "control_days": {"days": len(ct), "usable": len(ct_u), "false_alarms": len(fa_ct)},
         "confidence_layer": {"tsunamis_above_0.35": len(conf_hits), "false_alarms_above_0.35": len(conf_fa)},
         "lead_time_min": leads,
+        "fresh_control_days": {"days": len(ct_fresh), "usable": len(ctf_u)},
+        "v5_vs_v6": comparison,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.json").write_text(json.dumps({"summary": summary, "events": rows}, indent=2), encoding="utf-8")
@@ -227,19 +257,29 @@ def report(inputs: list[Path], out_dir: Path) -> None:
          f"{(str(leads[len(leads) // 2]) + ' min') if leads else 'n/a'} |", "",
          "Lead time assumes the GPS data had been available as it was recorded; with daily files the "
          "pipeline only confirms the next day (see the hourly near-real-time mode).", "",
+         "## Detector v5 (pair coincidence) vs v6 (epicentre moveout + permutation test)", "",
+         "| | v5 | v6 |", "|---|---|---|",
+         f"| Tsunamis detected | {_rate(comparison['v5']['tsunamis_detected'], len(tsu))} | {_rate(comparison['v6']['tsunamis_detected'], len(tsu))} |",
+         f"| False alarms, quakes without tsunami | {_rate(comparison['v5']['false_alarms_nontsunami'], len(non))} | {_rate(comparison['v6']['false_alarms_nontsunami'], len(non))} |",
+         f"| False alarms, control days | {_rate(comparison['v5']['false_alarms_control'], len(ct_u))} | {_rate(comparison['v6']['false_alarms_control'], len(ct_u))} |",
+         f"| False alarms, fresh control days (unseen) | {_rate(comparison['v5']['false_alarms_fresh_control'], len(ctf_u))} | {_rate(comparison['v6']['false_alarms_fresh_control'], len(ctf_u))} |",
+         "",
          "## Backtest events", "",
-         "| Date | Event | Mw | Stations | Gauge tsunami | TEC | Pair | Speed m/s | Confidence | Outcome |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "| Date | Event | Mw | Stations | Gauge tsunami | v5 TEC | v6 (stations, p) | Pair | Speed m/s | Confidence | Outcome |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in bt:
         L.append(f"| {r['quake_utc'][:10]} | {(r['place'] or '')[:40]} | {r['magnitude']} | {r['n_stations']} | "
                  f"{'yes' if (r['gauge_tsunami'] or r['any_gauge_tsunami']) else 'no'} | "
-                 f"{'yes' if r['tec_detected'] else 'no'} | {r['pair'] or ''} | {r['speed_ms'] or ''} | "
+                 f"{'yes' if r['tec_detected'] else 'no'} | "
+                 f"{('**yes**' if r.get('v6_detected') else 'no')} ({r.get('v6_count') or 0}, {r.get('v6_p') if r.get('v6_p') is not None else '–'}) | "
+                 f"{r['pair'] or ''} | {r['speed_ms'] or ''} | "
                  f"{r['combined_confidence'] if r['combined_confidence'] is not None else ''} | {r['outcome'] or r['status']} |")
     L += ["", "## Control days (no earthquake ≥ M6.0 within ±2 days; any detection is a false alarm)", "",
-          "| Date | Geometry of | Stations | TEC | Pair | Confidence |", "|---|---|---|---|---|---|"]
-    for r in ct:
-        L.append(f"| {r['quake_utc'][:10]} | {r['control_of']} | {r['n_stations']} | "
-                 f"{'**yes**' if r['tec_detected'] else 'no'} | {r['pair'] or ''} | "
+          "| Date | Set | Geometry of | Stations | v5 TEC | v6 | Pair | Confidence |", "|---|---|---|---|---|---|---|---|"]
+    for r in ct + ct_fresh:
+        L.append(f"| {r['quake_utc'][:10]} | {'fresh' if r['study'] == 'control_fresh' else 'first'} | "
+                 f"{r['control_of']} | {r['n_stations']} | "
+                 f"{'**yes**' if r['tec_detected'] else 'no'} | {'**yes**' if r.get('v6_detected') else 'no'} | {r['pair'] or ''} | "
                  f"{r['combined_confidence'] if r['combined_confidence'] is not None else ''} |")
     (out_dir / "RESULTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))

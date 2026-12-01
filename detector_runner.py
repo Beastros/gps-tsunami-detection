@@ -578,6 +578,98 @@ def get_onsets(filt):
             in_ev=False
     return events, float(noise)
 
+# ── v6: epicentre moveout + permutation significance ──────────────────────
+# Design fixed 2026-12-01 BEFORE evaluation (not tuned on any event):
+# a tsunami-driven disturbance reaches each station at about
+#   t_s = t_quake + d_s / v + tau
+# (d_s = epicentre distance, v = one common speed, tau = common delay for the
+# gravity wave to reach the ionosphere and for the pierce-point offset).
+# Statistic: the largest number of stations with an onset within +-TOL of that
+# prediction, over a grid of (v, tau), among station sets spanning >= 1000 km.
+# Null: each station's onsets are circularly shifted at random within the
+# analysis window (keeps every station's own trigger rate) N times; p-value is
+# the fraction of shuffles that match or beat the observed count.
+MOVEOUT_SPEEDS_MS  = np.arange(150, 351, 10)
+MOVEOUT_TAU_H      = np.arange(0.0, 0.76, 0.083)   # 0-45 min in 5-min steps
+MOVEOUT_TOL_H      = 20 / 60
+MOVEOUT_MIN_STA    = 3
+MOVEOUT_MIN_SPAN_KM = 1000
+MOVEOUT_TOP_K      = 3      # strongest onsets per station (by SNR) inside the window
+MOVEOUT_N_SHUFFLE  = 200
+MOVEOUT_P_MAX      = 0.01
+
+
+def _moveout_stat(times_by_sta, dists, v_grid, tau_grid, tol, span_min):
+    """Best (count, v, tau, hit stations) over the grid."""
+    best = (0, None, None, [])
+    sids = list(times_by_sta)
+    for v in v_grid:
+        base = {sid: dists[sid] * 1000.0 / v / 3600.0 for sid in sids}
+        for tau in tau_grid:
+            hits = []
+            for sid in sids:
+                ts = times_by_sta[sid]
+                if ts.size and np.min(np.abs(ts - (base[sid] + tau))) <= tol:
+                    hits.append(sid)
+            if len(hits) > best[0]:
+                ds = [dists[h] for h in hits]
+                if max(ds) - min(ds) >= span_min:
+                    best = (len(hits), float(v), float(tau), hits)
+    return best
+
+
+def detect_moveout(onsets, epi_lat, epi_lon, quake_utc, seed=0):
+    """v6 detector. Returns a dict; 'detected' is True only if significant."""
+    qu = pd.Timestamp(quake_utc)
+    lo, hi = MIN_POST_QUAKE_H, MAX_POST_QUAKE_H
+    times, dists = {}, {}
+    for sid, ev in onsets.items():
+        if sid not in STATIONS or not _pair_zone_ok(sid, sid, epi_lat, epi_lon):
+            continue
+        tw = [((pd.Timestamp(o["time"]) - qu).total_seconds() / 3600, float(o.get("snr") or 0)) for o in ev]
+        tw = sorted([x for x in tw if lo <= x[0] <= hi], key=lambda x: -x[1])[:MOVEOUT_TOP_K]
+        times[sid] = np.array([x[0] for x in tw])
+        dists[sid] = haversine_km(epi_lat, epi_lon, STATIONS[sid]["lat"], STATIONS[sid]["lon"])
+    out = {"version": "v6-moveout", "stations_used": sorted(times),
+           "n_onsets": int(sum(a.size for a in times.values())),
+           "tol_min": round(MOVEOUT_TOL_H * 60), "min_stations": MOVEOUT_MIN_STA,
+           "top_k": MOVEOUT_TOP_K,
+           "p_max": MOVEOUT_P_MAX, "detected": False}
+    if len(times) < MOVEOUT_MIN_STA:
+        out["reason"] = "fewer than 3 stations"
+        return out
+    obs = _moveout_stat(times, dists, MOVEOUT_SPEEDS_MS, MOVEOUT_TAU_H, MOVEOUT_TOL_H, MOVEOUT_MIN_SPAN_KM)
+    out.update({"best_count": obs[0], "speed_ms": obs[1],
+                "tau_min": None if obs[2] is None else round(obs[2] * 60),
+                "hit_stations": obs[3]})
+    if obs[0] < MOVEOUT_MIN_STA:
+        any_span = _moveout_stat(times, dists, MOVEOUT_SPEEDS_MS, MOVEOUT_TAU_H, MOVEOUT_TOL_H, 0.0)[0]
+        spread = max(dists.values()) - min(dists.values())
+        if any_span >= MOVEOUT_MIN_STA and spread < MOVEOUT_MIN_SPAN_KM:
+            out["reason"] = (f"stations sit at similar distances (spread {spread:.0f} km < "
+                             f"{MOVEOUT_MIN_SPAN_KM} km); moveout cannot be resolved")
+        else:
+            out["reason"] = f"best moveout fit {obs[0]} station(s) < {MOVEOUT_MIN_STA}"
+        out["p_value"] = None
+        return out
+    rng = np.random.default_rng(seed)
+    width = hi - lo
+    ge = 0
+    for _ in range(MOVEOUT_N_SHUFFLE):
+        sh = {sid: lo + ((t - lo + rng.uniform(0, width)) % width) for sid, t in times.items()}
+        if _moveout_stat(sh, dists, MOVEOUT_SPEEDS_MS, MOVEOUT_TAU_H, MOVEOUT_TOL_H,
+                         MOVEOUT_MIN_SPAN_KM)[0] >= obs[0]:
+            ge += 1
+    p = (ge + 1) / (MOVEOUT_N_SHUFFLE + 1)
+    out["p_value"] = round(p, 4)
+    out["detected"] = bool(p <= MOVEOUT_P_MAX)
+    if obs[3]:
+        first = min(dists[h] for h in obs[3]) * 1000 / obs[1] / 3600 + obs[2]
+        out["onset_post_h"] = round(first, 2)
+    out["reason"] = "significant moveout" if out["detected"] else f"not significant (p={p:.3f})"
+    return out
+
+
 def detect_lb(filts, onsets, epi_lat, epi_lon, quake_utc):
     qu=pd.Timestamp(quake_utc); pairs=[]
     for s1,s2 in combinations(list(filts.keys()),2):
@@ -719,9 +811,20 @@ def run_event(event, kp_override=None):
                                     p['pair'].split('-')[1],
                                     epi_lat, epi_lon)]
 
+    v6 = detect_moveout(onsets, epi_lat, epi_lon, quake_utc)
+    log.info(f"  v6 moveout: {v6.get('best_count', 0)} station(s) "
+             f"v={v6.get('speed_ms')} tau={v6.get('tau_min')}min p={v6.get('p_value')} -> "
+             f"{'DETECTED' if v6['detected'] else v6.get('reason')}")
+    qu_ts = pd.Timestamp(quake_utc)
+    onsets_post_h = {sid: [[round((pd.Timestamp(o["time"]) - qu_ts).total_seconds() / 3600, 3),
+                            round(float(o.get("snr") or 0), 2)] for o in ev]
+                     for sid, ev in onsets.items()}
+
     prediction = {
         "run_utc": datetime.now(timezone.utc).isoformat(),
         "param_freeze_date": PARAM_FREEZE_DATE,
+        "v6": v6,
+        "onsets_post_h": onsets_post_h,
         "stations_processed": list(filts.keys()),
         "onset_summary": onset_summary,
         "lb_pairs_total": len(pairs),
