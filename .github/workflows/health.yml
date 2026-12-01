@@ -43,12 +43,14 @@ jobs:
           except Exception:
               h, age = {}, None
           print("health.json age (min):", None if age is None else round(age))
-          if age is None or age > 75:
+          if age is None:
+              print("No health.json yet (first cycle after setup) - nothing to compare.")
+          elif age > 75:
               alerts.send("Pipeline stopped",
                           f"The live pipeline has not completed a cycle for {'?' if age is None else round(age)} minutes. "
                           "Check Actions -> 'Pipeline poll and push'.",
                           "Tsunami pipeline stopped running.", priority="high", tags=["warning"])
               sys.exit(1)
       - name: Full live checks (manual runs)
-        if: github.event_name == 'workflow_dispatch'
+        if: always() && github.event_name == 'workflow_dispatch'
         run: python pipeline_health.py
