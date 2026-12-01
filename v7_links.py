@@ -256,6 +256,20 @@ def detect_front(links, epi_lat, epi_lon, quake_utc, seed=0):
     n_links = len(links)
     z2 = z * z
     S, v, tau, nl, on_links = _stack(t, d, z2, link, n_links)
+    # diagnostics: per-station coverage of the analysis window
+    diag = {}
+    for li, lk in enumerate(links):
+        dd = diag.setdefault(lk["sid"], {"links": 0, "samples": 0, "d_min_km": 1e9, "d_max_km": 0, "t_min_h": 99, "t_max_h": -99})
+        dd["links"] += 1
+        m = link == li
+        if m.any():
+            dd["samples"] += int(m.sum())
+            dd["d_min_km"] = round(min(dd["d_min_km"], float(d[m].min())))
+            dd["d_max_km"] = round(max(dd["d_max_km"], float(d[m].max())))
+            dd["t_min_h"] = round(min(dd["t_min_h"], float(t[m].min())), 1)
+            dd["t_max_h"] = round(max(dd["t_max_h"], float(t[m].max())), 1)
+    out["coverage"] = diag
+    out["z_rms_all"] = round(float(np.sqrt(np.mean(z2))), 3)
     out.update({"links_in_window": int(len(np.unique(link))), "S": round(S, 3), "speed_ms": v,
                 "tau_min": tau, "links_on_front": nl})
     if v is None:

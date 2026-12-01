@@ -191,8 +191,12 @@ def run(events_file: Path, shard: int, shards: int, out: Path) -> None:
         row["runtime_s"] = round(time.time() - t0)
         results.append(row)
         print(f"[{shard}] {n}/{len(mine)} {row['usgs_id']:28} st={row['n_stations']:2} "
-              f"TEC={row['tec_detected']} conf={row['combined_confidence']} outcome={row['outcome']} "
-              f"({row['runtime_s']} s)", flush=True)
+              f"v5={row['tec_detected']} v6={row.get('v6_detected')} v7={row.get('v7_detected')} "
+              f"conf={row['combined_confidence']} outcome={row['outcome']} ({row['runtime_s']} s)", flush=True)
+        v7d = (done.get("prediction") or {}).get("v7") or {}
+        print(f"[{shard}]   v7: " + json.dumps({k: v7d.get(k) for k in (
+            "n_links", "n_stations", "links_in_window", "S", "speed_ms", "tau_min", "links_on_front",
+            "stations_on_front", "p_value", "reason", "z_rms_all", "coverage")}), flush=True)
         shutil.rmtree(work / "rinex_live", ignore_errors=True)
         out.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
