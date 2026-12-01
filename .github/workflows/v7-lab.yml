@@ -1,0 +1,40 @@
+name: v7 lab (detector variants on saved links)
+
+on:
+  workflow_dispatch:
+    inputs:
+      links_run:
+        description: "Run id of the validation study whose saved links to use"
+        required: true
+      set:
+        description: "dev | holdout | all"
+        required: false
+        default: "dev"
+      variants:
+        description: "Comma-separated variant names from studies/v7_lab.py"
+        required: false
+        default: "v7,v7phys"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install numpy scipy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'links*'
+          path: links
+          run-id: ${{ github.event.inputs.links_run }}
+          github-token: ${{ github.token }}
+      - run: python studies/v7_lab.py --links links --set ${{ github.event.inputs.set }} --variants ${{ github.event.inputs.variants }} --shard ${{ matrix.shard }} --shards 8
