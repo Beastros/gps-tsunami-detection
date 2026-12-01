@@ -76,7 +76,8 @@ CONFIDENCE_THRESHOLD = 0.35
 GAUGE_NETWORK = {
     "hilo":     {"id": "1617760", "lat":  19.730, "lon": -155.087, "primary": True},
     "midway":   {"id": "1619910", "lat":  28.210, "lon": -177.360, "primary": False},
-    "johnston": {"id": "1619543", "lat":  16.735, "lon": -169.527, "primary": False},
+    # Johnston Atoll (1619543) no longer returns data from NOAA CO-OPS; Wake Island replaces it.
+    "wake":     {"id": "1890000", "lat":  19.290, "lon":  166.618, "primary": False},
     "pago":     {"id": "1770000", "lat": -14.280, "lon": -170.690, "primary": False},
 }
 

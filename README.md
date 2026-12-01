@@ -125,7 +125,7 @@ The operational pipeline monitors USGS in real time, downloads GPS RINEX data, r
 |---|---|---|
 | Hilo, HI | 1617760 | 19.73°N 155.09°W |
 | Midway Atoll | 1619910 | 28.21°N 177.36°W |
-| Johnston Atoll | 1619543 | 16.74°N 169.53°W |
+| Wake Island | 1890000 | 19.29°N 166.62°E |
 | Pago Pago, AS | 1770000 | 14.28°S 170.69°W |
 
 ### Running the Pipeline

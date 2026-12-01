@@ -166,6 +166,9 @@ def fetch_kp(quake_utc_str):
             except:
                 continue
 
+        if best_kp is not None and best_dt is not None and best_dt > 3 * 3600:
+            log.info("  Kp: no reading within 3 h of the quake (feed covers the last 7 days) — gate disabled")
+            return None
         if best_kp is not None:
             log.info(f"  Kp index at quake time: {best_kp} "
                      f"({'DISTURBED — gate active' if best_kp >= KP_THRESHOLD else 'quiet'})")
@@ -269,6 +272,9 @@ def _pick_phase(obs, prefix):
     if len(cands) <= 1:
         return cands[0] if cands else None
     return max(cands, key=lambda v: int(np.count_nonzero(~np.isnan(obs[v].values))))
+
+
+SPACE_WEATHER_MAX_AGE_H = 30  # SWPC feeds are real-time; older events get no gate
 
 
 def compute_tec_for_constellation(obs_path, constellation, lat, lon, alt):
@@ -890,6 +896,24 @@ def run_event(event, kp_override=None):
     except Exception as _e:
         log.warning(f"  DART check failed: {_e}")
         dart_status = "no_buoys"
+
+    # Space-weather quality gate (NOAA SWPC real-time feeds). The feeds describe
+    # current conditions, so they are only meaningful close to the quake; for
+    # older events the gate is recorded as not evaluated (score 0).
+    if prediction.get("space_weather_score") is None:
+        _age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(quake_utc.replace("Z", "+00:00"))).total_seconds() / 3600
+        if _age_h <= SPACE_WEATHER_MAX_AGE_H:
+            try:
+                _swq = get_space_weather_quality()
+                prediction["space_weather_score"] = _swq.get("space_weather_score")
+                prediction["space_weather_gated"] = _swq.get("space_weather_gated")
+                prediction["space_weather_flags"] = _swq.get("space_weather_flags")
+                log.info(f"  SPACE WEATHER: score={prediction['space_weather_score']}  "
+                         f"flags={prediction['space_weather_flags']}")
+            except Exception as _swe:
+                log.warning(f"  Space weather check failed: {_swe}")
+        else:
+            prediction["space_weather_note"] = f"not evaluated: event is {_age_h:.0f} h old, feeds are real-time only"
 
     _tec  = prediction.get("detected", False)
     _sw = prediction.get("space_weather_score")
