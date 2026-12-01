@@ -38,7 +38,7 @@ import usgs_listener
 import rinex_downloader
 import detector_runner
 import scorer
-import notify
+import alerts
 import notify_discord
 import dyfi_poller
 
@@ -76,10 +76,17 @@ def run_pipeline():
         except Exception as d_err:
             log.warning("Discord near-miss notification failed: %s", d_err)
 
-    # Notify on new qualifying events
+    # Phone alerts: new qualifying events, and big Pacific quakes that did not qualify
     if new > 0:
         new_events = [e for e in queue["events"] if e.get("status") == "queued"][-new:]
-        notify.send_event_alert(new_events)
+        for _ev in new_events:
+            alerts.once(f"queued:{_ev['usgs_id']}", alerts.event_queued, _ev)
+    for _nm in near_misses or []:
+        try:
+            if float(_nm.get("mag") or 0) >= alerts.near_miss_min_mag() and _nm.get("reason") != "below threshold":
+                alerts.once(f"nearmiss:{_nm.get('ts')}:{_nm.get('place')}", alerts.big_quake_not_queued, _nm)
+        except Exception as a_err:
+            log.warning("Near-miss phone alert failed: %s", a_err)
 
     # Step 2: Rolling RINEX cache + retroactive probe + event download
     log.info("\n[2/4] RINEX cache refresh + retroactive check + event download...")
@@ -107,6 +114,18 @@ def run_pipeline():
             except Exception as d_err:
                 log.warning("Discord detection alert failed: %s", d_err)
             _evt["discord_alerted"] = True
+    # Phone alert with the detector result: first result, a change of verdict, and
+    # the final result. Only for recent events (not retroactive re-runs of old ones).
+    for _evt in _queue.get("events", []):
+        if _evt.get("status") not in ("predicted", "scored") or not _evt.get("prediction"):
+            continue
+        try:
+            _age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(
+                _evt["quake_utc"].replace("Z", "+00:00"))).total_seconds() / 3600
+            if _age_h <= 72:
+                alerts.once(alerts.result_key(_evt), alerts.detector_result, _evt)
+        except Exception as a_err:
+            log.warning("Result phone alert failed: %s", a_err)
     for _evt in _queue.get("events", []):
         if _evt.get("retroactive_pending") and _evt.get("status") == "rinex_failed":
             try:

@@ -275,6 +275,19 @@ pip install -r requirements.txt requests
 
 ---
 
+## Phone alerts
+
+`alerts.py` sends a short alert to your phone when (1) a qualifying Pacific earthquake is queued for a tsunami check, (2) the detector produces a result (first provisional result, any change of verdict, and the final result), and (3) an M≥7.0 Pacific quake does not qualify (threshold: repository variable `ALERT_NEAR_MISS_MIN_MAG`). Each alert is sent once (`alert_state.json`). Configure any of these as GitHub repository secrets (or in `.env` locally):
+
+| Channel | Secrets | Notes |
+|---|---|---|
+| ntfy push (recommended, free) | `NTFY_TOPIC` | Install the ntfy app, subscribe to the same hard-to-guess topic name |
+| Email (Gmail) | `NOTIFY_EMAIL`, `NOTIFY_APP_PASSWORD`, optional `NOTIFY_TO` | Gmail app password, not your normal password |
+| Real SMS (Twilio, paid) | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_TO` | US numbers need A2P 10DLC registration |
+| Discord | `DISCORD_WEBHOOK_URL` | Existing detection / near-miss posts |
+
+US carriers have shut down email-to-text gateways (`@vtext.com`, `@tmomail.net`, `@txt.att.net`), so emailing a phone number no longer produces a text. After adding secrets, run **Actions → Send test alert → Run workflow**.
+
 ## Maintenance log
 
 **2026-12-01 — data path fixes (detection parameters unchanged)**
