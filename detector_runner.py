@@ -462,7 +462,12 @@ def keplerian_to_ecef(rec,t):
         Crs=rec[4];dn=rec[5];M0=rec[6];Cuc=rec[7];e=rec[8];Cus=rec[9];sqA=rec[10]
         toe=rec[11];Cic=rec[12];O0=rec[13];Cis=rec[14];i0=rec[15];Crc=rec[16]
         om=rec[17];Od=rec[18];Id=rec[19]; A=sqA**2; n=np.sqrt(MU/A**3)+dn
-        tk=(t.hour*3600+t.minute*60+t.second)-toe
+        # Seconds of the GPS week (the ephemeris toe is in seconds of the week).
+        # Before 2026-12-01 this used seconds of the day, so positions were only
+        # right on Sundays (GPS week day 0). Leap seconds (~18 s) are negligible here.
+        _t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+        sow = ((_t - datetime(1980, 1, 6, tzinfo=timezone.utc)).total_seconds()) % 604800
+        tk = sow - toe
         if tk>302400: tk-=604800
         elif tk<-302400: tk+=604800
         Mk=M0+n*tk; Ek=Mk
@@ -836,6 +841,30 @@ def run_event(event, kp_override=None):
                                     p['pair'].split('-')[1],
                                     epi_lat, epi_lon)]
 
+    # v7: per-link TEC at ionospheric pierce points + tsunami-front stack (v7_links.py)
+    try:
+        import v7_links
+        _links = []
+        for _sid in STATIONS:
+            _sc = STATIONS[_sid]
+            for _y, _d_doy, _d_yr2 in days:
+                _og = _rinex_obs_path(rinex_dir, _sid, _d_doy, _d_yr2)
+                if not _og.exists():
+                    continue
+                _op = decompress(_og)
+                _nv = _load_nav(_sid, _d_doy, _d_yr2)
+                if not _op or not _nv:
+                    continue
+                _links += v7_links.extract_links(_op, _nv, _sid, _sc['lat'], _sc['lon'], _sc['alt'],
+                                                 keplerian_to_ecef)
+        v7 = v7_links.detect_front(_links, epi_lat, epi_lon, quake_utc)
+    except Exception as _e7:
+        log.warning(f"  v7 failed: {_e7}")
+        v7 = {"version": "v7-links", "detected": False, "reason": f"error: {_e7}"}
+    log.info(f"  v7 links: {v7.get('n_links')} links / {v7.get('n_stations')} stations; front "
+             f"v={v7.get('speed_ms')} tau={v7.get('tau_min')} S={v7.get('S')} p={v7.get('p_value')} -> "
+             f"{'DETECTED' if v7.get('detected') else v7.get('reason')}")
+
     v6 = detect_moveout(onsets, epi_lat, epi_lon, quake_utc)
     log.info(f"  v6 moveout: {v6.get('best_count', 0)} station(s) "
              f"v={v6.get('speed_ms')} tau={v6.get('tau_min')}min p={v6.get('p_value')} -> "
@@ -849,6 +878,7 @@ def run_event(event, kp_override=None):
         "run_utc": datetime.now(timezone.utc).isoformat(),
         "param_freeze_date": PARAM_FREEZE_DATE,
         "v6": v6,
+        "v7": v7,
         "onsets_post_h": onsets_post_h,
         "stations_processed": list(filts.keys()),
         "onset_summary": onset_summary,

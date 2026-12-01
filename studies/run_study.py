@@ -89,6 +89,14 @@ def build(out: Path) -> None:
     fresh = make_controls(backtest + live, FRESH_CONTROL_OFFSETS_DAYS, "control_fresh", "fresh")
     print(f"Control days: {len(controls)}  fresh control days: {len(fresh)}")
     controls += fresh
+    only = [x.strip() for x in os.environ.get("STUDY_ONLY", "").split(",") if x.strip()]
+    if only:
+        allev = backtest + controls
+        backtest = [e for e in allev if e["usgs_id"] in only or e.get("control_of") in only and e is not None]
+        backtest = [e for e in backtest if e["usgs_id"] in only] + \
+                   [e for e in allev if e.get("control_of") in only][:1]
+        controls = []
+        print(f"STUDY_ONLY: {len(backtest)} events")
     out.write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
                                "events": backtest + controls}, indent=2), encoding="utf-8")
 
@@ -136,6 +144,14 @@ def summarise(e: dict) -> dict:
         "pair": det.get("pair"), "post_h": det.get("post_h"), "speed_ms": det.get("speed_ms"),
         "constellations": (p.get("constellation_agreement") or {}).get("agreement_label"),
         "dart_status": p.get("dart_status"), "combined_confidence": p.get("combined_confidence"),
+        "v7_detected": (p.get("v7") or {}).get("detected"),
+        "v7_p": (p.get("v7") or {}).get("p_value"),
+        "v7_S": (p.get("v7") or {}).get("S"),
+        "v7_speed_ms": (p.get("v7") or {}).get("speed_ms"),
+        "v7_tau_min": (p.get("v7") or {}).get("tau_min"),
+        "v7_links": (p.get("v7") or {}).get("n_links"),
+        "v7_links_on_front": (p.get("v7") or {}).get("links_on_front"),
+        "v7_reason": (p.get("v7") or {}).get("reason"),
         "v6_detected": (p.get("v6") or {}).get("detected"),
         "v6_count": (p.get("v6") or {}).get("best_count"),
         "v6_p": (p.get("v6") or {}).get("p_value"),
@@ -224,6 +240,7 @@ def report(inputs: list[Path], out_dir: Path) -> None:
             "false_alarms_fresh_control": sum(bool(r.get(key)) for r in ctf_u),
         }
     comparison = {"v5": det_counts("tec_detected"), "v6": det_counts("v6_detected"),
+                  "v7": det_counts("v7_detected"),
                   "n": {"tsunamis": len(tsu), "nontsunami": len(non),
                         "control": len(ct_u), "fresh_control": len(ctf_u)}}
 
@@ -257,29 +274,32 @@ def report(inputs: list[Path], out_dir: Path) -> None:
          f"{(str(leads[len(leads) // 2]) + ' min') if leads else 'n/a'} |", "",
          "Lead time assumes the GPS data had been available as it was recorded; with daily files the "
          "pipeline only confirms the next day (see the hourly near-real-time mode).", "",
-         "## Detector v5 (pair coincidence) vs v6 (epicentre moveout + permutation test)", "",
-         "| | v5 | v6 |", "|---|---|---|",
-         f"| Tsunamis detected | {_rate(comparison['v5']['tsunamis_detected'], len(tsu))} | {_rate(comparison['v6']['tsunamis_detected'], len(tsu))} |",
-         f"| False alarms, quakes without tsunami | {_rate(comparison['v5']['false_alarms_nontsunami'], len(non))} | {_rate(comparison['v6']['false_alarms_nontsunami'], len(non))} |",
-         f"| False alarms, control days | {_rate(comparison['v5']['false_alarms_control'], len(ct_u))} | {_rate(comparison['v6']['false_alarms_control'], len(ct_u))} |",
-         f"| False alarms, fresh control days (unseen) | {_rate(comparison['v5']['false_alarms_fresh_control'], len(ctf_u))} | {_rate(comparison['v6']['false_alarms_fresh_control'], len(ctf_u))} |",
+         "## Detectors: v5 (pair coincidence), v6 (station moveout), v7 (per-link pierce-point front stack)", "",
+         "| | v5 | v6 | v7 |", "|---|---|---|---|",
+         *[f"| {lab} | " + " | ".join(_rate(comparison[v][key], nn) for v in ("v5", "v6", "v7")) + " |"
+           for lab, key, nn in (("Tsunamis detected", "tsunamis_detected", len(tsu)),
+                                ("False alarms, quakes without tsunami", "false_alarms_nontsunami", len(non)),
+                                ("False alarms, control days", "false_alarms_control", len(ct_u)),
+                                ("False alarms, fresh control days (unseen)", "false_alarms_fresh_control", len(ctf_u)))],
          "",
          "## Backtest events", "",
-         "| Date | Event | Mw | Stations | Gauge tsunami | v5 TEC | v6 (stations, p) | Pair | Speed m/s | Confidence | Outcome |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Date | Event | Mw | Stations | Gauge tsunami | v5 | v6 (stations, p) | v7 (links, p, v) | Confidence | Outcome |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for r in bt:
         L.append(f"| {r['quake_utc'][:10]} | {(r['place'] or '')[:40]} | {r['magnitude']} | {r['n_stations']} | "
                  f"{'yes' if (r['gauge_tsunami'] or r['any_gauge_tsunami']) else 'no'} | "
                  f"{'yes' if r['tec_detected'] else 'no'} | "
                  f"{('**yes**' if r.get('v6_detected') else 'no')} ({r.get('v6_count') or 0}, {r.get('v6_p') if r.get('v6_p') is not None else '–'}) | "
-                 f"{r['pair'] or ''} | {r['speed_ms'] or ''} | "
+                 f"{('**yes**' if r.get('v7_detected') else 'no')} ({r.get('v7_links_on_front') or 0}, "
+                 f"{r.get('v7_p') if r.get('v7_p') is not None else '–'}, {r.get('v7_speed_ms') or '–'}) | "
                  f"{r['combined_confidence'] if r['combined_confidence'] is not None else ''} | {r['outcome'] or r['status']} |")
     L += ["", "## Control days (no earthquake ≥ M6.0 within ±2 days; any detection is a false alarm)", "",
-          "| Date | Set | Geometry of | Stations | v5 TEC | v6 | Pair | Confidence |", "|---|---|---|---|---|---|---|---|"]
+          "| Date | Set | Geometry of | Stations | v5 | v6 | v7 | Confidence |", "|---|---|---|---|---|---|---|---|"]
     for r in ct + ct_fresh:
         L.append(f"| {r['quake_utc'][:10]} | {'fresh' if r['study'] == 'control_fresh' else 'first'} | "
                  f"{r['control_of']} | {r['n_stations']} | "
-                 f"{'**yes**' if r['tec_detected'] else 'no'} | {'**yes**' if r.get('v6_detected') else 'no'} | {r['pair'] or ''} | "
+                 f"{'**yes**' if r['tec_detected'] else 'no'} | {'**yes**' if r.get('v6_detected') else 'no'} | "
+                 f"{'**yes**' if r.get('v7_detected') else 'no'} | "
                  f"{r['combined_confidence'] if r['combined_confidence'] is not None else ''} |")
     (out_dir / "RESULTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))

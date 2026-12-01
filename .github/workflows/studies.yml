@@ -2,6 +2,11 @@ name: Validation studies
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated USGS ids to run (blank = full study)"
+        required: false
+        default: ""
   push:
     branches: ['study/**']
 
@@ -18,17 +23,19 @@ jobs:
         with: { python-version: '3.11', cache: pip }
       - run: pip install -r requirements.txt requests
       - run: python studies/run_study.py build --out events.json
+        env:
+          STUDY_ONLY: ${{ github.event.inputs.only }}
       - uses: actions/upload-artifact@v4
         with: { name: events, path: events.json }
 
   run:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     env:
       EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
       EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
@@ -40,7 +47,7 @@ jobs:
       - run: pip install -r requirements.txt requests
       - uses: actions/download-artifact@v4
         with: { name: events }
-      - run: python studies/run_study.py run --events events.json --shard ${{ matrix.shard }} --shards 16 --out shard${{ matrix.shard }}.json
+      - run: python studies/run_study.py run --events events.json --shard ${{ matrix.shard }} --shards 20 --out shard${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shard${{ matrix.shard }}', path: 'shard${{ matrix.shard }}.json' }
@@ -62,9 +69,10 @@ jobs:
         with: { pattern: 'shard*', merge-multiple: true }
       - run: python studies/run_study.py report --inputs shard*.json --out-dir studies
       - name: Commit results to main
+        if: github.event.inputs.only == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add studies/results.json studies/RESULTS.md
-          git commit -m "Validation studies: v5 vs v6 on backtest, control and fresh control days"
+          git commit -m "Validation studies: v5 / v6 / v7 on backtest, control and fresh control days"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
