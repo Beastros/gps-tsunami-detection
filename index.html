@@ -1061,7 +1061,7 @@ async function loadValidation(){
     if(C){
       const N=C.n;
       for(const v of ['v5','v6']){
-        const c=C[v]; const live=(d.summary.live_detector||'v5')===v;
+        const c=C[v]; const live=d.summary.live_detector===v;
         const tag=v.toUpperCase()+(v==='v5'?' pair test':' moveout test')+(live?' &middot; LIVE':'');
         html+=cell(tag+': tsunamis caught',c.tsunamis_detected,N.tsunamis,true,'');
         html+=cell(tag+': false alarms, quakes',c.false_alarms_nontsunami,N.nontsunami,false,'no tsunami');

@@ -207,13 +207,10 @@ def detector_result(ev: dict) -> dict:
         head = "SIGNAL"
         verdict = "tsunami-like ionospheric signal (strict moveout test significant"
         verdict += f", p={v6.get('p_value')})"
-    elif detected:
-        head = "Weak hint"
-        verdict = ("loose pair test fired, strict test did not (the loose test also fires on most "
-                   "quiet days, so treat this as noise unless confirmed)")
     else:
         head = "No signal"
-        verdict = "no tsunami signal"
+        verdict = ("no significant tsunami signal (the original pair test is not reported: in the "
+                   "2016-2026 study it fired on ~90% of quakes and quiet days alike)")
     title = f"{head} ({stage}): M{mag} {place}"
     lines = [f"Detector result ({stage}) for M{mag} {place}, {_when(ev)}: {verdict}.",
              f"Stations: {n}. Combined confidence: {conf if conf is not None else 'n/a'}. "
@@ -279,7 +276,7 @@ def once(key: str, fn, *args) -> dict | None:
 def result_key(ev: dict) -> str:
     p = ev.get("prediction") or {}
     stage = "provisional" if p.get("provisional") else "final"
-    v = "strict" if (p.get("v6") or {}).get("detected") else ("loose" if p.get("detected") else "none")
+    v = "strict" if (p.get("v6") or {}).get("detected") else "none"
     return f"result:{ev['usgs_id']}:{stage}:{v}"
 
 

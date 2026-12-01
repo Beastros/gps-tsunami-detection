@@ -111,6 +111,17 @@ A larger study ([`studies/RESULTS.md`](studies/RESULTS.md)) ran the live pipelin
 
 The single-pair coherence test fires on most quiet days as well, so at present it does not separate tsunamis from ordinary ionospheric variability. The nine-event V5 backtest above did not include quiet days at today's station density. Likely cause: any onset at one station is matched against any onset at another across a 20-hour window, and with 10+ stations and dozens of 2σ triggers per station, some pair almost always falls inside the 150–350 m/s window (control-day "speeds" span that whole range). A next detector version should tie each onset to the epicentre (arrival ≈ distance / speed from the quake time) and require consistent moveout across several stations; it must then be tested on fresh control days.
 
+**Follow-up, same day.** (1) The detector had only ever read the quake's own UTC day although its window runs to +22 h; on average half the window was never analysed (none of it for late-UTC quakes such as the 2025 Mw8.8 Kamchatka event). Fixed. (2) v6 was added: each station's 3 strongest onsets must fit one epicentral moveout across ≥3 stations spanning ≥1000 km, judged by a permutation test (p ≤ 0.01). On complete data:
+
+| | v5 (pair test) | v6 (moveout + permutation) |
+|---|---|---|
+| Tsunamis detected | 17/22 | 0/22 |
+| False alarms, quakes without tsunami | 18/20 | 0/20 |
+| False alarms, quiet days | 38/41 | 3/41 |
+| False alarms, unseen quiet days | 37/43 | 0/43 |
+
+v5 fires on almost everything; v6 controls false alarms but finds no tsunami. Conclusion: the current TEC processing (one median-stacked series per station, 2σ onset triggers) does not carry a detectable tsunami signature. Systems that do detect tsunamis in TEC (e.g. NASA JPL GUARDIAN) analyse each satellite–receiver link at its ionospheric pierce point. That processing change is the next research step. Phone alerts report only the v6 result.
+
 ---
 
 ## Live Pipeline
