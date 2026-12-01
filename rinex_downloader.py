@@ -12,14 +12,17 @@ D — RINEX 3: most IGS stations (MKEA, GUAM, AUCK, Japan…) now publish only R
 E — Near-real-time: for the last two UTC days, when the daily file does not exist
     yet, the day is assembled from CDDIS hourly files (posted minutes after each
     hour). Such files get a ".partial" marker; the detector flags its result as
-    provisional, the event is re-run every NRT_RERUN_H hours, and one final time
-    with the daily files once the quake day has closed.
+    provisional, and the event is re-run every NRT_RERUN_H hours. The first pass
+    after the quake day has been closed for NRT_FINAL_AFTER_H hours can run
+    immediately; later passes stay on that same cadence until daily files replace
+    the hourly ones. A failed refresh keeps the previous prediction.
 
 Event flow: refresh cache -> copy cache -> download any missing -> rinex_live/<event_id>/
 """
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
@@ -760,7 +763,9 @@ def _clear_running_log_score(usgs_id: str) -> None:
         log.warning("Could not trim running_log for %s: %s", usgs_id, e)
 
 
-def reset_event_for_reprocess(event: dict, *, keep_retro_meta: bool = False) -> None:
+def reset_event_for_reprocess(
+    event: dict, *, keep_retro_meta: bool = False, clear_score: bool = True
+) -> None:
     """Allow re-download + re-run detector on an already-processed event."""
     retro_meta = None
     if keep_retro_meta:
@@ -778,7 +783,8 @@ def reset_event_for_reprocess(event: dict, *, keep_retro_meta: bool = False) -> 
             )
             if event.get(k) is not None
         }
-    _clear_running_log_score(event["usgs_id"])
+    if clear_score:
+        _clear_running_log_score(event["usgs_id"])
     event["rinex_downloaded"] = False
     event["detector_run"] = False
     event["scored"] = False
@@ -789,6 +795,76 @@ def reset_event_for_reprocess(event: dict, *, keep_retro_meta: bool = False) -> 
     event["reprocess_requested"] = True
     if retro_meta:
         event.update(retro_meta)
+
+
+_NRT_RESTORE_KEYS = (
+    "prediction",
+    "score",
+    "scored",
+    "status",
+    "discord_alerted",
+    "rinex_downloaded",
+    "rinex_dir",
+    "detector_run",
+    "detector_run_utc",
+    "rinex_retries",
+)
+
+
+def _restore_nrt_fields(event: dict) -> bool:
+    """Put back the last prediction after a near-real-time refresh that got no files."""
+    snap = event.pop("nrt_restore", None)
+    if not snap:
+        return False
+    for key in _NRT_RESTORE_KEYS:
+        if key in snap:
+            event[key] = snap[key]
+        else:
+            event.pop(key, None)
+    event.pop("reprocess_requested", None)
+    event.pop("nrt_prev_detected", None)
+    event.pop("_nrt_clear_score", None)
+    return True
+
+
+def restore_unfinished_nrt(events: list[dict]) -> int:
+    """Heal a rerun that was saved after reset and died before a new prediction existed."""
+    n = 0
+    for event in events:
+        if not event.get("nrt_restore") or event.get("prediction"):
+            continue
+        if event.get("status") not in ("queued", "pending_rinex", "rinex_failed"):
+            continue
+        _restore_nrt_fields(event)
+        log.warning("NRT: restored previous prediction for %s after an interrupted refresh", event.get("usgs_id"))
+        n += 1
+    return n
+
+
+def finish_nrt_download(event: dict, count: int, event_dir: str | None) -> str:
+    """Record a download attempt. Returns 'ready', 'restored', or 'failed'."""
+    if count > 0:
+        event.pop("nrt_restore", None)
+        if event.pop("_nrt_clear_score", None):
+            _clear_running_log_score(event["usgs_id"])
+        event["rinex_downloaded"] = True
+        event["rinex_dir"] = event_dir
+        event["rinex_download_utc"] = datetime.now(timezone.utc).isoformat()
+        event["status"] = "rinex_ready"
+        event.pop("rinex_last_fail_utc", None)
+        return "ready"
+    if _restore_nrt_fields(event):
+        log.warning(
+            "NRT: download returned 0 files for %s — previous prediction kept",
+            event.get("usgs_id"),
+        )
+        return "restored"
+    event["status"] = "rinex_failed"
+    event["rinex_retries"] = int(event.get("rinex_retries", 0)) + 1
+    event["rinex_last_fail_utc"] = datetime.now(timezone.utc).isoformat()
+    if event.get("retroactive_pending"):
+        event.pop("retroactive_pending", None)
+    return "failed"
 
 
 def queue_provisional_reruns(events: list[dict]) -> int:
@@ -804,16 +880,26 @@ def queue_provisional_reruns(events: list[dict]) -> int:
         last = e.get("detector_run_utc")
         since_h = (now - datetime.fromisoformat(last)).total_seconds() / 3600 if last else 99
         final = now >= day_end + timedelta(hours=NRT_FINAL_AFTER_H)
-        if not final and since_h < NRT_RERUN_H:
+        # The first pass after the quake day closes may run immediately. Every
+        # later pass — including while daily files are still missing — stays on
+        # the NRT_RERUN_H cadence. Otherwise the 15-minute CI loop resets the
+        # event, and deletes its prediction, on every cycle.
+        first_final = final and not e.get("nrt_final_done")
+        if since_h < NRT_RERUN_H and not first_final:
             continue
         prev_detected = bool(pred.get("detected"))
         alerted = e.get("discord_alerted")
-        reset_event_for_reprocess(e, keep_retro_meta=True)
+        e["nrt_restore"] = copy.deepcopy({k: e[k] for k in _NRT_RESTORE_KEYS if k in e})
+        # Keep the published score until the replacement files are actually in hand.
+        reset_event_for_reprocess(e, keep_retro_meta=True, clear_score=False)
         e["nrt_prev_detected"] = prev_detected
+        e["_nrt_clear_score"] = True
         if alerted:
             e["discord_alerted"] = True  # re-alert only if a re-run newly detects (detector_runner)
+        if final:
+            e["nrt_final_done"] = True
         e["nrt_reruns"] = int(e.get("nrt_reruns", 0)) + 1
-        log.info(f"NRT: {'final daily' if final else 'provisional'} re-run queued for {e['usgs_id']}")
+        log.info(f"NRT: {'daily' if final else 'hourly'} refresh queued for {e['usgs_id']}")
         n += 1
     return n
 
@@ -857,9 +943,13 @@ def main(event_id=None, cache_only=False, force=False, skip_retro_check=False):
             return
 
     if not force:
-        nrt = queue_provisional_reruns(events)
-        if nrt:
+        # Heal a reset that was committed and then interrupted, before deciding
+        # whether another refresh is due. Do not persist the new reset until
+        # finish_nrt_download has either accepted the files or restored the result.
+        healed = restore_unfinished_nrt(events)
+        if healed:
             save_queue(queue)
+        queue_provisional_reruns(events)
 
     if force:
         for event in events:
@@ -874,22 +964,19 @@ def main(event_id=None, cache_only=False, force=False, skip_retro_check=False):
         return retro_triggered
 
     for event in ready:
-        count, event_dir = download_event(event, auth)
-        if count > 0:
-            event["rinex_downloaded"] = True
-            event["rinex_dir"] = event_dir
-            event["rinex_download_utc"] = datetime.now(timezone.utc).isoformat()
-            event["status"] = "rinex_ready"
-            event.pop("rinex_last_fail_utc", None)
-            save_queue(queue)
+        try:
+            count, event_dir = download_event(event, auth)
+        except Exception:
+            if event.get("nrt_restore"):
+                finish_nrt_download(event, 0, None)
+                save_queue(queue)
+            raise
+        outcome = finish_nrt_download(event, count, event_dir if count > 0 else None)
+        save_queue(queue)
+        if outcome == "ready":
             log.info(f"Updated queue: {event['usgs_id']} → rinex_ready ({count} files)")
-        else:
-            event["status"] = "rinex_failed"
-            event["rinex_retries"] = int(event.get("rinex_retries", 0)) + 1
-            event["rinex_last_fail_utc"] = datetime.now(timezone.utc).isoformat()
-            if event.get("retroactive_pending"):
-                event.pop("retroactive_pending", None)
-            save_queue(queue)
+        elif outcome == "failed":
+            log.info(f"Updated queue: {event['usgs_id']} → rinex_failed")
 
     return retro_triggered
 
