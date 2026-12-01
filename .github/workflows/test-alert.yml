@@ -13,6 +13,7 @@ jobs:
       - run: pip install requests
       - name: Write .env from repository secrets
         env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
           NOTIFY_APP_PASSWORD: ${{ secrets.NOTIFY_APP_PASSWORD }}

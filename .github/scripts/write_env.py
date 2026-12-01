@@ -10,7 +10,7 @@ with open(".env", "w", encoding="utf-8") as f:
         f.write(f"{k}={os.environ[k].strip()}\n")
 if not {"EARTHDATA_USER", "EARTHDATA_PASS"} <= set(present):
     print("::warning::EARTHDATA_USER / EARTHDATA_PASS secrets not set — RINEX downloads will fail")
-alert = [k for k in ("NTFY_TOPIC", "NOTIFY_EMAIL", "TWILIO_ACCOUNT_SID") if k in present]
+alert = [k for k in ("DISCORD_WEBHOOK_URL", "NTFY_TOPIC", "NOTIFY_EMAIL", "TWILIO_ACCOUNT_SID") if k in present]
 print("Configured:", ", ".join(k for k in present if "PASS" not in k and "TOKEN" not in k) or "nothing")
 if not alert:
     print("::warning::No phone-alert channel configured (NTFY_TOPIC, NOTIFY_EMAIL + NOTIFY_APP_PASSWORD, or TWILIO_*)")

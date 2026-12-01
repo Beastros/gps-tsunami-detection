@@ -10,6 +10,9 @@ repository secrets (CI).
   Email (Gmail app password)      NOTIFY_EMAIL, NOTIFY_APP_PASSWORD
                                   NOTIFY_TO             optional, comma list (default NOTIFY_EMAIL)
   SMS via Twilio (paid)           TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, SMS_TO
+  Discord webhook                 DISCORD_WEBHOOK_URL   posts with @everyone so the phone app
+                                  notifies even on "only @mentions" servers
+                                  (DISCORD_ALERT_MENTION=none to turn the mention off)
 
 US carriers have shut down their email-to-text gateways (AT&T June 2025;
 Verizon and T-Mobile earlier), so an email sent to <number>@vtext.com etc. no
@@ -60,6 +63,8 @@ def _env(name: str, default: str = "") -> str:
 
 def configured_channels() -> list[str]:
     ch = []
+    if _env("DISCORD_WEBHOOK_URL"):
+        ch.append("discord")
     if _env("NTFY_TOPIC"):
         ch.append("ntfy")
     if _env("NOTIFY_EMAIL") and _env("NOTIFY_APP_PASSWORD"):
@@ -81,6 +86,24 @@ def _send_ntfy(title: str, body: str, priority: str, tags: list[str]) -> bool:
             "Priority": priority,
             "Tags": ",".join(tags),
             "Click": DASHBOARD_URL,
+        },
+        timeout=HTTP_TIMEOUT,
+    )
+    r.raise_for_status()
+    return True
+
+
+def _send_discord(title: str, body: str, priority: str) -> bool:
+    mention = _env("DISCORD_ALERT_MENTION", "@everyone")
+    mention = "" if mention.lower() == "none" else mention + " "
+    colour = {"urgent": 0xFF4A4A, "high": 0xFFA726}.get(priority, 0x00C8FF)
+    r = requests.post(
+        _env("DISCORD_WEBHOOK_URL"),
+        json={
+            "content": f"{mention}**{title}**",
+            "allowed_mentions": {"parse": ["everyone"]},
+            "embeds": [{"description": body[:3900], "color": colour, "url": DASHBOARD_URL,
+                        "title": "Open dashboard"}],
         },
         timeout=HTTP_TIMEOUT,
     )
@@ -129,7 +152,9 @@ def send(title: str, body: str, sms_text: str | None = None,
         return results
     for ch in channels:
         try:
-            if ch == "ntfy":
+            if ch == "discord":
+                results[ch] = _send_discord(title, body, priority)
+            elif ch == "ntfy":
                 results[ch] = _send_ntfy(title, body, priority, tags or [])
             elif ch == "email":
                 results[ch] = _send_email(title, body)
