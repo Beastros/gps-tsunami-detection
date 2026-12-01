@@ -15,6 +15,7 @@ Output: predictions appended to event_queue.json
 """
 
 import json
+import os
 import logging
 import argparse
 import numpy as np
@@ -711,6 +712,28 @@ def detect_lb(filts, onsets, epi_lat, epi_lon, quake_utc):
                     })
     return pairs
 
+
+def _dump_links(links, path):
+    """Save v7 links (with raw slant TEC) for the study lab: one compressed npz per event."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [lk["raw"] for lk in links if "raw" in lk]
+    if not rows:
+        return
+    sizes = np.array([len(r["t"]) for r in rows])
+    cat = lambda k, dt: np.concatenate([np.asarray(r[k], dtype=dt) for r in rows])
+    np.savez_compressed(
+        path,
+        sizes=sizes,
+        sid=np.array([lk["sid"] for lk in links if "raw" in lk]),
+        sv=np.array([lk["sv"] for lk in links if "raw" in lk]),
+        t=cat("t", "datetime64[s]").astype("int64"),
+        stec=cat("stec", "float32"),
+        el=cat("el", "float32"),
+        ipp_lat=cat("ipp_lat", "float32"),
+        ipp_lon=cat("ipp_lon", "float32"),
+    )
+
+
 def run_event(event, kp_override=None):
     """Run detector on a single event. Returns prediction dict."""
     rinex_dir = Path(event.get("rinex_dir", f"rinex_live/{event['usgs_id']}"))
@@ -858,6 +881,8 @@ def run_event(event, kp_override=None):
                 _links += v7_links.extract_links(_op, _nv, _sid, _sc['lat'], _sc['lon'], _sc['alt'],
                                                  keplerian_to_ecef)
         v7 = v7_links.detect_front(_links, epi_lat, epi_lon, quake_utc)
+        if os.environ.get("V7_DUMP_DIR"):
+            _dump_links(_links, Path(os.environ["V7_DUMP_DIR"]) / f"{event.get('usgs_id', 'event')}.npz")
     except Exception as _e7:
         log.warning(f"  v7 failed: {_e7}")
         v7 = {"version": "v7-links", "detected": False, "reason": f"error: {_e7}"}

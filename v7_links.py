@@ -63,6 +63,8 @@ MIN_STATIONS = 2
 N_SHUFFLE = 200
 P_MAX = 0.01
 DESIGN_FROZEN = "2026-12-01"
+import os as _os
+KEEP_RAW = bool(_os.environ.get("V7_DUMP_DIR"))
 
 
 # ── Geometry ───────────────────────────────────────────────────────────────
@@ -195,13 +197,24 @@ def extract_links(obs_path, nav, sid, lat, lon, alt, keplerian_to_ecef):
                 continue
             z = (v - np.nanmedian(v)) / (1.4826 * mad)
             keep = np.isfinite(z)
-            links.append({
+            lk = {
                 "sid": sid, "sv": sv,
                 "t": grid[run][sl].values[keep],
                 "z": z[keep],
                 "ipp_lat": np.array(glat)[run][sl][keep],
                 "ipp_lon": np.array(glon)[run][sl][keep],
-            })
+            }
+            if KEEP_RAW:
+                # unfiltered slant TEC on the 2-min grid of the whole high-elevation run,
+                # so the study lab can re-filter without re-reading RINEX
+                lk["raw"] = {
+                    "t": grid[run].values,
+                    "stec": x.resample(f"{STEP_S}s").mean().reindex(grid[run]).values.astype("float64"),
+                    "el": el_run,
+                    "ipp_lat": np.array(glat)[run],
+                    "ipp_lon": np.array(glon)[run],
+                }
+            links.append(lk)
     return links
 
 

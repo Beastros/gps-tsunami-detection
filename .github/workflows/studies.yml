@@ -48,6 +48,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: events }
       - run: python studies/run_study.py run --events events.json --shard ${{ matrix.shard }} --shards 20 --out shard${{ matrix.shard }}.json
+        env:
+          V7_DUMP_DIR: ${{ github.workspace }}/links
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'links${{ matrix.shard }}', path: links/, retention-days: 90, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shard${{ matrix.shard }}', path: 'shard${{ matrix.shard }}.json' }
@@ -66,7 +71,7 @@ jobs:
         with: { python-version: '3.11' }
       - run: pip install requests
       - uses: actions/download-artifact@v4
-        with: { pattern: 'shard*', merge-multiple: true }
+        with: { pattern: 'shard[0-9]*', merge-multiple: true }
       - run: python studies/run_study.py report --inputs shard*.json --out-dir studies
       - name: Commit results to main
         if: github.event.inputs.only == ''
