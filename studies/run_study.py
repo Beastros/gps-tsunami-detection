@@ -42,6 +42,12 @@ CONTROL_OFFSETS_DAYS = (-7, -14, -21, 7, 14)
 # A second, independent set of quiet days (never used in any earlier run),
 # for evaluating detector changes made after the first study.
 FRESH_CONTROL_OFFSETS_DAYS = (-10, -17, 10, 17, -24, 24, -31)
+# "big" set (STUDY_SET=big): the tsunamis that matter for warning. Every M>=7.8
+# Pacific earthquake 2000-2015 that the live filters would queue, with up to
+# three quiet control days each. Added 2026-12-01 after finding that 2016-2026
+# held only one tsunami above 0.3 m at the scoring gauges.
+BIG_START, BIG_END, BIG_MIN_MAG = "2000-01-01", "2015-12-31", 7.8
+BIG_CONTROL_OFFSETS_DAYS = (-7, 7, -14, 14, -21, 21, -28)
 PIPELINE_FILES = [
     "rinex_downloader.py", "detector_runner.py", "scorer.py", "space_weather.py",
     "ionosonde_checker.py", "dart_checker.py", "dyfi_checker.py", "retroactive_rinex.py", "v7_links.py",
@@ -72,6 +78,8 @@ def build(out: Path) -> None:
     sys.path.insert(0, str(REPO))
     import usgs_listener  # noqa: E402  (same filters as the live pipeline)
 
+    if os.environ.get("STUDY_SET") == "big":
+        return build_big(out, usgs_listener)
     feats = fdsn({"starttime": BACKTEST_START, "endtime": BACKTEST_END,
                   "minmagnitude": BACKTEST_MIN_MAG, "orderby": "time-asc", "eventtype": "earthquake"})
     print(f"USGS M>={BACKTEST_MIN_MAG}: {len(feats)} earthquakes {BACKTEST_START}..{BACKTEST_END}")
@@ -101,10 +109,29 @@ def build(out: Path) -> None:
                                "events": backtest + controls}, indent=2), encoding="utf-8")
 
 
-def make_controls(sources: list[dict], offsets, study: str, prefix: str) -> list[dict]:
+def build_big(out: Path, usgs_listener) -> None:
+    feats = fdsn({"starttime": BIG_START, "endtime": BIG_END, "minmagnitude": BIG_MIN_MAG,
+                  "orderby": "time-asc", "eventtype": "earthquake"})
+    print(f"USGS M>={BIG_MIN_MAG}: {len(feats)} earthquakes {BIG_START}..{BIG_END}")
+    big = []
+    for f in feats:
+        ev = usgs_listener.assess_event(f)
+        if ev:
+            ev["study"] = "big"
+            big.append(ev)
+            print(f"  + {ev['usgs_id']} {ev['quake_utc'][:10]} Mw{ev['magnitude']} {ev['place'][:50]}")
+    print(f"Big events (live-pipeline filters): {len(big)}")
+    ctrl = make_controls(big, BIG_CONTROL_OFFSETS_DAYS, "big_control", "bigc", per_source=3)
+    print(f"Big control days: {len(ctrl)}")
+    out.write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
+                               "events": big + ctrl}, indent=2), encoding="utf-8")
+
+
+def make_controls(sources: list[dict], offsets, study: str, prefix: str, per_source: int = 1) -> list[dict]:
     out = []
     for src in sources:
         q = utc(src["quake_utc"])
+        taken = 0
         for off in offsets:
             t = q + timedelta(days=off)
             if t > datetime.now(timezone.utc) - timedelta(days=3):
@@ -124,7 +151,9 @@ def make_controls(sources: list[dict], offsets, study: str, prefix: str) -> list
             })
             out.append(ctrl)
             print(f"  ~ {study} {ctrl['usgs_id']} {t.isoformat()[:16]}")
-            break
+            taken += 1
+            if taken >= per_source:
+                break
         time.sleep(0.5)
     return out
 

@@ -82,16 +82,20 @@ def load_case(npz_path: Path, band=V.BAND_MIN, elev_min=V.ELEV_MIN_DEG):
             "lon": np.concatenate(LO), "link": np.concatenate(L), "sid": np.array(SID)}
 
 
-def case_meta():
+def case_meta(extra=None):
     ev = json.load(open(ROOT / "studies" / "results.json"))["events"]
+    for p in sorted(Path(extra).rglob("shard*.json")) if extra else []:
+        ev += json.load(open(p))
     out = {}
     for e in ev:
-        if e["study"] == "backtest":
+        if e["study"] in ("backtest", "big"):
             lab = "tsunami" if (e.get("gauge_tsunami") or e.get("any_gauge_tsunami")) else "quake_no_tsunami"
         else:
             lab = "quiet"
         out[e["usgs_id"]] = {"id": e["usgs_id"], "study": e["study"], "label": lab,
-                             "set": "dev" if e["quake_utc"] < SPLIT_UTC else "holdout",
+                             "set": ("big" if e["study"].startswith("big") else
+                                     "dev" if e["quake_utc"] < SPLIT_UTC else "holdout"),
+                             "amp_m": e.get("amplitude_actual_m"),
                              "quake_utc": e["quake_utc"], "lat": e["lat"], "lon": e["lon"],
                              "mag": e.get("magnitude"), "place": e.get("place")}
     return out
@@ -237,10 +241,11 @@ def main():
     ap.add_argument("--links", required=True)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
-    ap.add_argument("--set", default="dev", choices=["dev", "holdout", "all"])
+    ap.add_argument("--set", default="dev", choices=["dev", "holdout", "big", "all"])
+    ap.add_argument("--meta", default=None, help="folder with study shard*.json for cases not in results.json")
     ap.add_argument("--variants", default="v7,v7phys")
     args = ap.parse_args()
-    meta = case_meta()
+    meta = case_meta(args.meta)
     files = sorted(Path(args.links).rglob("*.npz"))
     files = [p for p in files if p.stem in meta and (args.set == "all" or meta[p.stem]["set"] == args.set)]
     files = files[args.shard::args.shards]
@@ -249,7 +254,7 @@ def main():
         m = meta[p.stem]
         t0 = time.time()
         c = load_case(p)
-        row = {k: m[k] for k in ("id", "study", "label", "set", "mag")}
+        row = {k: m[k] for k in ("id", "study", "label", "set", "mag", "amp_m", "place")}
         if c is None:
             row["error"] = "no links"
         else:

@@ -7,6 +7,10 @@ on:
         description: "Comma-separated USGS ids to run (blank = full study)"
         required: false
         default: ""
+      set:
+        description: "blank = 2016-2026 study; big = M7.8+ 2000-2015 with quiet days"
+        required: false
+        default: ""
   push:
     branches: ['study/**']
 
@@ -25,6 +29,7 @@ jobs:
       - run: python studies/run_study.py build --out events.json
         env:
           STUDY_ONLY: ${{ github.event.inputs.only }}
+          STUDY_SET: ${{ github.event.inputs.set }}
       - uses: actions/upload-artifact@v4
         with: { name: events, path: events.json }
 
@@ -74,7 +79,7 @@ jobs:
         with: { pattern: 'shard[0-9]*', merge-multiple: true }
       - run: python studies/run_study.py report --inputs shard*.json --out-dir studies
       - name: Commit results to main
-        if: github.event.inputs.only == ''
+        if: github.event.inputs.only == '' && github.event.inputs.set == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

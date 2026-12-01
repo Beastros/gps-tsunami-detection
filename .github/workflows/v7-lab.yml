@@ -37,4 +37,10 @@ jobs:
           path: links
           run-id: ${{ github.event.inputs.links_run }}
           github-token: ${{ github.token }}
-      - run: python studies/v7_lab.py --links links --set ${{ github.event.inputs.set }} --variants ${{ github.event.inputs.variants }} --shard ${{ matrix.shard }} --shards 8
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'shard*'
+          path: meta
+          run-id: ${{ github.event.inputs.links_run }}
+          github-token: ${{ github.token }}
+      - run: python studies/v7_lab.py --links links --meta meta --set ${{ github.event.inputs.set }} --variants ${{ github.event.inputs.variants }} --shard ${{ matrix.shard }} --shards 8
