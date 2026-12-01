@@ -39,7 +39,7 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-# â”€â”€ FROZEN PARAMETERS (locked 2025-04-22) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── FROZEN PARAMETERS (locked 2025-04-22) ─────────────────────────
 SNR_THRESHOLD    = 2.0
 MIN_DURATION_MIN = 3
 SPEED_MIN        = 150
@@ -54,7 +54,7 @@ LONG_BASELINE_KM = 1000
 KP_THRESHOLD     = 4.0
 PARAM_FREEZE_DATE = "2025-04-22"
 
-# â”€â”€ Calibration model (frozen) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Calibration model (frozen) ─────────────────────────────────────
 CALIB_A = 2283.839
 CALIB_B = 0.771
 CALIB_C = 2.614
@@ -168,11 +168,11 @@ def fetch_kp(quake_utc_str):
 
         if best_kp is not None:
             log.info(f"  Kp index at quake time: {best_kp} "
-                     f"({'DISTURBED â€” gate active' if best_kp >= KP_THRESHOLD else 'quiet'})")
+                     f"({'DISTURBED — gate active' if best_kp >= KP_THRESHOLD else 'quiet'})")
         return best_kp
 
     except Exception as e:
-        log.warning(f"  Kp fetch failed: {e} â€” gate disabled for this event")
+        log.warning(f"  Kp fetch failed: {e} — gate disabled for this event")
         return None
 
 
@@ -216,8 +216,8 @@ def compute_combined_confidence(tec_detected, dart_score, dart_status, sw_score,
     """
     Multi-sensor fusion confidence score (0-1).
 
-    TEC coherence (GPS):  up to 0.55  â€” reliability reduced by space weather
-    DART ocean pressure:  up to 0.45  â€” independent of ionosphere
+    TEC coherence (GPS):  up to 0.55  — reliability reduced by space weather
+    DART ocean pressure:  up to 0.45  — independent of ionosphere
 
     dart_status: 'pending' | 'no_buoys' | 'negative' | 'confirmed'
     """
@@ -237,9 +237,9 @@ def compute_combined_confidence(tec_detected, dart_score, dart_status, sw_score,
             if lbl == 'agreement':     const_contrib =  0.10
             elif lbl == 'disagreement': const_contrib = -0.10
             elif lbl == 'partial':      const_contrib =  0.03
-    # dTEC/dt corroboration â€” small boost (not independent, same GPS data)
+    # dTEC/dt corroboration — small boost (not independent, same GPS data)
     dtec_contrib = 0.05 if (dtec_corroborates and tec_detected) else 0.0
-    # Ionosonde foF2 â€” truly independent HF radar, significant boost
+    # Ionosonde foF2 — truly independent HF radar, significant boost
     iono_contrib = 0.12 if (ionosonde_confirmed and tec_detected) else 0.0
     confidence = max(tec_contrib + dart_contrib + const_contrib + dtec_contrib + iono_contrib, 0.0)
     return min(round(confidence, 3), 1.0)
@@ -254,6 +254,23 @@ CONST_K   = {c: 40.3e16*(1/f2**2-1/f1**2) for c,(f1,f2) in CONST_FREQ.items()}
 CONST_LAM = {c: (2.998e8/f1, 2.998e8/f2)  for c,(f1,f2) in CONST_FREQ.items()}
 
 
+# Second-frequency carrier phase per constellation, matching CONST_FREQ
+# (GPS/GLONASS L2; Galileo E5b = L7).
+SECOND_PHASE_PREFIX = {'G': 'L2', 'R': 'L2', 'E': 'L7'}
+
+
+def _pick_phase(obs, prefix):
+    """Carrier-phase variable starting with prefix that has the most data.
+
+    RINEX 2 files have a single L1/L2; RINEX 3 files can carry several signal
+    codes per frequency (e.g. L2W, L2L, L2X), not all tracked by every satellite.
+    """
+    cands = [v for v in obs.data_vars if str(v).startswith(prefix)]
+    if len(cands) <= 1:
+        return cands[0] if cands else None
+    return max(cands, key=lambda v: int(np.count_nonzero(~np.isnan(obs[v].values))))
+
+
 def compute_tec_for_constellation(obs_path, constellation, lat, lon, alt):
     if constellation not in CONST_FREQ:
         return None
@@ -265,9 +282,8 @@ def compute_tec_for_constellation(obs_path, constellation, lat, lon, alt):
     except Exception as exc:
         log.debug(f'  [{constellation}] RINEX load failed: {exc}')
         return None
-    avail = list(obs.data_vars)
-    l1v = next((v for v in avail if v.startswith('L1')), None)
-    l2v = next((v for v in avail if v.startswith('L2') or v.startswith('L7') or v.startswith('L5')), None)
+    l1v = _pick_phase(obs, 'L1')
+    l2v = _pick_phase(obs, SECOND_PHASE_PREFIX[constellation])
     if not l1v or not l2v:
         return None
     l1d = obs[l1v]; l2d = obs[l2v]; arcs = []
@@ -505,9 +521,8 @@ def compute_tec(obs_path, nav, lat, lon, alt):
         obs = gr.load(str(obs_path), use='G')
     except Exception as e:
         log.warning(f"Load failed {obs_path}: {e}"); return None
-    avail=list(obs.data_vars)
-    l1v=next((v for v in avail if 'L1' in v),None)
-    l2v=next((v for v in avail if 'L2' in v),None)
+    l1v=_pick_phase(obs,'L1')
+    l2v=_pick_phase(obs,'L2')
     if not l1v or not l2v: return None
     l1d=obs[l1v]; l2d=obs[l2v]; arcs=[]; nk=ne=0
     for sv in obs.sv.values:
@@ -632,7 +647,7 @@ def run_event(event, kp_override=None):
         filt = compute_tec(op, nav, scfg['lat'], scfg['lon'], scfg['alt'])
         if filt is not None:
             filts[sid] = filt
-            log.info(f"    â†’ {sid.upper()} OK")
+            log.info(f"    → {sid.upper()} OK")
 
 
     # Multi-constellation TEC (GLONASS + Galileo cross-check)
@@ -740,7 +755,7 @@ def run_event(event, kp_override=None):
                         "CHAT/GUAM may have higher error"
             }
 
-        log.info(f"  âœ“ DETECTED: {best['pair']} +{best['post_h']:.1f}h "
+        log.info(f"  ✓ DETECTED: {best['pair']} +{best['post_h']:.1f}h "
                  f"{best['speed_ms']:.0f}m/s")
         if prediction["wave_forecast"]:
             wf = prediction["wave_forecast"]
@@ -752,7 +767,7 @@ def run_event(event, kp_override=None):
                  "no_coherent_pairs" if not window_pairs else "no_pairs"
         prediction["detected"] = False
         prediction["reason"] = reason
-        log.info(f"  âˆ’ No detection: {reason}")
+        log.info(f"  − No detection: {reason}")
 
     # Save plot
     plot_path = rinex_dir / "tec_plot.png"
@@ -775,8 +790,8 @@ def run_event(event, kp_override=None):
             ax.annotate(f"{d['pair']}\n{d['speed_ms']:.0f}m/s",
                        (d['post_h'], 0.85), xycoords=('data','axes fraction'),
                        fontsize=8, color="green", fontweight="bold")
-        status = "âœ“ DETECTED" if prediction["detected"] else "âˆ’ No detection"
-        ax.set_title(f"{event['place']}  Mw{mw}  {quake_utc[:16]} UTC  â€”  {status}",
+        status = "✓ DETECTED" if prediction["detected"] else "− No detection"
+        ax.set_title(f"{event['place']}  Mw{mw}  {quake_utc[:16]} UTC  —  {status}",
                     fontsize=10, fontweight="bold")
         ax.set_xlabel("Hours after earthquake"); ax.set_ylabel("TEC (TECU)")
         ax.set_xlim(-1, 16); ax.legend(fontsize=7); ax.grid(alpha=0.15)
@@ -818,11 +833,11 @@ def run_event(event, kp_override=None):
     prediction['dtec_corroborates']  = dtec_corroborates
     prediction['dtec_corroboration'] = dtec_corroboration
     if dtec_corroborates:
-        log.info(f"  dTEC/dt CORROBORATES detection â€” "
+        log.info(f"  dTEC/dt CORROBORATES detection — "
                  f"{len(dtec_corroboration)} station(s)")
 
 
-    # Ionosonde foF2 cross-check (independent HF radar â€” GIRO Digisonde network)
+    # Ionosonde foF2 cross-check (independent HF radar — GIRO Digisonde network)
     ionosonde_result    = None
     ionosonde_confirmed = False
     try:
@@ -836,7 +851,7 @@ def run_event(event, kp_override=None):
             _di = ionosonde_result.get('stations_with_data', 0)
             log.info(f'  IONOSONDE: confirmed={ionosonde_confirmed} {_ci}/{_di} stations')
     except ImportError:
-        log.debug('  ionosonde_checker not available â€” skipping')
+        log.debug('  ionosonde_checker not available — skipping')
     except Exception as _ie:
         log.warning(f'  Ionosonde check failed: {_ie}')
 
@@ -855,7 +870,7 @@ def run_event(event, kp_override=None):
         if _elat is not None and _elon is not None:
             if _post_h < 1.5:
                 dart_status = "pending"
-                log.info(f"  DART: too early ({_post_h:.1f}h post-quake) â€” skipping")
+                log.info(f"  DART: too early ({_post_h:.1f}h post-quake) — skipping")
             else:
                 dart_result = check_dart_network(quake_utc, _elat, _elon)
                 dart_score  = compute_dart_score(dart_result)
@@ -871,7 +886,7 @@ def run_event(event, kp_override=None):
                     f"{dart_result['buoys_with_data']}"
                 )
         else:
-            log.warning("  DART: no epicenter coords in event â€” skipping")
+            log.warning("  DART: no epicenter coords in event — skipping")
     except Exception as _e:
         log.warning(f"  DART check failed: {_e}")
         dart_status = "no_buoys"
@@ -911,7 +926,7 @@ def save_queue(q):
 
 def main(event_id=None):
     log.info("="*55)
-    log.info("GPS Tsunami Detector â€” Detector Runner")
+    log.info("GPS Tsunami Detector — Detector Runner")
     log.info(f"Parameters frozen: {PARAM_FREEZE_DATE}")
     log.info("="*55)
 
@@ -948,7 +963,7 @@ def main(event_id=None):
             event["detector_run_utc"] = datetime.now(timezone.utc).isoformat()
             event["status"] = "predicted"
             save_queue(queue)
-            log.info(f"Updated queue: {event['usgs_id']} â†’ predicted")
+            log.info(f"Updated queue: {event['usgs_id']} → predicted")
         except Exception as e:
             log.error(f"Detector failed for {event['usgs_id']}: {e}")
             import traceback; traceback.print_exc()

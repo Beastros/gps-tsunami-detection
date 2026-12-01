@@ -54,7 +54,9 @@ PACIFIC_ZONES = [
     },
     {
         "name": "Alaska/Aleutian",
-        "lat": (48, 62), "lon": (-180, -145),
+        # 165E..-145 wraps the antimeridian to include the western Aleutians
+        # (Near Islands / Attu), which neither this zone nor Japan/Kuril covered.
+        "lat": (48, 62), "lon": (165, -145),
         "anchor": "guam",
         "note": "Alaska corridor → GUAM or no anchor depending on geometry"
     },

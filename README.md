@@ -103,7 +103,7 @@ Backtest confidence scores are TEC-only (DART and ionosonde historical data not 
 
 ## Live Pipeline
 
-The operational pipeline monitors USGS in real time, downloads GPS RINEX data, runs the **8-channel** detector (space weather is applied inside the detector path), scores predictions against NOAA tide gauges, updates the DYFI ping file for the dashboard, and repeats on a **15-minute** cadence via Windows Task Scheduler (with optional **2-minute fast poll** when `fast_poll.json` is active after a large near-threshold event).
+The operational pipeline monitors USGS in real time, downloads GPS RINEX data, runs the **8-channel** detector (space weather is applied inside the detector path), scores predictions against NOAA tide gauges, updates the DYFI ping file for the dashboard, and repeats on a **15-minute** cadence via Windows Task Scheduler and GitHub Actions (GitHub runs scheduled jobs less often than requested under load, typically every few hours) (with optional **2-minute fast poll** when `fast_poll.json` is active after a large near-threshold event).
 
 ### Pipeline Stages
 
@@ -111,6 +111,7 @@ The operational pipeline monitors USGS in real time, downloads GPS RINEX data, r
 [1] USGS listener       — polls Mw6.5+ shallow Pacific events every 15 min;
                           filters strike-slip via USGS ShakeMap moment tensor
 [2] RINEX downloader    — fetches GPS/GLONASS/Galileo obs from NASA CDDIS
+                          (RINEX 2 short names and RINEX 3 long-name Hatanaka files)
 [3] Detector runner     — 8-channel fusion: TEC coherence, SWPC space-weather gate,
                           GLONASS/Galileo, dTEC/dt, DART, ionosonde, ShakeMap prior
 [4] Scorer              — scores vs 4-station NOAA tide gauge network at T+24h
@@ -162,14 +163,15 @@ DISCORD_WEBHOOK_URL=your_discord_webhook_url
 ## Repository Structure
 
 ```
-# Live operational pipeline (clone this repo; add dart_checker.py locally if you use full DART fusion)
+# Live operational pipeline
 pipeline.py               # Master orchestrator — runs all stages every 15 min
 usgs_listener.py          # Polls USGS, filters focal mechanism via ShakeMap
 rinex_downloader.py       # Downloads RINEX from NASA CDDIS (Earthdata session auth)
 detector_runner.py        # 8-channel fusion detector + zone constraints
 scorer.py                 # Scores predictions vs 4-station tide gauge network
 space_weather.py          # 4-channel NOAA SWPC space weather quality score
-dart_checker.py           # 34-buoy DART check (configured set) (lazy-import in detector; not shipped here—copy from your deploy bundle)
+dart_checker.py           # DART check: nearest 10 of 34 buoys, NOAA NDBC water column height, tide removed
+                          #   (M2,S2,N2,K1,O1 fit), >= 4 sigma and >= 1 cm in the expected arrival window
 ionosonde_checker.py      # GIRO DIDBase foF2 anomaly detection (7 stations configured)
 notify.py                 # Gmail email alerts
 notify_discord.py         # Discord webhook — predictions, near-misses, pipeline errors
@@ -191,15 +193,17 @@ dyfi_pings.json           # DYFI ping list — read by dashboard for map overlay
 index.html                # GitHub Pages UI: NOAA SWPC (client) + repo JSON; dynamic poll refresh
 dart_stations_pacific.json # Canonical 34-station Pacific DART catalog for map + ops consistency
 
-# Historical validation scripts
+# Historical validation and research scripts
 scripts/
   detector_params.py        # FROZEN parameters — do not modify
   coherence_kpgated.py      # Primary detector (historical)
   blind_validation.py       # Blind validation: Kuril 2006, Samoa 2009
   cascading_demo.py         # End-to-end prediction demo: Chile 2010
   calibration_updated.py    # Calibration model fit and evaluation
+  control_day_batch.py, peru_twoday.py, sumatra_tonga.py,
+  pierce_point_weighted.py, van_allen_backtest.py, new_events.py   # case studies and experiments
 
-The `scripts/` folder also carries **mirrored copies** of the live operational modules (`pipeline.py`, `usgs_listener.py`, `notify*.py`, `health_check.py`, and related imports) so paths stay aligned with the repo root.
+The live pipeline runs from the repository root; `scripts/` holds research code only.
 
 figures/
   blind_validation.png
@@ -225,19 +229,19 @@ figures/
 ## Requirements
 
 ```
-python >= 3.8
-numpy scipy pandas matplotlib georinex ncompress requests
+python >= 3.9
+numpy scipy pandas matplotlib georinex ncompress hatanaka requests
 ```
 
 ```
-pip install numpy scipy pandas matplotlib georinex ncompress requests
+pip install -r requirements.txt requests
 ```
 
 ---
 
 ## Health Check (23 Sections)
 
-`health_check.py` verifies the full system in one pass. It resolves **`PIPELINE_DIR`** to the directory containing `health_check.py` (your clone or copied pipeline folder). If that file is the copy under **`scripts/`**, the default is the **parent** directory (repo root). Optional: set **`GPS_TSUNAMI_PIPELINE_DIR`** and **`GPS_TSUNAMI_REPO_DIR`** if your Task Scheduler working directory and git clone differ. **`dart_checker`** is optional: the check warns if the module file is missing. Windows-only sections (Task Scheduler) warn on non-Windows hosts. Sections:
+`health_check.py` verifies the full system in one pass. It resolves **`PIPELINE_DIR`** to the directory containing `health_check.py` (your clone or copied pipeline folder). If that file is the copy under **`scripts/`**, the default is the **parent** directory (repo root). Optional: set **`GPS_TSUNAMI_PIPELINE_DIR`** and **`GPS_TSUNAMI_REPO_DIR`** if your Task Scheduler working directory and git clone differ. **`dart_checker`** is included in the repository. Windows-only sections (Task Scheduler) warn on non-Windows hosts. Sections:
 
 ```
 [ 1] Required files          [11] NOAA tide gauge (CO-OPS)
@@ -255,6 +259,16 @@ pip install numpy scipy pandas matplotlib georinex ncompress requests
 ```
 
 ---
+
+## Maintenance log
+
+**2026-12-01 — data path fixes (detection parameters unchanged)**
+- *RINEX 3 support.* Most IGS stations (MKEA, GUAM, AUCK, THTI, the Japanese sites, PIMO, POHN…) now publish only RINEX 3 long-name Hatanaka files. The downloader only recognised RINEX 2 names, so every live event since May reached the detector with 1–2 stations. It now converts RINEX 3 files to the names the detector expects and uses the IGS merged broadcast file for elevation masks. Re-running the 19 Jun 2026 Kamchatka Mw6.6 event: 2 → 11 stations, TEC detection on HNLC–GUAM, 3/3 constellation agreement, combined confidence 0.00 → 0.875, true positive.
+- *DART channel.* `dart_checker.py` had never been committed, so DART fusion was skipped in every GitHub run. It is now included.
+- *Western Aleutians.* The Alaska/Aleutian zone now spans 165°E–145°W; 165°E–180° was outside every zone.
+- *Phase selection.* With RINEX 3, the detector uses the L1/L2 signal with the most data, and Galileo uses E5b (L7) to match its frequency constant.
+- The six live events from 2026 were reprocessed with the fixed data path.
+- Removed the hantavirus outbreak dashboard copy, its workflows, and outdated duplicate modules in `scripts/`; fixed text-encoding damage in log messages.
 
 ## Key Findings
 

@@ -50,7 +50,7 @@ else:
 PIPELINE_DIR = _resolve_dir("GPS_TSUNAMI_PIPELINE_DIR", _DEFAULT_ROOT)
 REPO_DIR = _resolve_dir("GPS_TSUNAMI_REPO_DIR", PIPELINE_DIR)
 
-# â”€â”€ Load .env â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load .env ──────────────────────────────────────────────────────
 env_lines = {}
 env_path = PIPELINE_DIR / ".env"
 if env_path.exists():
@@ -59,7 +59,7 @@ if env_path.exists():
     env_lines = {l.split("=")[0].strip(): l.split("=",1)[1].strip()
                  for l in content.splitlines() if "=" in l and not l.strip().startswith("#")}
 
-# â”€â”€ 1. Required files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 1. Required files ──────────────────────────────────────────────
 head("[ 1 ] Required files")
 info(f"PIPELINE_DIR = {PIPELINE_DIR}")
 if REPO_DIR != PIPELINE_DIR:
@@ -86,7 +86,7 @@ if _batch_found:
 else:
     warn("No run_and_push.bat or push_logs.bat in pipeline folder (Windows deploy only)")
 
-# â”€â”€ 2. Credentials (.env) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 2. Credentials (.env) ──────────────────────────────────────────
 head("[ 2 ] Credentials (.env)")
 if not env_path.exists():
     fail(".env not found"); issues.append("No .env file")
@@ -111,7 +111,7 @@ else:
     bad = [l for l in content.splitlines() if "Out-File" in l or "Add-Content" in l]
     if bad: fail(".env contains PowerShell commands -- recreate it"); issues.append(".env corrupted")
 
-# â”€â”€ 3. Python module imports â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 3. Python module imports ───────────────────────────────────────
 head("[ 3 ] Python module imports")
 MODULES = ["numpy","scipy","pandas","matplotlib","georinex","ncompress","requests",
            "space_weather","ionosonde_checker","notify","notify_discord"]
@@ -128,7 +128,7 @@ try:
 except ImportError:
     warn("dart_checker import skipped — install dart_checker.py for full DART checks")
 
-# â”€â”€ 4. Pipeline module integrity â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 4. Pipeline module integrity ───────────────────────────────────
 head("[ 4 ] Pipeline module integrity")
 try:
     import notify_discord as nd
@@ -164,7 +164,7 @@ try:
 except Exception as e:
     fail(f"ionosonde_checker check failed: {e}"); issues.append("ionosonde_checker integrity check failed")
 
-# â”€â”€ 5. Pipeline dedup check â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 5. Pipeline dedup check ────────────────────────────────────────
 head("[ 5 ] Pipeline dedup check")
 pl = (PIPELINE_DIR / "pipeline.py").read_text(encoding="utf-8")
 nd_imports = pl.count("import notify_discord\n")
@@ -184,7 +184,7 @@ elif err_calls > 1:
 else:
     ok("send_pipeline_error wired once in pipeline.py")
 
-# â”€â”€ 6. USGS feed â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 6. USGS feed ───────────────────────────────────────────────────
 head("[ 6 ] USGS Earthquake Feed")
 try:
     req = urllib.request.Request(
@@ -196,7 +196,7 @@ try:
 except Exception as e:
     fail(f"USGS feed: {e}"); issues.append("USGS feed unreachable")
 
-# â”€â”€ 7. NASA CDDIS auth â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 7. NASA CDDIS auth ─────────────────────────────────────────────
 head("[ 7 ] NASA CDDIS Auth (real credential test)")
 user = env_lines.get("EARTHDATA_USER","")
 pwd  = env_lines.get("EARTHDATA_PASS","")
@@ -226,7 +226,7 @@ else:
     except Exception as e:
         warn(f"CDDIS auth test error: {e}")
 
-# â”€â”€ 8. NOAA SWPC space weather â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 8. NOAA SWPC space weather ─────────────────────────────────────
 head("[ 8 ] NOAA SWPC Space Weather Feeds")
 SWPC = [
     ("Kp index",  "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"),
@@ -242,7 +242,7 @@ for name, url in SWPC:
     except Exception as e:
         fail(f"SWPC {name}: {e}"); issues.append(f"SWPC {name} unreachable")
 
-# â”€â”€ 9. NOAA NDBC DART buoys â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 9. NOAA NDBC DART buoys ────────────────────────────────────────
 head("[ 9 ] NOAA NDBC / DART Buoy API")
 for buoy_id, label in [("51407","Hawaii"),("46409","Aleutian"),("55012","Tonga")]:
     try:
@@ -256,7 +256,7 @@ for buoy_id, label in [("51407","Hawaii"),("46409","Aleutian"),("55012","Tonga")
     except Exception as e:
         fail(f"DART {buoy_id}: {e}"); issues.append(f"NDBC API unreachable (buoy {buoy_id})")
 
-# â”€â”€ 10. GIRO ionosonde API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 10. GIRO ionosonde API ─────────────────────────────────────────
 head("[ 10 ] GIRO Digisonde API")
 giro_ok = 0
 for sid, label in [("GU513","Guam"),("WP937","Wake Island"),("KJ609","Kwajalein")]:
@@ -273,7 +273,7 @@ for sid, label in [("GU513","Guam"),("WP937","Wake Island"),("KJ609","Kwajalein"
 if giro_ok == 0:
     fail("No GIRO stations responding"); issues.append("GIRO API unreachable")
 
-# â”€â”€ 11. NOAA tide gauge (scoring endpoint) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 11. NOAA tide gauge (scoring endpoint) ─────────────────────────
 head("[ 11 ] NOAA Tide Gauge (scoring endpoint)")
 try:
     url = ("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
@@ -289,7 +289,7 @@ try:
 except Exception as e:
     fail(f"NOAA tide gauge: {e}"); issues.append("NOAA tide gauge API unreachable")
 
-# â”€â”€ 12. Gmail SMTP connectivity â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 12. Gmail SMTP connectivity ────────────────────────────────────
 head("[ 12 ] Gmail SMTP (email alerts)")
 email = env_lines.get("NOTIFY_EMAIL","")
 apwd  = env_lines.get("NOTIFY_APP_PASSWORD","")
@@ -306,7 +306,7 @@ else:
     except Exception as e:
         warn(f"Gmail SMTP test error: {e}")
 
-# â”€â”€ 13. Discord webhook â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 13. Discord webhook ────────────────────────────────────────────
 head("[ 13 ] Discord Webhook")
 webhook = env_lines.get("DISCORD_WEBHOOK_URL","")
 if not webhook:
@@ -327,7 +327,7 @@ else:
     except Exception as e:
         warn(f"Discord webhook error: {e}")
 
-# â”€â”€ 14. GitHub repo + dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 14. GitHub repo + dashboard ────────────────────────────────────
 head("[ 14 ] GitHub Repository & Dashboard")
 BASE = "https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/"
 for fname, label in [("running_log.json","running_log"),("poll_log.json","poll_log")]:
@@ -347,7 +347,7 @@ try:
 except Exception as e:
     fail(f"Dashboard: {e}"); issues.append("Dashboard not loading")
 
-# â”€â”€ 15. Git repo health â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 15. Git repo health ────────────────────────────────────────────
 head("[ 15 ] Git Repo / Push Health")
 if not REPO_DIR.exists():
     warn(f"REPO_DIR does not exist ({REPO_DIR}) — skipping git checks")
@@ -369,7 +369,7 @@ else:
     except Exception as e:
         warn(f"Git check error: {e}")
 
-# â”€â”€ 16. Station network integrity â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 16. Station network integrity ─────────────────────────────────
 head("[ 16 ] GPS Station Network (V4)")
 det = (PIPELINE_DIR / "detector_runner.py").read_text(encoding="utf-8") if (PIPELINE_DIR / "detector_runner.py").exists() else ""
 rin = (PIPELINE_DIR / "rinex_downloader.py").read_text(encoding="utf-8") if (PIPELINE_DIR / "rinex_downloader.py").exists() else ""
@@ -380,7 +380,7 @@ for sid in ["auck","noum","kwj1","holb"]:
     if f'"{sid}"' in rin: ok(f"{sid.upper()} in CORRIDOR_STATIONS")
     else: fail(f"{sid.upper()} MISSING from rinex_downloader.py"); issues.append(f"Missing corridor: {sid.upper()}")
 
-# â”€â”€ 17. Log files freshness â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 17. Log files freshness ────────────────────────────────────────
 head("[ 17 ] Log File Freshness")
 for lf in ["poll_log.json","task_runner.log"]:
     p = PIPELINE_DIR / lf
@@ -397,7 +397,7 @@ for lf in ["poll_log.json","task_runner.log"]:
         elif age_min < 60: warn(f"{lf} -- {age_min:.0f} min ago")
         else:              fail(f"{lf} -- {age_min:.0f} min ago"); issues.append(f"{lf} stale")
 
-# â”€â”€ 18. Event queue â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 18. Event queue ────────────────────────────────────────────────
 head("[ 18 ] Event Queue")
 qf = PIPELINE_DIR / "event_queue.json"
 if qf.exists():
@@ -413,7 +413,7 @@ if qf.exists():
 else:
     warn("event_queue.json not found"); issues.append("No event queue")
 
-# â”€â”€ 19. Adaptive thresholds â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 19. Adaptive thresholds ────────────────────────────────────────
 head("[ 19 ] Adaptive Thresholds")
 rf = PIPELINE_DIR / "threshold_recommendations.json"
 if rf.exists():
@@ -427,7 +427,7 @@ if rf.exists():
 else:
     warn("threshold_recommendations.json not found -- run adaptive_thresholds.py"); issues.append("Run adaptive_thresholds.py")
 
-# â”€â”€ 20. Task Scheduler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 20. Task Scheduler ─────────────────────────────────────────────
 head("[ 20 ] Windows Task Scheduler")
 bat = next((PIPELINE_DIR / n for n in ("run_and_push.bat", "push_logs.bat") if (PIPELINE_DIR / n).exists()), None)
 if bat:
@@ -502,7 +502,7 @@ if os.path.exists(_pings_path):
         warn("dyfi_pings.json parse error: " + str(_e))
 else:
     warn("dyfi_pings.json not yet written -- appears after first pipeline cycle")
-# â”€â”€ Summary â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Summary ────────────────────────────────────────────────────────
 print(f"\n{'='*55}")
 if not issues:
     print(f"{GREEN}{BOLD}  ALL SYSTEMS OPERATIONAL{RESET}")

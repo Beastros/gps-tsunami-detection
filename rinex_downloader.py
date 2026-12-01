@@ -3,6 +3,12 @@ Automated RINEX Downloader
 ===========================
 B — Rolling cache: rinex_cache/YYYY/DOY/ keeps today + yesterday for all corridor stations.
 C — Station aliases: CDDIS directory listing + rinex_station_aliases.json resolve 4-char codes.
+D — RINEX 3: most IGS stations (MKEA, GUAM, AUCK, Japan…) now publish only RINEX 3
+    long-name Hatanaka files (e.g. MKEA00USA_R_20263330000_01D_30S_MO.crx.gz) in the
+    daily YYd/ directory. Those are downloaded, decompressed and saved under the
+    RINEX 2 short name (mkea3330.26o.gz) so the detector reads them unchanged.
+    Stations without their own navigation file use the IGS merged broadcast file
+    (brdcDDD0.YYn.gz), which carries the same GPS ephemerides.
 
 Event flow: refresh cache -> copy cache -> download any missing -> rinex_live/<event_id>/
 """
@@ -16,6 +22,7 @@ import shutil
 import time
 import logging
 import argparse
+import gzip
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -34,7 +41,7 @@ CATALOG_FILE = "igs_station_catalog.json"
 LOG_FILE = "downloader.log"
 CDDIS_BASE = "https://cddis.nasa.gov/archive/gnss/data/daily"
 CDDIS_SUFFIXES = (".gz", ".Z")
-CACHE_DAYS = 3  # rolling UTC days kept on disk
+CACHE_DAYS = int(os.environ.get("RINEX_CACHE_DAYS", "3"))  # rolling UTC days kept on disk (0 = off, e.g. in CI)
 EVENT_DOY_OFFSETS = (-1, 0, 1)  # quake day ±1 for propagation window
 DISCOVERY_RADIUS_KM = 3200  # auto-add catalog sites within this range of epicenter
 
@@ -55,6 +62,13 @@ RINEX_HREF_RE = re.compile(
     re.IGNORECASE,
 )
 
+# RINEX 3 long-name daily observation file (Hatanaka + gzip), e.g.
+# MKEA00USA_R_20263330000_01D_30S_MO.crx.gz
+RINEX3_OBS_HREF_RE = re.compile(
+    r'href="(([A-Z0-9]{4})\d{2}[A-Z]{3}_[RSU]_\d{11}_01D_(\d{2}[SMHD])_MO\.crx\.gz)\s*"'
+)
+RINEX3_SAMPLING_PREF = ("30S", "15S", "05S", "01S")
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)s  %(message)s",
@@ -66,6 +80,7 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 _listing_cache: dict[tuple, set[str]] = {}
+_rinex3_cache: dict[tuple, dict[str, str]] = {}
 
 
 def all_corridor_station_ids() -> list[str]:
@@ -245,9 +260,87 @@ def fetch_cddis_listing(year: int, doy: int, yr2: str, ftype: str, sess: request
                 sites.add(m.group(1).lower())
     except Exception as e:
         log.warning(f"CDDIS listing failed {url}: {e}")
+    if ftype == "o":
+        r3 = fetch_cddis_rinex3_listing(year, doy, yr2, sess)
+        extra = set(r3) - sites
+        if extra:
+            log.info(f"CDDIS RINEX 3 {year}/{doy:03d}/{yr2}d: +{len(extra)} sites only in RINEX 3")
+        sites |= set(r3)
     _listing_cache[key] = sites
     log.info(f"CDDIS listing {year}/{doy:03d}/{yr2}{ftype}: {len(sites)} sites")
     return sites
+
+
+def fetch_cddis_rinex3_listing(year: int, doy: int, yr2: str, sess: requests.Session) -> dict[str, str]:
+    """4-char station code -> RINEX 3 daily observation filename in YYd/ (D)."""
+    key = (year, doy)
+    if key in _rinex3_cache:
+        return _rinex3_cache[key]
+    url = f"{CDDIS_BASE}/{year}/{doy:03d}/{yr2}d/"
+    best: dict[str, tuple[int, str]] = {}
+    try:
+        r = sess.get(url, timeout=90)
+        if r.status_code == 200:
+            for m in RINEX3_OBS_HREF_RE.finditer(r.text):
+                fname, code, rate = m.group(1), m.group(2).lower(), m.group(3)
+                rank = RINEX3_SAMPLING_PREF.index(rate) if rate in RINEX3_SAMPLING_PREF else 99
+                if code not in best or rank < best[code][0]:
+                    best[code] = (rank, fname)
+    except Exception as e:
+        log.warning(f"CDDIS RINEX 3 listing failed {url}: {e}")
+    out = {code: fname for code, (_, fname) in best.items()}
+    _rinex3_cache[key] = out
+    return out
+
+
+def download_rinex3_obs(year: int, doy: int, yr2: str, station_code: str,
+                        dest_dir: Path, sess: requests.Session) -> bool:
+    """Fetch a RINEX 3 Hatanaka file and store it as {code}{doy}0.{yy}o.gz (D)."""
+    fname = fetch_cddis_rinex3_listing(year, doy, yr2, sess).get(station_code.lower())
+    if not fname:
+        return False
+    dest = dest_dir / f"{station_code}{doy:03d}0.{yr2}o.gz"
+    if dest.exists() and dest.stat().st_size > 500:
+        return True
+    tmp = dest_dir / (fname + ".part")
+    url = f"{CDDIS_BASE}/{year}/{doy:03d}/{yr2}d/{fname}"
+    if not download_file(url, tmp, sess):
+        return False
+    try:
+        import hatanaka
+        rnx = hatanaka.decompress(tmp.read_bytes())
+        if isinstance(rnx, str):
+            rnx = rnx.encode("ascii", errors="replace")
+        if b"END OF HEADER" not in rnx[:20000]:
+            log.warning(f"  RINEX 3 {fname}: not a valid observation file")
+            return False
+        with gzip.open(dest, "wb", compresslevel=6) as f:
+            f.write(rnx)
+        log.info(f"  RINEX 3 {fname} -> {dest.name}")
+        return True
+    except Exception as e:
+        log.warning(f"  RINEX 3 conversion failed {fname}: {e}")
+        _safe_unlink(dest)
+        return False
+    finally:
+        _safe_unlink(tmp)
+
+
+def ensure_brdc_nav(year: int, doy: int, yr2: str, station_code: str,
+                    dest_dir: Path, sess: requests.Session) -> bool:
+    """Use the IGS merged broadcast nav file as this station's nav file (D)."""
+    dest = dest_dir / f"{station_code}{doy:03d}0.{yr2}n.gz"
+    if dest.exists() and dest.stat().st_size > 500:
+        return True
+    brdc = dest_dir / f"brdc{doy:03d}0.{yr2}n.gz"
+    if not (brdc.exists() and brdc.stat().st_size > 500):
+        for url, _ in build_cddis_candidates(year, doy, yr2, "brdc", "n"):
+            if url.endswith(".gz") and download_file(url, brdc, sess):
+                break
+        else:
+            return False
+    shutil.copy2(brdc, dest)
+    return True
 
 
 def resolve_station_code(
@@ -316,18 +409,28 @@ def download_station_day_to_dir(
     ftypes: tuple[str, ...] = ("o", "n"),
 ) -> int:
     n = 0
+    dest_dir.mkdir(parents=True, exist_ok=True)
     for ftype in ftypes:
         for url, fname in build_cddis_candidates(year, doy, yr2, station_code, ftype):
             dest = dest_dir / fname
             if download_file(url, dest, sess):
                 n += 1
                 break
+        else:
+            # No RINEX 2 file: fall back to RINEX 3 obs / merged broadcast nav (D)
+            if ftype == "o" and download_rinex3_obs(year, doy, yr2, station_code, dest_dir, sess):
+                n += 1
+            elif ftype == "n" and ensure_brdc_nav(year, doy, yr2, station_code, dest_dir, sess):
+                n += 1
         time.sleep(0.35)
     return n
 
 
 def refresh_rolling_cache(auth: HTTPBasicAuth, days: int = CACHE_DAYS) -> dict:
     """B — Keep last N UTC days of RINEX on disk for all corridor stations."""
+    if days <= 0:
+        log.info("Rolling RINEX cache disabled (RINEX_CACHE_DAYS=0)")
+        return {"days": [], "files": 0, "stations_hit": {}}
     sess = earthdata_session(auth)
     aliases = load_aliases()
     now = datetime.now(timezone.utc)

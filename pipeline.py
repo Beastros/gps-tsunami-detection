@@ -1,5 +1,5 @@
 """
-GPS Tsunami Detector â€” Master Pipeline
+GPS Tsunami Detector — Master Pipeline
 ========================================
 Runs the full automated loop:
   1. Check USGS feed for new Pacific events
@@ -129,7 +129,7 @@ def run_pipeline():
 
 def main(once=False):
     log.info("="*55)
-    log.info("GPS Tsunami Detector â€” Live Pipeline")
+    log.info("GPS Tsunami Detector — Live Pipeline")
     log.info("Parameters frozen: 2025-04-22")
     log.info("github.com/Beastros/gps-tsunami-detection")
     log.info("="*55)
@@ -176,7 +176,7 @@ def main(once=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="GPS Tsunami Detector â€” Live Pipeline"
+        description="GPS Tsunami Detector — Live Pipeline"
     )
     parser.add_argument("--once", action="store_true",
                         help="Run one cycle and exit")
