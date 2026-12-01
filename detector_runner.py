@@ -20,7 +20,7 @@ import argparse
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from scipy.signal import butter, filtfilt
 from itertools import combinations
@@ -722,30 +722,58 @@ def run_event(event, kp_override=None):
     log.info(f"\nRunning detector: {event['usgs_id']}")
     log.info(f"  {event['place']}  Mw{mw}  {quake_utc[:16]}")
 
-    # Determine which stations have files
+    # The detection window runs to +MAX_POST_QUAKE_H, which crosses midnight UTC
+    # for most quakes. Read every UTC day the window touches (the downloader
+    # fetches day-1..day+1) and join each station's series. Before 2026-12-01
+    # only the quake's own day was read, so on average ~half the window was
+    # never analysed (none of it for quakes late in the UTC day).
+    _end_dt = quake_dt + timedelta(hours=MAX_POST_QUAKE_H)
+    days = []
+    _d = quake_dt.date()
+    while _d <= _end_dt.date():
+        _dd = datetime(_d.year, _d.month, _d.day, tzinfo=timezone.utc)
+        days.append((_dd.year, _dd.timetuple().tm_yday, str(_dd.year)[-2:]))
+        _d = _d + timedelta(days=1)
+
+    def _load_nav(sid, d_doy, d_yr2):
+        ng = _rinex_nav_path(rinex_dir, sid, d_doy, d_yr2)
+        if not ng.exists():
+            return {}
+        np_ = decompress(ng)
+        nav = parse_nav(np_) if np_ else {}
+        if nav:
+            tsv = list(nav.keys())[0]; pos = keplerian_to_ecef(nav[tsv][0][1], nav[tsv][0][0])
+            if pos:
+                d = np.sqrt(sum(p**2 for p in pos)) / 1000
+                if not 20000 < d < 30000:
+                    nav = {}
+        return nav
+
+    def _joined(sid, fn):
+        parts = []
+        for _y, d_doy, d_yr2 in days:
+            og = _rinex_obs_path(rinex_dir, sid, d_doy, d_yr2)
+            if not og.exists():
+                continue
+            op = decompress(og)
+            if not op:
+                continue
+            f = fn(op, d_doy, d_yr2)
+            if f is not None and len(f):
+                parts.append(f)
+        if not parts:
+            return None
+        out = pd.concat(parts).sort_index()
+        return out[~out.index.duplicated(keep="first")]
+
     filts = {}
     for sid in STATIONS:
-        og = _rinex_obs_path(rinex_dir, sid, doy, yr2)
-        ng = _rinex_nav_path(rinex_dir, sid, doy, yr2)
-        if not og.exists(): continue
-        op = decompress(og)
-        if not op: continue
-        nav = {}
-        if ng.exists():
-            np_ = decompress(ng)
-            if np_:
-                nav = parse_nav(np_)
-                if nav:
-                    tsv=list(nav.keys())[0]; pos=keplerian_to_ecef(nav[tsv][0][1],nav[tsv][0][0])
-                    if pos:
-                        d=np.sqrt(sum(p**2 for p in pos))/1000
-                        if not 20000<d<30000: nav={}
         scfg = STATIONS[sid]
-        log.info(f"  Processing {sid.upper()}...")
-        filt = compute_tec(op, nav, scfg['lat'], scfg['lon'], scfg['alt'])
+        filt = _joined(sid, lambda op, d_doy, d_yr2: compute_tec(
+            op, _load_nav(sid, d_doy, d_yr2), scfg['lat'], scfg['lon'], scfg['alt']))
         if filt is not None:
             filts[sid] = filt
-            log.info(f"    → {sid.upper()} OK")
+            log.info(f"    → {sid.upper()} OK  ({filt.index.min()} .. {filt.index.max()})")
 
 
     # Multi-constellation TEC (GLONASS + Galileo cross-check)
@@ -753,12 +781,9 @@ def run_event(event, kp_override=None):
     for _const in ('R', 'E'):
         _cfilts = {}
         for _sid in STATIONS:
-            _og = _rinex_obs_path(rinex_dir, _sid, doy, yr2)
-            if not _og.exists(): continue
-            _op = decompress(_og)
-            if not _op: continue
             _scfg = STATIONS[_sid]
-            _cf = compute_tec_for_constellation(_op, _const, _scfg['lat'], _scfg['lon'], _scfg['alt'])
+            _cf = _joined(_sid, lambda op, d_doy, d_yr2, _c=_const, _s=_scfg: compute_tec_for_constellation(
+                op, _c, _s['lat'], _s['lon'], _s['alt']))
             if _cf is not None: _cfilts[_sid] = _cf
         if _cfilts: log.info(f"  [{_const}] {len(_cfilts)} station(s) with data")
         filts_by_const[_const] = _cfilts

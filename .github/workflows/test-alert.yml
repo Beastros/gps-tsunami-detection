@@ -22,6 +22,7 @@ jobs:
           TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
           TWILIO_FROM: ${{ secrets.TWILIO_FROM }}
           SMS_TO: ${{ secrets.SMS_TO }}
+          NEEDS_EARTHDATA: "0"
         run: python .github/scripts/write_env.py
       - name: Send test alert to every configured channel
         run: python alerts.py --test
