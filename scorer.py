@@ -580,6 +580,8 @@ def update_summary(log_data):
 def is_ready_to_score(event):
     if event.get("scored"):
         return False
+    if (event.get("prediction") or {}).get("provisional"):
+        return False  # wait for the final run on daily RINEX files
     if event.get("status") != "predicted":
         return False
     quake_time = datetime.fromisoformat(event["quake_utc"].replace("Z", "+00:00"))

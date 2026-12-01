@@ -9,6 +9,11 @@ D — RINEX 3: most IGS stations (MKEA, GUAM, AUCK, Japan…) now publish only R
     RINEX 2 short name (mkea3330.26o.gz) so the detector reads them unchanged.
     Stations without their own navigation file use the IGS merged broadcast file
     (brdcDDD0.YYn.gz), which carries the same GPS ephemerides.
+E — Near-real-time: for the last two UTC days, when the daily file does not exist
+    yet, the day is assembled from CDDIS hourly files (posted minutes after each
+    hour). Such files get a ".partial" marker; the detector flags its result as
+    provisional, the event is re-run every NRT_RERUN_H hours, and one final time
+    with the daily files once the quake day has closed.
 
 Event flow: refresh cache -> copy cache -> download any missing -> rinex_live/<event_id>/
 """
@@ -40,7 +45,11 @@ ALIASES_FILE = "rinex_station_aliases.json"
 CATALOG_FILE = "igs_station_catalog.json"
 LOG_FILE = "downloader.log"
 CDDIS_BASE = "https://cddis.nasa.gov/archive/gnss/data/daily"
+CDDIS_HOURLY = "https://cddis.nasa.gov/archive/gnss/data/hourly"
 CDDIS_SUFFIXES = (".gz", ".Z")
+NRT_MAX_AGE_H = 48        # assemble from hourly files for days this recent
+NRT_RERUN_H = 2.0         # re-run a provisional event this often
+NRT_FINAL_AFTER_H = 5.0   # hours after the quake day closes before the final daily run
 CACHE_DAYS = int(os.environ.get("RINEX_CACHE_DAYS", "3"))  # rolling UTC days kept on disk (0 = off, e.g. in CI)
 EVENT_DOY_OFFSETS = (-1, 0, 1)  # quake day ±1 for propagation window
 DISCOVERY_RADIUS_KM = 3200  # auto-add catalog sites within this range of epicenter
@@ -81,6 +90,7 @@ log = logging.getLogger(__name__)
 
 _listing_cache: dict[tuple, set[str]] = {}
 _rinex3_cache: dict[tuple, dict[str, str]] = {}
+_hourly_cache: dict[tuple, list[str]] = {}
 
 
 def all_corridor_station_ids() -> list[str]:
@@ -266,6 +276,11 @@ def fetch_cddis_listing(year: int, doy: int, yr2: str, ftype: str, sess: request
         if extra:
             log.info(f"CDDIS RINEX 3 {year}/{doy:03d}/{yr2}d: +{len(extra)} sites only in RINEX 3")
         sites |= set(r3)
+        if _day_is_recent(year, doy):
+            hourly = hourly_sites(year, doy, sess)
+            if hourly - sites:
+                log.info(f"CDDIS hourly {year}/{doy:03d}: +{len(hourly - sites)} sites (daily file not out yet)")
+            sites |= hourly
     _listing_cache[key] = sites
     log.info(f"CDDIS listing {year}/{doy:03d}/{yr2}{ftype}: {len(sites)} sites")
     return sites
@@ -291,6 +306,106 @@ def fetch_cddis_rinex3_listing(year: int, doy: int, yr2: str, sess: requests.Ses
     out = {code: fname for code, (_, fname) in best.items()}
     _rinex3_cache[key] = out
     return out
+
+
+def _day_start(year: int, doy: int) -> datetime:
+    return datetime(year, 1, 1, tzinfo=timezone.utc) + timedelta(days=doy - 1)
+
+
+def _day_is_recent(year: int, doy: int) -> bool:
+    age_h = (datetime.now(timezone.utc) - _day_start(year, doy)).total_seconds() / 3600
+    return -24 < age_h < NRT_MAX_AGE_H
+
+
+def _hourly_listing(year: int, doy: int, hour: int, sess: requests.Session) -> list[str]:
+    key = (year, doy, hour)
+    if key not in _hourly_cache:
+        names: list[str] = []
+        try:
+            r = sess.get(f"{CDDIS_HOURLY}/{year}/{doy:03d}/{hour:02d}/", timeout=60)
+            if r.status_code == 200:
+                names = [n.strip() for n in re.findall(r'href="([^"?/]+)"', r.text)]
+        except Exception as e:
+            log.warning(f"CDDIS hourly listing failed {year}/{doy:03d}/{hour:02d}: {e}")
+        _hourly_cache[key] = names
+    return _hourly_cache[key]
+
+
+def _closed_hours(year: int, doy: int) -> list[int]:
+    """Hours of this UTC day that ended at least 10 minutes ago."""
+    start, now = _day_start(year, doy), datetime.now(timezone.utc)
+    return [h for h in range(24) if start + timedelta(hours=h + 1, minutes=10) <= now]
+
+
+def hourly_sites(year: int, doy: int, sess: requests.Session) -> set[str]:
+    sites: set[str] = set()
+    for h in _closed_hours(year, doy)[-3:]:
+        for n in _hourly_listing(year, doy, h, sess):
+            if n.endswith("_MO.crx.gz") or re.match(r"^[a-z0-9]{4}\d{3}[a-x]\.\d{2}d\.gz$", n):
+                sites.add(n[:4].lower())
+    return sites
+
+
+def _strip_header(text: str) -> str:
+    i = text.find("END OF HEADER")
+    return text[text.index("\n", i) + 1:] if i >= 0 else text
+
+
+def assemble_from_hourly(year: int, doy: int, yr2: str, code: str, ftype: str,
+                         dest_dir: Path, sess: requests.Session) -> bool:
+    """Build {code}{doy}0.{yy}{o|n}.gz from the hourly files posted so far (E)."""
+    import hatanaka
+
+    dest = dest_dir / f"{code}{doy:03d}0.{yr2}{ftype}.gz"
+    marker = Path(str(dest) + ".partial")
+    hours = _closed_hours(year, doy)
+    if not hours:
+        return False
+    parts: list[str] = []
+    got: list[int] = []
+    for h in hours:
+        names = _hourly_listing(year, doy, h, sess)
+        letter = "abcdefghijklmnopqrstuvwx"[h]
+        if ftype == "o":
+            cands = [n for n in names if n.lower().startswith(code) and n.endswith("_01H_30S_MO.crx.gz")]
+            cands += [n for n in names if n == f"{code}{doy:03d}{letter}.{yr2}d.gz"]
+        else:  # any station's GPS broadcast nav carries the same ephemerides
+            own = f"{code}{doy:03d}{letter}.{yr2}n.gz"
+            cands = ([own] if own in names else []) + sorted(
+                n for n in names if re.match(rf"^[a-z0-9]{{4}}{doy:03d}{letter}\.{yr2}n\.gz$", n))[:3]
+        for fname in cands:
+            tmp = dest_dir / (fname + ".part")
+            if not download_file(f"{CDDIS_HOURLY}/{year}/{doy:03d}/{h:02d}/{fname}", tmp, sess):
+                continue
+            try:
+                raw = hatanaka.decompress(tmp.read_bytes())
+                text = raw.decode("ascii", errors="replace") if isinstance(raw, bytes) else raw
+            except Exception:
+                text = ""
+            finally:
+                _safe_unlink(tmp)
+            if "END OF HEADER" in text:
+                parts.append(text if not parts else _strip_header(text))
+                got.append(h)
+                break
+        time.sleep(0.1)
+    if not parts:
+        return False
+    with gzip.open(dest, "wb", compresslevel=6) as f:
+        f.write("".join(parts).encode("ascii", errors="replace"))
+    marker.write_text(json.dumps({"hours": got, "built_utc": datetime.now(timezone.utc).isoformat()}))
+    log.info(f"  NRT {dest.name}: assembled {len(got)} hourly file(s), hours {got[0]:02d}-{got[-1]:02d} UTC")
+    return True
+
+
+def clear_partial_files(event_dir: Path) -> int:
+    """Remove hourly-assembled files so fresher hourly or daily data replaces them."""
+    n = 0
+    for marker in event_dir.glob("*.partial"):
+        _safe_unlink(Path(str(marker)[: -len(".partial")]))
+        _safe_unlink(marker)
+        n += 1
+    return n
 
 
 def download_rinex3_obs(year: int, doy: int, yr2: str, station_code: str,
@@ -422,6 +537,9 @@ def download_station_day_to_dir(
                 n += 1
             elif ftype == "n" and ensure_brdc_nav(year, doy, yr2, station_code, dest_dir, sess):
                 n += 1
+            elif _day_is_recent(year, doy) and assemble_from_hourly(
+                    year, doy, yr2, station_code, ftype, dest_dir, sess):
+                n += 1
         time.sleep(0.35)
     return n
 
@@ -550,6 +668,8 @@ def download_event(event, auth: HTTPBasicAuth):
 
     event_dir = Path(RINEX_BASE_DIR) / event["usgs_id"]
     event_dir.mkdir(parents=True, exist_ok=True)
+    if clear_partial_files(event_dir):
+        log.info("  Cleared hourly-assembled files; refreshing")
     sess = earthdata_session(auth)
     aliases = load_aliases()
 
@@ -671,6 +791,33 @@ def reset_event_for_reprocess(event: dict, *, keep_retro_meta: bool = False) -> 
         event.update(retro_meta)
 
 
+def queue_provisional_reruns(events: list[dict]) -> int:
+    """Re-run events whose last result came from hourly files (E)."""
+    now = datetime.now(timezone.utc)
+    n = 0
+    for e in events:
+        pred = e.get("prediction") or {}
+        if not pred.get("provisional") or e.get("status") not in ("predicted", "scored"):
+            continue
+        quake = datetime.fromisoformat(e["quake_utc"].replace("Z", "+00:00"))
+        day_end = datetime(quake.year, quake.month, quake.day, tzinfo=timezone.utc) + timedelta(days=1)
+        last = e.get("detector_run_utc")
+        since_h = (now - datetime.fromisoformat(last)).total_seconds() / 3600 if last else 99
+        final = now >= day_end + timedelta(hours=NRT_FINAL_AFTER_H)
+        if not final and since_h < NRT_RERUN_H:
+            continue
+        prev_detected = bool(pred.get("detected"))
+        alerted = e.get("discord_alerted")
+        reset_event_for_reprocess(e, keep_retro_meta=True)
+        e["nrt_prev_detected"] = prev_detected
+        if alerted:
+            e["discord_alerted"] = True  # re-alert only if a re-run newly detects (detector_runner)
+        e["nrt_reruns"] = int(e.get("nrt_reruns", 0)) + 1
+        log.info(f"NRT: {'final daily' if final else 'provisional'} re-run queued for {e['usgs_id']}")
+        n += 1
+    return n
+
+
 def main(event_id=None, cache_only=False, force=False, skip_retro_check=False):
     log.info("=" * 55)
     log.info("GPS Tsunami Detector — RINEX Downloader")
@@ -708,6 +855,11 @@ def main(event_id=None, cache_only=False, force=False, skip_retro_check=False):
         if not events:
             log.error(f"Event {event_id} not found")
             return
+
+    if not force:
+        nrt = queue_provisional_reruns(events)
+        if nrt:
+            save_queue(queue)
 
     if force:
         for event in events:

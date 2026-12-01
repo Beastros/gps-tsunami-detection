@@ -54,6 +54,10 @@ log = logging.getLogger(__name__)
 CATALOG_FILE = Path(__file__).parent / "dart_stations_pacific.json"
 NDBC = "https://www.ndbc.noaa.gov"
 
+# Thresholds below were set on 2026-12-01 while looking at the six 2026 live events.
+# They are frozen from that date: results on later events are an independent test.
+DART_PARAMS_FROZEN = "2026-12-01"
+
 MAX_DISTANCE_KM = 9000.0
 MAX_BUOYS = 10
 WAVE_SPEED_MS = 200.0           # deep-ocean long-wave speed (~sqrt(g * 4 km))

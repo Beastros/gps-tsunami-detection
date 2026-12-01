@@ -982,6 +982,17 @@ def main(event_id=None):
         try:
             kp = fetch_kp(event["quake_utc"])
             prediction = run_event(event, kp_override=kp)
+            _rdir = Path(event.get("rinex_dir", f"rinex_live/{event['usgs_id']}"))
+            _partial = sorted(p.name for p in _rdir.glob("*.partial"))
+            if _partial:
+                prediction["provisional"] = True
+                prediction["provisional_note"] = (
+                    f"built from CDDIS hourly files ({len(_partial)} file(s)); re-run as more data arrives")
+                log.info(f"  PROVISIONAL: {len(_partial)} hourly-assembled file(s)")
+            # A provisional re-run that newly detects a tsunami should alert again.
+            if prediction.get("detected") and event.get("nrt_prev_detected") is False:
+                event.pop("discord_alerted", None)
+            event.pop("nrt_prev_detected", None)
             event["prediction"] = prediction
             event["detector_run"] = True
             event["detector_run_utc"] = datetime.now(timezone.utc).isoformat()

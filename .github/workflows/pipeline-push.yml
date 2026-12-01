@@ -1,31 +1,37 @@
-# Keeps poll_log.json / dyfi_pings.json fresh on GitHub Pages dashboard
-# even when the Windows Task Scheduler machine is offline.
+# Live pipeline on GitHub Actions.
+#
+# GitHub delays and drops most scheduled runs of a "*/15" cron (in practice they
+# arrived every 3-11 hours). So each run loops: one pipeline cycle every 15
+# minutes for ~5h45m, then it dispatches its own successor. The hourly cron is
+# only a backup that restarts the loop if the chain ever breaks; while a loop is
+# running, extra runs wait in the concurrency queue (GitHub keeps one pending).
 name: Pipeline poll and push
 
 on:
   schedule:
-    # Off the :00/:15 marks, where GitHub delays and drops the most scheduled runs.
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 env:
   # The rolling RINEX cache only helps a machine that keeps files between runs.
-  # CI starts empty every time, so event downloads fetch exactly what they need.
   RINEX_CACHE_DAYS: "0"
-  # Fast-poll looping is for an always-on machine; in CI each run does one cycle.
+  # Fast-poll looping is for an always-on machine; here each cycle runs once.
   PIPELINE_NO_FAST_POLL: "1"
+  LOOP_SECONDS: "20700"      # 5h45m, inside the 6 h job limit
+  CYCLE_SECONDS: "900"       # 15 minutes
 
 concurrency:
-  group: pipeline-push-main
+  group: pipeline-loop
   cancel-in-progress: false
 
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -51,32 +57,51 @@ jobs:
           if [ -n "$DISCORD_WEBHOOK_URL" ]; then
             printf 'DISCORD_WEBHOOK_URL=%s\n' "$DISCORD_WEBHOOK_URL" >> .env
           else
-            echo "::warning::DISCORD_WEBHOOK_URL secret not set — retroactive Discord alerts disabled in CI"
+            echo "::warning::DISCORD_WEBHOOK_URL secret not set — Discord alerts disabled in CI"
           fi
 
-      - name: USGS poll + DYFI map
-        run: |
-          python usgs_listener.py --once
-          python dyfi_poller.py
-
-      - name: Full pipeline (RINEX + detector + scorer; needs Earthdata secrets)
+      - name: Pipeline loop (one cycle every 15 minutes)
         env:
           EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
           EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
-        run: python pipeline.py --once
-
-      - name: Commit and push dashboard JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git add poll_log.json event_queue.json dyfi_pings.json running_log.json
-          if git diff --cached --quiet; then
-            echo "No JSON changes"
-            exit 0
-          fi
-          git commit -m "CI: pipeline JSON update $(date -u +%Y-%m-%dT%H:%MZ)"
-          # Pipeline may touch other tracked files; rebase requires a clean tree
-          git restore .
-          git rebase origin/main
-          git push origin main
+          end=$(( $(date +%s) + LOOP_SECONDS ))
+          cycle=0
+          while :; do
+            cycle=$((cycle + 1))
+            echo "::group::Cycle $cycle  $(date -u +%Y-%m-%dT%H:%MZ)"
+            # Pick up code and data pushed since the last cycle (scripts are re-read each run).
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            timeout 1500 python usgs_listener.py --once || echo "::warning::usgs_listener failed"
+            timeout 600 python dyfi_poller.py || echo "::warning::dyfi_poller failed"
+            timeout 3000 python pipeline.py --once || echo "::warning::pipeline cycle failed"
+            git add poll_log.json event_queue.json dyfi_pings.json running_log.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "CI: pipeline JSON update $(date -u +%Y-%m-%dT%H:%MZ)"
+              git restore .   # other files the pipeline touched
+              pushed=no
+              for i in 1 2 3; do
+                if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=yes; break; fi
+                git rebase --abort 2>/dev/null; sleep 5
+              done
+              [ "$pushed" = yes ] || { echo "::warning::push failed; next cycle regenerates"; git reset -q --hard origin/main; }
+            else
+              git restore .
+              echo "No JSON changes"
+            fi
+            echo "::endgroup::"
+            now=$(date +%s)
+            next=$(( (now / CYCLE_SECONDS + 1) * CYCLE_SECONDS + 60 ))
+            [ "$next" -ge "$end" ] && break
+            sleep $(( next - now ))
+          done
+          echo "Loop finished after $cycle cycles"
+
+      - name: Start the next loop
+        # Not after a manual cancel, so cancelling the run stops the chain.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pipeline-push.yml --ref main -R "$GITHUB_REPOSITORY"

@@ -103,7 +103,7 @@ Backtest confidence scores are TEC-only (DART and ionosonde historical data not 
 
 ## Live Pipeline
 
-The operational pipeline monitors USGS in real time, downloads GPS RINEX data, runs the **8-channel** detector (space weather is applied inside the detector path), scores predictions against NOAA tide gauges, updates the DYFI ping file for the dashboard, and repeats on a **15-minute** cadence via Windows Task Scheduler and GitHub Actions (GitHub runs scheduled jobs less often than requested under load, typically every few hours) (with optional **2-minute fast poll** when `fast_poll.json` is active after a large near-threshold event).
+The operational pipeline monitors USGS in real time, downloads GPS RINEX data, runs the **8-channel** detector (space weather is applied inside the detector path), scores predictions against NOAA tide gauges, updates the DYFI ping file for the dashboard, and repeats on a **15-minute** cadence via Windows Task Scheduler or GitHub Actions. On GitHub, one job loops a cycle every 15 minutes for ~5¾ h and then starts its successor (GitHub's own scheduler dropped most 15-minute runs); an hourly schedule restarts the chain if it ever breaks (with optional **2-minute fast poll** when `fast_poll.json` is active after a large near-threshold event).
 
 ### Pipeline Stages
 
@@ -111,7 +111,10 @@ The operational pipeline monitors USGS in real time, downloads GPS RINEX data, r
 [1] USGS listener       — polls Mw6.5+ shallow Pacific events every 15 min;
                           filters strike-slip via USGS ShakeMap moment tensor
 [2] RINEX downloader    — fetches GPS/GLONASS/Galileo obs from NASA CDDIS
-                          (RINEX 2 short names and RINEX 3 long-name Hatanaka files)
+                          (RINEX 2 short names and RINEX 3 long-name Hatanaka files).
+                          Near-real-time: until the daily file exists, the quake day is
+                          assembled from CDDIS hourly files; results are marked
+                          provisional, re-run every 2 h, and finalised on daily files
 [3] Detector runner     — 8-channel fusion: TEC coherence, SWPC space-weather gate,
                           GLONASS/Galileo, dTEC/dt, DART, ionosonde, ShakeMap prior
 [4] Scorer              — scores vs 4-station NOAA tide gauge network at T+24h
@@ -269,6 +272,15 @@ pip install -r requirements.txt requests
 - *Phase selection.* With RINEX 3, the detector uses the L1/L2 signal with the most data, and Galileo uses E5b (L7) to match its frequency constant.
 - The six live events from 2026 were reprocessed with the fixed data path.
 - Removed the hantavirus outbreak dashboard copy, its workflows, and outdated duplicate modules in `scripts/`; fixed text-encoding damage in log messages.
+
+**2026-12-01 — upgrades**
+- *Near-real-time mode.* The pipeline no longer waits a day for daily RINEX: it assembles the quake day from CDDIS hourly files (posted minutes after each hour), runs the detector a few hours after the quake, marks the result provisional, re-runs every 2 h, and scores only the final run on daily files. Discord re-alerts only when a re-run newly detects.
+- *Reliable 15-minute cadence* on GitHub Actions (self-continuing loop; see `.github/workflows/pipeline-push.yml`).
+- *Space-weather gate wired in.* `get_space_weather_quality()` was imported but never called, so the SWPC gate never ran. It now runs for events up to 30 h old (the SWPC feeds are real-time only).
+- *Kp time check.* The Kp lookup only accepts a reading within 3 h of the quake; older events previously took the nearest reading from the last 7 days.
+- *Tide gauges.* Johnston Atoll (1619543) no longer returns data; Wake Island (1890000) replaces it.
+- *DART thresholds frozen* on 2026-12-01 (`DART_PARAMS_FROZEN` in `dart_checker.py`).
+- *Validation studies* (`studies/`): backtest of every M≥7 2016–Apr 2026 quake the live filters would queue, plus quiet control days. Results: [`studies/RESULTS.md`](studies/RESULTS.md).
 
 ## Key Findings
 
