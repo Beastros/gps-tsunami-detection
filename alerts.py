@@ -190,23 +190,35 @@ def detector_result(ev: dict) -> dict:
     mag, place = ev.get("magnitude", "?"), ev.get("place", "?")
     stage = "provisional" if p.get("provisional") else "final"
     detected = bool(p.get("detected"))
+    v6 = p.get("v6") or {}
+    strict = bool(v6.get("detected"))
     conf = p.get("combined_confidence")
     n = len(p.get("stations_processed") or [])
-    verdict = "IONOSPHERIC TSUNAMI SIGNAL" if detected else "no tsunami signal"
-    title = f"{'SIGNAL' if detected else 'No signal'} ({stage}): M{mag} {place}"
+    if strict:
+        head = "SIGNAL"
+        verdict = "tsunami-like ionospheric signal (strict moveout test significant"
+        verdict += f", p={v6.get('p_value')})"
+    elif detected:
+        head = "Weak hint"
+        verdict = ("loose pair test fired, strict test did not (the loose test also fires on most "
+                   "quiet days, so treat this as noise unless confirmed)")
+    else:
+        head = "No signal"
+        verdict = "no tsunami signal"
+    title = f"{head} ({stage}): M{mag} {place}"
     lines = [f"Detector result ({stage}) for M{mag} {place}, {_when(ev)}: {verdict}.",
-             f"Stations: {n}. Combined confidence: {conf if conf is not None else 'n/a'}."]
+             f"Stations: {n}. Combined confidence: {conf if conf is not None else 'n/a'}. "
+             f"Strict test: {v6.get('reason', 'n/a')}."]
     if detected and p.get("detection_method"):
         lines.append(f"Method: {p['detection_method']}.")
     wf = p.get("wave_forecast") or {}
     if detected and wf.get("predicted_wave_m") is not None:
         lines.append(f"Rough forecast at Hilo: {wf['predicted_wave_m'] * 100:.0f} cm (low accuracy).")
     lines.append("Research system, not an official warning. Follow NOAA/NWS tsunami.gov for official alerts.")
-    sms = (f"{'SIGNAL' if detected else 'No signal'} ({stage}) M{mag} {place}. Conf {conf}. "
-           f"Research only; official: tsunami.gov")
+    sms = f"{head} ({stage}) M{mag} {place}. Research only; official: tsunami.gov"
     return send(title, "\n".join(lines), sms,
-                priority="urgent" if detected else "default",
-                tags=["rotating_light"] if detected else ["white_check_mark"])
+                priority="urgent" if strict else "default",
+                tags=["rotating_light"] if strict else ["white_check_mark"])
 
 
 def big_quake_not_queued(nm: dict) -> dict:
@@ -257,7 +269,8 @@ def once(key: str, fn, *args) -> dict | None:
 def result_key(ev: dict) -> str:
     p = ev.get("prediction") or {}
     stage = "provisional" if p.get("provisional") else "final"
-    return f"result:{ev['usgs_id']}:{stage}:{'det' if p.get('detected') else 'none'}"
+    v = "strict" if (p.get("v6") or {}).get("detected") else ("loose" if p.get("detected") else "none")
+    return f"result:{ev['usgs_id']}:{stage}:{v}"
 
 
 def near_miss_min_mag() -> float:
