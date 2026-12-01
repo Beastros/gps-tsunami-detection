@@ -53846,21 +53846,25 @@
       "total_queued": 6,
       "pending": 0,
       "scored": 6
+    },
+    {
+      "ts": "2026-12-01T05:09:44.740849+00:00",
+      "new_candidates": 0,
+      "total_queued": 6,
+      "pending": 0,
+      "scored": 6
+    },
+    {
+      "ts": "2026-12-01T05:09:46.969558+00:00",
+      "new_candidates": 0,
+      "total_queued": 6,
+      "pending": 0,
+      "scored": 6
     }
   ],
-  "last_updated": "2026-11-30T13:06:03.315214+00:00",
-  "total_polls": 7999,
+  "last_updated": "2026-12-01T05:09:46.969558+00:00",
+  "total_polls": 8001,
   "recent_seismicity": [
-    {
-      "ts": "2026-06-20T03:49:06.278000+00:00",
-      "mag": 5.8,
-      "place": "140 km ESE of Petropavlovsk-Kamchatsky, Russia",
-      "lat": 52.73,
-      "lon": 160.64,
-      "depth": 35,
-      "reason": "below threshold",
-      "delta": -0.7
-    },
     {
       "ts": "2026-06-26T03:46:37.180000+00:00",
       "mag": 5.8,
@@ -54850,7 +54854,17 @@
       "depth": 191,
       "reason": "too deep (191km)",
       "delta": null
+    },
+    {
+      "ts": "2026-11-30T13:36:01.024000+00:00",
+      "mag": 6.8,
+      "place": "4 km ESE of Nueva Palestina, Mexico",
+      "lat": 16.48,
+      "lon": -93.6,
+      "depth": 138.6,
+      "reason": "too deep (139km)",
+      "delta": null
     }
   ],
-  "expected_poll_interval_sec": 900
+  "expected_poll_interval_sec": 120
 }
