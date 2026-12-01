@@ -227,9 +227,17 @@ def build_all(only: str | None = None, fetch_gauges: bool = True) -> int:
             continue
         best = min((v for v in r["preparedness"].values() if v["arrival_basis"] == "observed"),
                    key=lambda v: v["arrival_h"], default=None)
+        first = best or min(r["preparedness"].values(), key=lambda v: v["arrival_h"] or 99, default=None)
+        fk = next((k for k, v in r["preparedness"].items() if v is first), None)
         rows.append({"usgs_id": ev["usgs_id"], "place": ev.get("place"), "magnitude": ev.get("magnitude"),
                      "quake_utc": ev["quake_utc"], "verdict": r["verdict"], "provisional": r["provisional"],
-                     "tsunami_observed": r["tsunami_observed"], "first_observed_arrival_h": best and best["arrival_h"]})
+                     "tsunami_observed": r["tsunami_observed"],
+                     "first_gauge": fk and r["gauges"][fk]["name"],
+                     "first_arrival_h": first and first["arrival_h"],
+                     "first_arrival_basis": first and first["arrival_basis"],
+                     "quake_alert_lead_min": first and first["quake_alert_lead_min"],
+                     "signal_lead_min": first and first["signal_lead_min"],
+                     "result_lead_min": first and first["result_lead_min"]})
     if not only:
         rows.sort(key=lambda x: x["quake_utc"], reverse=True)
         (REPORT_DIR / "index.json").write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),

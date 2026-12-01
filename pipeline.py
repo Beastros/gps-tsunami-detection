@@ -146,6 +146,14 @@ def run_pipeline():
     log.info("\n[DYFI] Updating shake ping map...")
     dyfi_poller.run()
 
+    # Step 5b: event reports (reports/<id>.json, shown by report.html)
+    try:
+        import report_builder
+        _n = report_builder.build_all()
+        log.info(f"\n[REPORTS] {_n} event report(s) built")
+    except Exception as r_err:
+        log.warning("Report build failed: %s", r_err)
+
     # Step 6: live health checks -> health.json (dashboard lights + phone alert on failure)
     log.info("\n[HEALTH] Checking every data source and the alert path...")
     try:

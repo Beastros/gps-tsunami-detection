@@ -99,6 +99,8 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
 .data-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text)}
 .data-table tr:last-child td{border-bottom:none}
 .data-table tbody tr:hover{background:var(--surface2)}
+.evt-row:hover td{background:var(--surface3)}
+.evt-row a{color:var(--accent);text-decoration:none}
 .det-badge{font-family:var(--font-m);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:2px}
 .det-badge.detected{background:rgba(0,255,157,.12);color:var(--accent2);border:1px solid rgba(0,255,157,.25)}
 .det-badge.silent{background:rgba(106,156,192,.1);color:var(--dim);border:1px solid var(--border)}
@@ -950,65 +952,44 @@ function renderLog(d){
   if(summary.mean_amplitude_error_pct!=null)
     el('perf-amp').textContent = summary.mean_amplitude_error_pct.toFixed(1)+'%';
 
-  // Events table
-  const rows = events.slice().reverse().map(e=>{
-    const det = e.algo_detected ?? false;
-    const tec = humanTec(e);
-    const out = humanOutcome(e);
-    const stList = (e.stations_processed || []).map(function(s){return String(s).toUpperCase();});
-
-    const conf = e.combined_confidence;
-    let confCell = '<span style="color:var(--dim)">--</span>';
-    if(conf!=null){
-      const pct = Math.round(conf*100);
-      const col = conf>=0.7?'var(--accent2)':conf>=0.35?'var(--warn)':'var(--dim)';
-      confCell = '<div style="display:flex;align-items:center;gap:5px">'
-        +'<div style="width:52px;height:5px;background:var(--surface3);border-radius:3px;overflow:hidden">'
-        +'<div style="width:'+pct+'%;height:100%;background:'+col+';border-radius:3px"></div>'
-        +'<span style="font-family:var(--font-m);font-size:11px;color:'+col+'">'+conf.toFixed(2)+'</span></div>';
-    }
-
-    const ds = e.dart_status_prediction;
-    const di = ds==='confirmed'?'\u25CF':ds==='negative'?'\u25CB':ds==='pending'?'~':'\u2014';
-    const dc = ds==='confirmed'?'var(--accent)':'var(--dim)';
-    const dTip = 'Ocean buoys: '+(ds==='confirmed'?'pressure signal seen':ds==='negative'?'no signal':'not available');
-
-    const sw = e.space_weather_score;
-    const swTxt = sw!=null?sw.toFixed(2):'--';
-    const swCol = sw>=0.5?'var(--danger)':sw>=0.3?'var(--warn)':'var(--accent2)';
-    const swTip = sw>=0.5?'Stormy ionosphere — GPS check less reliable':sw>=0.3?'Elevated space weather':'Calm space weather';
-
-    const outCol = out.tone==='good'?'var(--accent2)':out.tone==='bad'?'var(--danger)':out.tone==='warn'?'var(--warn)':'var(--dim)';
-
-    return '<tr>'
+  // Events table: one row per event, click opens the full report (report.html)
+  const R = window._rpt || {};
+  const ids = new Set(events.map(e=>e.usgs_id));
+  const extra = Object.values(R).filter(r=>!ids.has(r.usgs_id));
+  const all = events.map(e=>Object.assign({}, R[e.usgs_id]||{}, e)).concat(extra)
+    .sort((a,b)=>String(b.quake_utc).localeCompare(String(a.quake_utc)));
+  const lead = m => m==null ? '<span style="color:var(--dim)">&mdash;</span>'
+    : '<span style="color:'+(m>=0?'var(--accent2)':'var(--danger)')+'">'+(m>=0?'':'&minus;')+Math.floor(Math.abs(m)/60)+'h '+String(Math.abs(m)%60).padStart(2,'0')+'m</span>';
+  const rows = all.map(e=>{
+    const r = R[e.usgs_id] || {};
+    const verdict = r.verdict==='signal' ? '<span class="det-badge" style="color:var(--danger);border-color:var(--danger)">SIGNAL</span>'
+      : r.verdict==='no_signal' ? '<span class="det-badge" style="color:var(--accent2)">no signal</span>'
+      : r.verdict==='legacy' ? '<span class="det-badge" style="color:var(--warn)">pre-v7</span>'
+      : '<span style="color:var(--dim)">pending</span>';
+    const obs = r.tsunami_observed===true ? '<span style="color:var(--warn)">yes</span>' : r.tsunami_observed===false ? '<span style="color:var(--dim)">no</span>' : '<span style="color:var(--dim)">&mdash;</span>';
+    const arr = r.first_arrival_h!=null ? esc((r.first_gauge||'').split(',')[0])+' +'+r.first_arrival_h.toFixed(1)+'h'+(r.first_arrival_basis==='estimated'?' (est.)':'') : '&mdash;';
+    const href = 'report.html?id='+encodeURIComponent(e.usgs_id);
+    return '<tr class="evt-row" onclick="location.href=\''+href+'\'" style="cursor:pointer">'
       +'<td>'+fmtDate(e.quake_utc)+'</td>'
-      +'<td>'+esc(e.place||'--')+'</td>'
-      +'<td style="font-family:var(--font-m)">Mw '+(e.magnitude!=null?e.magnitude.toFixed(1):'--')+'</td>'
-      +'<td>'+confCell+'</td>'
-      +'<td title="'+esc(tec.tip)+'"><span class="det-badge '+tec.badge+'">'+esc(tec.label)+'</span>'
-      +(stList.length?'<span style="display:block;font-size:10px;color:var(--dim);margin-top:2px">'+esc(stList.slice(0,4).join(' ')+(stList.length>4?' +'+ (stList.length-4):''))+'</span>':'')
-      +'</td>'
-      +'<td style="font-family:var(--font-m);color:'+outCol+'" title="'+esc(out.tip)+'">'+esc(out.label)+'</td>'
-      +'<td title="Other GPS constellations vs GPS" style="font-family:var(--font-m);color:var(--dim);text-align:center">'+(e.constellation_agreement?(e.constellation_agreement.n_detecting+'/'+e.constellation_agreement.n_available):'--')+'</td>'
-      +'<td style="text-align:center;color:'+(e.dtec_corroborates?'var(--accent2)':'var(--dim)')+'" title="Rate of TEC change">'+(e.dtec_corroborates?'\u25CF':'\u25CB')+'</td>'
-      +'<td style="text-align:center;color:'+(e.ionosonde_confirmed?'var(--accent2)':'var(--dim)')+'" title="Ionosphere sounder">'+(e.ionosonde_confirmed?'\u25CF':'\u25CB')+'</td>'
-      +'<td style="text-align:center;font-size:11px;color:'+(e.dyfi_responses!=null&&e.dyfi_confirmed?'var(--accent2)':'var(--dim)')+'" title="USGS felt reports">'+(e.dyfi_responses!=null?String(e.dyfi_responses):'\u2014')+'</td>'
-      +'<td title="'+esc(dTip)+'" style="font-family:var(--font-m);color:'+dc+';text-align:center">'+di+'</td>'
-      +'<td style="font-family:var(--font-m);color:'+swCol+'" title="'+esc(swTip)+'">'+swTxt+'</td>'
+      +'<td>'+esc(e.place||'--')+(r.provisional?' <span style="color:var(--gold);font-size:10px">PROVISIONAL</span>':'')+'</td>'
+      +'<td style="font-family:var(--font-m)">Mw '+(e.magnitude!=null?Number(e.magnitude).toFixed(1):'--')+'</td>'
+      +'<td>'+verdict+'</td>'
+      +'<td style="font-family:var(--font-m)">'+obs+'</td>'
+      +'<td style="font-family:var(--font-m);font-size:11px">'+arr+'</td>'
+      +'<td style="font-family:var(--font-m)" title="Quake alert time before the wave reached the first gauge">'+lead(r.quake_alert_lead_min)+'</td>'
+      +'<td style="font-family:var(--font-m)" title="Ionospheric signal time before the wave reached the first gauge">'+lead(r.signal_lead_min)+'</td>'
+      +'<td><a href="'+href+'" onclick="event.stopPropagation()">Report &rarr;</a></td>'
       +'</tr>';
   }).join('');
 
   el('events-body').innerHTML='<table class="data-table"><thead><tr>'
     +'<th>Date (UTC)</th><th>Location</th><th>Mw</th>'
-    +'<th title="Multi-sensor fusion confidence (0=low, 1=high)">Confidence</th>'
-    +'<th title="GPS ionosphere check">GPS</th><th title="Compared to tide gauges after 24h">Result</th>'
-    +'<th title="GLONASS/Galileo vs GPS agreement">Const</th>'
-    +'<th title="dTEC/dt corroboration">\u0394TEC</th>'
-    +'<th title="Ionosonde foF2 confirmed">Iono</th>'
-    +'<th title="DYFI felt report count (crowdsourced, USGS)">DYFI</th>'
-    +'<th title="DART buoy: \u25CF confirmed \u25CB negative ~ pending">DART</th>'
-    +'<th title="Space weather contamination score">Space Wx</th>'
-    +'</tr></thead><tbody>'+rows+'</tbody></table>';
+    +'<th title="v7 per-link wave-front detector">Ionosphere</th>'
+    +'<th title="Tsunami recorded by NOAA tide gauges">Tsunami seen</th>'
+    +'<th title="First tide gauge the wave reached (or estimated)">First wave</th>'
+    +'<th title="Quake alert lead time before that wave">Quake alert lead</th>'
+    +'<th title="Ionospheric signal lead time before that wave">Signal lead</th>'
+    +'<th></th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 
 loadSW();
@@ -1082,6 +1063,7 @@ async function loadValidation(){
 async function loadDyfi(){try{const r=await fetch(BASE+'dyfi_pings.json');if(!r.ok)return;const d=await r.json();renderDyfiPings(d.pings||[]);}catch(e){}}
 setInterval(loadDyfi,5*60*1000);
 setInterval(loadSW,5*60*1000);
+fetch(BASE+'reports/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;window._rpt={};for(const e of d.events||[])window._rpt[e.usgs_id]=e;loadPipeline();}).catch(()=>{});
 loadValidation();
 loadHealth();
 setInterval(loadHealth,120000);
