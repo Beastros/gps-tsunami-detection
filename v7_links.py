@@ -226,24 +226,39 @@ def _prepare(links, epi_lat, epi_lon, quake_utc):
             "seg_bounds": [len(x) for x in Z]}
 
 
-def _stack(t, d, z2, link, n_links):
-    """Best S over the (v, tau) grid; returns (S, v, tau, n_links_on_front, links_on_front)."""
-    best = (0.0, None, None, 0, None)
+def _fronts(t, d, link, n_links):
+    """Precompute, for every candidate front (v, tau), which samples lie on it.
+
+    Only the z values move under the permutation null, so these index sets are
+    computed once per event.
+    """
+    out = []
     for v in SPEEDS_MS:
         tf = d * 1000.0 / v / 3600.0
         for tau in TAUS_MIN:
             pred = tf + tau / 60.0
             on = (np.abs(t - pred) <= FRONT_HALF_MIN / 60.0) & (pred >= MIN_FRONT_MIN / 60.0) & (pred <= MAX_POST_H)
-            if on.sum() < MIN_SAMPLES_ON_FRONT * MIN_LINKS:
+            idx = np.where(on)[0]
+            if idx.size < MIN_SAMPLES_ON_FRONT * MIN_LINKS:
                 continue
-            cnt = np.bincount(link[on], minlength=n_links)
-            ssum = np.bincount(link[on], weights=z2[on], minlength=n_links)
+            cnt = np.bincount(link[idx], minlength=n_links)
             ok = cnt >= MIN_SAMPLES_ON_FRONT
             if ok.sum() < MIN_LINKS:
                 continue
-            S = float(np.mean(ssum[ok] / cnt[ok]))
-            if S > best[0]:
-                best = (S, float(v), float(tau), int(ok.sum()), np.where(ok)[0])
+            keep = ok[link[idx]]
+            idx = idx[keep]
+            out.append((float(v), float(tau), idx, link[idx], cnt, ok))
+    return out
+
+
+def _stack(z2, fronts, n_links):
+    """Best S over the precomputed fronts: (S, v, tau, n_links_on_front, links_on_front)."""
+    best = (0.0, None, None, 0, None)
+    for v, tau, idx, lk, cnt, ok in fronts:
+        ssum = np.bincount(lk, weights=z2[idx], minlength=n_links)
+        S = float(np.mean(ssum[ok] / cnt[ok]))
+        if S > best[0]:
+            best = (S, v, tau, int(ok.sum()), np.where(ok)[0])
     return best
 
 
@@ -257,7 +272,8 @@ def detect_front(links, epi_lat, epi_lon, quake_utc, seed=0):
     t, d, z, link = prep["t"], prep["d"], prep["z"], prep["link"]
     n_links = len(links)
     z2 = z * z
-    S, v, tau, nl, on_links = _stack(t, d, z2, link, n_links)
+    fronts = _fronts(t, d, link, n_links)
+    S, v, tau, nl, on_links = _stack(z2, fronts, n_links)
     # diagnostics: per-station coverage of the analysis window
     diag = {}
     for li, lk in enumerate(links):
@@ -290,19 +306,17 @@ def detect_front(links, epi_lat, epi_lon, quake_utc, seed=0):
     out["front_points"] = [[round(float(prep["lat"][i]), 2), round(float(prep["lon"][i]), 2),
                             round(float(t[i]), 3), round(float(d[i])), round(float(z[i]), 2),
                             prep["link_sid"][int(link[i])]] for i in idx]
-    # null: circular shift of each link's z within the link
+    # null: circular shift of each link's z within the link (samples of a link are
+    # contiguous in prep order, so a shift is an index rotation inside its block)
     rng = np.random.default_rng(seed)
-    order = np.argsort(link, kind="stable")
-    t_o, d_o, z2_o, link_o = t[order], d[order], z2[order], link[order]
-    bounds = np.r_[0, np.cumsum(np.bincount(link_o, minlength=n_links))]
+    sizes = np.bincount(link, minlength=n_links)
+    starts = np.r_[0, np.cumsum(sizes)[:-1]]
+    pos = np.arange(len(link)) - starts[link]          # position inside the link block
     ge = 0
     for _ in range(N_SHUFFLE):
-        zz = z2_o.copy()
-        for li in range(n_links):
-            a, b = bounds[li], bounds[li + 1]
-            if b - a > 1:
-                zz[a:b] = np.roll(zz[a:b], rng.integers(1, b - a))
-        if _stack(t_o, d_o, zz, link_o, n_links)[0] >= S:
+        shift = rng.integers(1, np.maximum(sizes, 2))   # per link
+        src = starts[link] + (pos + shift[link]) % np.maximum(sizes[link], 1)
+        if _stack(z2[src], fronts, n_links)[0] >= S:
             ge += 1
     p = (ge + 1) / (N_SHUFFLE + 1)
     out["p_value"] = round(p, 4)
