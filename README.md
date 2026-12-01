@@ -99,6 +99,18 @@ HOLB is restricted to Cascadia-geometry epicenters to prevent cross-basin spurio
 
 Backtest confidence scores are TEC-only (DART and ionosonde historical data not available via public API for 2006–2013 events). Live events receive full 8-channel fusion.
 
+### Independent validation, 2026-12-01 (important)
+
+A larger study ([`studies/RESULTS.md`](studies/RESULTS.md)) ran the live pipeline, parameters unchanged, on every M≥7 quake from 2016 to April 2026 that the live filters would queue (42), plus 41 quiet control days with no M≥6 quake within ±2 days:
+
+| | Result |
+|---|---|
+| Tsunamis detected (TEC) | 14/22 (64%) |
+| False alarms on quakes without a tsunami | 10/20 (50%) |
+| False alarms on quiet control days | 25/41 (61%) |
+
+The single-pair coherence test fires on most quiet days as well, so at present it does not separate tsunamis from ordinary ionospheric variability. The nine-event V5 backtest above did not include quiet days at today's station density. Likely cause: any onset at one station is matched against any onset at another across a 20-hour window, and with 10+ stations and dozens of 2σ triggers per station, some pair almost always falls inside the 150–350 m/s window (control-day "speeds" span that whole range). A next detector version should tie each onset to the epicentre (arrival ≈ distance / speed from the quake time) and require consistent moveout across several stations; it must then be tested on fresh control days.
+
 ---
 
 ## Live Pipeline
