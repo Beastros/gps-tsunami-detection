@@ -1,0 +1,2165 @@
+{
+"source": "NOAA CORS Network (s3://noaa-cors-pds), positions from RINEX headers; built by studies/lab/ncn_inventory.py",
+"stations": {
+"ab02": {
+"lat": 52.971,
+"lon": -168.855,
+"region": "alaska_south"
+},
+"ab06": {
+"lat": 54.885,
+"lon": -163.423,
+"region": "alaska_south"
+},
+"ab07": {
+"lat": 55.349,
+"lon": -160.477,
+"region": "alaska_south"
+},
+"ab08": {
+"lat": 60.385,
+"lon": -166.201,
+"region": "alaska_south"
+},
+"ab12": {
+"lat": 58.951,
+"lon": -161.746,
+"region": "alaska_south"
+},
+"ab13": {
+"lat": 56.307,
+"lon": -158.504,
+"region": "alaska_south"
+},
+"ab14": {
+"lat": 59.108,
+"lon": -159.092,
+"region": "alaska_south"
+},
+"ab15": {
+"lat": 61.04,
+"lon": -159.878,
+"region": "alaska_south"
+},
+"ab21": {
+"lat": 51.864,
+"lon": -176.663,
+"region": "alaska_south"
+},
+"ab22": {
+"lat": 59.899,
+"lon": -154.698,
+"region": "alaska_south"
+},
+"ab35": {
+"lat": 60.079,
+"lon": -142.39,
+"region": "alaska_south"
+},
+"ac08": {
+"lat": 58.929,
+"lon": -153.645,
+"region": "alaska_south"
+},
+"ac09": {
+"lat": 59.868,
+"lon": -144.524,
+"region": "alaska_south"
+},
+"ac10": {
+"lat": 54.523,
+"lon": -164.887,
+"region": "alaska_south"
+},
+"ac12": {
+"lat": 54.831,
+"lon": -159.59,
+"region": "alaska_south"
+},
+"ac13": {
+"lat": 55.822,
+"lon": -155.622,
+"region": "alaska_south"
+},
+"ac15": {
+"lat": 60.481,
+"lon": -149.724,
+"region": "alaska_south"
+},
+"ac17": {
+"lat": 60.664,
+"lon": -152.404,
+"region": "alaska_south"
+},
+"ac20": {
+"lat": 60.929,
+"lon": -149.352,
+"region": "alaska_south"
+},
+"ac23": {
+"lat": 60.475,
+"lon": -150.878,
+"region": "alaska_south"
+},
+"ac24": {
+"lat": 58.682,
+"lon": -156.653,
+"region": "alaska_south"
+},
+"ac25": {
+"lat": 55.089,
+"lon": -162.314,
+"region": "alaska_south"
+},
+"ac26": {
+"lat": 58.215,
+"lon": -154.15,
+"region": "alaska_south"
+},
+"ac27": {
+"lat": 59.253,
+"lon": -154.163,
+"region": "alaska_south"
+},
+"ac29": {
+"lat": 59.43,
+"lon": -146.34,
+"region": "alaska_south"
+},
+"ac37": {
+"lat": 60.44,
+"lon": -153.865,
+"region": "alaska_south"
+},
+"ac38": {
+"lat": 57.754,
+"lon": -153.342,
+"region": "alaska_south"
+},
+"ac39": {
+"lat": 58.61,
+"lon": -152.394,
+"region": "alaska_south"
+},
+"ac40": {
+"lat": 56.93,
+"lon": -158.619,
+"region": "alaska_south"
+},
+"ac41": {
+"lat": 55.909,
+"lon": -160.407,
+"region": "alaska_south"
+},
+"ac42": {
+"lat": 54.472,
+"lon": -162.784,
+"region": "alaska_south"
+},
+"ac43": {
+"lat": 59.521,
+"lon": -149.629,
+"region": "alaska_south"
+},
+"ac45": {
+"lat": 56.564,
+"lon": -154.181,
+"region": "alaska_south"
+},
+"ac47": {
+"lat": 60.081,
+"lon": -152.624,
+"region": "alaska_south"
+},
+"ac48": {
+"lat": 60.646,
+"lon": -147.343,
+"region": "alaska_south"
+},
+"ac51": {
+"lat": 61.498,
+"lon": -151.835,
+"region": "alaska_south"
+},
+"ac52": {
+"lat": 57.567,
+"lon": -157.574,
+"region": "alaska_south"
+},
+"ac57": {
+"lat": 61.139,
+"lon": -145.743,
+"region": "alaska_south"
+},
+"ac58": {
+"lat": 57.156,
+"lon": -170.218,
+"region": "alaska_south"
+},
+"ac67": {
+"lat": 57.791,
+"lon": -152.425,
+"region": "alaska_south"
+},
+"ac79": {
+"lat": 59.998,
+"lon": -147.403,
+"region": "alaska_south"
+},
+"akse": {
+"lat": 60.132,
+"lon": -149.436,
+"region": "alaska_south"
+},
+"amme": {
+"lat": 15.217,
+"lon": 145.718,
+"region": "guam_cnmi"
+},
+"ana1": {
+"lat": 34.015,
+"lon": -119.363,
+"region": "california_s"
+},
+"anc2": {
+"lat": 61.175,
+"lon": -149.983,
+"region": "alaska_south"
+},
+"aspa": {
+"lat": -14.326,
+"lon": -170.722,
+"region": "am_samoa"
+},
+"ast1": {
+"lat": 39.39,
+"lon": -117.308,
+"region": "california_s"
+},
+"ast2": {
+"lat": 39.39,
+"lon": -117.309,
+"region": "california_s"
+},
+"av09": {
+"lat": 53.876,
+"lon": -166.542,
+"region": "alaska_south"
+},
+"azu1": {
+"lat": 34.126,
+"lon": -117.896,
+"region": "california_s"
+},
+"bar1": {
+"lat": 33.48,
+"lon": -119.03,
+"region": "california_s"
+},
+"bay1": {
+"lat": 55.19,
+"lon": -162.707,
+"region": "alaska_south"
+},
+"bay2": {
+"lat": 55.19,
+"lon": -162.707,
+"region": "alaska_south"
+},
+"bay5": {
+"lat": 55.19,
+"lon": -162.707,
+"region": "alaska_south"
+},
+"bay6": {
+"lat": 55.19,
+"lon": -162.707,
+"region": "alaska_south"
+},
+"bet1": {
+"lat": 60.788,
+"lon": -161.842,
+"region": "alaska_south"
+},
+"bill": {
+"lat": 33.578,
+"lon": -117.065,
+"region": "california_s"
+},
+"bkr1": {
+"lat": 35.132,
+"lon": -119.109,
+"region": "california_s"
+},
+"bkr2": {
+"lat": 35.133,
+"lon": -119.109,
+"region": "california_s"
+},
+"bri2": {
+"lat": 37.919,
+"lon": -122.153,
+"region": "california_s"
+},
+"brib": {
+"lat": 37.919,
+"lon": -122.153,
+"region": "california_s"
+},
+"cabl": {
+"lat": 42.836,
+"lon": -124.563,
+"region": "pnw_coast"
+},
+"cacc": {
+"lat": 41.746,
+"lon": -124.184,
+"region": "pnw_coast"
+},
+"capo": {
+"lat": 37.714,
+"lon": -122.222,
+"region": "california_s"
+},
+"carh": {
+"lat": 35.888,
+"lon": -120.431,
+"region": "california_s"
+},
+"casn": {
+"lat": 34.416,
+"lon": -119.845,
+"region": "california_s"
+},
+"casr": {
+"lat": 38.441,
+"lon": -122.747,
+"region": "california_s"
+},
+"cat2": {
+"lat": 33.312,
+"lon": -118.334,
+"region": "california_s"
+},
+"cat3": {
+"lat": 33.446,
+"lon": -118.483,
+"region": "california_s"
+},
+"cccc": {
+"lat": 35.565,
+"lon": -117.671,
+"region": "california_s"
+},
+"cdb7": {
+"lat": 55.2,
+"lon": -162.718,
+"region": "alaska_south"
+},
+"cdb8": {
+"lat": 55.192,
+"lon": -162.706,
+"region": "alaska_south"
+},
+"chab": {
+"lat": 37.724,
+"lon": -122.119,
+"region": "california_s"
+},
+"chcm": {
+"lat": 48.011,
+"lon": -122.776,
+"region": "pnw_coast"
+},
+"chi3": {
+"lat": 60.238,
+"lon": -146.647,
+"region": "alaska_south"
+},
+"chi4": {
+"lat": 60.238,
+"lon": -146.646,
+"region": "alaska_south"
+},
+"chi5": {
+"lat": 60.238,
+"lon": -146.647,
+"region": "alaska_south"
+},
+"chi6": {
+"lat": 60.238,
+"lon": -146.646,
+"region": "alaska_south"
+},
+"chil": {
+"lat": 34.333,
+"lon": -118.026,
+"region": "california_s"
+},
+"cho1": {
+"lat": 39.433,
+"lon": -121.665,
+"region": "california_s"
+},
+"cho2": {
+"lat": 39.433,
+"lon": -121.665,
+"region": "california_s"
+},
+"cho5": {
+"lat": 39.433,
+"lon": -121.665,
+"region": "california_s"
+},
+"cho6": {
+"lat": 39.433,
+"lon": -121.665,
+"region": "california_s"
+},
+"chzz": {
+"lat": 45.487,
+"lon": -123.978,
+"region": "pnw_coast"
+},
+"cmbb": {
+"lat": 38.034,
+"lon": -120.386,
+"region": "california_s"
+},
+"cme1": {
+"lat": 40.442,
+"lon": -124.396,
+"region": "pnw_coast"
+},
+"cme2": {
+"lat": 40.441,
+"lon": -124.396,
+"region": "pnw_coast"
+},
+"cme5": {
+"lat": 40.442,
+"lon": -124.396,
+"region": "pnw_coast"
+},
+"cme6": {
+"lat": 40.441,
+"lon": -124.396,
+"region": "pnw_coast"
+},
+"cmod": {
+"lat": 37.641,
+"lon": -121.0,
+"region": "california_s"
+},
+"cnmr": {
+"lat": 15.23,
+"lon": 145.743,
+"region": "guam_cnmi"
+},
+"cnpp": {
+"lat": 33.858,
+"lon": -117.609,
+"region": "california_s"
+},
+"cof1": {
+"lat": 39.605,
+"lon": -119.241,
+"region": "california_s"
+},
+"copr": {
+"lat": 34.415,
+"lon": -119.88,
+"region": "california_s"
+},
+"corv": {
+"lat": 44.586,
+"lon": -123.305,
+"region": "pnw_coast"
+},
+"coso": {
+"lat": 35.982,
+"lon": -117.809,
+"region": "california_s"
+},
+"cpxf": {
+"lat": 46.84,
+"lon": -122.257,
+"region": "pnw_coast"
+},
+"crbt": {
+"lat": 35.792,
+"lon": -120.751,
+"region": "california_s"
+},
+"crhs": {
+"lat": 33.824,
+"lon": -118.273,
+"region": "california_s"
+},
+"cru1": {
+"lat": 34.029,
+"lon": -119.785,
+"region": "california_s"
+},
+"csst": {
+"lat": 34.408,
+"lon": -119.371,
+"region": "california_s"
+},
+"dcso": {
+"lat": 43.211,
+"lon": -123.341,
+"region": "pnw_coast"
+},
+"ddsn": {
+"lat": 43.119,
+"lon": -123.244,
+"region": "pnw_coast"
+},
+"dot1": {
+"lat": 39.156,
+"lon": -119.763,
+"region": "california_s"
+},
+"dssc": {
+"lat": 33.733,
+"lon": -116.712,
+"region": "california_s"
+},
+"dyer": {
+"lat": 37.743,
+"lon": -118.039,
+"region": "california_s"
+},
+"ewpp": {
+"lat": 34.104,
+"lon": -117.526,
+"region": "california_s"
+},
+"eyac": {
+"lat": 60.549,
+"lon": -145.75,
+"region": "alaska_south"
+},
+"farb": {
+"lat": 37.697,
+"lon": -123.001,
+"region": "california_s"
+},
+"fari": {
+"lat": 37.697,
+"lon": -123.001,
+"region": "california_s"
+},
+"fts1": {
+"lat": 46.205,
+"lon": -123.956,
+"region": "pnw_coast"
+},
+"fts2": {
+"lat": 46.205,
+"lon": -123.956,
+"region": "pnw_coast"
+},
+"fts5": {
+"lat": 46.205,
+"lon": -123.956,
+"region": "pnw_coast"
+},
+"fts6": {
+"lat": 46.205,
+"lon": -123.956,
+"region": "pnw_coast"
+},
+"gabb": {
+"lat": 38.97,
+"lon": -117.916,
+"region": "california_s"
+},
+"gisa": {
+"lat": 34.069,
+"lon": -117.218,
+"region": "california_s"
+},
+"gol2": {
+"lat": 35.425,
+"lon": -116.889,
+"region": "california_s"
+},
+"grmd": {
+"lat": 46.795,
+"lon": -123.023,
+"region": "pnw_coast"
+},
+"guam": {
+"lat": 13.589,
+"lon": 144.868,
+"region": "guam_cnmi"
+},
+"guug": {
+"lat": 13.433,
+"lon": 144.803,
+"region": "guam_cnmi"
+},
+"gwen": {
+"lat": 45.783,
+"lon": -121.328,
+"region": "pnw_coast"
+},
+"gwn2": {
+"lat": 45.783,
+"lon": -121.327,
+"region": "pnw_coast"
+},
+"gwn5": {
+"lat": 45.783,
+"lon": -121.328,
+"region": "pnw_coast"
+},
+"gwn6": {
+"lat": 45.783,
+"lon": -121.327,
+"region": "pnw_coast"
+},
+"hahd": {
+"lat": 47.291,
+"lon": -121.788,
+"region": "pnw_coast"
+},
+"hal1": {
+"lat": 20.707,
+"lon": -156.256,
+"region": "hawaii"
+},
+"hilo": {
+"lat": 19.719,
+"lon": -155.053,
+"region": "hawaii"
+},
+"hilr": {
+"lat": 19.717,
+"lon": -155.049,
+"region": "hawaii"
+},
+"hnlc": {
+"lat": 21.303,
+"lon": -157.865,
+"region": "hawaii"
+},
+"hopb": {
+"lat": 38.995,
+"lon": -123.075,
+"region": "california_s"
+},
+"hopl": {
+"lat": 38.995,
+"lon": -123.075,
+"region": "california_s"
+},
+"hsib": {
+"lat": 37.592,
+"lon": -122.369,
+"region": "california_s"
+},
+"islk": {
+"lat": 35.662,
+"lon": -118.474,
+"region": "california_s"
+},
+"jime": {
+"lat": 45.523,
+"lon": -122.991,
+"region": "pnw_coast"
+},
+"jplm": {
+"lat": 34.205,
+"lon": -118.173,
+"region": "california_s"
+},
+"kels": {
+"lat": 46.118,
+"lon": -122.896,
+"region": "pnw_coast"
+},
+"ken1": {
+"lat": 60.675,
+"lon": -151.35,
+"region": "alaska_south"
+},
+"ken2": {
+"lat": 60.675,
+"lon": -151.35,
+"region": "alaska_south"
+},
+"ken5": {
+"lat": 60.675,
+"lon": -151.35,
+"region": "alaska_south"
+},
+"ken6": {
+"lat": 60.675,
+"lon": -151.35,
+"region": "alaska_south"
+},
+"kod1": {
+"lat": 57.618,
+"lon": -152.193,
+"region": "alaska_south"
+},
+"kod2": {
+"lat": 57.618,
+"lon": -152.194,
+"region": "alaska_south"
+},
+"kod5": {
+"lat": 57.618,
+"lon": -152.193,
+"region": "alaska_south"
+},
+"kod6": {
+"lat": 57.618,
+"lon": -152.194,
+"region": "alaska_south"
+},
+"kok1": {
+"lat": 21.983,
+"lon": -159.758,
+"region": "hawaii"
+},
+"kok2": {
+"lat": 21.984,
+"lon": -159.758,
+"region": "hawaii"
+},
+"kok5": {
+"lat": 21.983,
+"lon": -159.758,
+"region": "hawaii"
+},
+"kok6": {
+"lat": 21.984,
+"lon": -159.758,
+"region": "hawaii"
+},
+"kokb": {
+"lat": 22.126,
+"lon": -159.665,
+"region": "hawaii"
+},
+"lflo": {
+"lat": 43.984,
+"lon": -124.108,
+"region": "pnw_coast"
+},
+"lnc1": {
+"lat": 38.847,
+"lon": -121.35,
+"region": "california_s"
+},
+"lnc2": {
+"lat": 38.847,
+"lon": -121.351,
+"region": "california_s"
+},
+"lors": {
+"lat": 34.133,
+"lon": -117.754,
+"region": "california_s"
+},
+"lpsb": {
+"lat": 44.051,
+"lon": -123.09,
+"region": "pnw_coast"
+},
+"masw": {
+"lat": 35.833,
+"lon": -120.443,
+"region": "california_s"
+},
+"maui": {
+"lat": 20.707,
+"lon": -156.257,
+"region": "hawaii"
+},
+"mces": {
+"lat": 59.746,
+"lon": -151.258,
+"region": "alaska_south"
+},
+"mcso": {
+"lat": 44.974,
+"lon": -122.956,
+"region": "pnw_coast"
+},
+"mdmt": {
+"lat": 42.418,
+"lon": -121.222,
+"region": "pnw_coast"
+},
+"mhc2": {
+"lat": 37.342,
+"lon": -121.643,
+"region": "california_s"
+},
+"mhcb": {
+"lat": 37.342,
+"lon": -121.643,
+"region": "california_s"
+},
+"mins": {
+"lat": 37.654,
+"lon": -119.061,
+"region": "california_s"
+},
+"mkea": {
+"lat": 19.801,
+"lon": -155.456,
+"region": "hawaii"
+},
+"mlfp": {
+"lat": 33.918,
+"lon": -117.318,
+"region": "california_s"
+},
+"mlo1": {
+"lat": 19.536,
+"lon": -155.576,
+"region": "hawaii"
+},
+"mnmc": {
+"lat": 35.969,
+"lon": -120.434,
+"region": "california_s"
+},
+"musb": {
+"lat": 37.17,
+"lon": -119.309,
+"region": "california_s"
+},
+"n551": {
+"lat": 32.867,
+"lon": -117.257,
+"region": "california_s"
+},
+"neah": {
+"lat": 48.298,
+"lon": -124.625,
+"region": "pnw_coast"
+},
+"newp": {
+"lat": 44.585,
+"lon": -124.062,
+"region": "pnw_coast"
+},
+"noco": {
+"lat": 33.92,
+"lon": -117.57,
+"region": "california_s"
+},
+"nwbg": {
+"lat": 45.3,
+"lon": -122.976,
+"region": "pnw_coast"
+},
+"obec": {
+"lat": 44.066,
+"lon": -123.098,
+"region": "pnw_coast"
+},
+"ocen": {
+"lat": 46.952,
+"lon": -124.16,
+"region": "pnw_coast"
+},
+"ohln": {
+"lat": 38.006,
+"lon": -122.273,
+"region": "california_s"
+},
+"ores": {
+"lat": 34.739,
+"lon": -120.279,
+"region": "california_s"
+},
+"ork1": {
+"lat": 42.289,
+"lon": -121.669,
+"region": "pnw_coast"
+},
+"ork2": {
+"lat": 42.289,
+"lon": -121.67,
+"region": "pnw_coast"
+},
+"ork5": {
+"lat": 42.289,
+"lon": -121.669,
+"region": "pnw_coast"
+},
+"ork6": {
+"lat": 42.289,
+"lon": -121.67,
+"region": "pnw_coast"
+},
+"orsb": {
+"lat": 44.625,
+"lon": -124.049,
+"region": "pnw_coast"
+},
+"orvb": {
+"lat": 39.555,
+"lon": -121.5,
+"region": "california_s"
+},
+"ozst": {
+"lat": 34.683,
+"lon": -119.353,
+"region": "california_s"
+},
+"p056": {
+"lat": 36.027,
+"lon": -119.063,
+"region": "california_s"
+},
+"p059": {
+"lat": 38.928,
+"lon": -123.726,
+"region": "california_s"
+},
+"p060": {
+"lat": 40.998,
+"lon": -122.415,
+"region": "pnw_coast"
+},
+"p067": {
+"lat": 35.552,
+"lon": -121.003,
+"region": "california_s"
+},
+"p069": {
+"lat": 39.288,
+"lon": -117.605,
+"region": "california_s"
+},
+"p072": {
+"lat": 39.521,
+"lon": -116.741,
+"region": "california_s"
+},
+"p091": {
+"lat": 36.614,
+"lon": -117.532,
+"region": "california_s"
+},
+"p093": {
+"lat": 36.606,
+"lon": -117.994,
+"region": "california_s"
+},
+"p094": {
+"lat": 37.201,
+"lon": -117.704,
+"region": "california_s"
+},
+"p129": {
+"lat": 39.134,
+"lon": -118.45,
+"region": "california_s"
+},
+"p132": {
+"lat": 38.729,
+"lon": -118.005,
+"region": "california_s"
+},
+"p140": {
+"lat": 38.829,
+"lon": -120.693,
+"region": "california_s"
+},
+"p143": {
+"lat": 38.76,
+"lon": -119.765,
+"region": "california_s"
+},
+"p146": {
+"lat": 39.337,
+"lon": -120.537,
+"region": "california_s"
+},
+"p149": {
+"lat": 39.602,
+"lon": -120.105,
+"region": "california_s"
+},
+"p150": {
+"lat": 39.292,
+"lon": -120.034,
+"region": "california_s"
+},
+"p154": {
+"lat": 41.807,
+"lon": -123.36,
+"region": "pnw_coast"
+},
+"p157": {
+"lat": 40.248,
+"lon": -124.308,
+"region": "pnw_coast"
+},
+"p158": {
+"lat": 40.422,
+"lon": -124.107,
+"region": "pnw_coast"
+},
+"p159": {
+"lat": 40.505,
+"lon": -124.283,
+"region": "pnw_coast"
+},
+"p162": {
+"lat": 40.691,
+"lon": -124.237,
+"region": "pnw_coast"
+},
+"p164": {
+"lat": 40.119,
+"lon": -123.693,
+"region": "pnw_coast"
+},
+"p165": {
+"lat": 40.246,
+"lon": -123.853,
+"region": "pnw_coast"
+},
+"p168": {
+"lat": 40.669,
+"lon": -123.881,
+"region": "pnw_coast"
+},
+"p169": {
+"lat": 40.791,
+"lon": -123.968,
+"region": "pnw_coast"
+},
+"p170": {
+"lat": 40.88,
+"lon": -123.863,
+"region": "pnw_coast"
+},
+"p171": {
+"lat": 36.486,
+"lon": -121.793,
+"region": "california_s"
+},
+"p172": {
+"lat": 36.228,
+"lon": -121.767,
+"region": "california_s"
+},
+"p173": {
+"lat": 35.946,
+"lon": -121.29,
+"region": "california_s"
+},
+"p176": {
+"lat": 37.472,
+"lon": -122.357,
+"region": "california_s"
+},
+"p181": {
+"lat": 37.915,
+"lon": -122.377,
+"region": "california_s"
+},
+"p183": {
+"lat": 38.314,
+"lon": -123.069,
+"region": "california_s"
+},
+"p185": {
+"lat": 39.261,
+"lon": -123.749,
+"region": "california_s"
+},
+"p188": {
+"lat": 38.668,
+"lon": -123.23,
+"region": "california_s"
+},
+"p190": {
+"lat": 39.242,
+"lon": -123.204,
+"region": "california_s"
+},
+"p192": {
+"lat": 39.32,
+"lon": -123.105,
+"region": "california_s"
+},
+"p196": {
+"lat": 38.298,
+"lon": -122.743,
+"region": "california_s"
+},
+"p198": {
+"lat": 38.26,
+"lon": -122.607,
+"region": "california_s"
+},
+"p206": {
+"lat": 38.778,
+"lon": -122.576,
+"region": "california_s"
+},
+"p210": {
+"lat": 36.816,
+"lon": -121.732,
+"region": "california_s"
+},
+"p217": {
+"lat": 37.104,
+"lon": -121.651,
+"region": "california_s"
+},
+"p222": {
+"lat": 37.539,
+"lon": -122.083,
+"region": "california_s"
+},
+"p224": {
+"lat": 37.864,
+"lon": -122.219,
+"region": "california_s"
+},
+"p225": {
+"lat": 37.714,
+"lon": -122.058,
+"region": "california_s"
+},
+"p230": {
+"lat": 37.819,
+"lon": -121.786,
+"region": "california_s"
+},
+"p231": {
+"lat": 36.622,
+"lon": -121.905,
+"region": "california_s"
+},
+"p237": {
+"lat": 36.637,
+"lon": -121.387,
+"region": "california_s"
+},
+"p242": {
+"lat": 36.954,
+"lon": -121.463,
+"region": "california_s"
+},
+"p245": {
+"lat": 37.713,
+"lon": -119.706,
+"region": "california_s"
+},
+"p254": {
+"lat": 37.49,
+"lon": -121.469,
+"region": "california_s"
+},
+"p256": {
+"lat": 37.932,
+"lon": -121.605,
+"region": "california_s"
+},
+"p259": {
+"lat": 37.433,
+"lon": -121.101,
+"region": "california_s"
+},
+"p261": {
+"lat": 38.153,
+"lon": -122.218,
+"region": "california_s"
+},
+"p267": {
+"lat": 38.38,
+"lon": -121.823,
+"region": "california_s"
+},
+"p268": {
+"lat": 38.474,
+"lon": -121.646,
+"region": "california_s"
+},
+"p270": {
+"lat": 39.244,
+"lon": -122.055,
+"region": "california_s"
+},
+"p271": {
+"lat": 38.657,
+"lon": -121.715,
+"region": "california_s"
+},
+"p277": {
+"lat": 37.192,
+"lon": -122.367,
+"region": "california_s"
+},
+"p278": {
+"lat": 35.711,
+"lon": -121.061,
+"region": "california_s"
+},
+"p280": {
+"lat": 35.544,
+"lon": -120.348,
+"region": "california_s"
+},
+"p281": {
+"lat": 35.841,
+"lon": -120.389,
+"region": "california_s"
+},
+"p282": {
+"lat": 35.838,
+"lon": -120.345,
+"region": "california_s"
+},
+"p283": {
+"lat": 35.807,
+"lon": -120.285,
+"region": "california_s"
+},
+"p284": {
+"lat": 35.933,
+"lon": -120.907,
+"region": "california_s"
+},
+"p287": {
+"lat": 36.025,
+"lon": -120.698,
+"region": "california_s"
+},
+"p288": {
+"lat": 36.14,
+"lon": -120.879,
+"region": "california_s"
+},
+"p295": {
+"lat": 35.697,
+"lon": -120.842,
+"region": "california_s"
+},
+"p300": {
+"lat": 36.304,
+"lon": -120.277,
+"region": "california_s"
+},
+"p301": {
+"lat": 36.806,
+"lon": -120.743,
+"region": "california_s"
+},
+"p302": {
+"lat": 36.635,
+"lon": -120.619,
+"region": "california_s"
+},
+"p304": {
+"lat": 36.739,
+"lon": -120.357,
+"region": "california_s"
+},
+"p305": {
+"lat": 37.352,
+"lon": -120.197,
+"region": "california_s"
+},
+"p306": {
+"lat": 37.795,
+"lon": -120.644,
+"region": "california_s"
+},
+"p307": {
+"lat": 36.947,
+"lon": -120.058,
+"region": "california_s"
+},
+"p310": {
+"lat": 38.736,
+"lon": -120.334,
+"region": "california_s"
+},
+"p314": {
+"lat": 39.686,
+"lon": -123.582,
+"region": "california_s"
+},
+"p316": {
+"lat": 41.559,
+"lon": -124.086,
+"region": "pnw_coast"
+},
+"p319": {
+"lat": 39.707,
+"lon": -123.295,
+"region": "california_s"
+},
+"p325": {
+"lat": 41.152,
+"lon": -123.883,
+"region": "pnw_coast"
+},
+"p329": {
+"lat": 40.082,
+"lon": -123.452,
+"region": "pnw_coast"
+},
+"p332": {
+"lat": 40.547,
+"lon": -123.174,
+"region": "pnw_coast"
+},
+"p334": {
+"lat": 39.494,
+"lon": -122.736,
+"region": "california_s"
+},
+"p335": {
+"lat": 39.726,
+"lon": -122.874,
+"region": "california_s"
+},
+"p336": {
+"lat": 39.528,
+"lon": -122.43,
+"region": "california_s"
+},
+"p339": {
+"lat": 40.034,
+"lon": -122.668,
+"region": "pnw_coast"
+},
+"p341": {
+"lat": 40.651,
+"lon": -122.607,
+"region": "pnw_coast"
+},
+"p343": {
+"lat": 40.887,
+"lon": -123.334,
+"region": "pnw_coast"
+},
+"p344": {
+"lat": 39.929,
+"lon": -122.028,
+"region": "california_s"
+},
+"p345": {
+"lat": 40.271,
+"lon": -122.271,
+"region": "pnw_coast"
+},
+"p346": {
+"lat": 39.795,
+"lon": -120.867,
+"region": "california_s"
+},
+"p348": {
+"lat": 40.906,
+"lon": -121.828,
+"region": "pnw_coast"
+},
+"p349": {
+"lat": 40.731,
+"lon": -122.319,
+"region": "pnw_coast"
+},
+"p367": {
+"lat": 44.585,
+"lon": -124.062,
+"region": "pnw_coast"
+},
+"p368": {
+"lat": 42.504,
+"lon": -123.383,
+"region": "pnw_coast"
+},
+"p375": {
+"lat": 44.689,
+"lon": -123.427,
+"region": "pnw_coast"
+},
+"p376": {
+"lat": 44.941,
+"lon": -123.102,
+"region": "pnw_coast"
+},
+"p401": {
+"lat": 47.937,
+"lon": -124.557,
+"region": "pnw_coast"
+},
+"p415": {
+"lat": 46.656,
+"lon": -123.73,
+"region": "pnw_coast"
+},
+"p420": {
+"lat": 46.589,
+"lon": -122.866,
+"region": "pnw_coast"
+},
+"p432": {
+"lat": 46.623,
+"lon": -121.683,
+"region": "pnw_coast"
+},
+"p446": {
+"lat": 46.116,
+"lon": -122.893,
+"region": "pnw_coast"
+},
+"p463": {
+"lat": 36.022,
+"lon": -117.165,
+"region": "california_s"
+},
+"p467": {
+"lat": 36.57,
+"lon": -118.091,
+"region": "california_s"
+},
+"p468": {
+"lat": 36.976,
+"lon": -118.118,
+"region": "california_s"
+},
+"p470": {
+"lat": 34.462,
+"lon": -117.394,
+"region": "california_s"
+},
+"p472": {
+"lat": 32.889,
+"lon": -117.105,
+"region": "california_s"
+},
+"p473": {
+"lat": 32.734,
+"lon": -116.949,
+"region": "california_s"
+},
+"p474": {
+"lat": 33.355,
+"lon": -117.249,
+"region": "california_s"
+},
+"p475": {
+"lat": 32.666,
+"lon": -117.244,
+"region": "california_s"
+},
+"p478": {
+"lat": 33.236,
+"lon": -117.072,
+"region": "california_s"
+},
+"p482": {
+"lat": 33.24,
+"lon": -116.671,
+"region": "california_s"
+},
+"p483": {
+"lat": 33.059,
+"lon": -116.569,
+"region": "california_s"
+},
+"p513": {
+"lat": 34.907,
+"lon": -120.65,
+"region": "california_s"
+},
+"p516": {
+"lat": 35.106,
+"lon": -120.383,
+"region": "california_s"
+},
+"p521": {
+"lat": 34.889,
+"lon": -119.815,
+"region": "california_s"
+},
+"p523": {
+"lat": 35.304,
+"lon": -120.86,
+"region": "california_s"
+},
+"p526": {
+"lat": 35.636,
+"lon": -120.87,
+"region": "california_s"
+},
+"p532": {
+"lat": 35.634,
+"lon": -120.267,
+"region": "california_s"
+},
+"p534": {
+"lat": 37.061,
+"lon": -122.238,
+"region": "california_s"
+},
+"p539": {
+"lat": 35.703,
+"lon": -120.182,
+"region": "california_s"
+},
+"p544": {
+"lat": 35.731,
+"lon": -119.738,
+"region": "california_s"
+},
+"p545": {
+"lat": 35.5,
+"lon": -119.536,
+"region": "california_s"
+},
+"p554": {
+"lat": 34.792,
+"lon": -118.848,
+"region": "california_s"
+},
+"p558": {
+"lat": 35.139,
+"lon": -118.612,
+"region": "california_s"
+},
+"p560": {
+"lat": 34.822,
+"lon": -118.541,
+"region": "california_s"
+},
+"p562": {
+"lat": 34.982,
+"lon": -118.189,
+"region": "california_s"
+},
+"p563": {
+"lat": 35.419,
+"lon": -119.421,
+"region": "california_s"
+},
+"p565": {
+"lat": 35.744,
+"lon": -119.237,
+"region": "california_s"
+},
+"p566": {
+"lat": 36.324,
+"lon": -119.229,
+"region": "california_s"
+},
+"p567": {
+"lat": 35.421,
+"lon": -118.754,
+"region": "california_s"
+},
+"p572": {
+"lat": 36.586,
+"lon": -118.955,
+"region": "california_s"
+},
+"p576": {
+"lat": 35.67,
+"lon": -120.97,
+"region": "california_s"
+},
+"p582": {
+"lat": 34.634,
+"lon": -117.549,
+"region": "california_s"
+},
+"p584": {
+"lat": 33.893,
+"lon": -116.952,
+"region": "california_s"
+},
+"p588": {
+"lat": 34.785,
+"lon": -117.268,
+"region": "california_s"
+},
+"p589": {
+"lat": 34.621,
+"lon": -117.11,
+"region": "california_s"
+},
+"p591": {
+"lat": 35.152,
+"lon": -118.016,
+"region": "california_s"
+},
+"p592": {
+"lat": 35.239,
+"lon": -117.303,
+"region": "california_s"
+},
+"p594": {
+"lat": 35.897,
+"lon": -117.39,
+"region": "california_s"
+},
+"p598": {
+"lat": 34.192,
+"lon": -116.71,
+"region": "california_s"
+},
+"p602": {
+"lat": 35.729,
+"lon": -120.228,
+"region": "california_s"
+},
+"p615": {
+"lat": 35.205,
+"lon": -116.763,
+"region": "california_s"
+},
+"p630": {
+"lat": 37.613,
+"lon": -119.0,
+"region": "california_s"
+},
+"p636": {
+"lat": 37.963,
+"lon": -119.147,
+"region": "california_s"
+},
+"p650": {
+"lat": 37.891,
+"lon": -118.555,
+"region": "california_s"
+},
+"p651": {
+"lat": 37.563,
+"lon": -118.387,
+"region": "california_s"
+},
+"p663": {
+"lat": 41.532,
+"lon": -122.153,
+"region": "pnw_coast"
+},
+"p671": {
+"lat": 40.409,
+"lon": -121.428,
+"region": "pnw_coast"
+},
+"p674": {
+"lat": 41.616,
+"lon": -121.49,
+"region": "pnw_coast"
+},
+"p687": {
+"lat": 46.11,
+"lon": -122.355,
+"region": "pnw_coast"
+},
+"p690": {
+"lat": 46.18,
+"lon": -122.19,
+"region": "pnw_coast"
+},
+"p693": {
+"lat": 46.21,
+"lon": -122.202,
+"region": "pnw_coast"
+},
+"p695": {
+"lat": 46.199,
+"lon": -122.164,
+"region": "pnw_coast"
+},
+"p696": {
+"lat": 46.197,
+"lon": -122.152,
+"region": "pnw_coast"
+},
+"p697": {
+"lat": 46.188,
+"lon": -122.177,
+"region": "pnw_coast"
+},
+"p698": {
+"lat": 46.173,
+"lon": -122.161,
+"region": "pnw_coast"
+},
+"p699": {
+"lat": 46.19,
+"lon": -122.203,
+"region": "pnw_coast"
+},
+"p702": {
+"lat": 46.3,
+"lon": -122.346,
+"region": "pnw_coast"
+},
+"p784": {
+"lat": 41.831,
+"lon": -122.42,
+"region": "pnw_coast"
+},
+"p786": {
+"lat": 41.845,
+"lon": -123.981,
+"region": "pnw_coast"
+},
+"p824": {
+"lat": 45.853,
+"lon": -123.248,
+"region": "pnw_coast"
+},
+"pabh": {
+"lat": 47.213,
+"lon": -124.205,
+"region": "pnw_coast"
+},
+"pah1": {
+"lat": 19.518,
+"lon": -154.962,
+"region": "hawaii"
+},
+"pah2": {
+"lat": 19.518,
+"lon": -154.962,
+"region": "hawaii"
+},
+"pah5": {
+"lat": 19.518,
+"lon": -154.962,
+"region": "hawaii"
+},
+"pah6": {
+"lat": 19.518,
+"lon": -154.962,
+"region": "hawaii"
+},
+"plo5": {
+"lat": 32.665,
+"lon": -117.243,
+"region": "california_s"
+},
+"plo6": {
+"lat": 32.666,
+"lon": -117.243,
+"region": "california_s"
+},
+"plsb": {
+"lat": 38.685,
+"lon": -121.763,
+"region": "california_s"
+},
+"pnnl": {
+"lat": 48.079,
+"lon": -123.045,
+"region": "pnw_coast"
+},
+"pot3": {
+"lat": 61.056,
+"lon": -146.697,
+"region": "alaska_south"
+},
+"pot4": {
+"lat": 61.056,
+"lon": -146.697,
+"region": "alaska_south"
+},
+"pot5": {
+"lat": 61.056,
+"lon": -146.697,
+"region": "alaska_south"
+},
+"pot6": {
+"lat": 61.056,
+"lon": -146.697,
+"region": "alaska_south"
+},
+"potr": {
+"lat": 32.618,
+"lon": -116.591,
+"region": "california_s"
+},
+"ppt5": {
+"lat": 37.187,
+"lon": -122.39,
+"region": "california_s"
+},
+"ppt6": {
+"lat": 37.187,
+"lon": -122.39,
+"region": "california_s"
+},
+"ptaa": {
+"lat": 48.117,
+"lon": -123.494,
+"region": "pnw_coast"
+},
+"ptsg": {
+"lat": 41.783,
+"lon": -124.255,
+"region": "pnw_coast"
+},
+"quin": {
+"lat": 39.975,
+"lon": -120.944,
+"region": "california_s"
+},
+"rdmt": {
+"lat": 34.644,
+"lon": -116.625,
+"region": "california_s"
+},
+"redm": {
+"lat": 44.26,
+"lon": -121.148,
+"region": "pnw_coast"
+},
+"rno1": {
+"lat": 39.538,
+"lon": -119.886,
+"region": "california_s"
+},
+"rpt1": {
+"lat": 47.388,
+"lon": -122.375,
+"region": "pnw_coast"
+},
+"rpt2": {
+"lat": 47.387,
+"lon": -122.375,
+"region": "pnw_coast"
+},
+"rpt5": {
+"lat": 47.388,
+"lon": -122.375,
+"region": "pnw_coast"
+},
+"rpt6": {
+"lat": 47.387,
+"lon": -122.375,
+"region": "pnw_coast"
+},
+"rsbg": {
+"lat": 43.235,
+"lon": -123.359,
+"region": "pnw_coast"
+},
+"ryan": {
+"lat": 36.316,
+"lon": -116.65,
+"region": "california_s"
+},
+"s300": {
+"lat": 37.667,
+"lon": -121.558,
+"region": "california_s"
+},
+"sacr": {
+"lat": 38.655,
+"lon": -121.354,
+"region": "california_s"
+},
+"sbcc": {
+"lat": 33.553,
+"lon": -117.661,
+"region": "california_s"
+},
+"scip": {
+"lat": 32.914,
+"lon": -118.488,
+"region": "california_s"
+},
+"seai": {
+"lat": 47.687,
+"lon": -122.256,
+"region": "pnw_coast"
+},
+"seat": {
+"lat": 47.654,
+"lon": -122.309,
+"region": "pnw_coast"
+},
+"sedr": {
+"lat": 48.522,
+"lon": -122.224,
+"region": "pnw_coast"
+},
+"seld": {
+"lat": 59.446,
+"lon": -151.707,
+"region": "alaska_south"
+},
+"sfdm": {
+"lat": 34.46,
+"lon": -118.754,
+"region": "california_s"
+},
+"sio3": {
+"lat": 32.865,
+"lon": -117.25,
+"region": "california_s"
+},
+"sio5": {
+"lat": 32.841,
+"lon": -117.25,
+"region": "california_s"
+},
+"skyb": {
+"lat": 34.439,
+"lon": -118.479,
+"region": "california_s"
+},
+"slac": {
+"lat": 37.417,
+"lon": -122.204,
+"region": "california_s"
+},
+"smai": {
+"lat": 47.524,
+"lon": -122.345,
+"region": "pnw_coast"
+},
+"sni1": {
+"lat": 33.248,
+"lon": -119.524,
+"region": "california_s"
+},
+"spks": {
+"lat": 39.542,
+"lon": -119.712,
+"region": "california_s"
+},
+"srs1": {
+"lat": 34.004,
+"lon": -120.065,
+"region": "california_s"
+},
+"ssho": {
+"lat": 47.682,
+"lon": -122.315,
+"region": "pnw_coast"
+},
+"stay": {
+"lat": 44.831,
+"lon": -122.821,
+"region": "pnw_coast"
+},
+"stea": {
+"lat": 39.626,
+"lon": -119.884,
+"region": "california_s"
+},
+"sutb": {
+"lat": 39.206,
+"lon": -121.821,
+"region": "california_s"
+},
+"tbon": {
+"lat": 61.18,
+"lon": -149.785,
+"region": "alaska_south"
+},
+"tibb": {
+"lat": 37.891,
+"lon": -122.448,
+"region": "california_s"
+},
+"tjrn": {
+"lat": 34.483,
+"lon": -120.133,
+"region": "california_s"
+},
+"tono": {
+"lat": 38.097,
+"lon": -117.184,
+"region": "california_s"
+},
+"torp": {
+"lat": 33.798,
+"lon": -118.331,
+"region": "california_s"
+},
+"tost": {
+"lat": 34.248,
+"lon": -118.837,
+"region": "california_s"
+},
+"trak": {
+"lat": 33.618,
+"lon": -117.803,
+"region": "california_s"
+},
+"trnd": {
+"lat": 41.054,
+"lon": -124.151,
+"region": "pnw_coast"
+},
+"tsea": {
+"lat": 61.187,
+"lon": -149.895,
+"region": "alaska_south"
+},
+"twhl": {
+"lat": 47.016,
+"lon": -122.923,
+"region": "pnw_coast"
+},
+"uaag": {
+"lat": 61.191,
+"lon": -149.824,
+"region": "alaska_south"
+},
+"upo2": {
+"lat": 20.246,
+"lon": -155.884,
+"region": "hawaii"
+},
+"upo5": {
+"lat": 20.246,
+"lon": -155.884,
+"region": "hawaii"
+},
+"upo6": {
+"lat": 20.246,
+"lon": -155.884,
+"region": "hawaii"
+},
+"upsa": {
+"lat": 39.627,
+"lon": -118.802,
+"region": "california_s"
+},
+"van1": {
+"lat": 34.827,
+"lon": -120.563,
+"region": "california_s"
+},
+"van2": {
+"lat": 34.826,
+"lon": -120.563,
+"region": "california_s"
+},
+"van5": {
+"lat": 34.827,
+"lon": -120.563,
+"region": "california_s"
+},
+"van6": {
+"lat": 34.826,
+"lon": -120.563,
+"region": "california_s"
+},
+"vdcy": {
+"lat": 34.179,
+"lon": -118.22,
+"region": "california_s"
+},
+"vndp": {
+"lat": 34.556,
+"lon": -120.616,
+"region": "california_s"
+},
+"waco": {
+"lat": 45.523,
+"lon": -122.991,
+"region": "pnw_coast"
+},
+"wapa": {
+"lat": 13.423,
+"lon": 144.676,
+"region": "guam_cnmi"
+},
+"wdbn": {
+"lat": 45.171,
+"lon": -122.87,
+"region": "pnw_coast"
+},
+"whd1": {
+"lat": 48.313,
+"lon": -122.696,
+"region": "pnw_coast"
+},
+"whd2": {
+"lat": 48.312,
+"lon": -122.696,
+"region": "pnw_coast"
+},
+"whd5": {
+"lat": 48.313,
+"lon": -122.696,
+"region": "pnw_coast"
+},
+"whd6": {
+"lat": 48.312,
+"lon": -122.696,
+"region": "pnw_coast"
+},
+"wint": {
+"lat": 37.653,
+"lon": -122.141,
+"region": "california_s"
+},
+"ybh2": {
+"lat": 41.732,
+"lon": -122.711,
+"region": "pnw_coast"
+},
+"ybhb": {
+"lat": 41.732,
+"lon": -122.711,
+"region": "pnw_coast"
+},
+"zan1": {
+"lat": 61.229,
+"lon": -149.78,
+"region": "alaska_south"
+},
+"zhn1": {
+"lat": 21.313,
+"lon": -157.921,
+"region": "hawaii"
+},
+"zina": {
+"lat": 61.384,
+"lon": -143.024,
+"region": "alaska_south"
+},
+"zla1": {
+"lat": 34.604,
+"lon": -118.084,
+"region": "california_s"
+},
+"zoa1": {
+"lat": 37.543,
+"lon": -122.016,
+"region": "california_s"
+},
+"zoa2": {
+"lat": 37.543,
+"lon": -122.016,
+"region": "california_s"
+},
+"zole": {
+"lat": 39.422,
+"lon": -119.753,
+"region": "california_s"
+},
+"zse1": {
+"lat": 47.287,
+"lon": -122.188,
+"region": "pnw_coast"
+}
+}
+}

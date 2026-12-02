@@ -1,0 +1,45 @@
+name: Regional dense-network study (NOAA CORS)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt requests
+      - run: python studies/regional_study.py build --out regional_events.json
+      - uses: actions/upload-artifact@v4
+        with: { name: regional_events, path: regional_events.json }
+
+  run:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+      EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt requests
+      - uses: actions/download-artifact@v4
+        with: { name: regional_events }
+      - run: python studies/regional_study.py run --events regional_events.json --shard ${{ matrix.shard }} --shards 20 --out shard${{ matrix.shard }}.json --links links
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shard${{ matrix.shard }}', path: 'shard${{ matrix.shard }}.json', if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'links${{ matrix.shard }}', path: links/, retention-days: 90, if-no-files-found: ignore }

@@ -90,14 +90,17 @@ def case_meta(extra=None):
     for e in ev:
         if e["study"] in ("backtest", "big"):
             lab = "tsunami" if (e.get("gauge_tsunami") or e.get("any_gauge_tsunami")) else "quake_no_tsunami"
+        elif e["study"] == "regional":
+            lab = "tsunami"
         else:
             lab = "quiet"
         out[e["usgs_id"]] = {"id": e["usgs_id"], "study": e["study"], "label": lab,
-                             "set": ("big" if e["study"].startswith("big") else
+                             "set": ("regional" if e["study"].startswith("regional") else
+                                     "big" if e["study"].startswith("big") else
                                      "dev" if e["quake_utc"] < SPLIT_UTC else "holdout"),
                              "amp_m": e.get("amplitude_actual_m"),
                              "quake_utc": e["quake_utc"], "lat": e["lat"], "lon": e["lon"],
-                             "mag": e.get("magnitude"), "place": e.get("place")}
+                             "mag": e.get("magnitude"), "place": e.get("place"), "region": e.get("region")}
     return out
 
 
@@ -248,7 +251,7 @@ def main():
     ap.add_argument("--links", required=True)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
-    ap.add_argument("--set", default="dev", choices=["dev", "holdout", "big", "all"])
+    ap.add_argument("--set", default="dev", choices=["dev", "holdout", "big", "regional", "all"])
     ap.add_argument("--meta", default=None, help="folder with study shard*.json for cases not in results.json")
     ap.add_argument("--variants", default="v7,v7phys")
     args = ap.parse_args()
@@ -262,6 +265,7 @@ def main():
         t0 = time.time()
         c = load_case(p)
         row = {k: m[k] for k in ("id", "study", "label", "set", "mag", "amp_m", "place")}
+        row["region"] = m.get("region")
         if c is None:
             row["error"] = "no links"
         else:
