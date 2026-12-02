@@ -30,6 +30,12 @@ R_EARTH = 6371000.0
 MIN_DEPTH_M = 20.0          # shallower cells are treated as land
 SOURCE_RADIUS_KM = 60.0     # rupture is not a point: start the front on a small ring
 SNAP_KM = 60.0              # coastal points snap to the nearest ocean cell within this
+# Observed far-field tsunamis arrive ~2% later than linear long-wave theory
+# (dispersion, elastic Earth, seawater compressibility). One factor, fitted on
+# 806 NCEI observations from 12 events; leave-one-event-out it removes the bias
+# and cuts the 80th-percentile error from 51 to 42 min (studies/travel_validation.py).
+TIME_SCALE = 1.023
+TYPICAL_ERROR_MIN = 20      # median |error| ~18 min; 80% within ~42 min
 
 
 def _merc_y(lat_deg):
@@ -138,13 +144,13 @@ class TravelTimes:
         k = int(np.argmin(d))
         if d[k] > snap_km:
             return None
-        return float(sub[ii[k], jj[k]]) / 3600.0
+        return float(sub[ii[k], jj[k]]) * TIME_SCALE / 3600.0
 
     def isochrones_geojson(self, hours=(1, 2, 3, 4, 6, 8, 10, 12, 15, 18, 21, 24), step=3):
         """Contour lines of arrival time, lon in -180..180, coarsened by `step` cells."""
         import contourpy
         g = _grid()
-        t = np.ma.filled(self.t_s, np.nan)[::step, ::step] / 3600.0
+        t = np.ma.filled(self.t_s, np.nan)[::step, ::step] * TIME_SCALE / 3600.0
         lat, lon = g["lat"][::step], g["lon"][::step]
         gen = contourpy.contour_generator(lon, lat, t)
         feats = []

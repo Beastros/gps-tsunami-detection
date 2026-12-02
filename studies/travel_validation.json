@@ -1,0 +1,7256 @@
+[
+{
+"event": "Kuril Islands M8.3",
+"location": "SHEMYA ISLAND, AK",
+"country": "USA",
+"dist_km": 1640,
+"obs_min": 126,
+"pred_min": 136,
+"err_min": 10
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "AMCHITKA, AK",
+"country": "USA",
+"dist_km": 1961,
+"obs_min": 143,
+"pred_min": 149,
+"err_min": 6
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 6296,
+"obs_min": 511,
+"pred_min": 501,
+"err_min": -10
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 6514,
+"obs_min": 496,
+"pred_min": 498,
+"err_min": 2
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "POINT REYES, CA",
+"country": "USA",
+"dist_km": 6627,
+"obs_min": 516,
+"pred_min": 528,
+"err_min": 12
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "HAKODATE",
+"country": "JAPAN",
+"dist_km": 1136,
+"obs_min": 122,
+"pred_min": 125,
+"err_min": 3
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "HACHINOHE",
+"country": "JAPAN",
+"dist_km": 1159,
+"obs_min": 117,
+"pred_min": 106,
+"err_min": -11
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "CHICHIJIMA ISLAND",
+"country": "JAPAN",
+"dist_km": 2376,
+"obs_min": 180,
+"pred_min": 164,
+"err_min": -16
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "ADAK, SWEEPER COVE, AK",
+"country": "USA",
+"dist_km": 2245,
+"obs_min": 189,
+"pred_min": 187,
+"err_min": -2
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "PAGO PAGO, AMERICAN SAMOA",
+"country": "USA TERRITORY",
+"dist_km": 7666,
+"obs_min": 586,
+"pred_min": 559,
+"err_min": -27
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "SANTA MONICA, CA",
+"country": "USA",
+"dist_km": 7219,
+"obs_min": 608,
+"pred_min": 572,
+"err_min": -36
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "MOTURIKI ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 9640,
+"obs_min": 846,
+"pred_min": 770,
+"err_min": -76
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "KAINGAROA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 10481,
+"obs_min": 868,
+"pred_min": 795,
+"err_min": -73
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "KAIKOURA",
+"country": "NEW ZEALAND",
+"dist_km": 10100,
+"obs_min": 886,
+"pred_min": 799,
+"err_min": -87
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "SUMNER HEAD",
+"country": "NEW ZEALAND",
+"dist_km": 10208,
+"obs_min": 931,
+"pred_min": 839,
+"err_min": -92
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "LYTTELTON",
+"country": "NEW ZEALAND",
+"dist_km": 10211,
+"obs_min": 936,
+"pred_min": 865,
+"err_min": -71
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "TIMARU",
+"country": "NEW ZEALAND",
+"dist_km": 10270,
+"obs_min": 1129,
+"pred_min": 906,
+"err_min": -223
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D21414 BPR, NORTHWEST PACIFIC OCEAN",
+"country": "USA",
+"dist_km": 1878,
+"obs_min": 9,
+"pred_min": 133,
+"err_min": 124
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46413 BPR, EAST OF ADAK, AK",
+"country": "USA",
+"dist_km": 2326,
+"obs_min": 9,
+"pred_min": 165,
+"err_min": 156
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46408 BPR, NORTHWEST PACIFIC OCEAN",
+"country": "USA",
+"dist_km": 2730,
+"obs_min": 12,
+"pred_min": 190,
+"err_min": 178
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46402 BPR, S OF DUTCH HARBOR, AK",
+"country": "USA",
+"dist_km": 3121,
+"obs_min": 19,
+"pred_min": 216,
+"err_min": 197
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46411 BPR, NW OF SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 6257,
+"obs_min": 479,
+"pred_min": 466,
+"err_min": -13
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46405 BPR, W-SW OF NEWPORT, OR",
+"country": "USA",
+"dist_km": 5765,
+"obs_min": 495,
+"pred_min": 426,
+"err_min": -69
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46404 BPR, WEST OF ASTORIA, OR",
+"country": "USA",
+"dist_km": 5737,
+"obs_min": 560,
+"pred_min": 433,
+"err_min": -127
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D51406 BPR, SOUTHEAST OF HAWAII",
+"country": "USA",
+"dist_km": 10068,
+"obs_min": 824,
+"pred_min": 740,
+"err_min": -84
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D32401 BPR, W-SW OF ARICA, CHILE",
+"country": "CHILE",
+"dist_km": 14734,
+"obs_min": 1334,
+"pred_min": 1153,
+"err_min": -181
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46403 BPR, SE OF SHUMAGIN IS, AK",
+"country": "USA",
+"dist_km": 3575,
+"obs_min": 16,
+"pred_min": 250,
+"err_min": 234
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46409 BPR, SE OF KODIAK, AK",
+"country": "USA",
+"dist_km": 4065,
+"obs_min": 309,
+"pred_min": 292,
+"err_min": -17
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46410 BPR, SE OF ANCHORAGE, AK",
+"country": "USA",
+"dist_km": 4289,
+"obs_min": 288,
+"pred_min": 318,
+"err_min": 30
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D51407 BPR, SE OF HONOLULU, HI",
+"country": "USA",
+"dist_km": 5431,
+"obs_min": 326,
+"pred_min": 401,
+"err_min": 75
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "D46419 BPR, W-NW OF SEATTLE, WA",
+"country": "USA",
+"dist_km": 5554,
+"obs_min": 454,
+"pred_min": 420,
+"err_min": -34
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "YAKUTAT, AK",
+"country": "USA",
+"dist_km": 4484,
+"obs_min": 386,
+"pred_min": 381,
+"err_min": -5
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "NORTH SPIT, HUMBOLDT BAY, CA",
+"country": "USA",
+"dist_km": 6357,
+"obs_min": 581,
+"pred_min": 501,
+"err_min": -80
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "LA JOLLA, CA",
+"country": "USA",
+"dist_km": 7389,
+"obs_min": 581,
+"pred_min": 584,
+"err_min": 3
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 6675,
+"obs_min": 546,
+"pred_min": 534,
+"err_min": -12
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "OFUNATO",
+"country": "JAPAN",
+"dist_km": 1259,
+"obs_min": 112,
+"pred_min": 104,
+"err_min": -8
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "OMAEZAKI",
+"country": "JAPAN",
+"dist_km": 1835,
+"obs_min": 116,
+"pred_min": 158,
+"err_min": 42
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "JACKSON BAY",
+"country": "NEW ZEALAND",
+"dist_km": 10183,
+"obs_min": 846,
+"pred_min": 835,
+"err_min": -11
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "LANGARA ISLAND, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5047,
+"obs_min": 416,
+"pred_min": 396,
+"err_min": -20
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "HENSLUNG COVE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5051,
+"obs_min": 419,
+"pred_min": 402,
+"err_min": -17
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5440,
+"obs_min": 493,
+"pred_min": 463,
+"err_min": -30
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5554,
+"obs_min": 497,
+"pred_min": 481,
+"err_min": -16
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5531,
+"obs_min": 460,
+"pred_min": 436,
+"err_min": -24
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5737,
+"obs_min": 486,
+"pred_min": 469,
+"err_min": -17
+},
+{
+"event": "Kuril Islands M8.3",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5803,
+"obs_min": 501,
+"pred_min": 493,
+"err_min": -8
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "SHEMYA ISLAND, AK",
+"country": "USA",
+"dist_km": 1581,
+"obs_min": 169,
+"pred_min": 133,
+"err_min": -36
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "WAKE ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 3195,
+"obs_min": 254,
+"pred_min": 227,
+"err_min": -27
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 3167,
+"obs_min": 288,
+"pred_min": 242,
+"err_min": -46
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 5427,
+"obs_min": 445,
+"pred_min": 400,
+"err_min": -45
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 4935,
+"obs_min": 465,
+"pred_min": 364,
+"err_min": -101
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "ADAK, SWEEPER COVE, AK",
+"country": "USA",
+"dist_km": 2177,
+"obs_min": 248,
+"pred_min": 183,
+"err_min": -65
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "D21414 BPR, NORTHWEST PACIFIC OCEAN",
+"country": "USA",
+"dist_km": 1798,
+"obs_min": 192,
+"pred_min": 128,
+"err_min": -64
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 5230,
+"obs_min": 423,
+"pred_min": 389,
+"err_min": -34
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 6443,
+"obs_min": 511,
+"pred_min": 494,
+"err_min": -17
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "PORT SAN LUIS, CA",
+"country": "USA",
+"dist_km": 6904,
+"obs_min": 547,
+"pred_min": 533,
+"err_min": -14
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 6228,
+"obs_min": 535,
+"pred_min": 497,
+"err_min": -38
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "CHICHIJIMA ISLAND",
+"country": "JAPAN",
+"dist_km": 2390,
+"obs_min": 195,
+"pred_min": 166,
+"err_min": -29
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "PORT ORFORD, OR",
+"country": "USA",
+"dist_km": 6145,
+"obs_min": 535,
+"pred_min": 484,
+"err_min": -51
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "LANGARA ISLAND, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 4995,
+"obs_min": 484,
+"pred_min": 392,
+"err_min": -92
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "QUEEN CHARLOTTE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5094,
+"obs_min": 484,
+"pred_min": 387,
+"err_min": -97
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5386,
+"obs_min": 526,
+"pred_min": 459,
+"err_min": -67
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5498,
+"obs_min": 487,
+"pred_min": 477,
+"err_min": -10
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5474,
+"obs_min": 496,
+"pred_min": 432,
+"err_min": -64
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5679,
+"obs_min": 506,
+"pred_min": 466,
+"err_min": -40
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5746,
+"obs_min": 515,
+"pred_min": 490,
+"err_min": -25
+},
+{
+"event": "Kuril Islands M8.1",
+"location": "VICTORIA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 5881,
+"obs_min": 531,
+"pred_min": 550,
+"err_min": 19
+},
+{
+"event": "Samoa M8.1",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 2410,
+"obs_min": 192,
+"pred_min": 182,
+"err_min": -10
+},
+{
+"event": "Samoa M8.1",
+"location": "PENRHYN",
+"country": "COOK ISLANDS",
+"dist_km": 1688,
+"obs_min": 150,
+"pred_min": 135,
+"err_min": -15
+},
+{
+"event": "Samoa M8.1",
+"location": "RAROTONGA",
+"country": "COOK ISLANDS",
+"dist_km": 1445,
+"obs_min": 108,
+"pred_min": 107,
+"err_min": -1
+},
+{
+"event": "Samoa M8.1",
+"location": "LAUTOKA",
+"country": "FIJI",
+"dist_km": 1140,
+"obs_min": 189,
+"pred_min": 199,
+"err_min": 10
+},
+{
+"event": "Samoa M8.1",
+"location": "OWENGA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 3199,
+"obs_min": 266,
+"pred_min": 255,
+"err_min": -11
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT VILA, EFATE ISLAND",
+"country": "VANUATU",
+"dist_km": 2102,
+"obs_min": 291,
+"pred_min": 229,
+"err_min": -62
+},
+{
+"event": "Samoa M8.1",
+"location": "CHRISTMAS ISLAND, LINE ISLANDS",
+"country": "KIRIBATI",
+"dist_km": 2522,
+"obs_min": 204,
+"pred_min": 204,
+"err_min": 0
+},
+{
+"event": "Samoa M8.1",
+"location": "LUGANVILLE",
+"country": "VANUATU",
+"dist_km": 2219,
+"obs_min": 248,
+"pred_min": 217,
+"err_min": -31
+},
+{
+"event": "Samoa M8.1",
+"location": "NORTH CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 2576,
+"obs_min": 282,
+"pred_min": 211,
+"err_min": -71
+},
+{
+"event": "Samoa M8.1",
+"location": "HIVA OA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 3638,
+"obs_min": 290,
+"pred_min": 276,
+"err_min": -14
+},
+{
+"event": "Samoa M8.1",
+"location": "JOHNSTON ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 3594,
+"obs_min": 294,
+"pred_min": 271,
+"err_min": -23
+},
+{
+"event": "Samoa M8.1",
+"location": "LOTTIN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 2634,
+"obs_min": 295,
+"pred_min": 177,
+"err_min": -118
+},
+{
+"event": "Samoa M8.1",
+"location": "RIKITEA, MANGAREVA ISLAND",
+"country": "FRENCH POLYNESIA",
+"dist_km": 3976,
+"obs_min": 332,
+"pred_min": 317,
+"err_min": -15
+},
+{
+"event": "Samoa M8.1",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 4389,
+"obs_min": 344,
+"pred_min": 329,
+"err_min": -15
+},
+{
+"event": "Samoa M8.1",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 4376,
+"obs_min": 352,
+"pred_min": 330,
+"err_min": -22
+},
+{
+"event": "Samoa M8.1",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 4337,
+"obs_min": 377,
+"pred_min": 335,
+"err_min": -42
+},
+{
+"event": "Samoa M8.1",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 4390,
+"obs_min": 397,
+"pred_min": 357,
+"err_min": -40
+},
+{
+"event": "Samoa M8.1",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 4893,
+"obs_min": 383,
+"pred_min": 373,
+"err_min": -10
+},
+{
+"event": "Samoa M8.1",
+"location": "DEKEHTIK, POHNPEI",
+"country": "MICRONESIA, FED. STATES OF",
+"dist_km": 4117,
+"obs_min": 410,
+"pred_min": 336,
+"err_min": -74
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT KEMBLA",
+"country": "AUSTRALIA",
+"dist_km": 4249,
+"obs_min": 474,
+"pred_min": 418,
+"err_min": -56
+},
+{
+"event": "Samoa M8.1",
+"location": "SPRING BAY, TASMANIA",
+"country": "AUSTRALIA",
+"dist_km": 4844,
+"obs_min": 518,
+"pred_min": 485,
+"err_min": -33
+},
+{
+"event": "Samoa M8.1",
+"location": "HANASAKI",
+"country": "JAPAN",
+"dist_km": 7828,
+"obs_min": 662,
+"pred_min": 588,
+"err_min": -74
+},
+{
+"event": "Samoa M8.1",
+"location": "OFUNATO",
+"country": "JAPAN",
+"dist_km": 7726,
+"obs_min": 649,
+"pred_min": 580,
+"err_min": -69
+},
+{
+"event": "Samoa M8.1",
+"location": "EASTER ISLAND",
+"country": "CHILE",
+"dist_km": 6554,
+"obs_min": 594,
+"pred_min": 537,
+"err_min": -57
+},
+{
+"event": "Samoa M8.1",
+"location": "CHARLESTON, OR",
+"country": "USA",
+"dist_km": 8157,
+"obs_min": 672,
+"pred_min": 647,
+"err_min": -25
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT ORFORD, OR",
+"country": "USA",
+"dist_km": 8093,
+"obs_min": 654,
+"pred_min": 636,
+"err_min": -18
+},
+{
+"event": "Samoa M8.1",
+"location": "SOUTH BEACH, OR",
+"country": "USA",
+"dist_km": 8260,
+"obs_min": 699,
+"pred_min": 667,
+"err_min": -32
+},
+{
+"event": "Samoa M8.1",
+"location": "SHEMYA ISLAND, AK",
+"country": "USA",
+"dist_km": 7701,
+"obs_min": 633,
+"pred_min": 591,
+"err_min": -42
+},
+{
+"event": "Samoa M8.1",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 8039,
+"obs_min": 656,
+"pred_min": 636,
+"err_min": -20
+},
+{
+"event": "Samoa M8.1",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 7863,
+"obs_min": 627,
+"pred_min": 607,
+"err_min": -20
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT SAN LUIS, CA",
+"country": "USA",
+"dist_km": 7809,
+"obs_min": 703,
+"pred_min": 620,
+"err_min": -83
+},
+{
+"event": "Samoa M8.1",
+"location": "SAIPAN, NORTHERN MARIANA ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 5754,
+"obs_min": 559,
+"pred_min": 450,
+"err_min": -109
+},
+{
+"event": "Samoa M8.1",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 7869,
+"obs_min": 660,
+"pred_min": 634,
+"err_min": -26
+},
+{
+"event": "Samoa M8.1",
+"location": "MONTEREY, CA",
+"country": "USA",
+"dist_km": 7825,
+"obs_min": 698,
+"pred_min": 612,
+"err_min": -86
+},
+{
+"event": "Samoa M8.1",
+"location": "SEVERO-KURILSK, PARAMUSHIR ISLAND",
+"country": "RUSSIA",
+"dist_km": 7983,
+"obs_min": 613,
+"pred_min": 643,
+"err_min": 30
+},
+{
+"event": "Samoa M8.1",
+"location": "MALOKURIL'SKAYA BAY, SHIKOTAN",
+"country": "RUSSIA",
+"dist_km": 7807,
+"obs_min": 587,
+"pred_min": 586,
+"err_min": -1
+},
+{
+"event": "Samoa M8.1",
+"location": "KAINGAROA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 3165,
+"obs_min": 253,
+"pred_min": 234,
+"err_min": -19
+},
+{
+"event": "Samoa M8.1",
+"location": "MOTURIKI ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 2718,
+"obs_min": 314,
+"pred_min": 210,
+"err_min": -104
+},
+{
+"event": "Samoa M8.1",
+"location": "MARSDEN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 2625,
+"obs_min": 357,
+"pred_min": 228,
+"err_min": -129
+},
+{
+"event": "Samoa M8.1",
+"location": "WHITIANGA",
+"country": "NEW ZEALAND",
+"dist_km": 2661,
+"obs_min": 332,
+"pred_min": 206,
+"err_min": -126
+},
+{
+"event": "Samoa M8.1",
+"location": "SUMNER HEAD",
+"country": "NEW ZEALAND",
+"dist_km": 3436,
+"obs_min": 420,
+"pred_min": 279,
+"err_min": -141
+},
+{
+"event": "Samoa M8.1",
+"location": "LYTTELTON",
+"country": "NEW ZEALAND",
+"dist_km": 3441,
+"obs_min": 433,
+"pred_min": 305,
+"err_min": -128
+},
+{
+"event": "Samoa M8.1",
+"location": "TIMARU",
+"country": "NEW ZEALAND",
+"dist_km": 3576,
+"obs_min": 432,
+"pred_min": 346,
+"err_min": -86
+},
+{
+"event": "Samoa M8.1",
+"location": "GREEN ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 3760,
+"obs_min": 420,
+"pred_min": 351,
+"err_min": -69
+},
+{
+"event": "Samoa M8.1",
+"location": "CHARLESTON",
+"country": "NEW ZEALAND",
+"dist_km": 3335,
+"obs_min": 481,
+"pred_min": 387,
+"err_min": -94
+},
+{
+"event": "Samoa M8.1",
+"location": "JACKSON BAY",
+"country": "NEW ZEALAND",
+"dist_km": 3654,
+"obs_min": 476,
+"pred_min": 382,
+"err_min": -94
+},
+{
+"event": "Samoa M8.1",
+"location": "NEW PLYMOUTH (PORT TARANAKI)",
+"country": "NEW ZEALAND",
+"dist_km": 2949,
+"obs_min": 406,
+"pred_min": 344,
+"err_min": -62
+},
+{
+"event": "Samoa M8.1",
+"location": "SUVA, KING'S WHARF",
+"country": "FIJI",
+"dist_km": 1051,
+"obs_min": 132,
+"pred_min": 128,
+"err_min": -4
+},
+{
+"event": "Samoa M8.1",
+"location": "WAKE ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 4514,
+"obs_min": 373,
+"pred_min": 330,
+"err_min": -43
+},
+{
+"event": "Samoa M8.1",
+"location": "ADAK, SWEEPER COVE, AK",
+"country": "USA",
+"dist_km": 7502,
+"obs_min": 637,
+"pred_min": 588,
+"err_min": -49
+},
+{
+"event": "Samoa M8.1",
+"location": "POINT REYES, CA",
+"country": "USA",
+"dist_km": 7847,
+"obs_min": 662,
+"pred_min": 629,
+"err_min": -33
+},
+{
+"event": "Samoa M8.1",
+"location": "SANTA MONICA, CA",
+"country": "USA",
+"dist_km": 7900,
+"obs_min": 651,
+"pred_min": 640,
+"err_min": -11
+},
+{
+"event": "Samoa M8.1",
+"location": "CABO SAN LUCAS",
+"country": "MEXICO",
+"dist_km": 7997,
+"obs_min": 655,
+"pred_min": 640,
+"err_min": -15
+},
+{
+"event": "Samoa M8.1",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 8501,
+"obs_min": 694,
+"pred_min": 665,
+"err_min": -29
+},
+{
+"event": "Samoa M8.1",
+"location": "LA PUSH, WA",
+"country": "USA",
+"dist_km": 8473,
+"obs_min": 714,
+"pred_min": 681,
+"err_min": -33
+},
+{
+"event": "Samoa M8.1",
+"location": "MANZANILLO",
+"country": "MEXICO",
+"dist_km": 8348,
+"obs_min": 708,
+"pred_min": 678,
+"err_min": -30
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT ALEXANDER, AK",
+"country": "USA",
+"dist_km": 8705,
+"obs_min": 733,
+"pred_min": 683,
+"err_min": -50
+},
+{
+"event": "Samoa M8.1",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 8500,
+"obs_min": 717,
+"pred_min": 682,
+"err_min": -35
+},
+{
+"event": "Samoa M8.1",
+"location": "OLD HARBOR, KODIAK, AK",
+"country": "USA",
+"dist_km": 8268,
+"obs_min": 673,
+"pred_min": 667,
+"err_min": -6
+},
+{
+"event": "Samoa M8.1",
+"location": "YAKUTAT, AK",
+"country": "USA",
+"dist_km": 8840,
+"obs_min": 744,
+"pred_min": 705,
+"err_min": -39
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT ANGELES, WA",
+"country": "USA",
+"dist_km": 8555,
+"obs_min": 773,
+"pred_min": 737,
+"err_min": -36
+},
+{
+"event": "Samoa M8.1",
+"location": "JUAN FERNANDEZ ISLANDS",
+"country": "CHILE",
+"dist_km": 9355,
+"obs_min": 781,
+"pred_min": 763,
+"err_min": -18
+},
+{
+"event": "Samoa M8.1",
+"location": "SAN FELIX",
+"country": "CHILE",
+"dist_km": 9443,
+"obs_min": 803,
+"pred_min": 784,
+"err_min": -19
+},
+{
+"event": "Samoa M8.1",
+"location": "VALPARAISO",
+"country": "CHILE",
+"dist_km": 10015,
+"obs_min": 857,
+"pred_min": 818,
+"err_min": -39
+},
+{
+"event": "Samoa M8.1",
+"location": "TALCAHUANO",
+"country": "CHILE",
+"dist_km": 9760,
+"obs_min": 847,
+"pred_min": 802,
+"err_min": -45
+},
+{
+"event": "Samoa M8.1",
+"location": "COQUIMBO",
+"country": "CHILE",
+"dist_km": 10151,
+"obs_min": 854,
+"pred_min": 829,
+"err_min": -25
+},
+{
+"event": "Samoa M8.1",
+"location": "CALDERA",
+"country": "CHILE",
+"dist_km": 10302,
+"obs_min": 875,
+"pred_min": 844,
+"err_min": -31
+},
+{
+"event": "Samoa M8.1",
+"location": "ANTOFAGASTA",
+"country": "CHILE",
+"dist_km": 10465,
+"obs_min": 891,
+"pred_min": 868,
+"err_min": -23
+},
+{
+"event": "Samoa M8.1",
+"location": "IQUIQUE",
+"country": "CHILE",
+"dist_km": 10614,
+"obs_min": 938,
+"pred_min": 885,
+"err_min": -53
+},
+{
+"event": "Samoa M8.1",
+"location": "ARICA",
+"country": "CHILE",
+"dist_km": 10657,
+"obs_min": 961,
+"pred_min": 887,
+"err_min": -74
+},
+{
+"event": "Samoa M8.1",
+"location": "WAITEMATA",
+"country": "NEW ZEALAND",
+"dist_km": 2691,
+"obs_min": 432,
+"pred_min": 265,
+"err_min": -167
+},
+{
+"event": "Samoa M8.1",
+"location": "EAST CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 2634,
+"obs_min": 270,
+"pred_min": 177,
+"err_min": -93
+},
+{
+"event": "Samoa M8.1",
+"location": "TAURANGA",
+"country": "NEW ZEALAND",
+"dist_km": 2720,
+"obs_min": 378,
+"pred_min": 210,
+"err_min": -168
+},
+{
+"event": "Samoa M8.1",
+"location": "GISBORNE",
+"country": "NEW ZEALAND",
+"dist_km": 2753,
+"obs_min": 354,
+"pred_min": 197,
+"err_min": -157
+},
+{
+"event": "Samoa M8.1",
+"location": "PORT NAPIER",
+"country": "NEW ZEALAND",
+"dist_km": 2873,
+"obs_min": 444,
+"pred_min": 226,
+"err_min": -218
+},
+{
+"event": "Samoa M8.1",
+"location": "WELLINGTON",
+"country": "NEW ZEALAND",
+"dist_km": 3134,
+"obs_min": 564,
+"pred_min": 243,
+"err_min": -321
+},
+{
+"event": "Samoa M8.1",
+"location": "CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 3199,
+"obs_min": 306,
+"pred_min": 255,
+"err_min": -51
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "EASTER ISLAND",
+"country": "CHILE",
+"dist_km": 3578,
+"obs_min": 331,
+"pred_min": 314,
+"err_min": -17
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ARICA",
+"country": "CHILE",
+"dist_km": 1978,
+"obs_min": 214,
+"pred_min": 152,
+"err_min": -62
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "IQUIQUE",
+"country": "CHILE",
+"dist_km": 1790,
+"obs_min": 153,
+"pred_min": 139,
+"err_min": -14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ANTOFAGASTA",
+"country": "CHILE",
+"dist_km": 1407,
+"obs_min": 187,
+"pred_min": 110,
+"err_min": -77
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CALDERA",
+"country": "CHILE",
+"dist_km": 1026,
+"obs_min": 129,
+"pred_min": 84,
+"err_min": -45
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAN FELIX",
+"country": "CHILE",
+"dist_km": 1291,
+"obs_min": 101,
+"pred_min": 108,
+"err_min": 7
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "D32412 BPR, SW OF LIMA, PERU",
+"country": "PERU",
+"dist_km": 2414,
+"obs_min": 187,
+"pred_min": 200,
+"err_min": 13
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "BALTRA ISLAND",
+"country": "ECUADOR",
+"dist_km": 4355,
+"obs_min": 498,
+"pred_min": 385,
+"err_min": -113
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "QUEPOS",
+"country": "COSTA RICA",
+"dist_km": 5200,
+"obs_min": 462,
+"pred_min": 466,
+"err_min": 4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "D51406 BPR, SOUTHEAST OF HAWAII",
+"country": "USA",
+"dist_km": 6084,
+"obs_min": 537,
+"pred_min": 532,
+"err_min": -5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SANTA MONICA, CA",
+"country": "USA",
+"dist_km": 9121,
+"obs_min": 831,
+"pred_min": 830,
+"err_min": -1
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "RIKITEA, MANGAREVA ISLAND",
+"country": "FRENCH POLYNESIA",
+"dist_km": 6070,
+"obs_min": 542,
+"pred_min": 543,
+"err_min": 1
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SANTA CRUZ ISLAND",
+"country": "ECUADOR",
+"dist_km": 4324,
+"obs_min": 369,
+"pred_min": 381,
+"err_min": 12
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "WAITANGI, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 8254,
+"obs_min": 707,
+"pred_min": 709,
+"err_min": 2
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "RAOUL ISLAND, BOAT COVE",
+"country": "NEW ZEALAND",
+"dist_km": 9331,
+"obs_min": 736,
+"pred_min": 745,
+"err_min": 9
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PAGO PAGO, AMERICAN SAMOA",
+"country": "USA TERRITORY",
+"dist_km": 9757,
+"obs_min": 781,
+"pred_min": 785,
+"err_min": 4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "OWENGA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 8237,
+"obs_min": 702,
+"pred_min": 711,
+"err_min": 9
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LOTTIN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 9039,
+"obs_min": 752,
+"pred_min": 757,
+"err_min": 5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "RAROTONGA",
+"country": "COOK ISLANDS",
+"dist_km": 8371,
+"obs_min": 702,
+"pred_min": 686,
+"err_min": -16
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CABO SAN LUCAS",
+"country": "MEXICO",
+"dist_km": 7626,
+"obs_min": 655,
+"pred_min": 665,
+"err_min": 10
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "D51426 BPR, 400 NM SE OF TONGA",
+"country": "TONGA",
+"dist_km": 8965,
+"obs_min": 809,
+"pred_min": 715,
+"err_min": -94
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "HIVA OA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7229,
+"obs_min": 667,
+"pred_min": 638,
+"err_min": -29
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7695,
+"obs_min": 659,
+"pred_min": 661,
+"err_min": 2
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7381,
+"obs_min": 671,
+"pred_min": 650,
+"err_min": -21
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MANZANILLO",
+"country": "MEXICO",
+"dist_km": 6969,
+"obs_min": 631,
+"pred_min": 610,
+"err_min": -21
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "D43412 BPR, 240 NM SW MANZANILLO",
+"country": "MEXICO",
+"dist_km": 6818,
+"obs_min": 578,
+"pred_min": 592,
+"err_min": 14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ACAPULCO",
+"country": "MEXICO",
+"dist_km": 6538,
+"obs_min": 553,
+"pred_min": 570,
+"err_min": 17
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MONTEREY, CA",
+"country": "USA",
+"dist_km": 9536,
+"obs_min": 837,
+"pred_min": 842,
+"err_min": 5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SANTA BARBARA, CA",
+"country": "USA",
+"dist_km": 9221,
+"obs_min": 836,
+"pred_min": 849,
+"err_min": 13
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LOS ANGELES, CA",
+"country": "USA",
+"dist_km": 9082,
+"obs_min": 821,
+"pred_min": 830,
+"err_min": 9
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LA JOLLA, CA",
+"country": "USA",
+"dist_km": 8950,
+"obs_min": 808,
+"pred_min": 810,
+"err_min": 2
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 9837,
+"obs_min": 854,
+"pred_min": 861,
+"err_min": 7
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 8932,
+"obs_min": 810,
+"pred_min": 806,
+"err_min": -4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "OFUNATO",
+"country": "JAPAN",
+"dist_km": 16963,
+"obs_min": 1405,
+"pred_min": 1345,
+"err_min": -60
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "HANASAKI",
+"country": "JAPAN",
+"dist_km": 16661,
+"obs_min": 1331,
+"pred_min": 1317,
+"err_min": -14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "D52401 BPR, 610 NM NE OF SAIPAN",
+"country": "USA TERRITORY",
+"dist_km": 14932,
+"obs_min": 1281,
+"pred_min": 1180,
+"err_min": -101
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 13028,
+"obs_min": 1072,
+"pred_min": 1071,
+"err_min": -1
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "WAKE ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 13961,
+"obs_min": 1128,
+"pred_min": 1112,
+"err_min": -16
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 11123,
+"obs_min": 1009,
+"pred_min": 915,
+"err_min": -94
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 10955,
+"obs_min": 926,
+"pred_min": 907,
+"err_min": -19
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "JOHNSTON ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 11677,
+"obs_min": 965,
+"pred_min": 965,
+"err_min": 0
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT VILA, EFATE ISLAND",
+"country": "VANUATU",
+"dist_km": 11230,
+"obs_min": 972,
+"pred_min": 926,
+"err_min": -46
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "BARBERS POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 10978,
+"obs_min": 923,
+"pred_min": 906,
+"err_min": -17
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NUKUALOFA (NUKU'ALOFA)",
+"country": "TONGA",
+"dist_km": 9674,
+"obs_min": 830,
+"pred_min": 800,
+"err_min": -30
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KAWAIHAE, HAWAII, HI",
+"country": "USA",
+"dist_km": 10701,
+"obs_min": 937,
+"pred_min": 896,
+"err_min": -41
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KAUMALAPAU, LANAI, HI",
+"country": "USA",
+"dist_km": 10848,
+"obs_min": 902,
+"pred_min": 905,
+"err_min": 3
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 10812,
+"obs_min": 913,
+"pred_min": 898,
+"err_min": -15
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "APIA, UPOLU ISLAND",
+"country": "SAMOA",
+"dist_km": 9880,
+"obs_min": 794,
+"pred_min": 809,
+"err_min": 15
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ADAK, SWEEPER COVE, AK",
+"country": "USA",
+"dist_km": 13966,
+"obs_min": 1148,
+"pred_min": 1161,
+"err_min": 13
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ALITAK, AK",
+"country": "USA",
+"dist_km": 12822,
+"obs_min": 1156,
+"pred_min": 1167,
+"err_min": 11
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "UNALASKA, DUTCH HARBOR, AK",
+"country": "USA",
+"dist_km": 13391,
+"obs_min": 1251,
+"pred_min": 1159,
+"err_min": -92
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KING COVE, AK",
+"country": "USA",
+"dist_km": 13187,
+"obs_min": 1146,
+"pred_min": 1147,
+"err_min": 1
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KODIAK, AK",
+"country": "USA",
+"dist_km": 12774,
+"obs_min": 1141,
+"pred_min": 1133,
+"err_min": -8
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAND POINT, AK",
+"country": "USA",
+"dist_km": 13094,
+"obs_min": 1136,
+"pred_min": 1132,
+"err_min": -4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SEWARD, AK",
+"country": "USA",
+"dist_km": 12751,
+"obs_min": 1146,
+"pred_min": 1146,
+"err_min": 0
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SITKA, AK",
+"country": "USA",
+"dist_km": 11892,
+"obs_min": 1076,
+"pred_min": 1066,
+"err_min": -10
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ATKA ISLAND, AK",
+"country": "USA",
+"dist_km": 13815,
+"obs_min": 1136,
+"pred_min": 1156,
+"err_min": 20
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 10107,
+"obs_min": 906,
+"pred_min": 909,
+"err_min": 3
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "D46412 BPR, W-SW OF SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 9085,
+"obs_min": 779,
+"pred_min": 785,
+"err_min": 6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ELFIN COVE, AK",
+"country": "USA",
+"dist_km": 12021,
+"obs_min": 1081,
+"pred_min": 1087,
+"err_min": 6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT ANGELES, WA",
+"country": "USA",
+"dist_km": 10622,
+"obs_min": 1040,
+"pred_min": 1038,
+"err_min": -2
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "OLD HARBOR, KODIAK, AK",
+"country": "USA",
+"dist_km": 12787,
+"obs_min": 1131,
+"pred_min": 1125,
+"err_min": -6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11040,
+"obs_min": 1002,
+"pred_min": 993,
+"err_min": -9
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CHARLESTON, OR",
+"country": "USA",
+"dist_km": 10246,
+"obs_min": 931,
+"pred_min": 926,
+"err_min": -5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT ORFORD, OR",
+"country": "USA",
+"dist_km": 10208,
+"obs_min": 903,
+"pred_min": 912,
+"err_min": 9
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "POINT REYES, CA",
+"country": "USA",
+"dist_km": 9717,
+"obs_min": 865,
+"pred_min": 873,
+"err_min": 8
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LA PUSH, WA",
+"country": "USA",
+"dist_km": 10660,
+"obs_min": 984,
+"pred_min": 980,
+"err_min": -4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NORTH SPIT, HUMBOLDT BAY, CA",
+"country": "USA",
+"dist_km": 10024,
+"obs_min": 902,
+"pred_min": 897,
+"err_min": -5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 9673,
+"obs_min": 886,
+"pred_min": 875,
+"err_min": -11
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "OMAEZAKI",
+"country": "JAPAN",
+"dist_km": 17200,
+"obs_min": 1422,
+"pred_min": 1373,
+"err_min": -49
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NAHA",
+"country": "JAPAN",
+"dist_km": 17777,
+"obs_min": 1520,
+"pred_min": 1426,
+"err_min": -94
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NIKOLSKOE, BERING I, COMMANDER I",
+"country": "RUSSIA",
+"dist_km": 15149,
+"obs_min": 1231,
+"pred_min": 1213,
+"err_min": -18
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SEVERO-KURILSK, PARAMUSHIR ISLAND",
+"country": "RUSSIA",
+"dist_km": 15828,
+"obs_min": 1314,
+"pred_min": 1310,
+"err_min": -4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "VODOPADNAYA, KAMCHATKA",
+"country": "RUSSIA",
+"dist_km": 15692,
+"obs_min": 1266,
+"pred_min": 1253,
+"err_min": -13
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KAINGAROA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 8249,
+"obs_min": 696,
+"pred_min": 710,
+"err_min": 14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MOTURIKI ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 9167,
+"obs_min": 797,
+"pred_min": 792,
+"err_min": -5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LITTLE KAITERITERI",
+"country": "NEW ZEALAND",
+"dist_km": 9122,
+"obs_min": 1103,
+"pred_min": 897,
+"err_min": -206
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MARSDEN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 9411,
+"obs_min": 842,
+"pred_min": 820,
+"err_min": -22
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "WHITIANGA",
+"country": "NEW ZEALAND",
+"dist_km": 9257,
+"obs_min": 804,
+"pred_min": 791,
+"err_min": -13
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SUMNER HEAD",
+"country": "NEW ZEALAND",
+"dist_km": 8950,
+"obs_min": 842,
+"pred_min": 798,
+"err_min": -44
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LYTTELTON",
+"country": "NEW ZEALAND",
+"dist_km": 8951,
+"obs_min": 846,
+"pred_min": 791,
+"err_min": -55
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "TIMARU",
+"country": "NEW ZEALAND",
+"dist_km": 8979,
+"obs_min": 825,
+"pred_min": 801,
+"err_min": -24
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "GREEN ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 8911,
+"obs_min": 804,
+"pred_min": 790,
+"err_min": -14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "DOG ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 8968,
+"obs_min": 827,
+"pred_min": 833,
+"err_min": 6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "JACKSON BAY",
+"country": "NEW ZEALAND",
+"dist_km": 9164,
+"obs_min": 1064,
+"pred_min": 821,
+"err_min": -243
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NEW PLYMOUTH (PORT TARANAKI)",
+"country": "NEW ZEALAND",
+"dist_km": 9205,
+"obs_min": 967,
+"pred_min": 950,
+"err_min": -17
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "KAPITI ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 9016,
+"obs_min": 832,
+"pred_min": 826,
+"err_min": -6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "RAGLAN WHARF",
+"country": "NEW ZEALAND",
+"dist_km": 9242,
+"obs_min": 1140,
+"pred_min": 940,
+"err_min": -200
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "GISBORNE",
+"country": "NEW ZEALAND",
+"dist_km": 8969,
+"obs_min": 768,
+"pred_min": 762,
+"err_min": -6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "TARARU",
+"country": "NEW ZEALAND",
+"dist_km": 9248,
+"obs_min": 941,
+"pred_min": 793,
+"err_min": -148
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ANAWHATA",
+"country": "NEW ZEALAND",
+"dist_km": 9334,
+"obs_min": 926,
+"pred_min": 920,
+"err_min": -6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CALLAO LA PUNTA",
+"country": "PERU",
+"dist_km": 2709,
+"obs_min": 235,
+"pred_min": 244,
+"err_min": 9
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "ALAMEDA, CA",
+"country": "USA",
+"dist_km": 9661,
+"obs_min": 910,
+"pred_min": 875,
+"err_min": -35
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SOUTH BEACH, OR",
+"country": "USA",
+"dist_km": 10348,
+"obs_min": 956,
+"pred_min": 952,
+"err_min": -4
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "WESTPORT, WA",
+"country": "USA",
+"dist_km": 10548,
+"obs_min": 986,
+"pred_min": 972,
+"err_min": -14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "TOKE POINT, WA",
+"country": "USA",
+"dist_km": 10524,
+"obs_min": 998,
+"pred_min": 969,
+"err_min": -29
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT TOWNSEND, WA",
+"country": "USA",
+"dist_km": 10588,
+"obs_min": 1077,
+"pred_min": 1062,
+"err_min": -15
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NEAH BAY, WA",
+"country": "USA",
+"dist_km": 10698,
+"obs_min": 998,
+"pred_min": 995,
+"err_min": -3
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10826,
+"obs_min": 1003,
+"pred_min": 993,
+"err_min": -10
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "AKUTAN, AK",
+"country": "USA",
+"dist_km": 13354,
+"obs_min": 1126,
+"pred_min": 1185,
+"err_min": 59
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CORDOVA, AK",
+"country": "USA",
+"dist_km": 12605,
+"obs_min": 1186,
+"pred_min": 1159,
+"err_min": -27
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CRAIG, AK",
+"country": "USA",
+"dist_km": 11671,
+"obs_min": 1091,
+"pred_min": 1065,
+"err_min": -26
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT ALEXANDER, AK",
+"country": "USA",
+"dist_km": 11800,
+"obs_min": 1066,
+"pred_min": 1063,
+"err_min": -3
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAINT PAUL ISLAND, AK",
+"country": "USA",
+"dist_km": 13728,
+"obs_min": 1223,
+"pred_min": 1217,
+"err_min": -6
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "VALDEZ, AK",
+"country": "USA",
+"dist_km": 12664,
+"obs_min": 1176,
+"pred_min": 1152,
+"err_min": -24
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "YAKUTAT, AK",
+"country": "USA",
+"dist_km": 12266,
+"obs_min": 1124,
+"pred_min": 1116,
+"err_min": -8
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "NORTH CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 9615,
+"obs_min": 814,
+"pred_min": 814,
+"err_min": 0
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "CURRIMAO",
+"country": "PHILIPPINES",
+"dist_km": 17611,
+"obs_min": 1545,
+"pred_min": 1462,
+"err_min": -83
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "EAST CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 9039,
+"obs_min": 742,
+"pred_min": 757,
+"err_min": 15
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PENRHYN",
+"country": "COOK ISLANDS",
+"dist_km": 8984,
+"obs_min": 776,
+"pred_min": 760,
+"err_min": -16
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAIPAN, NORTHERN MARIANA ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 15543,
+"obs_min": 1290,
+"pred_min": 1234,
+"err_min": -56
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MANUS ISLAND, ADMIRALTY ISLANDS",
+"country": "PAPUA NEW GUINEA",
+"dist_km": 14068,
+"obs_min": 1211,
+"pred_min": 1191,
+"err_min": -20
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "TOSA-SHIMIZU",
+"country": "JAPAN",
+"dist_km": 17622,
+"obs_min": 1444,
+"pred_min": 1406,
+"err_min": -38
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "WELLINGTON",
+"country": "NEW ZEALAND",
+"dist_km": 8994,
+"obs_min": 786,
+"pred_min": 791,
+"err_min": 5
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "VICTORIA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10645,
+"obs_min": 1026,
+"pred_min": 1057,
+"err_min": 31
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10763,
+"obs_min": 996,
+"pred_min": 1004,
+"err_min": 8
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT ALBERNI, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10781,
+"obs_min": 1026,
+"pred_min": 1149,
+"err_min": 123
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11031,
+"obs_min": 1045,
+"pred_min": 1063,
+"err_min": 18
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11181,
+"obs_min": 1017,
+"pred_min": 1054,
+"err_min": 37
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "QUEEN CHARLOTTE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11452,
+"obs_min": 1059,
+"pred_min": 1013,
+"err_min": -46
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "LANGARA ISLAND, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11574,
+"obs_min": 1038,
+"pred_min": 1038,
+"err_min": 0
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "MASSET, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11514,
+"obs_min": 1058,
+"pred_min": 1072,
+"err_min": 14
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "PRINCE RUPERT, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 11455,
+"obs_min": 1133,
+"pred_min": 1107,
+"err_min": -26
+},
+{
+"event": "Maule, Chile M8.8",
+"location": "SAN PEDRO",
+"country": "CHILE",
+"dist_km": 1302,
+"obs_min": 188,
+"pred_min": 159,
+"err_min": -29
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "TOSA-SHIMIZU",
+"country": "JAPAN",
+"dist_km": 1049,
+"obs_min": 130,
+"pred_min": 128,
+"err_min": -2
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "MANUS ISLAND, ADMIRALTY ISLANDS",
+"country": "PAPUA NEW GUINEA",
+"dist_km": 4514,
+"obs_min": 358,
+"pred_min": 349,
+"err_min": -9
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LOMBRUM, ADMIRALTY ISLANDS",
+"country": "PAPUA NEW GUINEA",
+"dist_km": 4515,
+"obs_min": 356,
+"pred_min": 349,
+"err_min": -7
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "BETIO, TARAWA",
+"country": "KIRIBATI",
+"dist_km": 5153,
+"obs_min": 378,
+"pred_min": 382,
+"err_min": 4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NAURU",
+"country": "NAOERO",
+"dist_km": 4994,
+"obs_min": 353,
+"pred_min": 365,
+"err_min": 12
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 5791,
+"obs_min": 430,
+"pred_min": 433,
+"err_min": 3
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 6301,
+"obs_min": 476,
+"pred_min": 472,
+"err_min": -4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KAWAIHAE, HAWAII, HI",
+"country": "USA",
+"dist_km": 6215,
+"obs_min": 468,
+"pred_min": 473,
+"err_min": 5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 6106,
+"obs_min": 460,
+"pred_min": 460,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KAUMALAPAU, LANAI, HI",
+"country": "USA",
+"dist_km": 6068,
+"obs_min": 457,
+"pred_min": 463,
+"err_min": 6
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 5960,
+"obs_min": 447,
+"pred_min": 451,
+"err_min": 4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "JOHNSTON ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 5240,
+"obs_min": 377,
+"pred_min": 381,
+"err_min": 4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LEGASPI",
+"country": "PHILIPPINES",
+"dist_km": 3346,
+"obs_min": 275,
+"pred_min": 297,
+"err_min": 22
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KWAJALEIN, MARSHALL ISLANDS",
+"country": "MARSHALL ISLANDS, REP. OF",
+"dist_km": 4152,
+"obs_min": 302,
+"pred_min": 306,
+"err_min": 4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NIKOLSKI, AK",
+"country": "USA",
+"dist_km": 4032,
+"obs_min": 322,
+"pred_min": 317,
+"err_min": -5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 3875,
+"obs_min": 280,
+"pred_min": 288,
+"err_min": 8
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ADAK, SWEEPER COVE, AK",
+"country": "USA",
+"dist_km": 3495,
+"obs_min": 274,
+"pred_min": 273,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "YAP ISLAND, CAROLINE ISLANDS",
+"country": "MICRONESIA, FED. STATES OF",
+"dist_km": 3228,
+"obs_min": 243,
+"pred_min": 238,
+"err_min": -5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NAHA",
+"country": "JAPAN",
+"dist_km": 1923,
+"obs_min": 77,
+"pred_min": 202,
+"err_min": 125
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SAIPAN, NORTHERN MARIANA ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 2587,
+"obs_min": 197,
+"pred_min": 198,
+"err_min": 1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D51407 BPR, SE OF HONOLULU, HI",
+"country": "USA",
+"dist_km": 6180,
+"obs_min": 453,
+"pred_min": 461,
+"err_min": 8
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D52402 BPR, 790 NM NW OF KWAJALEIN",
+"country": "MARSHALL ISLANDS, REP. OF",
+"dist_km": 3209,
+"obs_min": 254,
+"pred_min": 224,
+"err_min": -30
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D46403 BPR, SE OF SHUMAGIN IS, AK",
+"country": "USA",
+"dist_km": 4833,
+"obs_min": 341,
+"pred_min": 336,
+"err_min": -5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D21415 BPR, 175 NM S OF ATTU, AK",
+"country": "USA",
+"dist_km": 2668,
+"obs_min": 178,
+"pred_min": 185,
+"err_min": 7
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D21419 BPR, 209 NM S OF KURIL IS",
+"country": "RUSSIA",
+"dist_km": 1306,
+"obs_min": 79,
+"pred_min": 91,
+"err_min": 12
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D21413, SE TOKYO, JAPAN",
+"country": "JAPAN",
+"dist_km": 1240,
+"obs_min": 81,
+"pred_min": 84,
+"err_min": 3
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SAINT PAUL ISLAND, AK",
+"country": "USA",
+"dist_km": 4002,
+"obs_min": 364,
+"pred_min": 357,
+"err_min": -7
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SAND POINT, AK",
+"country": "USA",
+"dist_km": 4585,
+"obs_min": 399,
+"pred_min": 382,
+"err_min": -17
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KING COVE, AK",
+"country": "USA",
+"dist_km": 4469,
+"obs_min": 393,
+"pred_min": 383,
+"err_min": -10
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KANTON ISLAND, PHOENIX ISLANDS",
+"country": "KIRIBATI",
+"dist_km": 6561,
+"obs_min": 466,
+"pred_min": 466,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CHRISTMAS ISLAND, LINE ISLANDS",
+"country": "KIRIBATI",
+"dist_km": 7304,
+"obs_min": 540,
+"pred_min": 545,
+"err_min": 5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT VILA, EFATE ISLAND",
+"country": "VANUATU",
+"dist_km": 6795,
+"obs_min": 535,
+"pred_min": 538,
+"err_min": 3
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LAUTOKA",
+"country": "FIJI",
+"dist_km": 7212,
+"obs_min": 597,
+"pred_min": 619,
+"err_min": 22
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ARICA",
+"country": "CHILE",
+"dist_km": 16164,
+"obs_min": 1286,
+"pred_min": 1266,
+"err_min": -20
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 7746,
+"obs_min": 584,
+"pred_min": 583,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 7542,
+"obs_min": 587,
+"pred_min": 587,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT ORFORD, OR",
+"country": "USA",
+"dist_km": 7461,
+"obs_min": 575,
+"pred_min": 574,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "HONIARA, GUADALCANAL",
+"country": "SOLOMON ISLANDS",
+"dist_km": 5612,
+"obs_min": 471,
+"pred_min": 467,
+"err_min": -4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NEAH BAY, WA",
+"country": "USA",
+"dist_km": 7135,
+"obs_min": 589,
+"pred_min": 578,
+"err_min": -11
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SOUTH BEACH, OR",
+"country": "USA",
+"dist_km": 7383,
+"obs_min": 597,
+"pred_min": 585,
+"err_min": -12
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CHARLESTON, OR",
+"country": "USA",
+"dist_km": 7447,
+"obs_min": 586,
+"pred_min": 576,
+"err_min": -10
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "WESTPORT, WA",
+"country": "USA",
+"dist_km": 7248,
+"obs_min": 597,
+"pred_min": 579,
+"err_min": -18
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "MONTEREY, CA",
+"country": "USA",
+"dist_km": 8023,
+"obs_min": 601,
+"pred_min": 601,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LOTTIN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 9196,
+"obs_min": 752,
+"pred_min": 733,
+"err_min": -19
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NORTH CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 8682,
+"obs_min": 725,
+"pred_min": 704,
+"err_min": -21
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 9414,
+"obs_min": 689,
+"pred_min": 686,
+"err_min": -3
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SUBIC BAY",
+"country": "PHILIPPINES",
+"dist_km": 3393,
+"obs_min": 327,
+"pred_min": 326,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 9553,
+"obs_min": 723,
+"pred_min": 713,
+"err_min": -10
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "NUKUALOFA (NUKU'ALOFA)",
+"country": "TONGA",
+"dist_km": 7955,
+"obs_min": 638,
+"pred_min": 639,
+"err_min": 1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "RAOUL ISLAND, BOAT COVE",
+"country": "NEW ZEALAND",
+"dist_km": 8573,
+"obs_min": 694,
+"pred_min": 664,
+"err_min": -30
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT SAN LUIS, CA",
+"country": "USA",
+"dist_km": 8198,
+"obs_min": 623,
+"pred_min": 622,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PAGO PAGO, AMERICAN SAMOA",
+"country": "USA TERRITORY",
+"dist_km": 7617,
+"obs_min": 555,
+"pred_min": 554,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "BITUNG",
+"country": "INDONESIA",
+"dist_km": 4457,
+"obs_min": 354,
+"pred_min": 346,
+"err_min": -8
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ACAPULCO",
+"country": "MEXICO",
+"dist_km": 11095,
+"obs_min": 872,
+"pred_min": 867,
+"err_min": -5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SANTA BARBARA, CA",
+"country": "USA",
+"dist_km": 8327,
+"obs_min": 640,
+"pred_min": 651,
+"err_min": 11
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "MANZANILLO",
+"country": "MEXICO",
+"dist_km": 10589,
+"obs_min": 829,
+"pred_min": 823,
+"err_min": -6
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CABO SAN LUCAS",
+"country": "MEXICO",
+"dist_km": 9875,
+"obs_min": 753,
+"pred_min": 751,
+"err_min": -2
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "RIKITEA (GAMBIER), MANGAREVA ISLAND",
+"country": "FRENCH POLYNESIA",
+"dist_km": 10974,
+"obs_min": 849,
+"pred_min": 827,
+"err_min": -22
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ALAMEDA, CA",
+"country": "USA",
+"dist_km": 7919,
+"obs_min": 649,
+"pred_min": 617,
+"err_min": -32
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ASTORIA, OR",
+"country": "USA",
+"dist_km": 7311,
+"obs_min": 632,
+"pred_min": 586,
+"err_min": -46
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CHERRY POINT, WA",
+"country": "USA",
+"dist_km": 7226,
+"obs_min": 678,
+"pred_min": 677,
+"err_min": -1
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "KODIAK, AK",
+"country": "USA",
+"dist_km": 5064,
+"obs_min": 481,
+"pred_min": 438,
+"err_min": -43
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LA JOLLA, CA",
+"country": "USA",
+"dist_km": 8610,
+"obs_min": 660,
+"pred_min": 668,
+"err_min": 8
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "POINT REYES, CA",
+"country": "USA",
+"dist_km": 7856,
+"obs_min": 606,
+"pred_min": 611,
+"err_min": 5
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT ANGELES, WA",
+"country": "USA",
+"dist_km": 7224,
+"obs_min": 627,
+"pred_min": 620,
+"err_min": -7
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT TOWNSEND, WA",
+"country": "USA",
+"dist_km": 7269,
+"obs_min": 654,
+"pred_min": 644,
+"err_min": -10
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "REDWOOD CITY, CA",
+"country": "USA",
+"dist_km": 7942,
+"obs_min": 714,
+"pred_min": 610,
+"err_min": -104
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 8626,
+"obs_min": 680,
+"pred_min": 665,
+"err_min": -15
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CORRAL",
+"country": "CHILE",
+"dist_km": 16941,
+"obs_min": 1374,
+"pred_min": 1343,
+"err_min": -31
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SANTA MONICA, CA",
+"country": "USA",
+"dist_km": 8441,
+"obs_min": 656,
+"pred_min": 656,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SEWARD, AK",
+"country": "USA",
+"dist_km": 5221,
+"obs_min": 486,
+"pred_min": 466,
+"err_min": -20
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 6805,
+"obs_min": 542,
+"pred_min": 522,
+"err_min": -20
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "YAKUTAT, AK",
+"country": "USA",
+"dist_km": 5766,
+"obs_min": 502,
+"pred_min": 467,
+"err_min": -35
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "TALCAHUANO",
+"country": "CHILE",
+"dist_km": 16899,
+"obs_min": 1377,
+"pred_min": 1349,
+"err_min": -28
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CALLAO LA PUNTA",
+"country": "PERU",
+"dist_km": 15142,
+"obs_min": 1217,
+"pred_min": 1208,
+"err_min": -9
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "IQUIQUE",
+"country": "CHILE",
+"dist_km": 16304,
+"obs_min": 1278,
+"pred_min": 1270,
+"err_min": -8
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D51406 BPR, SOUTHEAST OF HAWAII",
+"country": "USA",
+"dist_km": 10819,
+"obs_min": 803,
+"pred_min": 803,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CALDERA",
+"country": "CHILE",
+"dist_km": 16689,
+"obs_min": 1304,
+"pred_min": 1294,
+"err_min": -10
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "COQUIMBO",
+"country": "CHILE",
+"dist_km": 16796,
+"obs_min": 1324,
+"pred_min": 1307,
+"err_min": -17
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ATICO",
+"country": "PERU",
+"dist_km": 15735,
+"obs_min": 1234,
+"pred_min": 1230,
+"err_min": -4
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LA LIBERTAD",
+"country": "ECUADOR",
+"dist_km": 14067,
+"obs_min": 1172,
+"pred_min": 1161,
+"err_min": -11
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SANTA CRUZ ISLAND",
+"country": "ECUADOR",
+"dist_km": 13225,
+"obs_min": 1066,
+"pred_min": 1060,
+"err_min": -6
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "JACKSON BAY",
+"country": "NEW ZEALAND",
+"dist_km": 9521,
+"obs_min": 866,
+"pred_min": 776,
+"err_min": -90
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "WAITANGI, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 10033,
+"obs_min": 862,
+"pred_min": 821,
+"err_min": -41
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "OWENGA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 10049,
+"obs_min": 850,
+"pred_min": 810,
+"err_min": -40
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CHRISTCHURCH",
+"country": "NEW ZEALAND",
+"dist_km": 9599,
+"obs_min": 1085,
+"pred_min": 834,
+"err_min": -251
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ACAJUTLA",
+"country": "EL SALVADOR",
+"dist_km": 12096,
+"obs_min": 1008,
+"pred_min": 976,
+"err_min": -32
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SPRING BAY, TASMANIA",
+"country": "AUSTRALIA",
+"dist_km": 9007,
+"obs_min": 899,
+"pred_min": 785,
+"err_min": -114
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "QUEPOS",
+"country": "COSTA RICA",
+"dist_km": 12847,
+"obs_min": 1057,
+"pred_min": 1032,
+"err_min": -25
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "BALTRA ISLAND",
+"country": "ECUADOR",
+"dist_km": 13203,
+"obs_min": 1057,
+"pred_min": 1045,
+"err_min": -12
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "RANGIROA",
+"country": "FRENCH POLYNESIA",
+"dist_km": 9366,
+"obs_min": 692,
+"pred_min": 686,
+"err_min": -6
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "RAOUL ISLAND, FISHING ROCK",
+"country": "NEW ZEALAND",
+"dist_km": 8569,
+"obs_min": 693,
+"pred_min": 664,
+"err_min": -29
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ROSSLYN BAY",
+"country": "AUSTRALIA",
+"dist_km": 6890,
+"obs_min": 810,
+"pred_min": 742,
+"err_min": -68
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT KEMBLA",
+"country": "AUSTRALIA",
+"dist_km": 8140,
+"obs_min": 841,
+"pred_min": 678,
+"err_min": -163
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "MALAKAL ISLAND, CAROLINE ISLANDS",
+"country": "PALAU",
+"dist_km": 3534,
+"obs_min": 283,
+"pred_min": 269,
+"err_min": -14
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "MAJURO, MARSHALL ISLANDS",
+"country": "MARSHALL ISLANDS, REP. OF",
+"dist_km": 4529,
+"obs_min": 336,
+"pred_min": 336,
+"err_min": 0
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "HUAHINE",
+"country": "FRENCH POLYNESIA",
+"dist_km": 9240,
+"obs_min": 693,
+"pred_min": 671,
+"err_min": -22
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "TUBUAI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 9863,
+"obs_min": 732,
+"pred_min": 725,
+"err_min": -7
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "ANTOFAGASTA",
+"country": "CHILE",
+"dist_km": 16517,
+"obs_min": 1293,
+"pred_min": 1281,
+"err_min": -12
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SAN ANTONIO",
+"country": "CHILE",
+"dist_km": 16928,
+"obs_min": 1331,
+"pred_min": 1328,
+"err_min": -3
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "VALPARAISO",
+"country": "CHILE",
+"dist_km": 16906,
+"obs_min": 1333,
+"pred_min": 1326,
+"err_min": -7
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "CONSTITUCION",
+"country": "CHILE",
+"dist_km": 16916,
+"obs_min": 1388,
+"pred_min": 1339,
+"err_min": -49
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PUERTO MONTT",
+"country": "CHILE",
+"dist_km": 17000,
+"obs_min": 1520,
+"pred_min": 1465,
+"err_min": -55
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LUBANG",
+"country": "PHILIPPINES",
+"dist_km": 3489,
+"obs_min": 375,
+"pred_min": 328,
+"err_min": -47
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "SUVA, KING'S WHARF",
+"country": "FIJI",
+"dist_km": 7315,
+"obs_min": 584,
+"pred_min": 587,
+"err_min": 3
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "LA UNION",
+"country": "EL SALVADOR",
+"dist_km": 12258,
+"obs_min": 1109,
+"pred_min": 1023,
+"err_min": -86
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORT NAPIER",
+"country": "NEW ZEALAND",
+"dist_km": 9338,
+"obs_min": 837,
+"pred_min": 782,
+"err_min": -55
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PUYSEGUR",
+"country": "NEW ZEALAND",
+"dist_km": 9689,
+"obs_min": 933,
+"pred_min": 787,
+"err_min": -146
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PORTLAND",
+"country": "AUSTRALIA",
+"dist_km": 8522,
+"obs_min": 1012,
+"pred_min": 852,
+"err_min": -160
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "DUNEDIN",
+"country": "NEW ZEALAND",
+"dist_km": 9769,
+"obs_min": 903,
+"pred_min": 893,
+"err_min": -10
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "PATRICIA BAY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 7193,
+"obs_min": 617,
+"pred_min": 655,
+"err_min": 38
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "TAURANGA",
+"country": "NEW ZEALAND",
+"dist_km": 9126,
+"obs_min": 776,
+"pred_min": 755,
+"err_min": -21
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "WELLINGTON",
+"country": "NEW ZEALAND",
+"dist_km": 9440,
+"obs_min": 956,
+"pred_min": 799,
+"err_min": -157
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D46408 BPR, NORTHWEST PACIFIC OCEAN",
+"country": "USA",
+"dist_km": 3950,
+"obs_min": 270,
+"pred_min": 276,
+"err_min": 6
+},
+{
+"event": "Tohoku, Japan M9.1",
+"location": "D21414 BPR, NORTHWEST PACIFIC OCEAN",
+"country": "USA",
+"dist_km": 3087,
+"obs_min": 206,
+"pred_min": 218,
+"err_min": 12
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "ATKA ISLAND, AK",
+"country": "USA",
+"dist_km": 2807,
+"obs_min": 261,
+"pred_min": 265,
+"err_min": 4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "SOUTH BEACH, OR",
+"country": "USA",
+"dist_km": 1082,
+"obs_min": 144,
+"pred_min": 137,
+"err_min": -7
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "CHARLESTON, OR",
+"country": "USA",
+"dist_km": 1201,
+"obs_min": 139,
+"pred_min": 136,
+"err_min": -3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "PORT ORFORD, OR",
+"country": "USA",
+"dist_km": 1252,
+"obs_min": 137,
+"pred_min": 140,
+"err_min": 3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 1364,
+"obs_min": 160,
+"pred_min": 158,
+"err_min": -2
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "NORTH SPIT, HUMBOLDT BAY, CA",
+"country": "USA",
+"dist_km": 1463,
+"obs_min": 162,
+"pred_min": 162,
+"err_min": 0
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 1671,
+"obs_min": 177,
+"pred_min": 173,
+"err_min": -4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "POINT REYES, CA",
+"country": "USA",
+"dist_km": 1789,
+"obs_min": 195,
+"pred_min": 207,
+"err_min": 12
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 1825,
+"obs_min": 228,
+"pred_min": 213,
+"err_min": -15
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "MONTEREY, CA",
+"country": "USA",
+"dist_km": 1968,
+"obs_min": 210,
+"pred_min": 201,
+"err_min": -9
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "PORT SAN LUIS, CA",
+"country": "USA",
+"dist_km": 2152,
+"obs_min": 234,
+"pred_min": 226,
+"err_min": -8
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "LA JOLLA, CA",
+"country": "USA",
+"dist_km": 2513,
+"obs_min": 277,
+"pred_min": 279,
+"err_min": 2
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "MOKUOLOE-COCONUT IS, OAHU",
+"country": "USA",
+"dist_km": 4118,
+"obs_min": 330,
+"pred_min": 319,
+"err_min": -11
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 4138,
+"obs_min": 325,
+"pred_min": 319,
+"err_min": -6
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 4173,
+"obs_min": 333,
+"pred_min": 322,
+"err_min": -11
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 4114,
+"obs_min": 333,
+"pred_min": 324,
+"err_min": -9
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "KAWAIHAE, HAWAII, HI",
+"country": "USA",
+"dist_km": 4174,
+"obs_min": 338,
+"pred_min": 335,
+"err_min": -3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HALEIWA, OAHU, HI",
+"country": "USA",
+"dist_km": 4116,
+"obs_min": 326,
+"pred_min": 322,
+"err_min": -4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 4134,
+"obs_min": 340,
+"pred_min": 332,
+"err_min": -8
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "MAKAPUU POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 4123,
+"obs_min": 325,
+"pred_min": 324,
+"err_min": -1
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "ALAMEDA, CA",
+"country": "USA",
+"dist_km": 1834,
+"obs_min": 248,
+"pred_min": 213,
+"err_min": -35
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "ABURATSU",
+"country": "JAPAN",
+"dist_km": 7669,
+"obs_min": 720,
+"pred_min": 606,
+"err_min": -114
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "FONGAFALE",
+"country": "TUVALU",
+"dist_km": 8219,
+"obs_min": 634,
+"pred_min": 618,
+"err_min": -16
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "CHICHIJIMA ISLAND",
+"country": "JAPAN",
+"dist_km": 7365,
+"obs_min": 682,
+"pred_min": 541,
+"err_min": -141
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "OWENGA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 11565,
+"obs_min": 934,
+"pred_min": 907,
+"err_min": -27
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "MERA",
+"country": "JAPAN",
+"dist_km": 6872,
+"obs_min": 629,
+"pred_min": 521,
+"err_min": -108
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "FRENCH FRIGATE SHOALS, HI",
+"country": "USA",
+"dist_km": 4310,
+"obs_min": 351,
+"pred_min": 336,
+"err_min": -15
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HANALEI, KAUAI, HI",
+"country": "USA",
+"dist_km": 4119,
+"obs_min": 325,
+"pred_min": 315,
+"err_min": -10
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HIVA OA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 6991,
+"obs_min": 576,
+"pred_min": 558,
+"err_min": -18
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HONOKOHAU, HAWAII, HI",
+"country": "USA",
+"dist_km": 4219,
+"obs_min": 341,
+"pred_min": 335,
+"err_min": -6
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HONUAPO, HAWAII, HI",
+"country": "USA",
+"dist_km": 4259,
+"obs_min": 326,
+"pred_min": 332,
+"err_min": 6
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "HUAHINE",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7941,
+"obs_min": 620,
+"pred_min": 611,
+"err_min": -9
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "KAUMALAPAU, LANAI, HI",
+"country": "USA",
+"dist_km": 4147,
+"obs_min": 348,
+"pred_min": 345,
+"err_min": -3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "KAPOHO, HAWAII, HI",
+"country": "USA",
+"dist_km": 4187,
+"obs_min": 331,
+"pred_min": 322,
+"err_min": -9
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "LAHAINA, MAUI, HI",
+"country": "USA",
+"dist_km": 4125,
+"obs_min": 342,
+"pred_min": 338,
+"err_min": -4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "LATA WHARF, NENDO IS, SANTA CRUZ IS",
+"country": "SOLOMON ISLANDS",
+"dist_km": 9177,
+"obs_min": 704,
+"pred_min": 726,
+"err_min": 22
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "LIFOU ISLAND",
+"country": "NEW CALEDONIA",
+"dist_km": 10053,
+"obs_min": 795,
+"pred_min": 794,
+"err_min": -1
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "MAKAPUU POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 4123,
+"obs_min": 325,
+"pred_min": 324,
+"err_min": -1
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "TADINE, MARE ISLAND",
+"country": "NEW CALEDONIA",
+"dist_km": 10080,
+"obs_min": 806,
+"pred_min": 803,
+"err_min": -3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 4589,
+"obs_min": 370,
+"pred_min": 354,
+"err_min": -16
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "SANTA MONICA, CA",
+"country": "USA",
+"dist_km": 2351,
+"obs_min": 259,
+"pred_min": 264,
+"err_min": 5
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 2532,
+"obs_min": 360,
+"pred_min": 276,
+"err_min": -84
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 6903,
+"obs_min": 556,
+"pred_min": 549,
+"err_min": -7
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "RANGIROA",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7679,
+"obs_min": 620,
+"pred_min": 595,
+"err_min": -25
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "TAREKUKURE, TARO ISLAND",
+"country": "SOLOMON ISLANDS",
+"dist_km": 9383,
+"obs_min": 777,
+"pred_min": 754,
+"err_min": -23
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "CHRISTMAS ISLAND, LINE ISLANDS",
+"country": "KIRIBATI",
+"dist_km": 6115,
+"obs_min": 473,
+"pred_min": 469,
+"err_min": -4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "RICHMOND, CA",
+"country": "USA",
+"dist_km": 1814,
+"obs_min": 244,
+"pred_min": 213,
+"err_min": -31
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "TALCAHUANO",
+"country": "CHILE",
+"dist_km": 11461,
+"obs_min": 1095,
+"pred_min": 1032,
+"err_min": -63
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "VALPARAISO",
+"country": "CHILE",
+"dist_km": 11188,
+"obs_min": 1009,
+"pred_min": 1003,
+"err_min": -6
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "JUAN FERNANDEZ ISLANDS",
+"country": "CHILE",
+"dist_km": 10903,
+"obs_min": 1030,
+"pred_min": 962,
+"err_min": -68
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "APIA, UPOLU ISLAND",
+"country": "SAMOA",
+"dist_km": 8320,
+"obs_min": 643,
+"pred_min": 641,
+"err_min": -2
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "PAGO PAGO, AMERICAN SAMOA",
+"country": "USA TERRITORY",
+"dist_km": 8320,
+"obs_min": 640,
+"pred_min": 637,
+"err_min": -3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "WAIANAE, OAHU, HI",
+"country": "USA",
+"dist_km": 4134,
+"obs_min": 331,
+"pred_min": 331,
+"err_min": 0
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7998,
+"obs_min": 624,
+"pred_min": 619,
+"err_min": -5
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "SAND POINT, AK",
+"country": "USA",
+"dist_km": 1862,
+"obs_min": 224,
+"pred_min": 211,
+"err_min": -13
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "OLD HARBOR, KODIAK, AK",
+"country": "USA",
+"dist_km": 1432,
+"obs_min": 177,
+"pred_min": 173,
+"err_min": -4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "CHIGNIK, AK",
+"country": "USA",
+"dist_km": 1728,
+"obs_min": 230,
+"pred_min": 215,
+"err_min": -15
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "LOTTIN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 11132,
+"obs_min": 866,
+"pred_min": 830,
+"err_min": -36
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "VALDEZ, AK",
+"country": "USA",
+"dist_km": 1261,
+"obs_min": 194,
+"pred_min": 176,
+"err_min": -18
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "UNALASKA, DUTCH HARBOR, AK",
+"country": "USA",
+"dist_km": 2267,
+"obs_min": 269,
+"pred_min": 260,
+"err_min": -9
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "WAKE ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 6393,
+"obs_min": 484,
+"pred_min": 480,
+"err_min": -4
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "FUNAFUTI",
+"country": "TUVALU",
+"dist_km": 8221,
+"obs_min": 632,
+"pred_min": 618,
+"err_min": -14
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "POINT MURAT",
+"country": "AUSTRALIA",
+"dist_km": 13504,
+"obs_min": 645,
+"pred_min": 1129,
+"err_min": 484
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "RAOUL ISLAND, FISHING ROCK",
+"country": "NEW ZEALAND",
+"dist_km": 10143,
+"obs_min": 858,
+"pred_min": 761,
+"err_min": -97
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "BARBERS POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 4144,
+"obs_min": 330,
+"pred_min": 327,
+"err_min": -3
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "OUINNE",
+"country": "NEW CALEDONIA",
+"dist_km": 10187,
+"obs_min": 938,
+"pred_min": 820,
+"err_min": -118
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "RAROTONGA",
+"country": "COOK ISLANDS",
+"dist_km": 8651,
+"obs_min": 685,
+"pred_min": 656,
+"err_min": -29
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "SAIPAN, NORTHERN MARIANA ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 8141,
+"obs_min": 646,
+"pred_min": 614,
+"err_min": -32
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "RAOUL ISLAND, BOAT COVE",
+"country": "NEW ZEALAND",
+"dist_km": 10146,
+"obs_min": 856,
+"pred_min": 761,
+"err_min": -95
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "PORT VILA, EFATE ISLAND",
+"country": "VANUATU",
+"dist_km": 9697,
+"obs_min": 795,
+"pred_min": 774,
+"err_min": -21
+},
+{
+"event": "Haida Gwaii M7.8",
+"location": "LOS ANGELES, CA",
+"country": "USA",
+"dist_km": 2388,
+"obs_min": 264,
+"pred_min": 270,
+"err_min": 6
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "JUAN FERNANDEZ ISLANDS",
+"country": "CHILE",
+"dist_km": 1752,
+"obs_min": 148,
+"pred_min": 135,
+"err_min": -13
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SAN FELIX",
+"country": "CHILE",
+"dist_km": 1210,
+"obs_min": 94,
+"pred_min": 94,
+"err_min": 0
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "COQUIMBO",
+"country": "CHILE",
+"dist_km": 1151,
+"obs_min": 97,
+"pred_min": 84,
+"err_min": -13
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CALLAO LA PUNTA",
+"country": "PERU",
+"dist_km": 1082,
+"obs_min": 117,
+"pred_min": 118,
+"err_min": 1
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "D32412 BPR, SW OF LIMA, PERU",
+"country": "PERU",
+"dist_km": 1654,
+"obs_min": 125,
+"pred_min": 128,
+"err_min": 3
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "D32413 BPR, 1000 NM W-NW OF LIMA",
+"country": "PERU",
+"dist_km": 2803,
+"obs_min": 219,
+"pred_min": 219,
+"err_min": 0
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HIVA OA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7380,
+"obs_min": 636,
+"pred_min": 622,
+"err_min": -14
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7520,
+"obs_min": 661,
+"pred_min": 631,
+"err_min": -30
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KAPOHO, HAWAII, HI",
+"country": "USA",
+"dist_km": 10135,
+"obs_min": 831,
+"pred_min": 812,
+"err_min": -19
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 10167,
+"obs_min": 835,
+"pred_min": 816,
+"err_min": -19
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "WAITANGI, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 9699,
+"obs_min": 888,
+"pred_min": 828,
+"err_min": -60
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KAWAIHAE, HAWAII, HI",
+"country": "USA",
+"dist_km": 10255,
+"obs_min": 840,
+"pred_min": 839,
+"err_min": -1
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "MAKAPUU POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 10483,
+"obs_min": 866,
+"pred_min": 845,
+"err_min": -21
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "WAIANAE, OAHU, HI",
+"country": "USA",
+"dist_km": 10539,
+"obs_min": 866,
+"pred_min": 856,
+"err_min": -10
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HALEIWA, OAHU, HI",
+"country": "USA",
+"dist_km": 10536,
+"obs_min": 871,
+"pred_min": 850,
+"err_min": -21
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 10671,
+"obs_min": 869,
+"pred_min": 854,
+"err_min": -15
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HANALEI, KAUAI, HI",
+"country": "USA",
+"dist_km": 10694,
+"obs_min": 882,
+"pred_min": 855,
+"err_min": -27
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PAGO PAGO, AMERICAN SAMOA",
+"country": "USA TERRITORY",
+"dist_km": 10483,
+"obs_min": 898,
+"pred_min": 863,
+"err_min": -35
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PORT NAPIER",
+"country": "NEW ZEALAND",
+"dist_km": 10407,
+"obs_min": 948,
+"pred_min": 888,
+"err_min": -60
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PUYSEGUR",
+"country": "NEW ZEALAND",
+"dist_km": 10714,
+"obs_min": 978,
+"pred_min": 925,
+"err_min": -53
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KUSHIRO",
+"country": "JAPAN",
+"dist_km": 15835,
+"obs_min": 1362,
+"pred_min": 1252,
+"err_min": -110
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HAKODATE",
+"country": "JAPAN",
+"dist_km": 16165,
+"obs_min": 1371,
+"pred_min": 1300,
+"err_min": -71
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 8229,
+"obs_min": 735,
+"pred_min": 696,
+"err_min": -39
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HONUAPO, HAWAII, HI",
+"country": "USA",
+"dist_km": 10191,
+"obs_min": 833,
+"pred_min": 817,
+"err_min": -16
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PALMYRA ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 10365,
+"obs_min": 871,
+"pred_min": 852,
+"err_min": -19
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CASTLEPOINT",
+"country": "NEW ZEALAND",
+"dist_km": 10380,
+"obs_min": 921,
+"pred_min": 876,
+"err_min": -45
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "APIA, UPOLU ISLAND",
+"country": "SAMOA",
+"dist_km": 10609,
+"obs_min": 914,
+"pred_min": 884,
+"err_min": -30
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "WELLINGTON",
+"country": "NEW ZEALAND",
+"dist_km": 10464,
+"obs_min": 1063,
+"pred_min": 897,
+"err_min": -166
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KOROTITI BAY, GREAT BARRIER ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 10697,
+"obs_min": 914,
+"pred_min": 899,
+"err_min": -15
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 12599,
+"obs_min": 1015,
+"pred_min": 1004,
+"err_min": -11
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PORT VILA, EFATE ISLAND",
+"country": "VANUATU",
+"dist_km": 12345,
+"obs_min": 1090,
+"pred_min": 1026,
+"err_min": -64
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HANASAKI",
+"country": "JAPAN",
+"dist_km": 15733,
+"obs_min": 1245,
+"pred_min": 1247,
+"err_min": 2
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HONOKOHAU, HAWAII, HI",
+"country": "USA",
+"dist_km": 10260,
+"obs_min": 837,
+"pred_min": 828,
+"err_min": -9
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CHICHIJIMA ISLAND",
+"country": "JAPAN",
+"dist_km": 16559,
+"obs_min": 1354,
+"pred_min": 1273,
+"err_min": -81
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "MERA",
+"country": "JAPAN",
+"dist_km": 16566,
+"obs_min": 1417,
+"pred_min": 1289,
+"err_min": -128
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "TOSA-SHIMIZU",
+"country": "JAPAN",
+"dist_km": 17242,
+"obs_min": 1417,
+"pred_min": 1361,
+"err_min": -56
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "ENSENADA",
+"country": "MEXICO",
+"dist_km": 7522,
+"obs_min": 763,
+"pred_min": 685,
+"err_min": -78
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HUAHINE",
+"country": "FRENCH POLYNESIA",
+"dist_km": 8403,
+"obs_min": 706,
+"pred_min": 710,
+"err_min": 4
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SANTA MONICA, CA",
+"country": "USA",
+"dist_km": 7814,
+"obs_min": 768,
+"pred_min": 727,
+"err_min": -41
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KAIKOURA",
+"country": "NEW ZEALAND",
+"dist_km": 10475,
+"obs_min": 960,
+"pred_min": 893,
+"err_min": -67
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "DUNEDIN",
+"country": "NEW ZEALAND",
+"dist_km": 10477,
+"obs_min": 948,
+"pred_min": 899,
+"err_min": -49
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LUGANVILLE",
+"country": "VANUATU",
+"dist_km": 12572,
+"obs_min": 1133,
+"pred_min": 1054,
+"err_min": -79
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LATA WHARF, NENDO IS, SANTA CRUZ IS",
+"country": "SOLOMON ISLANDS",
+"dist_km": 12963,
+"obs_min": 1131,
+"pred_min": 1088,
+"err_min": -43
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SAN ANTONIO",
+"country": "CHILE",
+"dist_km": 1556,
+"obs_min": 129,
+"pred_min": 118,
+"err_min": -11
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CONSTITUCION",
+"country": "CHILE",
+"dist_km": 1759,
+"obs_min": 153,
+"pred_min": 139,
+"err_min": -14
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SALINA CRUZ",
+"country": "MEXICO",
+"dist_km": 4791,
+"obs_min": 524,
+"pred_min": 440,
+"err_min": -84
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 8754,
+"obs_min": 770,
+"pred_min": 812,
+"err_min": 42
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 10351,
+"obs_min": 850,
+"pred_min": 837,
+"err_min": -13
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "RAOUL ISLAND, BOAT COVE",
+"country": "NEW ZEALAND",
+"dist_km": 10504,
+"obs_min": 897,
+"pred_min": 846,
+"err_min": -51
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "BARBERS POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 10527,
+"obs_min": 864,
+"pred_min": 850,
+"err_min": -14
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 10502,
+"obs_min": 864,
+"pred_min": 851,
+"err_min": -13
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "NUKUALOFA (NUKU'ALOFA)",
+"country": "TONGA",
+"dist_km": 10631,
+"obs_min": 902,
+"pred_min": 897,
+"err_min": -5
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "JOHNSTON ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 11512,
+"obs_min": 950,
+"pred_min": 915,
+"err_min": -35
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "OUINNE",
+"country": "NEW CALEDONIA",
+"dist_km": 12247,
+"obs_min": 1086,
+"pred_min": 1023,
+"err_min": -63
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "NIKOLSKI, AK",
+"country": "USA",
+"dist_km": 12271,
+"obs_min": 1068,
+"pred_min": 1046,
+"err_min": -22
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PORT KEMBLA",
+"country": "AUSTRALIA",
+"dist_km": 12560,
+"obs_min": 1209,
+"pred_min": 1027,
+"err_min": -182
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "TAREKUKURE, TARO ISLAND",
+"country": "SOLOMON ISLANDS",
+"dist_km": 14082,
+"obs_min": 1261,
+"pred_min": 1186,
+"err_min": -75
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CORONEL",
+"country": "CHILE",
+"dist_km": 1951,
+"obs_min": 191,
+"pred_min": 154,
+"err_min": -37
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "TALCAHUANO",
+"country": "CHILE",
+"dist_km": 1913,
+"obs_min": 191,
+"pred_min": 158,
+"err_min": -33
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "QUIRIQUINA ISLAND",
+"country": "CHILE",
+"dist_km": 1907,
+"obs_min": 186,
+"pred_min": 158,
+"err_min": -28
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "BAHIA MANSA",
+"country": "CHILE",
+"dist_km": 2349,
+"obs_min": 199,
+"pred_min": 192,
+"err_min": -7
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "CORRAL",
+"country": "CHILE",
+"dist_km": 2268,
+"obs_min": 218,
+"pred_min": 192,
+"err_min": -26
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SANTA CRUZ ISLAND",
+"country": "ECUADOR",
+"dist_km": 2987,
+"obs_min": 242,
+"pred_min": 262,
+"err_min": 20
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "BALTRA ISLAND",
+"country": "ECUADOR",
+"dist_km": 3011,
+"obs_min": 280,
+"pred_min": 262,
+"err_min": -18
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LIFOU ISLAND",
+"country": "NEW CALEDONIA",
+"dist_km": 12257,
+"obs_min": 1075,
+"pred_min": 1002,
+"err_min": -73
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LOS ANGELES, CA",
+"country": "USA",
+"dist_km": 7777,
+"obs_min": 757,
+"pred_min": 726,
+"err_min": -31
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SITKA, AK",
+"country": "USA",
+"dist_km": 10401,
+"obs_min": 979,
+"pred_min": 971,
+"err_min": -8
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "ADAK, SWEEPER COVE, AK",
+"country": "USA",
+"dist_km": 12790,
+"obs_min": 1087,
+"pred_min": 1083,
+"err_min": -4
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "UNALASKA, DUTCH HARBOR, AK",
+"country": "USA",
+"dist_km": 12129,
+"obs_min": 1098,
+"pred_min": 1076,
+"err_min": -22
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "YAKUTAT, AK",
+"country": "USA",
+"dist_km": 10761,
+"obs_min": 1057,
+"pred_min": 1022,
+"err_min": -35
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SANTA BARBARA, CA",
+"country": "USA",
+"dist_km": 7925,
+"obs_min": 809,
+"pred_min": 748,
+"err_min": -61
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KAUMALAPAU, LANAI, HI",
+"country": "USA",
+"dist_km": 10397,
+"obs_min": 851,
+"pred_min": 849,
+"err_min": -2
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LOTTIN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 10415,
+"obs_min": 873,
+"pred_min": 861,
+"err_min": -12
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 8361,
+"obs_min": 795,
+"pred_min": 777,
+"err_min": -18
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "GISBORNE",
+"country": "NEW ZEALAND",
+"dist_km": 10366,
+"obs_min": 935,
+"pred_min": 867,
+"err_min": -68
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SUMNER HEAD",
+"country": "NEW ZEALAND",
+"dist_km": 10472,
+"obs_min": 951,
+"pred_min": 916,
+"err_min": -35
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "KODIAK, AK",
+"country": "USA",
+"dist_km": 11366,
+"obs_min": 1090,
+"pred_min": 1042,
+"err_min": -48
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SUVA, KING'S WHARF",
+"country": "FIJI",
+"dist_km": 11379,
+"obs_min": 995,
+"pred_min": 958,
+"err_min": -37
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LA JOLLA, CA",
+"country": "USA",
+"dist_km": 7643,
+"obs_min": 729,
+"pred_min": 704,
+"err_min": -25
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PORT SAN LUIS, CA",
+"country": "USA",
+"dist_km": 8055,
+"obs_min": 768,
+"pred_min": 735,
+"err_min": -33
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SEWARD, AK",
+"country": "USA",
+"dist_km": 11282,
+"obs_min": 1069,
+"pred_min": 1053,
+"err_min": -16
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 7626,
+"obs_min": 778,
+"pred_min": 701,
+"err_min": -77
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LANGARA ISLAND, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10111,
+"obs_min": 962,
+"pred_min": 943,
+"err_min": -19
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "SAND POINT, AK",
+"country": "USA",
+"dist_km": 11773,
+"obs_min": 1061,
+"pred_min": 1043,
+"err_min": -18
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "LAZARO CARDENAS",
+"country": "MEXICO",
+"dist_km": 5402,
+"obs_min": 504,
+"pred_min": 471,
+"err_min": -33
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "ZIHUATANEJO",
+"country": "MEXICO",
+"dist_km": 5334,
+"obs_min": 482,
+"pred_min": 467,
+"err_min": -15
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "ACAPULCO",
+"country": "MEXICO",
+"dist_km": 5153,
+"obs_min": 451,
+"pred_min": 456,
+"err_min": 5
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HUATULCO",
+"country": "MEXICO",
+"dist_km": 4811,
+"obs_min": 433,
+"pred_min": 416,
+"err_min": -17
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "D46412 BPR, W-SW OF SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 7839,
+"obs_min": 692,
+"pred_min": 685,
+"err_min": -7
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "D43412 BPR, 240 NM SW MANZANILLO",
+"country": "MEXICO",
+"dist_km": 5603,
+"obs_min": 486,
+"pred_min": 481,
+"err_min": -5
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "D43413 BPR, 360 NM SW ACAPULCO",
+"country": "MEXICO",
+"dist_km": 4670,
+"obs_min": 399,
+"pred_min": 395,
+"err_min": -4
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "VICTORIA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9186,
+"obs_min": 1014,
+"pred_min": 960,
+"err_min": -54
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9315,
+"obs_min": 925,
+"pred_min": 907,
+"err_min": -18
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "TAHSIS, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9476,
+"obs_min": 954,
+"pred_min": 897,
+"err_min": -57
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9577,
+"obs_min": 1012,
+"pred_min": 967,
+"err_min": -45
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "BOSWELL INLET, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9621,
+"obs_min": 981,
+"pred_min": 958,
+"err_min": -23
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "WADHAMS, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9631,
+"obs_min": 979,
+"pred_min": 958,
+"err_min": -21
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9711,
+"obs_min": 1001,
+"pred_min": 959,
+"err_min": -42
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "QUEEN CHARLOTTE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 9997,
+"obs_min": 1087,
+"pred_min": 918,
+"err_min": -169
+},
+{
+"event": "Iquique, Chile M8.2",
+"location": "HENSLUNG COVE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10106,
+"obs_min": 962,
+"pred_min": 950,
+"err_min": -12
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SANTA CRUZ ISLAND",
+"country": "ECUADOR",
+"dist_km": 3947,
+"obs_min": 346,
+"pred_min": 345,
+"err_min": -1
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SAND POINT, AK",
+"country": "USA",
+"dist_km": 12774,
+"obs_min": 1116,
+"pred_min": 1109,
+"err_min": -7
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SAN FELIX",
+"country": "CHILE",
+"dist_km": 1010,
+"obs_min": 78,
+"pred_min": 82,
+"err_min": 4
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SALINA CRUZ",
+"country": "MEXICO",
+"dist_km": 5872,
+"obs_min": 528,
+"pred_min": 526,
+"err_min": -2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "QUEPOS",
+"country": "COSTA RICA",
+"dist_km": 4749,
+"obs_min": 440,
+"pred_min": 427,
+"err_min": -13
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PUERTO ANGEL",
+"country": "MEXICO",
+"dist_km": 5882,
+"obs_min": 563,
+"pred_min": 502,
+"err_min": -61
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PORT SAN LUIS, CA",
+"country": "USA",
+"dist_km": 9019,
+"obs_min": 810,
+"pred_min": 808,
+"err_min": -2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PORT ORFORD, OR",
+"country": "USA",
+"dist_km": 9862,
+"obs_min": 882,
+"pred_min": 885,
+"err_min": 3
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7878,
+"obs_min": 683,
+"pred_min": 682,
+"err_min": -1
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PAGO PAGO, AMERICAN SAMOA",
+"country": "USA TERRITORY",
+"dist_km": 10009,
+"obs_min": 815,
+"pred_min": 812,
+"err_min": -3
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "OUINNE",
+"country": "NEW CALEDONIA",
+"dist_km": 11411,
+"obs_min": 954,
+"pred_min": 952,
+"err_min": -2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "OFUNATO",
+"country": "JAPAN",
+"dist_km": 16890,
+"obs_min": 1344,
+"pred_min": 1328,
+"err_min": -16
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 7450,
+"obs_min": 648,
+"pred_min": 648,
+"err_min": 0
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "NORTH CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 10034,
+"obs_min": 860,
+"pred_min": 843,
+"err_min": -17
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "NIKOLSKI, AK",
+"country": "USA",
+"dist_km": 13213,
+"obs_min": 1111,
+"pred_min": 1107,
+"err_min": -4
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 11056,
+"obs_min": 910,
+"pred_min": 899,
+"err_min": -11
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "MONTEREY, CA",
+"country": "USA",
+"dist_km": 9206,
+"obs_min": 817,
+"pred_min": 815,
+"err_min": -2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 12985,
+"obs_min": 1059,
+"pred_min": 1056,
+"err_min": -3
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "MATARANI",
+"country": "PERU",
+"dist_km": 1621,
+"obs_min": 116,
+"pred_min": 118,
+"err_min": 2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "LOTTIN POINT",
+"country": "NEW ZEALAND",
+"dist_km": 9457,
+"obs_min": 797,
+"pred_min": 786,
+"err_min": -11
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "LATA WHARF, NENDO IS, SANTA CRUZ IS",
+"country": "SOLOMON ISLANDS",
+"dist_km": 12304,
+"obs_min": 1100,
+"pred_min": 1017,
+"err_min": -83
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "KUSHIRO",
+"country": "JAPAN",
+"dist_km": 16615,
+"obs_min": 1366,
+"pred_min": 1305,
+"err_min": -61
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "KAWAIHAE, HAWAII, HI",
+"country": "USA",
+"dist_km": 10632,
+"obs_min": 885,
+"pred_min": 882,
+"err_min": -3
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 10740,
+"obs_min": 889,
+"pred_min": 882,
+"err_min": -7
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HUATULCO",
+"country": "MEXICO",
+"dist_km": 5874,
+"obs_min": 502,
+"pred_min": 503,
+"err_min": 1
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HUAHINE",
+"country": "FRENCH POLYNESIA",
+"dist_km": 8057,
+"obs_min": 705,
+"pred_min": 695,
+"err_min": -10
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 10887,
+"obs_min": 844,
+"pred_min": 893,
+"err_min": 49
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 10545,
+"obs_min": 865,
+"pred_min": 860,
+"err_min": -5
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HANASAKI",
+"country": "JAPAN",
+"dist_km": 16513,
+"obs_min": 1349,
+"pred_min": 1300,
+"err_min": -49
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "RAOUL ISLAND, FISHING ROCK",
+"country": "NEW ZEALAND",
+"dist_km": 9701,
+"obs_min": 794,
+"pred_min": 774,
+"err_min": -20
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "EASTER ISLAND",
+"country": "CHILE",
+"dist_km": 3676,
+"obs_min": 329,
+"pred_min": 322,
+"err_min": -7
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "D43413 BPR, 360 NM SW ACAPULCO",
+"country": "MEXICO",
+"dist_km": 5606,
+"obs_min": 464,
+"pred_min": 472,
+"err_min": 8
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CRESCENT CITY, CA",
+"country": "USA",
+"dist_km": 9764,
+"obs_min": 884,
+"pred_min": 883,
+"err_min": -1
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CHICHIJIMA ISLAND",
+"country": "JAPAN",
+"dist_km": 16708,
+"obs_min": 1325,
+"pred_min": 1311,
+"err_min": -14
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CASTLE POINT",
+"country": "NEW ZEALAND",
+"dist_km": 9366,
+"obs_min": 818,
+"pred_min": 800,
+"err_min": -18
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "RAOUL ISLAND, BOAT COVE",
+"country": "NEW ZEALAND",
+"dist_km": 9698,
+"obs_min": 783,
+"pred_min": 774,
+"err_min": -9
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ALITAK, AK",
+"country": "USA",
+"dist_km": 12481,
+"obs_min": 1168,
+"pred_min": 1144,
+"err_min": -24
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ANCUD, ISLA DE CHILOE",
+"country": "CHILE",
+"dist_km": 1161,
+"obs_min": 141,
+"pred_min": 121,
+"err_min": -20
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 9504,
+"obs_min": 835,
+"pred_min": 834,
+"err_min": -1
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ARICA",
+"country": "CHILE",
+"dist_km": 1463,
+"obs_min": 124,
+"pred_min": 112,
+"err_min": -12
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ATKA ISLAND, AK",
+"country": "USA",
+"dist_km": 13542,
+"obs_min": 1113,
+"pred_min": 1135,
+"err_min": 22
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "BAHIA MANSA",
+"country": "CHILE",
+"dist_km": 1019,
+"obs_min": 104,
+"pred_min": 106,
+"err_min": 2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "BALTRA ISLAND",
+"country": "ECUADOR",
+"dist_km": 3977,
+"obs_min": 353,
+"pred_min": 348,
+"err_min": -5
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CAPE SCOTT, VANCOUVER ISLAND, BC",
+"country": "CANADA",
+"dist_km": 10712,
+"obs_min": 980,
+"pred_min": 1022,
+"err_min": 42
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CHIGNIK, AK",
+"country": "USA",
+"dist_km": 12688,
+"obs_min": 1142,
+"pred_min": 1127,
+"err_min": -15
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "MOKUOLOE-COCONUT IS, OAHU",
+"country": "USA",
+"dist_km": 10887,
+"obs_min": 905,
+"pred_min": 886,
+"err_min": -19
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "NORTH SPIT, HUMBOLDT BAY, CA",
+"country": "USA",
+"dist_km": 9685,
+"obs_min": 873,
+"pred_min": 871,
+"err_min": -2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "KING COVE, AK",
+"country": "USA",
+"dist_km": 12873,
+"obs_min": 1128,
+"pred_min": 1124,
+"err_min": -4
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "LA JOLLA, CA",
+"country": "USA",
+"dist_km": 8616,
+"obs_min": 772,
+"pred_min": 779,
+"err_min": 7
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CALLAO LA PUNTA",
+"country": "PERU",
+"dist_km": 2241,
+"obs_min": 188,
+"pred_min": 205,
+"err_min": 17
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "LOS ANGELES, CA",
+"country": "USA",
+"dist_km": 8749,
+"obs_min": 793,
+"pred_min": 801,
+"err_min": 8
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PATACHE",
+"country": "CHILE",
+"dist_km": 1207,
+"obs_min": 88,
+"pred_min": 95,
+"err_min": 7
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PISAGUA",
+"country": "CHILE",
+"dist_km": 1340,
+"obs_min": 61,
+"pred_min": 99,
+"err_min": 38
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "POINT REYES, CA",
+"country": "USA",
+"dist_km": 9386,
+"obs_min": 845,
+"pred_min": 846,
+"err_min": 1
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 9340,
+"obs_min": 861,
+"pred_min": 849,
+"err_min": -12
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SANTA BARBARA, CA",
+"country": "USA",
+"dist_km": 8891,
+"obs_min": 818,
+"pred_min": 821,
+"err_min": 3
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SEWARD, AK",
+"country": "USA",
+"dist_km": 12381,
+"obs_min": 1125,
+"pred_min": 1123,
+"err_min": -2
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "UNALASKA, DUTCH HARBOR, AK",
+"country": "USA",
+"dist_km": 13092,
+"obs_min": 1138,
+"pred_min": 1138,
+"err_min": 0
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "VENTURA, CA",
+"country": "USA",
+"dist_km": 8853,
+"obs_min": 811,
+"pred_min": 815,
+"err_min": 4
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "YAKUTAT, AK",
+"country": "USA",
+"dist_km": 11882,
+"obs_min": 1097,
+"pred_min": 1091,
+"err_min": -6
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "MALOKURIL'SKAYA BAY, SHIKOTAN",
+"country": "RUSSIA",
+"dist_km": 16404,
+"obs_min": 1255,
+"pred_min": 1290,
+"err_min": 35
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "GISBORNE",
+"country": "NEW ZEALAND",
+"dist_km": 9392,
+"obs_min": 808,
+"pred_min": 791,
+"err_min": -17
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "WAIANAE, OAHU, HI",
+"country": "USA",
+"dist_km": 10924,
+"obs_min": 902,
+"pred_min": 898,
+"err_min": -4
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "BARBERS POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 10910,
+"obs_min": 902,
+"pred_min": 892,
+"err_min": -10
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HANALEI, KAUAI, HI",
+"country": "USA",
+"dist_km": 11083,
+"obs_min": 914,
+"pred_min": 901,
+"err_min": -13
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "PORT NAPIER",
+"country": "NEW ZEALAND",
+"dist_km": 9415,
+"obs_min": 843,
+"pred_min": 812,
+"err_min": -31
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "LIFOU ISLAND",
+"country": "NEW CALEDONIA",
+"dist_km": 11444,
+"obs_min": 983,
+"pred_min": 931,
+"err_min": -52
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "HAKODATE",
+"country": "JAPAN",
+"dist_km": 16935,
+"obs_min": 1461,
+"pred_min": 1354,
+"err_min": -107
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "OMAEZAKI",
+"country": "JAPAN",
+"dist_km": 17220,
+"obs_min": 1395,
+"pred_min": 1364,
+"err_min": -31
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ABURATSU",
+"country": "JAPAN",
+"dist_km": 17832,
+"obs_min": 1448,
+"pred_min": 1409,
+"err_min": -39
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ISHIGAKIKO",
+"country": "JAPAN",
+"dist_km": 18266,
+"obs_min": 1487,
+"pred_min": 1454,
+"err_min": -33
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "NAHA",
+"country": "JAPAN",
+"dist_km": 18044,
+"obs_min": 1493,
+"pred_min": 1448,
+"err_min": -45
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ACAJUTLA",
+"country": "EL SALVADOR",
+"dist_km": 5381,
+"obs_min": 507,
+"pred_min": 485,
+"err_min": -22
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "LA UNION",
+"country": "EL SALVADOR",
+"dist_km": 5282,
+"obs_min": 549,
+"pred_min": 503,
+"err_min": -46
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ZIHUATANEJO",
+"country": "MEXICO",
+"dist_km": 6333,
+"obs_min": 546,
+"pred_min": 546,
+"err_min": 0
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ALAMEDA, CA",
+"country": "USA",
+"dist_km": 9328,
+"obs_min": 889,
+"pred_min": 849,
+"err_min": -40
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "RICHMOND, CA",
+"country": "USA",
+"dist_km": 9346,
+"obs_min": 882,
+"pred_min": 849,
+"err_min": -33
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "AKUTAN, AK",
+"country": "USA",
+"dist_km": 13053,
+"obs_min": 1108,
+"pred_min": 1163,
+"err_min": 55
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SHEMYA ISLAND, AK",
+"country": "USA",
+"dist_km": 14336,
+"obs_min": 1171,
+"pred_min": 1165,
+"err_min": -6
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SITKA, AK",
+"country": "USA",
+"dist_km": 11511,
+"obs_min": 1059,
+"pred_min": 1041,
+"err_min": -18
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "SAINT PAUL ISLAND, AK",
+"country": "USA",
+"dist_km": 13409,
+"obs_min": 1204,
+"pred_min": 1195,
+"err_min": -9
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "WAIMANALO, OAHU, HI",
+"country": "USA",
+"dist_km": 10870,
+"obs_min": 899,
+"pred_min": 890,
+"err_min": -9
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "WAKE ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 14072,
+"obs_min": 1182,
+"pred_min": 1131,
+"err_min": -51
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "MERA",
+"country": "JAPAN",
+"dist_km": 17074,
+"obs_min": 1378,
+"pred_min": 1339,
+"err_min": -39
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "KOROTITI BAY, GREAT BARRIER ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 9738,
+"obs_min": 837,
+"pred_min": 824,
+"err_min": -13
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "KAIKOURA",
+"country": "NEW ZEALAND",
+"dist_km": 9427,
+"obs_min": 817,
+"pred_min": 817,
+"err_min": 0
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "TAURANGA",
+"country": "NEW ZEALAND",
+"dist_km": 9590,
+"obs_min": 835,
+"pred_min": 821,
+"err_min": -14
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "RAROTONGA",
+"country": "COOK ISLANDS",
+"dist_km": 8623,
+"obs_min": 743,
+"pred_min": 712,
+"err_min": -31
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "RIKITEA (GAMBIER), MANGAREVA ISLAND",
+"country": "FRENCH POLYNESIA",
+"dist_km": 6238,
+"obs_min": 576,
+"pred_min": 560,
+"err_min": -16
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "ESPERANCE",
+"country": "AUSTRALIA",
+"dist_km": 12600,
+"obs_min": 1168,
+"pred_min": 1089,
+"err_min": -79
+},
+{
+"event": "Illapel, Chile M8.3",
+"location": "CHRISTMAS ISLAND, LINE ISLANDS",
+"country": "KIRIBATI",
+"dist_km": 9726,
+"obs_min": 820,
+"pred_min": 827,
+"err_min": 7
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "NEAH BAY, WA",
+"country": "USA",
+"dist_km": 1863,
+"obs_min": 206,
+"pred_min": 208,
+"err_min": 2
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "LA PUSH, WA",
+"country": "USA",
+"dist_km": 1892,
+"obs_min": 205,
+"pred_min": 199,
+"err_min": -6
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "WESTPORT, WA",
+"country": "USA",
+"dist_km": 1993,
+"obs_min": 230,
+"pred_min": 212,
+"err_min": -18
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "TOKE POINT, WA",
+"country": "USA",
+"dist_km": 2016,
+"obs_min": 243,
+"pred_min": 210,
+"err_min": -33
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "CAPE DISAPPOINTMENT, WA",
+"country": "USA",
+"dist_km": 2042,
+"obs_min": 228,
+"pred_min": 214,
+"err_min": -14
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "GARIBALDI, OR",
+"country": "USA",
+"dist_km": 2103,
+"obs_min": 227,
+"pred_min": 216,
+"err_min": -11
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "SOUTH BEACH, OR",
+"country": "USA",
+"dist_km": 2167,
+"obs_min": 237,
+"pred_min": 223,
+"err_min": -14
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "QUEEN CHARLOTTE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1138,
+"obs_min": 241,
+"pred_min": 101,
+"err_min": -140
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "HARTLEY BAY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1306,
+"obs_min": 290,
+"pred_min": 171,
+"err_min": -119
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1430,
+"obs_min": 206,
+"pred_min": 175,
+"err_min": -31
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1546,
+"obs_min": 204,
+"pred_min": 194,
+"err_min": -10
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1735,
+"obs_min": 199,
+"pred_min": 185,
+"err_min": -14
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1801,
+"obs_min": 211,
+"pred_min": 210,
+"err_min": -1
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "PORT ALBERNI, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1796,
+"obs_min": 223,
+"pred_min": 362,
+"err_min": 139
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "VICTORIA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1934,
+"obs_min": 257,
+"pred_min": 270,
+"err_min": 13
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "PORT RENFREW, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1863,
+"obs_min": 221,
+"pred_min": 215,
+"err_min": -6
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "ROSE HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1251,
+"obs_min": 127,
+"pred_min": 127,
+"err_min": 0
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "D46419 BPR, W-NW OF SEATTLE, WA",
+"country": "USA",
+"dist_km": 1579,
+"obs_min": 135,
+"pred_min": 137,
+"err_min": 2
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "D46404 BPR, WEST OF ASTORIA, OR",
+"country": "USA",
+"dist_km": 1811,
+"obs_min": 150,
+"pred_min": 159,
+"err_min": 9
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "D46407 BPR, 210 NM W COOS BAY, OR",
+"country": "USA",
+"dist_km": 2077,
+"obs_min": 177,
+"pred_min": 176,
+"err_min": -1
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "D46411 BPR, NW OF SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 2462,
+"obs_min": 209,
+"pred_min": 208,
+"err_min": -1
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "MAIN ENDEAVOUR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1631,
+"obs_min": 144,
+"pred_min": 142,
+"err_min": -2
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "FRONT PASSAGE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1794,
+"obs_min": 203,
+"pred_min": 204,
+"err_min": 1
+},
+{
+"event": "Gulf of Alaska M7.9",
+"location": "BARKLEY UPSLOPE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1767,
+"obs_min": 165,
+"pred_min": 163,
+"err_min": -2
+},
+{
+"event": "Kermadec M8.1",
+"location": "SUVA, KING'S WHARF",
+"country": "FIJI",
+"dist_km": 1362,
+"obs_min": 130,
+"pred_min": 141,
+"err_min": 11
+},
+{
+"event": "Kermadec M8.1",
+"location": "RAROTONGA",
+"country": "COOK ISLANDS",
+"dist_km": 1992,
+"obs_min": 124,
+"pred_min": 146,
+"err_min": 22
+},
+{
+"event": "Kermadec M8.1",
+"location": "NORFOLK ISLAND",
+"country": "AUSTRALIA",
+"dist_km": 1433,
+"obs_min": 162,
+"pred_min": 154,
+"err_min": -8
+},
+{
+"event": "Kermadec M8.1",
+"location": "NORTH CAPE",
+"country": "NEW ZEALAND",
+"dist_km": 1049,
+"obs_min": 119,
+"pred_min": 110,
+"err_min": -9
+},
+{
+"event": "Kermadec M8.1",
+"location": "APIA, UPOLU ISLAND",
+"country": "SAMOA",
+"dist_km": 1858,
+"obs_min": 164,
+"pred_min": 135,
+"err_min": -29
+},
+{
+"event": "Kermadec M8.1",
+"location": "PORT VILA, EFATE ISLAND",
+"country": "VANUATU",
+"dist_km": 1979,
+"obs_min": 210,
+"pred_min": 186,
+"err_min": -24
+},
+{
+"event": "Kermadec M8.1",
+"location": "PAPEETE, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 3119,
+"obs_min": 236,
+"pred_min": 236,
+"err_min": 0
+},
+{
+"event": "Kermadec M8.1",
+"location": "HUAHINE",
+"country": "FRENCH POLYNESIA",
+"dist_km": 3035,
+"obs_min": 234,
+"pred_min": 227,
+"err_min": -7
+},
+{
+"event": "Kermadec M8.1",
+"location": "LENAKEL, TANNA",
+"country": "VANUATU",
+"dist_km": 1770,
+"obs_min": 186,
+"pred_min": 169,
+"err_min": -17
+},
+{
+"event": "Kermadec M8.1",
+"location": "MARE ISLAND",
+"country": "NEW CALEDONIA",
+"dist_km": 1743,
+"obs_min": 167,
+"pred_min": 161,
+"err_min": -6
+},
+{
+"event": "Kermadec M8.1",
+"location": "PORT KEMBLA",
+"country": "AUSTRALIA",
+"dist_km": 3030,
+"obs_min": 332,
+"pred_min": 316,
+"err_min": -16
+},
+{
+"event": "Kermadec M8.1",
+"location": "OUINNE",
+"country": "NEW CALEDONIA",
+"dist_km": 1820,
+"obs_min": 186,
+"pred_min": 183,
+"err_min": -3
+},
+{
+"event": "Kermadec M8.1",
+"location": "HIVA OA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 4541,
+"obs_min": 357,
+"pred_min": 353,
+"err_min": -4
+},
+{
+"event": "Kermadec M8.1",
+"location": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+"country": "FRENCH POLYNESIA",
+"dist_km": 4504,
+"obs_min": 345,
+"pred_min": 344,
+"err_min": -1
+},
+{
+"event": "Kermadec M8.1",
+"location": "KAWAIHAE, HAWAII, HI",
+"country": "USA",
+"dist_km": 5992,
+"obs_min": 465,
+"pred_min": 438,
+"err_min": -27
+},
+{
+"event": "Kermadec M8.1",
+"location": "NAWILIWILI, KAUAI, HI",
+"country": "USA",
+"dist_km": 6059,
+"obs_min": 455,
+"pred_min": 433,
+"err_min": -22
+},
+{
+"event": "Kermadec M8.1",
+"location": "HONOLULU, OAHU, HI",
+"country": "USA",
+"dist_km": 6044,
+"obs_min": 482,
+"pred_min": 435,
+"err_min": -47
+},
+{
+"event": "Kermadec M8.1",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 6054,
+"obs_min": 513,
+"pred_min": 461,
+"err_min": -52
+},
+{
+"event": "Kermadec M8.1",
+"location": "HILO, HAWAII, HI",
+"country": "USA",
+"dist_km": 5993,
+"obs_min": 510,
+"pred_min": 439,
+"err_min": -71
+},
+{
+"event": "Kermadec M8.1",
+"location": "EASTER ISLAND",
+"country": "CHILE",
+"dist_km": 6538,
+"obs_min": 513,
+"pred_min": 518,
+"err_min": 5
+},
+{
+"event": "Kermadec M8.1",
+"location": "RIKITEA (GAMBIER), MANGAREVA ISLAND",
+"country": "FRENCH POLYNESIA",
+"dist_km": 4252,
+"obs_min": 340,
+"pred_min": 332,
+"err_min": -8
+},
+{
+"event": "Kermadec M8.1",
+"location": "CORRAL",
+"country": "CHILE",
+"dist_km": 8993,
+"obs_min": 765,
+"pred_min": 742,
+"err_min": -23
+},
+{
+"event": "Kermadec M8.1",
+"location": "QUEULE",
+"country": "CHILE",
+"dist_km": 9035,
+"obs_min": 790,
+"pred_min": 753,
+"err_min": -37
+},
+{
+"event": "Kermadec M8.1",
+"location": "IQUIQUE",
+"country": "CHILE",
+"dist_km": 10445,
+"obs_min": 892,
+"pred_min": 848,
+"err_min": -44
+},
+{
+"event": "Kermadec M8.1",
+"location": "PATACHE",
+"country": "CHILE",
+"dist_km": 10404,
+"obs_min": 894,
+"pred_min": 845,
+"err_min": -49
+},
+{
+"event": "Kermadec M8.1",
+"location": "CHANARAL",
+"country": "CHILE",
+"dist_km": 10022,
+"obs_min": 842,
+"pred_min": 811,
+"err_min": -31
+},
+{
+"event": "Kermadec M8.1",
+"location": "CALDERA",
+"country": "CHILE",
+"dist_km": 9964,
+"obs_min": 855,
+"pred_min": 798,
+"err_min": -57
+},
+{
+"event": "Kermadec M8.1",
+"location": "COQUIMBO",
+"country": "CHILE",
+"dist_km": 9745,
+"obs_min": 813,
+"pred_min": 782,
+"err_min": -31
+},
+{
+"event": "Kermadec M8.1",
+"location": "SANTA CRUZ ISLAND",
+"country": "ECUADOR",
+"dist_km": 9672,
+"obs_min": 845,
+"pred_min": 821,
+"err_min": -24
+},
+{
+"event": "Kermadec M8.1",
+"location": "PUERTO VALLARTA",
+"country": "MEXICO",
+"dist_km": 9525,
+"obs_min": 695,
+"pred_min": 759,
+"err_min": 64
+},
+{
+"event": "Kermadec M8.1",
+"location": "LAZARO CARDENAS",
+"country": "MEXICO",
+"dist_km": 9627,
+"obs_min": 774,
+"pred_min": 767,
+"err_min": -7
+},
+{
+"event": "Kermadec M8.1",
+"location": "HUATULCO",
+"country": "MEXICO",
+"dist_km": 10049,
+"obs_min": 896,
+"pred_min": 811,
+"err_min": -85
+},
+{
+"event": "Kermadec M8.1",
+"location": "SALINA CRUZ",
+"country": "MEXICO",
+"dist_km": 10155,
+"obs_min": 935,
+"pred_min": 846,
+"err_min": -89
+},
+{
+"event": "Kermadec M8.1",
+"location": "ACAPULCO",
+"country": "MEXICO",
+"dist_km": 9765,
+"obs_min": 803,
+"pred_min": 788,
+"err_min": -15
+},
+{
+"event": "Kermadec M8.1",
+"location": "QUEPOS",
+"country": "COSTA RICA",
+"dist_km": 10822,
+"obs_min": 928,
+"pred_min": 917,
+"err_min": -11
+},
+{
+"event": "Kermadec M8.1",
+"location": "PUERTO ALDEA",
+"country": "CHILE",
+"dist_km": 9703,
+"obs_min": 836,
+"pred_min": 775,
+"err_min": -61
+},
+{
+"event": "Kermadec M8.1",
+"location": "QUIRIQUINA ISLAND",
+"country": "CHILE",
+"dist_km": 9208,
+"obs_min": 814,
+"pred_min": 754,
+"err_min": -60
+},
+{
+"event": "Kermadec M8.1",
+"location": "TALCAHUANO",
+"country": "CHILE",
+"dist_km": 9202,
+"obs_min": 814,
+"pred_min": 754,
+"err_min": -60
+},
+{
+"event": "Kermadec M8.1",
+"location": "PUNTA DE CHOROS",
+"country": "CHILE",
+"dist_km": 9778,
+"obs_min": 820,
+"pred_min": 785,
+"err_min": -35
+},
+{
+"event": "Kermadec M8.1",
+"location": "COLIUMO",
+"country": "CHILE",
+"dist_km": 9223,
+"obs_min": 755,
+"pred_min": 759,
+"err_min": 4
+},
+{
+"event": "Kermadec M8.1",
+"location": "NEHUENTUE",
+"country": "CHILE",
+"dist_km": 9058,
+"obs_min": 760,
+"pred_min": 743,
+"err_min": -17
+},
+{
+"event": "Kermadec M8.1",
+"location": "LA PAZ",
+"country": "MEXICO",
+"dist_km": 9321,
+"obs_min": 752,
+"pred_min": 796,
+"err_min": 44
+},
+{
+"event": "Kermadec M8.1",
+"location": "MANZANILLO",
+"country": "MEXICO",
+"dist_km": 9504,
+"obs_min": 636,
+"pred_min": 761,
+"err_min": 125
+},
+{
+"event": "Kermadec M8.1",
+"location": "CHICHIJIMA ISLAND",
+"country": "JAPAN",
+"dist_km": 7651,
+"obs_min": 659,
+"pred_min": 624,
+"err_min": -35
+},
+{
+"event": "Kermadec M8.1",
+"location": "ANTOFAGASTA",
+"country": "CHILE",
+"dist_km": 10210,
+"obs_min": 860,
+"pred_min": 822,
+"err_min": -38
+},
+{
+"event": "Kermadec M8.1",
+"location": "ARICA",
+"country": "CHILE",
+"dist_km": 10536,
+"obs_min": 974,
+"pred_min": 855,
+"err_min": -119
+},
+{
+"event": "Kermadec M8.1",
+"location": "CORONEL",
+"country": "CHILE",
+"dist_km": 9179,
+"obs_min": 822,
+"pred_min": 748,
+"err_min": -74
+},
+{
+"event": "Kermadec M8.1",
+"location": "PAPOSO",
+"country": "CHILE",
+"dist_km": 10120,
+"obs_min": 879,
+"pred_min": 816,
+"err_min": -63
+},
+{
+"event": "Kermadec M8.1",
+"location": "PISAGUA",
+"country": "CHILE",
+"dist_km": 10476,
+"obs_min": 890,
+"pred_min": 846,
+"err_min": -44
+},
+{
+"event": "Kermadec M8.1",
+"location": "PUERTO MELINKA",
+"country": "CHILE",
+"dist_km": 8740,
+"obs_min": 786,
+"pred_min": 737,
+"err_min": -49
+},
+{
+"event": "Kermadec M8.1",
+"location": "SAN FELIX",
+"country": "CHILE",
+"dist_km": 9223,
+"obs_min": 759,
+"pred_min": 741,
+"err_min": -18
+},
+{
+"event": "Kermadec M8.1",
+"location": "TALTAL",
+"country": "CHILE",
+"dist_km": 10094,
+"obs_min": 887,
+"pred_min": 811,
+"err_min": -76
+},
+{
+"event": "Kermadec M8.1",
+"location": "TOCOPILLA",
+"country": "CHILE",
+"dist_km": 10322,
+"obs_min": 849,
+"pred_min": 838,
+"err_min": -11
+},
+{
+"event": "Kermadec M8.1",
+"location": "ARENA COVE, CA",
+"country": "USA",
+"dist_km": 9435,
+"obs_min": 713,
+"pred_min": 711,
+"err_min": -2
+},
+{
+"event": "Kermadec M8.1",
+"location": "SAN FRANCISCO, CA",
+"country": "USA",
+"dist_km": 9425,
+"obs_min": 725,
+"pred_min": 738,
+"err_min": 13
+},
+{
+"event": "Kermadec M8.1",
+"location": "LOS ANGELES, CA",
+"country": "USA",
+"dist_km": 9391,
+"obs_min": 770,
+"pred_min": 741,
+"err_min": -29
+},
+{
+"event": "Kermadec M8.1",
+"location": "SAN DIEGO, CA",
+"country": "USA",
+"dist_km": 9394,
+"obs_min": 779,
+"pred_min": 731,
+"err_min": -48
+},
+{
+"event": "Kermadec M8.1",
+"location": "AUCKLAND",
+"country": "NEW ZEALAND",
+"dist_km": 1080,
+"obs_min": 201,
+"pred_min": 166,
+"err_min": -35
+},
+{
+"event": "Kermadec M8.1",
+"location": "CHARLESTON",
+"country": "NEW ZEALAND",
+"dist_km": 1690,
+"obs_min": 322,
+"pred_min": 285,
+"err_min": -37
+},
+{
+"event": "Kermadec M8.1",
+"location": "JACKSON BAY",
+"country": "NEW ZEALAND",
+"dist_km": 2014,
+"obs_min": 403,
+"pred_min": 280,
+"err_min": -123
+},
+{
+"event": "Kermadec M8.1",
+"location": "MANUKAU",
+"country": "NEW ZEALAND",
+"dist_km": 1114,
+"obs_min": 247,
+"pred_min": 212,
+"err_min": -35
+},
+{
+"event": "Kermadec M8.1",
+"location": "PORT NAPIER",
+"country": "NEW ZEALAND",
+"dist_km": 1205,
+"obs_min": 140,
+"pred_min": 127,
+"err_min": -13
+},
+{
+"event": "Kermadec M8.1",
+"location": "PUYSEGUR",
+"country": "NEW ZEALAND",
+"dist_km": 2295,
+"obs_min": 348,
+"pred_min": 299,
+"err_min": -49
+},
+{
+"event": "Kermadec M8.1",
+"location": "SUMNER HEAD",
+"country": "NEW ZEALAND",
+"dist_km": 1773,
+"obs_min": 268,
+"pred_min": 179,
+"err_min": -89
+},
+{
+"event": "Kermadec M8.1",
+"location": "TAURANGA",
+"country": "NEW ZEALAND",
+"dist_km": 1067,
+"obs_min": 129,
+"pred_min": 110,
+"err_min": -19
+},
+{
+"event": "Kermadec M8.1",
+"location": "WELLINGTON",
+"country": "NEW ZEALAND",
+"dist_km": 1470,
+"obs_min": 234,
+"pred_min": 144,
+"err_min": -90
+},
+{
+"event": "Kermadec M8.1",
+"location": "MATA-UTU, WALLIS ISLAND",
+"country": "WALLIS AND FUTUNA (FRENCH TERRITORY)",
+"dist_km": 1833,
+"obs_min": 184,
+"pred_min": 138,
+"err_min": -46
+},
+{
+"event": "Kermadec M8.1",
+"location": "HOBART (BATTERY POINT), TASMANIA",
+"country": "AUSTRALIA",
+"dist_km": 3459,
+"obs_min": 471,
+"pred_min": 393,
+"err_min": -78
+},
+{
+"event": "Kermadec M8.1",
+"location": "GOLD COAST, QUEENSLAND",
+"country": "AUSTRALIA",
+"dist_km": 2853,
+"obs_min": 316,
+"pred_min": 313,
+"err_min": -3
+},
+{
+"event": "Kermadec M8.1",
+"location": "GERALDTON",
+"country": "AUSTRALIA",
+"dist_km": 6510,
+"obs_min": 807,
+"pred_min": 730,
+"err_min": -77
+},
+{
+"event": "Kermadec M8.1",
+"location": "ROSSLYN BAY",
+"country": "AUSTRALIA",
+"dist_km": 3252,
+"obs_min": 508,
+"pred_min": 469,
+"err_min": -39
+},
+{
+"event": "Kermadec M8.1",
+"location": "SPRING BAY, TASMANIA",
+"country": "AUSTRALIA",
+"dist_km": 3403,
+"obs_min": 395,
+"pred_min": 382,
+"err_min": -13
+},
+{
+"event": "Kermadec M8.1",
+"location": "EDEN (TWOFOLD BAY)",
+"country": "AUSTRALIA",
+"dist_km": 3137,
+"obs_min": 344,
+"pred_min": 328,
+"err_min": -16
+},
+{
+"event": "Kermadec M8.1",
+"location": "BURNIE, TASMANIA",
+"country": "AUSTRALIA",
+"dist_km": 3535,
+"obs_min": 557,
+"pred_min": 572,
+"err_min": 15
+},
+{
+"event": "Kermadec M8.1",
+"location": "SOUTHPORT JETTY, TASMANIA",
+"country": "AUSTRALIA",
+"dist_km": 3502,
+"obs_min": 404,
+"pred_min": 382,
+"err_min": -22
+},
+{
+"event": "Kermadec M8.1",
+"location": "CALLAO LA PUNTA",
+"country": "PERU",
+"dist_km": 10296,
+"obs_min": 908,
+"pred_min": 855,
+"err_min": -53
+},
+{
+"event": "Kermadec M8.1",
+"location": "HANASAKI",
+"country": "JAPAN",
+"dist_km": 8960,
+"obs_min": 775,
+"pred_min": 690,
+"err_min": -85
+},
+{
+"event": "Kermadec M8.1",
+"location": "KUSHIRO",
+"country": "JAPAN",
+"dist_km": 8984,
+"obs_min": 786,
+"pred_min": 688,
+"err_min": -98
+},
+{
+"event": "Kermadec M8.1",
+"location": "MERA",
+"country": "JAPAN",
+"dist_km": 8480,
+"obs_min": 711,
+"pred_min": 669,
+"err_min": -42
+},
+{
+"event": "Kermadec M8.1",
+"location": "OFUNATO",
+"country": "JAPAN",
+"dist_km": 8744,
+"obs_min": 739,
+"pred_min": 683,
+"err_min": -56
+},
+{
+"event": "Kermadec M8.1",
+"location": "OWENGA, CHATHAM ISLAND",
+"country": "NEW ZEALAND",
+"dist_km": 1590,
+"obs_min": 163,
+"pred_min": 155,
+"err_min": -8
+},
+{
+"event": "Kermadec M8.1",
+"location": "CHUUK, CAROLINE ISLANDS",
+"country": "MICRONESIA, FED. STATES OF",
+"dist_km": 5288,
+"obs_min": 528,
+"pred_min": 474,
+"err_min": -54
+},
+{
+"event": "Kermadec M8.1",
+"location": "DEKEHTIK, POHNPEI",
+"country": "MICRONESIA, FED. STATES OF",
+"dist_km": 4852,
+"obs_min": 464,
+"pred_min": 439,
+"err_min": -25
+},
+{
+"event": "Kermadec M8.1",
+"location": "NOUMEA",
+"country": "NEW CALEDONIA",
+"dist_km": 1829,
+"obs_min": 219,
+"pred_min": 207,
+"err_min": -12
+},
+{
+"event": "Kermadec M8.1",
+"location": "THIO",
+"country": "NEW CALEDONIA",
+"dist_km": 1881,
+"obs_min": 235,
+"pred_min": 190,
+"err_min": -45
+},
+{
+"event": "Kermadec M8.1",
+"location": "MAKAPUU POINT, OAHU, HI",
+"country": "USA",
+"dist_km": 6053,
+"obs_min": 510,
+"pred_min": 446,
+"err_min": -64
+},
+{
+"event": "Kermadec M8.1",
+"location": "LOMBRUM, ADMIRALTY ISLANDS",
+"country": "PAPUA NEW GUINEA",
+"dist_km": 4835,
+"obs_min": 532,
+"pred_min": 451,
+"err_min": -81
+},
+{
+"event": "Kermadec M8.1",
+"location": "TAREKUKURE, TARO ISLAND",
+"country": "SOLOMON ISLANDS",
+"dist_km": 3761,
+"obs_min": 303,
+"pred_min": 348,
+"err_min": 45
+},
+{
+"event": "Kermadec M8.1",
+"location": "KWAJALEIN, MARSHALL ISLANDS",
+"country": "MARSHALL ISLANDS, REP. OF",
+"dist_km": 4569,
+"obs_min": 401,
+"pred_min": 371,
+"err_min": -30
+},
+{
+"event": "Kermadec M8.1",
+"location": "LA UNION",
+"country": "EL SALVADOR",
+"dist_km": 10686,
+"obs_min": 970,
+"pred_min": 921,
+"err_min": -49
+},
+{
+"event": "Kermadec M8.1",
+"location": "LITZLITZ, MALEKULA ISLAND",
+"country": "VANUATU",
+"dist_km": 2174,
+"obs_min": 231,
+"pred_min": 209,
+"err_min": -22
+},
+{
+"event": "Kermadec M8.1",
+"location": "PUERTO MADERO",
+"country": "MEXICO",
+"dist_km": 10331,
+"obs_min": 845,
+"pred_min": 868,
+"err_min": 23
+},
+{
+"event": "Kermadec M8.1",
+"location": "MAKEMO",
+"country": "FRENCH POLYNESIA",
+"dist_km": 3722,
+"obs_min": 232,
+"pred_min": 287,
+"err_min": 55
+},
+{
+"event": "Kermadec M8.1",
+"location": "MIDWAY ISLANDS",
+"country": "USA TERRITORY",
+"dist_km": 6444,
+"obs_min": 550,
+"pred_min": 476,
+"err_min": -74
+},
+{
+"event": "Kermadec M8.1",
+"location": "MONTEREY, CA",
+"country": "USA",
+"dist_km": 9368,
+"obs_min": 669,
+"pred_min": 714,
+"err_min": 45
+},
+{
+"event": "Kermadec M8.1",
+"location": "PALMYRA ISLAND",
+"country": "USA TERRITORY",
+"dist_km": 4280,
+"obs_min": 344,
+"pred_min": 303,
+"err_min": -41
+},
+{
+"event": "Kermadec M8.1",
+"location": "SOUTH BEACH, OR",
+"country": "USA",
+"dist_km": 9871,
+"obs_min": 781,
+"pred_min": 771,
+"err_min": -10
+},
+{
+"event": "Kermadec M8.1",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10139,
+"obs_min": 787,
+"pred_min": 786,
+"err_min": -1
+},
+{
+"event": "Kermadec M8.1",
+"location": "VAIRAO, SOCIETY IS, TAHITI",
+"country": "FRENCH POLYNESIA",
+"dist_km": 3129,
+"obs_min": 232,
+"pred_min": 241,
+"err_min": 9
+},
+{
+"event": "Kermadec M8.1",
+"location": "VERNADSKY FARADAY, ARGENTINE ISL",
+"country": "ANTARCTICA",
+"dist_km": 8010,
+"obs_min": 712,
+"pred_min": 658,
+"err_min": -54
+},
+{
+"event": "Kermadec M8.1",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10150,
+"obs_min": 787,
+"pred_min": 769,
+"err_min": -18
+},
+{
+"event": "Kermadec M8.1",
+"location": "WESTPORT, WA",
+"country": "USA",
+"dist_km": 10049,
+"obs_min": 560,
+"pred_min": 783,
+"err_min": 223
+},
+{
+"event": "Kermadec M8.1",
+"location": "CHRISTMAS ISLAND, LINE ISLANDS",
+"country": "KIRIBATI",
+"dist_km": 4107,
+"obs_min": 306,
+"pred_min": 305,
+"err_min": -1
+},
+{
+"event": "Kermadec M8.1",
+"location": "HENSLUNG COVE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10253,
+"obs_min": 740,
+"pred_min": 780,
+"err_min": 40
+},
+{
+"event": "Kermadec M8.1",
+"location": "ROSE HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10153,
+"obs_min": 804,
+"pred_min": 768,
+"err_min": -36
+},
+{
+"event": "Kermadec M8.1",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10283,
+"obs_min": 881,
+"pred_min": 811,
+"err_min": -70
+},
+{
+"event": "Kermadec M8.1",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10193,
+"obs_min": 867,
+"pred_min": 824,
+"err_min": -43
+},
+{
+"event": "Kermadec M8.1",
+"location": "UCLUELET, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10140,
+"obs_min": 817,
+"pred_min": 797,
+"err_min": -20
+},
+{
+"event": "Kermadec M8.1",
+"location": "PORT ALBERNI, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10200,
+"obs_min": 877,
+"pred_min": 952,
+"err_min": 75
+},
+{
+"event": "Kermadec M8.1",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10152,
+"obs_min": 819,
+"pred_min": 804,
+"err_min": -15
+},
+{
+"event": "Kermadec M8.1",
+"location": "PORT RENFREW, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10165,
+"obs_min": 838,
+"pred_min": 806,
+"err_min": -32
+},
+{
+"event": "Kermadec M8.1",
+"location": "VICTORIA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 10209,
+"obs_min": 884,
+"pred_min": 860,
+"err_min": -24
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "KAHULUI, MAUI, HI",
+"country": "USA",
+"dist_km": 3830,
+"obs_min": 332,
+"pred_min": 287,
+"err_min": -45
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2257,
+"obs_min": 236,
+"pred_min": 227,
+"err_min": -9
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "HENSLUNG COVE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1590,
+"obs_min": 144,
+"pred_min": 158,
+"err_min": 14
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "MASSET, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1649,
+"obs_min": 178,
+"pred_min": 185,
+"err_min": 7
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "QUEEN CHARLOTTE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1678,
+"obs_min": 196,
+"pred_min": 147,
+"err_min": -49
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "ROSE HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1783,
+"obs_min": 165,
+"pred_min": 173,
+"err_min": 8
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "HARTLEY BAY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1850,
+"obs_min": 239,
+"pred_min": 216,
+"err_min": -23
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "BELLA BELLA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1969,
+"obs_min": 245,
+"pred_min": 220,
+"err_min": -25
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "PRUTH BAY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 1991,
+"obs_min": 235,
+"pred_min": 216,
+"err_min": -19
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "PORT HARDY, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2075,
+"obs_min": 240,
+"pred_min": 238,
+"err_min": -2
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "WINTER HARBOR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2052,
+"obs_min": 197,
+"pred_min": 193,
+"err_min": -4
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "UCLUELET, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2291,
+"obs_min": 248,
+"pred_min": 240,
+"err_min": -8
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "PORT ALBERNI, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2322,
+"obs_min": 279,
+"pred_min": 404,
+"err_min": 125
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "BAMFIELD, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2323,
+"obs_min": 245,
+"pred_min": 251,
+"err_min": 6
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "PORT RENFREW, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2385,
+"obs_min": 250,
+"pred_min": 257,
+"err_min": 7
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "VICTORIA, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2458,
+"obs_min": 300,
+"pred_min": 312,
+"err_min": 12
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "MAIN ENDEAVOUR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2127,
+"obs_min": 171,
+"pred_min": 183,
+"err_min": 12
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "MOTHRA ENDEAVOUR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2128,
+"obs_min": 173,
+"pred_min": 183,
+"err_min": 10
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "W FLANK ENDEAVOUR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2125,
+"obs_min": 173,
+"pred_min": 183,
+"err_min": 10
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "N CASCADIA BASIN, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2222,
+"obs_min": 187,
+"pred_min": 194,
+"err_min": 7
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "S CASCADIA BASIN, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2238,
+"obs_min": 187,
+"pred_min": 195,
+"err_min": 8
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "CLAYOQUOT SLOPE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2225,
+"obs_min": 192,
+"pred_min": 198,
+"err_min": 6
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "BARKLEY UPSLOPE, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2282,
+"obs_min": 197,
+"pred_min": 204,
+"err_min": 7
+},
+{
+"event": "Chignik, Alaska M8.2",
+"location": "FOLGER PASSAT BPR, BRITISH COLUMBIA",
+"country": "CANADA",
+"dist_km": 2316,
+"obs_min": 236,
+"pred_min": 246,
+"err_min": 10
+},
+{
+"event": "Kamchatka M8.8",
+"location": "D21414 BPR, NORTHWEST PACIFIC OCEAN",
+"country": "USA",
+"dist_km": 1320,
+"obs_min": 97,
+"pred_min": 96,
+"err_min": -1
+},
+{
+"event": "Kamchatka M8.8",
+"location": "LA PAZ",
+"country": "MEXICO",
+"dist_km": 7848,
+"obs_min": 688,
+"pred_min": 698,
+"err_min": 10
+}
+]
