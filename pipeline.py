@@ -69,25 +69,13 @@ def run_pipeline():
     usgs_listener.write_poll_log(new, queue, near_misses)
     log.info(f"  {new} new candidates")
 
-    # Event tracker: forecast arrival times, live DART buoys, live tide gauges.
-    # One alert path (alerts.py), one push per ladder step per event.
+    # Event tracker + alert ladder (shared with fast_quake.py, which polls every minute)
     try:
-        import event_tracker
-        due = event_tracker.run(queue)
+        new_ids = [e["usgs_id"] for e in queue["events"]][-new:] if new > 0 else []
+        alerts.after_poll(queue, new_ids, near_misses)
         usgs_listener.save_queue(queue)
-        new_events = [e for e in queue["events"] if e.get("status") == "queued"][-new:] if new > 0 else []
-        for _ev in new_events:
-            if float(_ev.get("magnitude") or 0) >= alerts.quake_min_mag():
-                alerts.once(f"queued:{_ev['usgs_id']}", alerts.quake_alert, _ev)
-        alerts.dispatch(due)
     except Exception as t_err:
         log.warning("Event tracker / alerts failed: %s", t_err)
-    for _nm in near_misses or []:
-        try:
-            if float(_nm.get("mag") or 0) >= alerts.near_miss_min_mag() and _nm.get("reason") != "below threshold":
-                alerts.once(f"nearmiss:{_nm.get('ts')}:{_nm.get('place')}", alerts.big_quake_not_queued, _nm)
-        except Exception as a_err:
-            log.warning("Near-miss phone alert failed: %s", a_err)
 
     # Step 2: Rolling RINEX cache + retroactive probe + event download
     log.info("\n[2/4] RINEX cache refresh + retroactive check + event download...")

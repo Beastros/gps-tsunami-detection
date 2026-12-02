@@ -318,6 +318,23 @@ def quake_min_mag() -> float:
         return 7.0
 
 
+def after_poll(queue: dict, new_ids: list, near_misses: list | None = None) -> None:
+    """Shared by pipeline.py (every 15 min) and fast_quake.py (every minute):
+    update trackers, send the quake alert for new events, then any due ladder steps."""
+    import event_tracker
+    due = event_tracker.run(queue)
+    for ev in queue.get("events", []):
+        if ev.get("usgs_id") in new_ids and float(ev.get("magnitude") or 0) >= quake_min_mag():
+            once(f"queued:{ev['usgs_id']}", quake_alert, ev)
+    dispatch(due)
+    for nm in near_misses or []:
+        try:
+            if float(nm.get("mag") or 0) >= near_miss_min_mag() and nm.get("reason") != "below threshold":
+                once(f"nearmiss:{nm.get('ts')}:{nm.get('place')}", big_quake_not_queued, nm)
+        except Exception as e:
+            print(f"[alerts] near-miss alert failed: {e}")
+
+
 def dispatch(due: list) -> None:
     """Send the tracker's due alerts once each, in ladder order."""
     fns = {"confirmed": confirmed, "no_tsunami": no_tsunami, "arrived": arrived}

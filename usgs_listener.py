@@ -34,6 +34,7 @@ except ImportError:
 POLL_INTERVAL_SEC = 900          # 15 minutes
 MW_THRESHOLD      = 6.5          # minimum magnitude
 LOOKBACK_HOURS    = 24           # how far back to look on startup
+REASSESS_HOURS    = 3            # re-check young below-threshold quakes for magnitude upgrades
 EVENT_QUEUE_FILE  = "event_queue.json"
 POLL_LOG_FILE     = "poll_log.json"
 LOG_FILE          = "listener.log"
@@ -428,14 +429,19 @@ def check_feed(queue):
         if eid in queue["seen_ids"]:
             continue
 
-        queue["seen_ids"].append(eid)
-
         if time_ms:
             event_time = datetime.fromtimestamp(time_ms/1000, tz=timezone.utc)
-            if event_time < cutoff:
-                continue
         else:
             event_time = datetime.now(timezone.utc)
+        # USGS often revises magnitude in the first hours (an M6.4 can become
+        # M6.7). Below-threshold quakes stay unmarked while they are young so
+        # an upgrade is still caught; everything else is decided once.
+        young = (datetime.now(timezone.utc) - event_time) < timedelta(hours=REASSESS_HOURS)
+        if young and (mag is None or mag < MW_THRESHOLD):
+            continue
+        queue["seen_ids"].append(eid)
+        if event_time < cutoff:
+            continue
 
         if mag is None or mag < 5.5:
             continue

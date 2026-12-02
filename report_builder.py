@@ -309,7 +309,14 @@ def build_all(only: str | None = None, fetch_gauges: bool = True) -> int:
                      "signal_lead_min": first and first["signal_lead_min"],
                      "result_lead_min": first and first["result_lead_min"],
                      **_index_tracker(r.get("tracker"))})
-    if not only:
+    if only:
+        # merge the one rebuilt row into the existing index (fast path: front page updates at once)
+        try:
+            old = json.loads((REPORT_DIR / "index.json").read_text(encoding="utf-8")).get("events", [])
+        except Exception:
+            old = []
+        rows = rows + [r for r in old if r["usgs_id"] not in {x["usgs_id"] for x in rows}]
+    if rows:
         rows.sort(key=lambda x: x["quake_utc"], reverse=True)
         (REPORT_DIR / "index.json").write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
                                                           "events": rows}, indent=1), encoding="utf-8")

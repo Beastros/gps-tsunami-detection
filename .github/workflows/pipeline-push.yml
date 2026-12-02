@@ -97,7 +97,22 @@ jobs:
             now=$(date +%s)
             next=$(( (now / CYCLE_SECONDS + 1) * CYCLE_SECONDS + 60 ))
             [ "$next" -ge "$end" ] && break
-            sleep $(( next - now ))
+            # Between full cycles: check USGS every minute so a big quake is texted
+            # within ~1-2 min of USGS posting it (fast_quake.py exits 10 on news).
+            while [ "$(date +%s)" -lt $(( next - 30 )) ]; do
+              sleep 60
+              timeout 240 python fast_quake.py; rc=$?
+              if [ "$rc" = 10 ]; then
+                git add event_queue.json alert_state.json reports 2>/dev/null
+                if ! git diff --cached --quiet; then
+                  git commit -q -m "CI: fast quake alert $(date -u +%Y-%m-%dT%H:%MZ)"
+                  for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+                fi
+              fi
+              git restore . 2>/dev/null
+            done
+            now=$(date +%s)
+            [ "$next" -gt "$now" ] && sleep $(( next - now ))
           done
           echo "Loop finished after $cycle cycles"
 
