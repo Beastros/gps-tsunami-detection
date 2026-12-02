@@ -88,3 +88,26 @@ That matches the roughly 1-in-27 rate the thresholds were set for, so false-alar
 A dense Hawaii network confirms the largest far-field tsunamis (Kamchatka 2025, Tohoku 2011, Kuril 2006) with about 3–4% false alarms per event check. The confirmation arrives as the wave reaches Hawaii, not before.
 
 Its warning value is downstream. A Hawaii confirmation comes about 2–3 h before the same wave reaches California and the Pacific Northwest (Tohoku and Kamchatka). For Hawaii itself it gives no lead time, and for a Cascadia event it cannot help: waves reach the coast in 15–30 min. For Cascadia the quake alert is the warning.
+
+## 2026-12-02: travel times and the live DART stage
+
+**Travel times (`tsunami_travel.py`).**
+- **Method:** fast marching on ETOPO1 depth (0.1°, Mercator grid), wave speed sqrt(g·h).
+- **Validation:** against 806 far-field (> 1000 km) observed arrivals in the NCEI database, from 12 events. The median error is 16–18 min, about 3% of travel time, and 80% fall within ±42 min (`studies/travel_validation.py`).
+- **Correction:** one factor (×1.023, the physical slowdown that linear long-wave theory misses) removes the bias. This holds under leave-one-event-out.
+
+**Live DART stage (`dart_live.py`), backtest in `studies/lab/dart_backtest.py`.**
+- **Setup:** 13 large tsunamis (2006–2025) and 26 quiet days. Each case is evaluated as of quake + 16 h, using past-only detiding.
+- **Without an event-mode requirement:** 11/13 tsunamis confirmed, but 14/26 quiet days had a false confirmation. All of those came from small (2–6 cm) excursions in 15-minute standard-mode data.
+- **Requiring the buoy's own event-mode trigger:** 11/13 tsunamis and **0/26 quiet days**. The missed tsunamis are Simeonof 2020 and Kermadec 2021.
+- **First confirmations:**
+
+| Event | Time after quake | Amplitude at buoy | Warning before predicted Hilo arrival |
+|---|---|---|---|
+| Tohoku | 32 min | 1.9 m | 7.5 h |
+| Kamchatka 2025 | 21 min | 0.85 m | 6.2 h |
+| Chignik | 17 min | 1.6 m | 4.7 h |
+| Iquique | 18 min | 0.25 m | — |
+| Illapel | 40 min | 0.12 m | — |
+
+The event-mode requirement was chosen after seeing this backtest, but it is a physical criterion (the buoy's independent trigger), not a tuned number. Frozen 2026-12-02.

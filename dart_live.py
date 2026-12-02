@@ -7,7 +7,11 @@ already exists (no look-ahead), and report:
 
   waiting     the wave is not due at this buoy yet (with ETA)
   watching    inside the window, nothing above threshold so far
-  confirmed   wave seen: onset time, amplitude, and how fast the data arrived
+  confirmed   wave seen in the buoy's own rapid event-mode data (its on-board
+              tsunami trigger fired): onset time, amplitude
+  possible    above threshold only in slow standard-mode data (15-min samples,
+              sent every 6 h). Shown on the dashboard, never pushed: in the
+              2006-2025 backtest these were 25 of 25 false on quiet days.
   no_signal   window has passed with nothing above threshold
   no_data     buoy not reporting
 
@@ -158,7 +162,7 @@ def assess_buoy(buoy, arrival_h, quake, now, series):
         fast = bool(typw[i_on] != 1)
         onset_h = float(tw[int(k[0])])
         known_h = float(tw[i_on]) + (EVENT_MODE_LATENCY_MIN / 60 if fast else STANDARD_MODE_LATENCY_H)
-        return {**out, "status": "confirmed", "amplitude_m": round(peak, 3),
+        return {**out, "status": "confirmed" if fast else "possible", "amplitude_m": round(peak, 3),
                 "onset_utc": (quake + timedelta(hours=onset_h)).isoformat(),
                 "known_by_utc": (quake + timedelta(hours=known_h)).isoformat(),
                 "known_by_h": round(known_h, 2),
