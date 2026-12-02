@@ -61,7 +61,7 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 .step.ok{border-top-color:var(--accent2)} .step.hit{border-top-color:var(--danger)} .step.wait{border-top-color:var(--warn)} .step.off{opacity:.65}
 .pill{font-family:var(--font-m);font-size:10px;padding:2px 7px;border-radius:9px;border:1px solid var(--border);white-space:nowrap}
 .p-confirmed,.p-arrived{color:var(--danger);border-color:var(--danger)} .p-no_signal,.p-none_seen{color:var(--accent2);border-color:rgba(0,255,157,.4)}
-.p-waiting,.p-watching{color:var(--warn);border-color:rgba(255,167,38,.5)} .p-possible{color:var(--gold);border-color:rgba(255,213,79,.4)} .p-no_data{color:var(--dim)}
+.p-bump{color:var(--dim);border-color:var(--border)} .p-waiting,.p-watching{color:var(--warn);border-color:rgba(255,167,38,.5)} .p-possible{color:var(--gold);border-color:rgba(255,213,79,.4)} .p-no_data{color:var(--dim)}
 @media(max-width:800px){.ladder{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.main{padding:16px 14px 40px}header{padding:12px 14px}.title h1{font-size:17px}}
 </style>
 </head>
@@ -95,7 +95,7 @@ function verdictBadge(r){
 const loc=iso=>{if(!iso)return '—';const d=new Date(iso);return d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});};
 const until=iso=>{if(!iso)return '';const m=Math.round((new Date(iso)-Date.now())/60000);if(m<=0)return '';return 'in '+(m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min');};
 const cm=m=>m==null?'—':(m*100).toFixed(0)+' cm';
-const STATUS={confirmed:'wave confirmed',possible:'possible (slow data)',no_signal:'nothing seen',waiting:'not due yet',watching:'watching now',no_data:'no data',arrived:'waves arrived',none_seen:'nothing seen'};
+const STATUS={bump:'small bump, unconfirmed',confirmed:'wave confirmed',possible:'possible (slow data)',no_signal:'nothing seen',waiting:'not due yet',watching:'watching now',no_data:'no data',arrived:'waves arrived',none_seen:'nothing seen'};
 const pill=s=>'<span class="pill p-'+s+'">'+(STATUS[s]||s)+'</span>';
 
 function renderTracker(r){

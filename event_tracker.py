@@ -90,6 +90,14 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
             if keep and keep > old["max_m"]:
                 p["max_m"] = keep
     d = tr.get("dart") or {}
+    # A coastal bump only counts as the tsunami arriving once ocean buoys have
+    # confirmed one. Before that it is shown as an unconfirmed bump: harbours,
+    # fjords and straits slosh by 10+ cm on their own (2026 live events: Seward
+    # and Port Angeles, 2-3 h after the forecast, no buoy confirmation).
+    if not any(b["status"] == "confirmed" for b in d.get("buoys", [])):
+        for p in (tr.get("gauges") or {}).get("places", []):
+            if p["status"] == "arrived":
+                p["status"] = "bump"
     if d.get("buoys"):
         conf = [b for b in d["buoys"] if b["status"] == "confirmed"]
         d["confirmed"] = len(conf)
