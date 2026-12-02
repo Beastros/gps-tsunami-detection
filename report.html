@@ -66,7 +66,7 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><span class="small" id="built"></span></header>
+<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><a href="replay.html" style="font-family:var(--font-m);font-size:11px">▶ REPLAYS</a><span class="small" id="built"></span></header>
 <div class="main" id="root"><div class="err">Loading report…</div></div>
 <script>
 const BASE='https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/';
@@ -161,7 +161,7 @@ function drawForecastMap(r){
   const w=W(svg.node()), h=Math.round(w*0.55);
   svg.attr('height',h).attr('viewBox','0 0 '+w+' '+h);
   const e=r.event;
-  const proj=d3.geoEquirectangular().rotate([-200,0]).fitExtent([[6,6],[w-6,h-6]],{type:'Polygon',coordinates:[[[110,-60],[295,-60],[295,65],[110,65],[110,-60]]]});
+  const proj=d3.geoEquirectangular().rotate([-200,0]).fitExtent([[6,6],[w-6,h-6]],{type:'MultiPoint',coordinates:[[110,-58],[295,-58],[295,64],[110,64],[200,64],[200,-58]]});
   const path=d3.geoPath(proj);
   const gBase=svg.append('g'), gIso=svg.append('g'), gPts=svg.append('g');
   gBase.append('rect').attr('width',w).attr('height',h).attr('fill','#061423');
