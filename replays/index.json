@@ -1,0 +1,76 @@
+{
+ "events": [
+  {
+   "key": "kamchatka-2025",
+   "place": "off Kamchatka, Russia",
+   "magnitude": 8.8,
+   "quake_utc": "2025-07-29T23:24:52+00:00",
+   "blurb": "The largest earthquake worldwide since 2011. Pacific-wide warnings; about 1.5 m waves on Maui and the Big Island.",
+   "first_confirmation": {
+    "buoy": "21416",
+    "name": "SE of Kamchatka",
+    "known_by_utc": "2025-07-29T23:46:00+00:00",
+    "known_by_h": 0.35,
+    "amplitude_m": 0.845
+   },
+   "buoys_confirmed": 11,
+   "max_buoy_m": 0.845,
+   "max_coast_m": 1.47,
+   "n_alerts": 6
+  },
+  {
+   "key": "tohoku-2011",
+   "place": "off Tohoku, Japan",
+   "magnitude": 9.1,
+   "quake_utc": "2011-03-11T05:46:24+00:00",
+   "blurb": "The great East Japan earthquake. Devastating near the source; damaging waves in Hawaii and Crescent City, California.",
+   "first_confirmation": {
+    "buoy": "21418",
+    "name": "NE of Tokyo, Japan",
+    "known_by_utc": "2011-03-11T06:18:00+00:00",
+    "known_by_h": 0.53,
+    "amplitude_m": 1.883
+   },
+   "buoys_confirmed": 7,
+   "max_buoy_m": 1.883,
+   "max_coast_m": 2.29,
+   "n_alerts": 6
+  },
+  {
+   "key": "chile-2010",
+   "place": "Maule, Chile",
+   "magnitude": 8.8,
+   "quake_utc": "2010-02-27T06:34:11+00:00",
+   "blurb": "A Pacific-crossing tsunami: Hawaii and California waves arrived 13-15 hours after the quake.",
+   "first_confirmation": {
+    "buoy": "43412",
+    "name": "SW of Manzanillo, Mexico",
+    "known_by_utc": "2010-02-27T16:22:00+00:00",
+    "known_by_h": 9.8,
+    "amplitude_m": 0.144
+   },
+   "buoys_confirmed": 4,
+   "max_buoy_m": 0.144,
+   "max_coast_m": 0.95,
+   "n_alerts": 6
+  },
+  {
+   "key": "chignik-2021",
+   "place": "Chignik, Alaska Peninsula",
+   "magnitude": 8.2,
+   "quake_utc": "2021-07-29T06:15:49+00:00",
+   "blurb": "A big Alaska quake with a small tsunami: the buoys confirm fast, the coast sees centimetres.",
+   "first_confirmation": {
+    "buoy": "46403",
+    "name": "SE of Shumagin Island, AK",
+    "known_by_utc": "2021-07-29T06:33:00+00:00",
+    "known_by_h": 0.29,
+    "amplitude_m": 1.602
+   },
+   "buoys_confirmed": 9,
+   "max_buoy_m": 1.602,
+   "max_coast_m": 0.52,
+   "n_alerts": 5
+  }
+ ]
+}
