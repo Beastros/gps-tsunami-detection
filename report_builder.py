@@ -88,6 +88,48 @@ def _gauge_series(gid: str, q: datetime) -> dict | None:
     return {"t_h": t_h, "residual_m": res} if t_h else None
 
 
+TRACKER_PLACE = {"hilo": "Hilo", "midway": "Midway", "wake": "Wake Island", "pago": "Pago Pago"}
+
+
+def _tracker(ev: dict, prev: dict, compute: bool) -> dict | None:
+    """Forecast / DART / gauge tracker for the report: live copy if the event is
+    being tracked, else the previous report's, else computed once after the fact."""
+    if ev.get("tracker", {}).get("forecast"):
+        tr = ev["tracker"]
+    elif (prev.get("tracker") or {}).get("forecast"):
+        return prev["tracker"]
+    elif compute:
+        import copy
+        import event_tracker
+        e2 = copy.deepcopy(ev)
+        q = _utc(ev["quake_utc"])
+        try:
+            event_tracker.update(e2, now=min(datetime.now(timezone.utc), q + timedelta(hours=event_tracker.TRACK_HOURS)))
+        except Exception as ex:
+            log.warning("tracker backfill %s failed: %s", ev["usgs_id"], ex)
+            return None
+        event_tracker.serialisable(e2)
+        tr = e2["tracker"]
+    else:
+        return None
+    d, g = tr.get("dart") or {}, tr.get("gauges") or {}
+    keep_b = ("id", "name", "lat", "lon", "status", "predicted_arrival_utc", "predicted_arrival_h", "amplitude_m",
+              "peak_m", "threshold_m", "onset_utc", "known_by_utc", "known_by_h", "data_latency", "eta_min", "distance_km")
+    keep_p = ("name", "state", "group", "status", "predicted_arrival_utc", "predicted_arrival_h", "arrival_utc",
+              "arrival_h", "max_m", "peak_m", "error_min", "threshold_m")
+    return {
+        "stage": tr.get("stage"), "updated_utc": tr.get("updated_utc"),
+        "forecast_error_min": tr.get("forecast_error_min"),
+        "forecast": [{k: r.get(k) for k in ("name", "state", "group", "lat", "lon", "arrival_h", "arrival_utc")}
+                     for r in tr.get("forecast", [])],
+        "dart": {"confirmed": d.get("confirmed"), "first_confirmation": d.get("first_confirmation"),
+                 "max_amplitude_m": d.get("max_amplitude_m"), "as_of_utc": d.get("as_of_utc"),
+                 "buoys": [{k: b.get(k) for k in keep_b} for b in d.get("buoys", [])]},
+        "gauges": {"arrived": g.get("arrived"), "max_m": g.get("max_m"), "as_of_utc": g.get("as_of_utc"),
+                   "places": [{k: p.get(k) for k in keep_p} for p in g.get("places", [])]},
+    }
+
+
 def _alert_times(uid: str) -> dict:
     try:
         st = json.loads(Path("alert_state.json").read_text(encoding="utf-8")).get("sent", {})
@@ -97,6 +139,12 @@ def _alert_times(uid: str) -> dict:
     for k, v in st.items():
         if k == f"queued:{uid}":
             out["quake_alert"] = v
+        elif k == f"confirmed:{uid}":
+            out["confirmed_alert"] = v
+        elif k == f"no_tsunami:{uid}":
+            out["no_tsunami_alert"] = v
+        elif k.startswith(f"arrived:{uid}:"):
+            out.setdefault("arrival_alerts", []).append({"group": k.split(":")[-1], "when": v})
         elif k.startswith(f"result:{uid}:"):
             out.setdefault("result_alerts", []).append({"key": k.split(":", 2)[2], "when": v})
     return out
@@ -129,6 +177,8 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
         except Exception:
             prev = {}
 
+    tracker = _tracker(ev, prev, fetch_gauges)
+    fc = {r["name"]: r for r in (tracker or {}).get("forecast", [])}
     gauges = {}
     gnet = s.get("gauge_network") or {}
     for key, g in GAUGES.items():
@@ -139,7 +189,9 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
             series = _gauge_series(g["id"], q)
         gauges[key] = {
             **g, "dist_km": round(d),
-            "est_arrival_h": round(d * 1000 / TSUNAMI_SPEED_MS / 3600, 2),
+            "est_arrival_h": (fc.get(TRACKER_PLACE[key], {}).get("arrival_h")
+                              or round(d * 1000 / TSUNAMI_SPEED_MS / 3600, 2)),
+            "est_basis": "ocean-depth travel time" if fc.get(TRACKER_PLACE[key], {}).get("arrival_h") else "distance / 200 m/s",
             "observed": bool(obs.get("signal")),
             "obs_arrival_h": obs.get("arrival_h"),
             "obs_amplitude_m": obs.get("amplitude_m"),
@@ -202,6 +254,7 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
         "times": times, "alerts": alerts,
         "gauges": gauges, "preparedness": prep,
         "dart": dart,
+        "tracker": tracker,
         "tec": tec,
         "combined_confidence": p.get("combined_confidence"),
         "outcome": s.get("outcome"),
@@ -211,12 +264,27 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
     return report
 
 
+def _index_tracker(tr: dict | None) -> dict:
+    if not tr:
+        return {}
+    now = datetime.now(timezone.utc)
+    fut = [r for r in tr.get("forecast", []) if r.get("arrival_utc") and _utc(r["arrival_utc"]) > now]
+    nxt = min(fut, key=lambda r: r["arrival_utc"]) if fut else None
+    first = min((r for r in tr.get("forecast", []) if r.get("arrival_h") is not None and r.get("group") != "pacific_islands"),
+                key=lambda r: r["arrival_h"], default=None)
+    d, g = tr.get("dart") or {}, tr.get("gauges") or {}
+    fcn = d.get("first_confirmation") or {}
+    return {"stage": tr.get("stage"), "buoys_confirmed": d.get("confirmed"),
+            "buoy_max_m": d.get("max_amplitude_m"), "confirmed_h": fcn.get("known_by_h"),
+            "gauge_max_m": g.get("max_m"), "gauges_arrived": g.get("arrived"),
+            "first_us_place": first and first["name"], "first_us_arrival_h": first and first["arrival_h"],
+            "next_place": nxt and nxt["name"], "next_arrival_utc": nxt and nxt["arrival_utc"]}
+
+
 def build_all(only: str | None = None, fetch_gauges: bool = True) -> int:
     q = json.loads(Path("event_queue.json").read_text(encoding="utf-8"))
     rows, n = [], 0
     for ev in q.get("events", []):
-        if not ev.get("prediction"):
-            continue
         if only and ev["usgs_id"] != only:
             continue
         try:
@@ -237,7 +305,8 @@ def build_all(only: str | None = None, fetch_gauges: bool = True) -> int:
                      "first_arrival_basis": first and first["arrival_basis"],
                      "quake_alert_lead_min": first and first["quake_alert_lead_min"],
                      "signal_lead_min": first and first["signal_lead_min"],
-                     "result_lead_min": first and first["result_lead_min"]})
+                     "result_lead_min": first and first["result_lead_min"],
+                     **_index_tracker(r.get("tracker"))})
     if not only:
         rows.sort(key=lambda x: x["quake_utc"], reverse=True)
         (REPORT_DIR / "index.json").write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),

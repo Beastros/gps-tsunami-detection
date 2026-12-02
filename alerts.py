@@ -270,8 +270,8 @@ def confirmed(ev: dict) -> dict:
     body = (f"{seen}; {n} buoy(s) confirm so far. (Open-ocean height; waves grow near shore.)\n"
             + ("First waves:\n  " + "\n  ".join(arr) + "\n" if arr else "")
             + f"{_link(ev)}\n{OFFICIAL}")
-    sms = (f"TSUNAMI CONFIRMED M{ev.get('magnitude')} {ev.get('place')}: ocean buoy wave "
-           + (f"{amp * 100:.0f} cm. " if amp is not None else "seen. ")
+    sms = (f"TSUNAMI CONFIRMED M{ev.get('magnitude')} {ev.get('place')}: "
+           + (f"{amp * 100:.0f} cm in open ocean (grows near shore). " if amp is not None else "seen by ocean buoy. ")
            + ("First waves: " + "; ".join(arr) + ". " if arr else "") + OFFICIAL)
     return send(title, body, sms, priority="urgent", tags=["rotating_light", "ocean"])
 

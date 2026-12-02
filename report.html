@@ -46,7 +46,23 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .err{padding:40px;text-align:center;color:var(--dim)}
 .small{font-size:12px;color:var(--dim)}
-@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.main{padding:16px 14px 40px}header{padding:12px 14px}.title h1{font-size:17px}}
+.stage{border-radius:4px;padding:16px 18px;border:1px solid;margin-bottom:6px}
+.stage .big{font-family:var(--font-d);font-size:18px;letter-spacing:.08em}
+.stage .why{margin-top:6px;font-size:14px;color:var(--text)}
+.st-confirmed,.st-arriving{border-color:var(--danger);background:rgba(255,74,74,.08)} .st-confirmed .big,.st-arriving .big{color:var(--danger)}
+.st-no_tsunami{border-color:rgba(0,255,157,.5);background:rgba(0,255,157,.06)} .st-no_tsunami .big{color:var(--accent2)}
+.st-quake{border-color:rgba(255,167,38,.6);background:rgba(255,167,38,.07)} .st-quake .big{color:var(--warn)}
+.st-none{border-color:var(--border)} .st-none .big{color:var(--dim)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--border);border-radius:4px;padding:10px 12px}
+.step .n{font-family:var(--font-m);font-size:9px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.step .t{font-family:var(--font-m);font-size:15px;color:var(--text-hi);margin-top:4px}
+.step .d{font-size:12px;color:var(--dim);margin-top:3px}
+.step.ok{border-top-color:var(--accent2)} .step.hit{border-top-color:var(--danger)} .step.wait{border-top-color:var(--warn)} .step.off{opacity:.65}
+.pill{font-family:var(--font-m);font-size:10px;padding:2px 7px;border-radius:9px;border:1px solid var(--border);white-space:nowrap}
+.p-confirmed,.p-arrived{color:var(--danger);border-color:var(--danger)} .p-no_signal,.p-none_seen{color:var(--accent2);border-color:rgba(0,255,157,.4)}
+.p-waiting,.p-watching{color:var(--warn);border-color:rgba(255,167,38,.5)} .p-possible{color:var(--gold);border-color:rgba(255,213,79,.4)} .p-no_data{color:var(--dim)}
+@media(max-width:800px){.ladder{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.main{padding:16px 14px 40px}header{padding:12px 14px}.title h1{font-size:17px}}
 </style>
 </head>
 <body>
@@ -65,15 +81,110 @@ async function main(){
   if(!id){$('#root').innerHTML='<div class="err">No event id. Open a report from the Events tab.</div>';return;}
   let r;
   try{const res=await fetch(BASE+'reports/'+encodeURIComponent(id)+'.json',{cache:'no-store'}); if(!res.ok) throw 0; r=await res.json();}
-  catch(e){$('#root').innerHTML='<div class="err">No report for '+esc(id)+' yet. Reports are built after the detector runs (about 3–5 h after a quake).</div>';return;}
+  catch(e){$('#root').innerHTML='<div class="err">No report for '+esc(id)+' yet. The first version appears within 15 minutes of the quake.</div>';setTimeout(main,60000);return;}
   render(r);
 }
 
 function verdictBadge(r){
-  if(r.verdict==='signal') return '<span class="badge b-signal">TSUNAMI-LIKE SIGNAL</span>';
-  if(r.verdict==='no_signal') return '<span class="badge b-none">NO SIGNIFICANT SIGNAL</span>';
+  if(r.verdict==='signal') return '<span class="badge b-signal">IONOSPHERE: SIGNAL</span>';
+  if(r.verdict==='no_signal') return '<span class="badge b-none">IONOSPHERE: NO SIGNAL</span>';
   if(r.verdict==='legacy') return '<span class="badge b-legacy">PROCESSED BEFORE v7</span>';
   return '<span class="badge b-legacy">PENDING</span>';
+}
+
+const loc=iso=>{if(!iso)return '—';const d=new Date(iso);return d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});};
+const until=iso=>{if(!iso)return '';const m=Math.round((new Date(iso)-Date.now())/60000);if(m<=0)return '';return 'in '+(m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min');};
+const cm=m=>m==null?'—':(m*100).toFixed(0)+' cm';
+const STATUS={confirmed:'wave confirmed',possible:'possible (slow data)',no_signal:'nothing seen',waiting:'not due yet',watching:'watching now',no_data:'no data',arrived:'waves arrived',none_seen:'nothing seen'};
+const pill=s=>'<span class="pill p-'+s+'">'+(STATUS[s]||s)+'</span>';
+
+function renderTracker(r){
+  const T=r.tracker, e=r.event, v7=(r.detectors||{}).v7||{};
+  if(!T) return '<div class="stage st-none"><div class="big">FORECAST NOT AVAILABLE</div><div class="why">This event has no travel-time forecast yet.</div></div>';
+  const D=T.dart||{}, G=T.gauges||{}, F=D.first_confirmation;
+  const quiet=(D.buoys||[]).filter(b=>b.status==='no_signal').length;
+  const nextB=(D.buoys||[]).filter(b=>b.status==='waiting').sort((a,b)=>a.predicted_arrival_h-b.predicted_arrival_h)[0];
+  const arr=(G.places||[]).filter(p=>p.status==='arrived').sort((a,b)=>a.arrival_h-b.arrival_h);
+  let h='', st=T.stage||'quake', big, why;
+  if(st==='confirmed'||st==='arriving'){
+    big=st==='arriving'?'TSUNAMI · WAVES ARRIVING':'TSUNAMI CONFIRMED';
+    why='Deep-ocean buoy '+esc(F?F.buoy:'')+' ('+esc(F?F.name:'')+') tripped its own tsunami trigger '+(F?fmtH(F.known_by_h):'')+' after the quake. Largest open-ocean wave so far: '+cm(D.max_amplitude_m)+' ('+D.confirmed+' buoy'+(D.confirmed>1?'s':'')+'). Waves grow several times larger near shore.';
+    if(arr.length) why+=' Measured at the coast: '+arr.slice(0,3).map(p=>esc(p.name)+' '+p.max_m.toFixed(2)+' m').join(', ')+'.';
+  } else if(st==='no_tsunami'){
+    big='NO SIGNIFICANT TSUNAMI'; why=quiet+' deep-ocean buoys in the wave\'s path passed their arrival window without triggering. A damaging distant tsunami is unlikely.';
+  } else {
+    big='WATCHING · TSUNAMI POSSIBLE, NOT CONFIRMED'; why='The buoys in the wave\'s path have not triggered yet.'+(nextB?' Next buoy due: '+esc(nextB.id)+' ('+esc(nextB.name)+') '+(until(nextB.predicted_arrival_utc)||'now')+'.':'');
+  }
+  h+='<div class="stage st-'+st+'"><div class="big">'+big+'</div><div class="why">'+why+'</div></div>';
+  h+='<div class="small" style="margin-bottom:4px">Updated '+loc(T.updated_utc)+' · arrival forecasts from real ocean depth, typical error ±'+(T.forecast_error_min||20)+' min · research system, official alerts at <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a></div>';
+
+  // evidence ladder
+  const s1='<div class="step hit"><div class="n">1 · Earthquake</div><div class="t">M'+e.magnitude+'</div><div class="d">'+loc(e.quake_utc)+(r.alerts&&r.alerts.quake_alert?' · alert sent '+fmtH((new Date(r.alerts.quake_alert)-new Date(e.quake_utc))/3.6e6):'')+'</div></div>';
+  const s2=F?'<div class="step hit"><div class="n">2 · Ocean buoys</div><div class="t">Confirmed '+fmtH(F.known_by_h)+'</div><div class="d">'+D.confirmed+' buoy'+(D.confirmed>1?'s':'')+' · up to '+cm(D.max_amplitude_m)+'</div></div>'
+    : st==='no_tsunami'?'<div class="step ok"><div class="n">2 · Ocean buoys</div><div class="t">Nothing seen</div><div class="d">'+quiet+' buoys quiet</div></div>'
+    : '<div class="step wait"><div class="n">2 · Ocean buoys</div><div class="t">Watching</div><div class="d">'+(nextB?'next '+esc(nextB.id)+' '+(until(nextB.predicted_arrival_utc)||'now'):'waiting for data')+'</div></div>';
+  const s3=arr.length?'<div class="step hit"><div class="n">3 · Coast tide gauges</div><div class="t">'+esc(arr[0].name)+' '+fmtH(arr[0].arrival_h)+'</div><div class="d">'+arr.length+' gauge'+(arr.length>1?'s':'')+' · max '+(G.max_m!=null?G.max_m.toFixed(2)+' m':'—')+'</div></div>'
+    : '<div class="step '+(st==='no_tsunami'?'ok':'wait')+'"><div class="n">3 · Coast tide gauges</div><div class="t">'+(st==='no_tsunami'?'Nothing seen':'Not yet')+'</div><div class="d">'+((T.forecast||[])[0]?'first forecast: '+esc(T.forecast[0].name)+' '+fmtH(T.forecast[0].arrival_h):'')+'</div></div>';
+  const s4='<div class="step off '+(v7.detected?'hit':'')+'"><div class="n">4 · GPS ionosphere (research)</div><div class="t">'+(v7.detected?'Front seen':v7.reason?'No front':'Pending')+'</div><div class="d">'+(v7.detected?'p='+v7.p_value+', '+v7.speed_ms+' m/s':'experimental, see below')+'</div></div>';
+  h+='<div class="section">Evidence ladder</div><div class="ladder">'+s1+s2+s3+s4+'</div>';
+
+  // map
+  h+='<div class="section">Where and when · travel-time contours from real ocean depth</div><div class="panel"><svg id="fmap" width="100%"></svg><div class="legend"><span><i style="background:#ff4a4a"></i>epicentre</span><span>lines: first-wave arrival, hours after the quake</span><span><i style="background:#ff4a4a"></i>buoy confirmed</span><span><i style="background:#00ff9d"></i>buoy saw nothing</span><span><i style="background:#ffa726"></i>buoy not due / watching</span><span><i style="background:#6a9cc0"></i>no data</span><span>squares: coastal tide gauges (filled = waves measured)</span></div></div>';
+
+  // arrival table
+  const gp={}; for(const p of (G.places||[])) gp[p.name]=p;
+  const confT=F?new Date(e.quake_utc).getTime()+F.known_by_h*3.6e6:null;
+  h+='<div class="section">Arrival times · US coasts and Pacific islands</div><div class="panel scroll"><table><tr><th>Place</th><th>Forecast first waves</th><th>Warning from buoy confirmation</th><th>Measured</th><th>Height</th><th>Forecast error</th></tr>';
+  for(const f of (T.forecast||[]).filter(f=>f.arrival_h!=null)){
+    const p=gp[f.name]||{}; const warn=confT?Math.round((new Date(f.arrival_utc).getTime()-confT)/60000):null;
+    h+='<tr><td>'+esc(f.name)+(f.state?', '+esc(f.state):'')+'</td><td>'+loc(f.arrival_utc)+' <span class="small">('+fmtH(f.arrival_h)+')</span> <span class="small" style="color:var(--warn)">'+until(f.arrival_utc)+'</span></td>'
+      +'<td class="'+cls(warn)+'">'+(warn==null?'—':fmtLead(warn))+'</td>'
+      +'<td>'+(p.status?pill(p.status):'—')+(p.arrival_utc?' '+fmtH(p.arrival_h):'')+'</td>'
+      +'<td>'+(p.max_m!=null?p.max_m.toFixed(2)+' m':p.peak_m!=null?'<span class="na">'+p.peak_m.toFixed(2)+' m</span>':'—')+'</td>'
+      +'<td>'+(p.error_min!=null?(p.error_min>0?'+':'')+p.error_min+' min':'—')+'</td></tr>';
+  }
+  h+='</table><div class="explain">Forecast = first-wave arrival from tsunami travel times through the real ocean depth (validated against 806 observed arrivals: median error ~18 min). "Warning from buoy confirmation" is how long before the forecast arrival a deep-ocean buoy confirmed the tsunami. Measured heights come from NOAA tide gauges (water level minus predicted tide).</div></div>';
+
+  // buoy table
+  if((D.buoys||[]).length){
+    h+='<div class="section">Deep-ocean buoys (DART) in the wave\'s path</div><div class="panel scroll"><table><tr><th>Buoy</th><th>Wave due</th><th>Status</th><th>Open-ocean wave</th><th>Known at</th></tr>';
+    for(const b of D.buoys) h+='<tr><td>'+esc(b.id)+' <span class="small">'+esc(b.name||'')+'</span></td><td>'+loc(b.predicted_arrival_utc)+' <span class="small">('+fmtH(b.predicted_arrival_h)+')</span></td><td>'+pill(b.status)+'</td><td>'+(b.amplitude_m!=null?cm(b.amplitude_m):b.peak_m!=null?'<span class="na">'+cm(b.peak_m)+' peak</span>':'—')+'</td><td>'+(b.known_by_h!=null?fmtH(b.known_by_h)+' <span class="small">'+esc(b.data_latency||'')+'</span>':'—')+'</td></tr>';
+    h+='</table><div class="explain">A buoy counts as <b>confirmed</b> only when its own on-board tsunami trigger switched it to rapid reporting and the wave stands above the tide. In the 2006–2025 backtest this caught 11 of 13 large tsunamis with zero false confirmations on 26 quiet days. "Possible" means a small bump in the slow 15-minute data, which was always false on quiet days.</div></div>';
+  }
+  return h;
+}
+
+function drawForecastMap(r){
+  const T=r.tracker; if(!T) return;
+  const svg=d3.select('#fmap'); if(svg.empty()) return;
+  const w=W(svg.node()), h=Math.round(w*0.55);
+  svg.attr('height',h).attr('viewBox','0 0 '+w+' '+h);
+  const e=r.event;
+  const proj=d3.geoEquirectangular().rotate([-200,0]).fitExtent([[6,6],[w-6,h-6]],{type:'Polygon',coordinates:[[[110,-60],[295,-60],[295,65],[110,65],[110,-60]]]});
+  const path=d3.geoPath(proj);
+  const gBase=svg.append('g'), gIso=svg.append('g'), gPts=svg.append('g');
+  gBase.append('rect').attr('width',w).attr('height',h).attr('fill','#061423');
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(x=>x.json()).then(world=>{
+    gBase.append('path').datum(topojson.feature(world,world.objects.countries)).attr('d',path).attr('fill','#13304d').attr('stroke','#1e3a5f').attr('stroke-width',.5);
+  }).catch(()=>{});
+  fetch(BASE+'reports/'+encodeURIComponent(r.usgs_id)+'.iso.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).then(iso=>{
+    if(!iso) return;
+    for(const f of iso.features){
+      const hrs=f.properties.hours;
+      gIso.append('path').datum(f).attr('d',path).attr('fill','none').attr('stroke','#ff8a65').attr('stroke-opacity',hrs<=6?.75:.45).attr('stroke-width',hrs%3===0?1.2:.7);
+      const ls=f.geometry.coordinates.slice().sort((a,b)=>b.length-a.length)[0];
+      if(ls&&ls.length>10){const xy=proj(ls[Math.floor(ls.length/3)]); if(xy) gIso.append('text').attr('x',xy[0]).attr('y',xy[1]).text(hrs+'h').style('fill','#ffb59e').style('font-size','10px');}
+    }
+  }).catch(()=>{});
+  const col={confirmed:'#ff4a4a',no_signal:'#00ff9d',waiting:'#ffa726',watching:'#ffa726',possible:'#ffd54f',no_data:'#6a9cc0'};
+  for(const b of ((T.dart||{}).buoys||[])){const xy=proj([b.lon,b.lat]); if(!xy) continue;
+    gPts.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',4.5).attr('fill',col[b.status]||'#6a9cc0').attr('stroke','#040e1a').append('title').text(b.id+' '+(b.name||'')+': '+(STATUS[b.status]||b.status));}
+  const gp={}; for(const p of ((T.gauges||{}).places||[])) gp[p.name]=p;
+  const label=new Set(['Hilo','Honolulu','Crescent City','San Francisco','Los Angeles','Kodiak','Astoria','Midway','Pago Pago','Guam']);
+  for(const f of (T.forecast||[])){const xy=proj([f.lon,f.lat]); if(!xy) continue; const p=gp[f.name]||{};
+    gPts.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',p.status==='arrived'?'#00c8ff':'none').attr('stroke','#00c8ff').append('title').text(f.name+': forecast '+fmtH(f.arrival_h)+(p.max_m!=null?', measured '+p.max_m.toFixed(2)+' m':''));
+    if(label.has(f.name)) gPts.append('text').attr('x',xy[0]+6).attr('y',xy[1]+3).text(f.name+' '+fmtH(f.arrival_h)).style('fill','#9fd8ff');}
+  const ep=proj([e.lon,e.lat]); if(ep) gPts.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',7).attr('fill','#ff4a4a').attr('stroke','#fff');
 }
 
 function render(r){
@@ -93,6 +204,8 @@ function render(r){
   let h='';
   h+='<div class="title"><h1>M'+e.magnitude+' · '+esc(e.place)+'</h1>'+verdictBadge(r)+(r.provisional?' <span class="badge b-prov">PROVISIONAL</span>':'')+'</div>';
   h+='<div class="sub">'+esc(e.quake_utc.replace('T',' ').slice(0,16))+' UTC · depth '+(e.depth_km??'—')+' km · '+e.lat.toFixed(2)+', '+e.lon.toFixed(2)+(r.focal?' · '+esc(r.focal):'')+' · '+r.stations.length+' GPS stations · USGS '+esc(r.usgs_id)+'</div>';
+  h+=renderTracker(r);
+  h+='<div class="section" style="margin-top:40px;color:var(--accent)">Research · GPS ionosphere detector</div>';
   h+='<div class="panel">'+what+'</div>';
 
   h+='<div class="section">Preparedness · '+esc(G[nk].name)+' ('+(nv.arrival_basis==='observed'?'wave observed':'estimated')+' '+fmtH(nv.arrival_h)+' after the quake)</div>';
@@ -117,14 +230,10 @@ function render(r){
   h+='<tr><td>v6 station moveout</td><td>'+(d.v6.detected?'signal':'no signal')+'</td><td>'+esc(d.v6.reason||'—')+'</td></tr>';
   h+='<tr><td>v5 pair test (retired)</td><td>'+(d.v5.detected?'fired':'quiet')+'</td><td>'+esc(d.v5.pair||'')+' '+esc(d.v5.note)+'</td></tr>';
   h+='</table></div>';
-  if(r.dart&&r.dart.length){
-    h+='<div class="section">DART ocean buoys</div><div class="panel scroll"><table><tr><th>Buoy</th><th>Distance</th><th>Result</th><th>Amplitude</th></tr>';
-    for(const b of r.dart) h+='<tr><td>'+esc(b.id)+' '+esc(b.name||'')+'</td><td>'+(b.distance_km??'—')+' km</td><td>'+(b.detected?'<span class="neg">wave detected</span>':esc(b.reason||'—'))+'</td><td>'+(b.amplitude_m!=null?(b.amplitude_m*100).toFixed(1)+' cm':'—')+'</td></tr>';
-    h+='</table><div class="explain">DART checks are a new implementation (Dec 2026) and fire on ~15% of quiet days; treat them as supporting evidence only.</div></div>';
-  }
   h+='<div class="explain" style="margin-top:24px">Research system, not an official warning. For official tsunami alerts see <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a>. Raw data: <a href="'+BASE+'reports/'+encodeURIComponent(r.usgs_id)+'.json" target="_blank" rel="noopener">report JSON</a>.</div>';
   $('#root').innerHTML=h;
-  drawTimeline(r); drawTT(r); drawMap(r); drawTEC(r); drawGauges(r);
+  drawForecastMap(r); drawTimeline(r); drawTT(r); drawMap(r); drawTEC(r); drawGauges(r);
+  if(r.tracker&&(Date.now()-new Date(r.event.quake_utc))<30*3.6e6) setTimeout(main,120000);
 }
 
 function W(el){return Math.max(320,el.getBoundingClientRect().width);}

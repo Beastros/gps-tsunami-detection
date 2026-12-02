@@ -41,7 +41,7 @@ def headline_places(rows, now=None, quake_utc=None):
         g = r.get("group")
         if g not in best or r["arrival_h"] < best[g]["arrival_h"]:
             best[g] = r
-    order = ["hawaii", "west_coast", "alaska", "pacific_islands"]
+    order = ["hawaii", "west_coast", "alaska"]       # the US coasts the texts name
     return sorted([best[g] for g in order if g in best], key=lambda r: r["arrival_h"])
 
 
