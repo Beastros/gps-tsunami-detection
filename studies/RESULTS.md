@@ -1,6 +1,6 @@
 # Validation study results
 
-Generated 2026-12-01T21:29 UTC by `studies/run_study.py`. Live pipeline code, detection parameters frozen 2025-04-22. Truth = the scorer's tide gauges (Hilo, Midway, Wake, Pago Pago).
+Generated 2026-12-02T00:11 UTC by `studies/run_study.py`. Live pipeline code, detection parameters frozen 2025-04-22. Truth = the scorer's tide gauges (Hilo, Midway, Wake, Pago Pago).
 
 ## Headline
 

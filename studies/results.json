@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_utc": "2026-12-01T21:29:42.440160+00:00",
+    "generated_utc": "2026-12-02T00:11:03.301674+00:00",
     "parameters_frozen": "2025-04-22",
     "backtest": {
       "events": 42,
@@ -1747,7 +1747,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 88
+      "runtime_s": 95
     },
     {
       "usgs_id": "ctrl_us10005c88_+7d",
@@ -3408,7 +3408,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 124
+      "runtime_s": 95
     },
     {
       "usgs_id": "fresh_us10005c88_+10d",
@@ -5133,7 +5133,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 124
+      "runtime_s": 176
     },
     {
       "usgs_id": "ctrl_us20007z80_-21d",
@@ -6056,7 +6056,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 110
+      "runtime_s": 155
     },
     {
       "usgs_id": "fresh_us20007z80_-10d",
@@ -6735,7 +6735,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 150
+      "runtime_s": 87
     },
     {
       "usgs_id": "us20007z80",
@@ -7261,7 +7261,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 182
+      "runtime_s": 113
     },
     {
       "usgs_id": "us10007mn3",
@@ -7583,7 +7583,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 62
+      "runtime_s": 44
     },
     {
       "usgs_id": "ctrl_us2000ar20_-7d",
@@ -8169,7 +8169,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 74
+      "runtime_s": 39
     },
     {
       "usgs_id": "us2000ar20",
@@ -8555,7 +8555,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 57
+      "runtime_s": 80
     },
     {
       "usgs_id": "fresh_us2000ar20_+10d",
@@ -9149,7 +9149,7 @@
       "lead_time_min": -397,
       "amplitude_predicted_m": 0.12,
       "amplitude_actual_m": 0.054,
-      "runtime_s": 74
+      "runtime_s": 49
     },
     {
       "usgs_id": "fresh_us2000brlf_-24d",
@@ -10326,7 +10326,7 @@
       "lead_time_min": -235,
       "amplitude_predicted_m": 0.032,
       "amplitude_actual_m": 0.084,
-      "runtime_s": 126
+      "runtime_s": 166
     },
     {
       "usgs_id": "us2000brlf",
@@ -11332,7 +11332,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 170
+      "runtime_s": 95
     },
     {
       "usgs_id": "fresh_us2000cjfy_-10d",
@@ -11550,7 +11550,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 85
+      "runtime_s": 61
     },
     {
       "usgs_id": "ctrl_us2000cjfy_-7d",
@@ -11948,7 +11948,7 @@
       "lead_time_min": -4,
       "amplitude_predicted_m": 0.005,
       "amplitude_actual_m": 0.066,
-      "runtime_s": 77
+      "runtime_s": 54
     },
     {
       "usgs_id": "us2000cjfy",
@@ -12049,7 +12049,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 76
+      "runtime_s": 52
     },
     {
       "usgs_id": "us2000d3km",
@@ -12515,7 +12515,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 56
+      "runtime_s": 72
     },
     {
       "usgs_id": "fresh_us2000d3km_+24d",
@@ -12773,7 +12773,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 69
+      "runtime_s": 87
     },
     {
       "usgs_id": "ctrl_us1000gjaz_-21d",
@@ -14974,7 +14974,7 @@
       "lead_time_min": 272,
       "amplitude_predicted_m": 0.052,
       "amplitude_actual_m": 0.05,
-      "runtime_s": 126
+      "runtime_s": 169
     },
     {
       "usgs_id": "us1000gjaz",
@@ -16666,7 +16666,7 @@
       "lead_time_min": -189,
       "amplitude_predicted_m": 0.064,
       "amplitude_actual_m": 0.129,
-      "runtime_s": 190
+      "runtime_s": 131
     },
     {
       "usgs_id": "fresh_us1000gjaz_+24d",
@@ -17831,7 +17831,7 @@
       "lead_time_min": 621,
       "amplitude_predicted_m": 0.048,
       "amplitude_actual_m": 0.051,
-      "runtime_s": 131
+      "runtime_s": 170
     },
     {
       "usgs_id": "fresh_ak018fcnsk91_-24d",
@@ -18622,7 +18622,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 169
+      "runtime_s": 82
     },
     {
       "usgs_id": "ctrl_us1000i2gt_-7d",
@@ -19715,7 +19715,7 @@
       "lead_time_min": 209,
       "amplitude_predicted_m": 0.05,
       "amplitude_actual_m": 0.052,
-      "runtime_s": 138
+      "runtime_s": 170
     },
     {
       "usgs_id": "ak018fcnsk91",
@@ -20694,7 +20694,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 112
+      "runtime_s": 141
     },
     {
       "usgs_id": "us1000i2gt",
@@ -21912,7 +21912,7 @@
       "lead_time_min": -286,
       "amplitude_predicted_m": 0.044,
       "amplitude_actual_m": 0.064,
-      "runtime_s": 129
+      "runtime_s": 155
     },
     {
       "usgs_id": "ctrl_ak018fcnsk91_+7d",
@@ -22891,7 +22891,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 144
+      "runtime_s": 97
     },
     {
       "usgs_id": "ctrl_us6000417i_-7d",
@@ -24188,7 +24188,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 78
+      "runtime_s": 97
     },
     {
       "usgs_id": "us6000417i",
@@ -25141,7 +25141,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 118
+      "runtime_s": 57
     },
     {
       "usgs_id": "fresh_us70008fi4_-24d",
@@ -25874,7 +25874,7 @@
       "lead_time_min": -980,
       "amplitude_predicted_m": 0.309,
       "amplitude_actual_m": 0.065,
-      "runtime_s": 67
+      "runtime_s": 82
     },
     {
       "usgs_id": "ctrl_us70008fi4_-14d",
@@ -26662,7 +26662,7 @@
       "lead_time_min": -2,
       "amplitude_predicted_m": 0.114,
       "amplitude_actual_m": 0.153,
-      "runtime_s": 163
+      "runtime_s": 86
     },
     {
       "usgs_id": "us70008fi4",
@@ -27258,7 +27258,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 75
+      "runtime_s": 90
     },
     {
       "usgs_id": "fresh_us6000ah9t_-17d",
@@ -28179,7 +28179,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 33
+      "runtime_s": 38
     },
     {
       "usgs_id": "ctrl_us7000asvb_-21d",
@@ -29552,7 +29552,7 @@
       "lead_time_min": -652,
       "amplitude_predicted_m": 0.817,
       "amplitude_actual_m": 0.084,
-      "runtime_s": 107
+      "runtime_s": 106
     },
     {
       "usgs_id": "fresh_us7000asvb_-10d",
@@ -30749,7 +30749,7 @@
       "lead_time_min": -178,
       "amplitude_predicted_m": 0.695,
       "amplitude_actual_m": 0.057,
-      "runtime_s": 67
+      "runtime_s": 74
     },
     {
       "usgs_id": "us7000asvb",
@@ -32210,7 +32210,7 @@
       "lead_time_min": 80,
       "amplitude_predicted_m": 0.463,
       "amplitude_actual_m": 0.065,
-      "runtime_s": 70
+      "runtime_s": 76
     },
     {
       "usgs_id": "ctrl_us6000dg77_-14d",
@@ -32993,7 +32993,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 86
+      "runtime_s": 93
     },
     {
       "usgs_id": "fresh_us6000dher_-17d",
@@ -33745,7 +33745,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 109
+      "runtime_s": 138
     },
     {
       "usgs_id": "ctrl_us6000dher_-14d",
@@ -34809,7 +34809,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 154
+      "runtime_s": 103
     },
     {
       "usgs_id": "fresh_us6000dg77_-10d",
@@ -36332,7 +36332,7 @@
       "lead_time_min": -714,
       "amplitude_predicted_m": 0.081,
       "amplitude_actual_m": 0.052,
-      "runtime_s": 175
+      "runtime_s": 121
     },
     {
       "usgs_id": "us6000dg77",
@@ -37247,7 +37247,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 176
+      "runtime_s": 120
     },
     {
       "usgs_id": "us6000dher",
@@ -38319,7 +38319,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 111
+      "runtime_s": 140
     },
     {
       "usgs_id": "fresh_us7000dfk3_-10d",
@@ -39156,7 +39156,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 76
+      "runtime_s": 58
     },
     {
       "usgs_id": "fresh_us7000dflf_-10d",
@@ -39993,7 +39993,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 71
+      "runtime_s": 102
     },
     {
       "usgs_id": "ctrl_us7000dfk3_-7d",
@@ -40406,7 +40406,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 73
+      "runtime_s": 94
     },
     {
       "usgs_id": "ctrl_us7000dflf_-7d",
@@ -40819,7 +40819,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 74
+      "runtime_s": 64
     },
     {
       "usgs_id": "ctrl_us7000dl6y_-21d",
@@ -41572,7 +41572,7 @@
       "lead_time_min": -825,
       "amplitude_predicted_m": 0.029,
       "amplitude_actual_m": 0.054,
-      "runtime_s": 101
+      "runtime_s": 145
     },
     {
       "usgs_id": "us7000dfk3",
@@ -41801,7 +41801,7 @@
       "lead_time_min": 403,
       "amplitude_predicted_m": 0.057,
       "amplitude_actual_m": 0.085,
-      "runtime_s": 241
+      "runtime_s": 236
     },
     {
       "usgs_id": "us7000dflf",
@@ -42030,7 +42030,7 @@
       "lead_time_min": 403,
       "amplitude_predicted_m": 0.2,
       "amplitude_actual_m": 0.085,
-      "runtime_s": 214
+      "runtime_s": 243
     },
     {
       "usgs_id": "fresh_us7000dl6y_-10d",
@@ -42755,7 +42755,7 @@
       "lead_time_min": -340,
       "amplitude_predicted_m": 0.054,
       "amplitude_actual_m": 0.052,
-      "runtime_s": 169
+      "runtime_s": 145
     },
     {
       "usgs_id": "us7000dl6y",
@@ -43444,7 +43444,7 @@
           ],
           [
             32.371,
-            2.79
+            2.78
           ],
           [
             32.896,
@@ -43605,7 +43605,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 358
+      "runtime_s": 248
     },
     {
       "usgs_id": "fresh_ak0219neiszm_-17d",
@@ -44921,7 +44921,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 217
+      "runtime_s": 357
     },
     {
       "usgs_id": "ctrl_ak0219neiszm_-14d",
@@ -46506,7 +46506,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 372
+      "runtime_s": 248
     },
     {
       "usgs_id": "ak0219neiszm",
@@ -48521,7 +48521,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 231
+      "runtime_s": 366
     },
     {
       "usgs_id": "fresh_us7000f93v_-10d",
@@ -48683,7 +48683,7 @@
       "lead_time_min": -344,
       "amplitude_predicted_m": 0.117,
       "amplitude_actual_m": 0.053,
-      "runtime_s": 32
+      "runtime_s": 36
     },
     {
       "usgs_id": "us7000f93v",
@@ -48792,7 +48792,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 33
+      "runtime_s": 36
     },
     {
       "usgs_id": "fresh_us6000h519_-17d",
@@ -49701,7 +49701,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 636
+      "runtime_s": 554
     },
     {
       "usgs_id": "ctrl_us6000h519_-7d",
@@ -50429,7 +50429,7 @@
       "lead_time_min": -645,
       "amplitude_predicted_m": 0.301,
       "amplitude_actual_m": 0.055,
-      "runtime_s": 358
+      "runtime_s": 584
     },
     {
       "usgs_id": "ctrl_us7000gymk_-21d",
@@ -51660,7 +51660,7 @@
       "lead_time_min": 824,
       "amplitude_predicted_m": 0.089,
       "amplitude_actual_m": 0.052,
-      "runtime_s": 386
+      "runtime_s": 401
     },
     {
       "usgs_id": "us6000h519",
@@ -53201,7 +53201,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 620
+      "runtime_s": 553
     },
     {
       "usgs_id": "us7000gymk",
@@ -54149,7 +54149,7 @@
       "lead_time_min": 104,
       "amplitude_predicted_m": 0.09,
       "amplitude_actual_m": 0.051,
-      "runtime_s": 362
+      "runtime_s": 397
     },
     {
       "usgs_id": "fresh_us7000gymk_+24d",
@@ -55800,7 +55800,7 @@
       "lead_time_min": 72,
       "amplitude_predicted_m": 0.173,
       "amplitude_actual_m": 0.052,
-      "runtime_s": 350
+      "runtime_s": 395
     },
     {
       "usgs_id": "ctrl_us7000ip0l_-14d",
@@ -56364,7 +56364,7 @@
       "lead_time_min": -772,
       "amplitude_predicted_m": 0.369,
       "amplitude_actual_m": 0.059,
-      "runtime_s": 333
+      "runtime_s": 285
     },
     {
       "usgs_id": "us7000ip0l",
@@ -57029,7 +57029,7 @@
       "lead_time_min": -447,
       "amplitude_predicted_m": 0.076,
       "amplitude_actual_m": 0.053,
-      "runtime_s": 182
+      "runtime_s": 245
     },
     {
       "usgs_id": "fresh_us7000ip0l_+17d",
@@ -57406,7 +57406,7 @@
       "lead_time_min": -779,
       "amplitude_predicted_m": 0.2,
       "amplitude_actual_m": 0.126,
-      "runtime_s": 191
+      "runtime_s": 244
     },
     {
       "usgs_id": "fresh_us7000j2yw_-17d",
@@ -59089,7 +59089,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 497
+      "runtime_s": 507
     },
     {
       "usgs_id": "ctrl_us7000j2yw_-7d",
@@ -60204,7 +60204,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 362
+      "runtime_s": 414
     },
     {
       "usgs_id": "us7000j2yw",
@@ -61425,7 +61425,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 132
+      "runtime_s": 148
     },
     {
       "usgs_id": "fresh_us7000jvl3_-17d",
@@ -62470,7 +62470,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 71
+      "runtime_s": 93
     },
     {
       "usgs_id": "ctrl_us6000k6mg_-14d",
@@ -62684,7 +62684,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 118
+      "runtime_s": 159
     },
     {
       "usgs_id": "ctrl_us7000jvl3_-14d",
@@ -63529,7 +63529,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 93
+      "runtime_s": 55
     },
     {
       "usgs_id": "us6000k6mg",
@@ -63926,7 +63926,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 177
+      "runtime_s": 213
     },
     {
       "usgs_id": "us7000jvl3",
@@ -64251,7 +64251,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 70
+      "runtime_s": 94
     },
     {
       "usgs_id": "fresh_us6000kd0n_-17d",
@@ -66207,7 +66207,7 @@
       "lead_time_min": 271,
       "amplitude_predicted_m": 0.29,
       "amplitude_actual_m": 0.072,
-      "runtime_s": 757
+      "runtime_s": 463
     },
     {
       "usgs_id": "fresh_us6000kdce_-17d",
@@ -67510,7 +67510,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 354
+      "runtime_s": 388
     },
     {
       "usgs_id": "ctrl_us6000kdce_-7d",
@@ -68849,7 +68849,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 239
+      "runtime_s": 400
     },
     {
       "usgs_id": "us6000kd0n",
@@ -71288,7 +71288,7 @@
       "lead_time_min": -73,
       "amplitude_predicted_m": 0.936,
       "amplitude_actual_m": 0.088,
-      "runtime_s": 704
+      "runtime_s": 404
     },
     {
       "usgs_id": "us6000kdce",
@@ -72131,7 +72131,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 304
+      "runtime_s": 335
     },
     {
       "usgs_id": "ctrl_us6000kd0n_+14d",
@@ -73631,7 +73631,7 @@
       "lead_time_min": 549,
       "amplitude_predicted_m": 0.67,
       "amplitude_actual_m": 0.12,
-      "runtime_s": 352
+      "runtime_s": 453
     },
     {
       "usgs_id": "fresh_us7000kg30_-10d",
@@ -75567,7 +75567,7 @@
       "lead_time_min": -355,
       "amplitude_predicted_m": 0.557,
       "amplitude_actual_m": 0.056,
-      "runtime_s": 459
+      "runtime_s": 588
     },
     {
       "usgs_id": "us7000kg30",
@@ -76922,7 +76922,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 484
+      "runtime_s": 598
     },
     {
       "usgs_id": "ctrl_us7000kg30_+14d",
@@ -78442,7 +78442,7 @@
       "lead_time_min": 286,
       "amplitude_predicted_m": 0.678,
       "amplitude_actual_m": 0.06,
-      "runtime_s": 679
+      "runtime_s": 393
     },
     {
       "usgs_id": "ctrl_us7000lgwp_-7d",
@@ -80670,7 +80670,7 @@
       "lead_time_min": -466,
       "amplitude_predicted_m": 0.148,
       "amplitude_actual_m": 0.051,
-      "runtime_s": 505
+      "runtime_s": 529
     },
     {
       "usgs_id": "us7000lgwp",
@@ -81777,7 +81777,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 547
+      "runtime_s": 645
     },
     {
       "usgs_id": "fresh_us6000m0xl_-17d",
@@ -82482,7 +82482,7 @@
       "lead_time_min": -635,
       "amplitude_predicted_m": 0.065,
       "amplitude_actual_m": 0.075,
-      "runtime_s": 419
+      "runtime_s": 609
     },
     {
       "usgs_id": "fresh_us7000lgwp_+10d",
@@ -83634,7 +83634,7 @@
       "lead_time_min": -325,
       "amplitude_predicted_m": 0.118,
       "amplitude_actual_m": 0.081,
-      "runtime_s": 552
+      "runtime_s": 627
     },
     {
       "usgs_id": "ctrl_us6000m0xl_-7d",
@@ -84451,7 +84451,7 @@
       "lead_time_min": -1055,
       "amplitude_predicted_m": 0.106,
       "amplitude_actual_m": 0.175,
-      "runtime_s": 465
+      "runtime_s": 590
     },
     {
       "usgs_id": "us6000m0xl",
@@ -85407,7 +85407,7 @@
       "lead_time_min": 234,
       "amplitude_predicted_m": 0.133,
       "amplitude_actual_m": 0.112,
-      "runtime_s": 415
+      "runtime_s": 608
     },
     {
       "usgs_id": "ctrl_us6000n8tq_-21d",
@@ -85837,7 +85837,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 94
+      "runtime_s": 50
     },
     {
       "usgs_id": "us6000n8tq",
@@ -86479,7 +86479,7 @@
       "lead_time_min": -770,
       "amplitude_predicted_m": 0.017,
       "amplitude_actual_m": 0.07,
-      "runtime_s": 61
+      "runtime_s": 65
     },
     {
       "usgs_id": "fresh_us6000n8tq_+17d",
@@ -86961,7 +86961,7 @@
       "lead_time_min": -742,
       "amplitude_predicted_m": 0.034,
       "amplitude_actual_m": 0.071,
-      "runtime_s": 65
+      "runtime_s": 64
     },
     {
       "usgs_id": "fresh_us6000nith_-24d",
@@ -88721,7 +88721,7 @@
       "lead_time_min": -566,
       "amplitude_predicted_m": 0.032,
       "amplitude_actual_m": 0.079,
-      "runtime_s": 417
+      "runtime_s": 432
     },
     {
       "usgs_id": "ctrl_us6000nith_-14d",
@@ -90037,7 +90037,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 533
+      "runtime_s": 787
     },
     {
       "usgs_id": "fresh_us7000n7n8_-17d",
@@ -91641,7 +91641,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 745
+      "runtime_s": 633
     },
     {
       "usgs_id": "us6000nith",
@@ -93213,7 +93213,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 539
+      "runtime_s": 575
     },
     {
       "usgs_id": "us7000n7n8",
@@ -95605,7 +95605,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 896
+      "runtime_s": 735
     },
     {
       "usgs_id": "ctrl_us7000pntq_-14d",
@@ -96079,7 +96079,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 560
+      "runtime_s": 410
     },
     {
       "usgs_id": "us7000pntq",
@@ -96337,7 +96337,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 452
+      "runtime_s": 577
     },
     {
       "usgs_id": "fresh_us7000pntq_+10d",
@@ -97195,7 +97195,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 443
+      "runtime_s": 573
     },
     {
       "usgs_id": "fresh_us7000qdyl_-10d",
@@ -98895,7 +98895,7 @@
       "lead_time_min": 409,
       "amplitude_predicted_m": 0.258,
       "amplitude_actual_m": 0.053,
-      "runtime_s": 1257
+      "runtime_s": 1316
     },
     {
       "usgs_id": "us7000qdyl",
@@ -100787,7 +100787,7 @@
       "lead_time_min": -976,
       "amplitude_predicted_m": 0.333,
       "amplitude_actual_m": 0.089,
-      "runtime_s": 1280
+      "runtime_s": 1324
     },
     {
       "usgs_id": "us6000qw60",
@@ -102071,7 +102071,7 @@
       "lead_time_min": 296,
       "amplitude_predicted_m": 4.045,
       "amplitude_actual_m": 1.071,
-      "runtime_s": 1126
+      "runtime_s": 1153
     },
     {
       "usgs_id": "fresh_us7000qx2g_-31d",
@@ -103775,7 +103775,7 @@
       "lead_time_min": -759,
       "amplitude_predicted_m": 0.601,
       "amplitude_actual_m": 0.051,
-      "runtime_s": 1581
+      "runtime_s": 936
     },
     {
       "usgs_id": "fresh_us7000qvw5_-10d",
@@ -104687,7 +104687,7 @@
       "lead_time_min": 405,
       "amplitude_predicted_m": 0.759,
       "amplitude_actual_m": 0.063,
-      "runtime_s": 1096
+      "runtime_s": 1147
     },
     {
       "usgs_id": "ctrl_us7000qx2g_-14d",
@@ -106169,7 +106169,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 1670
+      "runtime_s": 1389
     },
     {
       "usgs_id": "ctrl_us7000qvw5_-7d",
@@ -107621,7 +107621,7 @@
       "lead_time_min": -268,
       "amplitude_predicted_m": 0.507,
       "amplitude_actual_m": 0.058,
-      "runtime_s": 1028
+      "runtime_s": 1055
     },
     {
       "usgs_id": "us7000qvw5",
@@ -109261,7 +109261,7 @@
       "lead_time_min": -74,
       "amplitude_predicted_m": 0.207,
       "amplitude_actual_m": 0.082,
-      "runtime_s": 1548
+      "runtime_s": 980
     },
     {
       "usgs_id": "us7000qx2g",
@@ -110681,7 +110681,7 @@
       "lead_time_min": -415,
       "amplitude_predicted_m": 1.15,
       "amplitude_actual_m": 0.236,
-      "runtime_s": 909
+      "runtime_s": 1501
     },
     {
       "usgs_id": "fresh_us6000rtdt_-17d",
@@ -111857,7 +111857,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 886
+      "runtime_s": 1535
     },
     {
       "usgs_id": "ctrl_us6000rtdt_-7d",
@@ -112560,7 +112560,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 823
+      "runtime_s": 1067
     },
     {
       "usgs_id": "us6000rtdt",
@@ -113124,7 +113124,7 @@
       "lead_time_min": -340,
       "amplitude_predicted_m": 0.69,
       "amplitude_actual_m": 0.058,
-      "runtime_s": 939
+      "runtime_s": 969
     },
     {
       "usgs_id": "fresh_us6000sri7_-10d",
@@ -114403,7 +114403,7 @@
       "lead_time_min": 761,
       "amplitude_predicted_m": 0.117,
       "amplitude_actual_m": 0.052,
-      "runtime_s": 1021
+      "runtime_s": 1043
     },
     {
       "usgs_id": "ctrl_us6000sri7_-7d",
@@ -115959,7 +115959,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 1189
+      "runtime_s": 1219
     },
     {
       "usgs_id": "us6000sri7",
@@ -117651,7 +117651,7 @@
       "lead_time_min": 421,
       "amplitude_predicted_m": 0.122,
       "amplitude_actual_m": 0.089,
-      "runtime_s": 1630
+      "runtime_s": 1501
     },
     {
       "usgs_id": "fresh_us6000sxwq_-17d",
@@ -119835,7 +119835,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 1614
+      "runtime_s": 1518
     },
     {
       "usgs_id": "ctrl_us6000sxwq_-14d",
@@ -121415,7 +121415,7 @@
       "lead_time_min": -563,
       "amplitude_predicted_m": 0.031,
       "amplitude_actual_m": 0.053,
-      "runtime_s": 1104
+      "runtime_s": 1113
     },
     {
       "usgs_id": "ctrl_us6000t7zq_-21d",
@@ -122225,7 +122225,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 883
+      "runtime_s": 1479
     },
     {
       "usgs_id": "ctrl_us7000sui3_-7d",
@@ -123901,7 +123901,7 @@
       "lead_time_min": 340,
       "amplitude_predicted_m": 0.041,
       "amplitude_actual_m": 0.051,
-      "runtime_s": 1629
+      "runtime_s": 903
     },
     {
       "usgs_id": "fresh_us7000sui3_+17d",
@@ -125317,7 +125317,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 768
+      "runtime_s": 932
     },
     {
       "usgs_id": "fresh_us7000t1bu_-10d",
@@ -125544,7 +125544,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 260
+      "runtime_s": 331
     },
     {
       "usgs_id": "ctrl_us7000t1bu_+14d",
@@ -125680,7 +125680,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 267
+      "runtime_s": 278
     },
     {
       "usgs_id": "fresh_us6000txpi_-17d",
@@ -126538,7 +126538,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 994
+      "runtime_s": 1126
     },
     {
       "usgs_id": "fresh_us6000u4j2_-24d",
@@ -127328,7 +127328,7 @@
       "lead_time_min": -156,
       "amplitude_predicted_m": 0.113,
       "amplitude_actual_m": 0.135,
-      "runtime_s": 797
+      "runtime_s": 1158
     },
     {
       "usgs_id": "ctrl_us6000txpi_+7d",
@@ -128486,7 +128486,7 @@
       "lead_time_min": null,
       "amplitude_predicted_m": null,
       "amplitude_actual_m": null,
-      "runtime_s": 1488
+      "runtime_s": 1315
     },
     {
       "usgs_id": "ctrl_us6000u4j2_-21d",
@@ -129694,7 +129694,7 @@
       "lead_time_min": 107,
       "amplitude_predicted_m": 0.084,
       "amplitude_actual_m": 0.058,
-      "runtime_s": 731
+      "runtime_s": 900
     }
   ]
 }
