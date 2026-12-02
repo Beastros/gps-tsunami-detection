@@ -38,10 +38,20 @@ def _get(product, station, start, end, extra=None):
               "time_zone": "gmt", "format": "json", "application": "gps-tsunami-detection",
               "begin_date": start.strftime("%Y%m%d %H:%M"), "end_date": end.strftime("%Y%m%d %H:%M")}
     params.update(extra or {})
-    try:
-        r = requests.get(API, params=params, timeout=45)
-        js = r.json()
-    except Exception:
+    import time
+    js = None
+    for attempt in range(4):            # NOAA throttles bursts; back off and retry
+        try:
+            r = requests.get(API, params=params, timeout=45)
+            js = r.json()
+            if js.get("error") and "rate" in str(js.get("error")).lower():
+                raise RuntimeError(js["error"])
+            if r.status_code < 500:
+                break
+        except Exception:
+            js = None
+        time.sleep(2 * (attempt + 1))
+    if not js:
         return []
     key = "predictions" if product == "predictions" else "data"
     out = []
@@ -59,6 +69,8 @@ def fetch(station, start, end):
     obs = _get("water_level", station, start, end)
     if not obs:
         return []
+    import time
+    time.sleep(0.3)
     pred = dict(_get("predictions", station, start, end, {"interval": "6"}))
     return [(t, v - pred[t]) for t, v in obs if t in pred]
 

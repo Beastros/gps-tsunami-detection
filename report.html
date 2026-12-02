@@ -116,7 +116,8 @@ function renderTracker(r){
     big='WATCHING · TSUNAMI POSSIBLE, NOT CONFIRMED'; why='The buoys in the wave\'s path have not triggered yet.'+(nextB?' Next buoy due: '+esc(nextB.id)+' ('+esc(nextB.name)+') '+(until(nextB.predicted_arrival_utc)||'now')+'.':'');
   }
   h+='<div class="stage st-'+st+'"><div class="big">'+big+'</div><div class="why">'+why+'</div></div>';
-  h+='<div class="small" style="margin-bottom:4px">Updated '+loc(T.updated_utc)+' · arrival forecasts from real ocean depth, typical error ±'+(T.forecast_error_min||20)+' min · research system, official alerts at <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a></div>';
+  const live=(Date.now()-new Date(e.quake_utc))<30*3.6e6;
+  h+='<div class="small" style="margin-bottom:4px">'+(live?'Updated '+loc(T.updated_utc):'Final check, '+fmtH((new Date(T.updated_utc)-new Date(e.quake_utc))/3.6e6)+' after the quake')+' · arrival forecasts from real ocean depth, typical error ±'+(T.forecast_error_min||20)+' min · research system, official alerts at <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a></div>';
 
   // evidence ladder
   const s1='<div class="step hit"><div class="n">1 · Earthquake</div><div class="t">M'+e.magnitude+'</div><div class="d">'+loc(e.quake_utc)+(r.alerts&&r.alerts.quake_alert?' · alert sent '+fmtH((new Date(r.alerts.quake_alert)-new Date(e.quake_utc))/3.6e6):'')+'</div></div>';
@@ -139,7 +140,7 @@ function renderTracker(r){
     const p=gp[f.name]||{}; const warn=confT?Math.round((new Date(f.arrival_utc).getTime()-confT)/60000):null;
     h+='<tr><td>'+esc(f.name)+(f.state?', '+esc(f.state):'')+'</td><td>'+loc(f.arrival_utc)+' <span class="small">('+fmtH(f.arrival_h)+')</span> <span class="small" style="color:var(--warn)">'+until(f.arrival_utc)+'</span></td>'
       +'<td class="'+cls(warn)+'">'+(warn==null?'—':fmtLead(warn))+'</td>'
-      +'<td>'+(p.status?pill(p.status):'—')+(p.arrival_utc?' '+fmtH(p.arrival_h):'')+'</td>'
+      +'<td>'+(p.status?'<span title="'+esc(p.reason||'')+'">'+pill(p.status)+'</span>':'—')+(p.arrival_utc?' '+fmtH(p.arrival_h):'')+'</td>'
       +'<td>'+(p.max_m!=null?p.max_m.toFixed(2)+' m':p.peak_m!=null?'<span class="na">'+p.peak_m.toFixed(2)+' m</span>':'—')+'</td>'
       +'<td>'+(p.error_min!=null?(p.error_min>0?'+':'')+p.error_min+' min':'—')+'</td></tr>';
   }

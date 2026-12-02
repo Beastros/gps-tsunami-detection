@@ -115,9 +115,10 @@ def _tracker(ev: dict, prev: dict, compute: bool) -> dict | None:
         return None
     d, g = tr.get("dart") or {}, tr.get("gauges") or {}
     keep_b = ("id", "name", "lat", "lon", "status", "predicted_arrival_utc", "predicted_arrival_h", "amplitude_m",
-              "peak_m", "threshold_m", "onset_utc", "known_by_utc", "known_by_h", "data_latency", "eta_min", "distance_km")
+              "peak_m", "threshold_m", "onset_utc", "known_by_utc", "known_by_h", "data_latency", "eta_min", "distance_km",
+              "reason")
     keep_p = ("name", "state", "group", "status", "predicted_arrival_utc", "predicted_arrival_h", "arrival_utc",
-              "arrival_h", "max_m", "peak_m", "error_min", "threshold_m")
+              "arrival_h", "max_m", "peak_m", "error_min", "threshold_m", "reason")
     return {
         "stage": tr.get("stage"), "updated_utc": tr.get("updated_utc"), "version": tr.get("version"),
         "forecast_error_min": tr.get("forecast_error_min"),
