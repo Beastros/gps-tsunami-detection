@@ -1,0 +1,44 @@
+name: lab exec (committed analysis script on saved study links)
+
+# Runs one analysis script from studies/lab/ against the saved per-link TEC of
+# one or more validation-study runs. Read-only detector research.
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Comma-separated study run ids whose links/shard artifacts to fetch"
+        required: true
+      script:
+        description: "Script name in studies/lab/ (e.g. tohoku_profile.py)"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  exec:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install numpy scipy pandas
+      - name: Fetch saved links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ github.event.inputs.runs }}
+        run: |
+          for r in ${RUNS//,/ }; do
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'links*' -D "links/$r" || true
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'shard*' -D "meta/$r" || true
+          done
+          find links -name '*.npz' | wc -l
+      - name: Run studies/lab/${{ github.event.inputs.script }}
+        env:
+          LINKS_DIR: links
+          META_DIR: meta
+          SCRIPT: ${{ github.event.inputs.script }}
+        run: |
+          case "$SCRIPT" in */*|*..*) echo "script must be a plain file name in studies/lab/"; exit 1;; esac
+          python "studies/lab/$SCRIPT"
