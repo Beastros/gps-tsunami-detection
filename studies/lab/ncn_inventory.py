@@ -25,7 +25,8 @@ REGIONS = {
     "am_samoa":      (-15.0, -13.5, -171.5, -168.5),
     "california_s":  (32.0, 40.0, -124.5, -116.5),
 }
-DATES = [("2010", "058", "Chile M8.8 +1d"), ("2011", "070", "Tohoku M9.1"),
+DATES = [("2006", "319", "Kuril M8.3"), ("2009", "272", "Samoa M8.1"), ("2012", "302", "Haida Gwaii M7.8"),
+         ("2010", "058", "Chile M8.8 +1d"), ("2011", "070", "Tohoku M9.1"),
          ("2014", "091", "Iquique M8.2"), ("2015", "259", "Illapel M8.3"),
          ("2021", "210", "Chignik M8.2"), ("2025", "210", "Kamchatka M8.8"),
          ("2026", "320", "recent")]
@@ -113,3 +114,6 @@ sample = next(iter(positions.items()))
 print("\nexample station:", sample)
 json.dump(positions, open("/tmp/ncn_positions.json", "w"))
 print("positions resolved:", len(positions))
+cat = {s: {"lat": p["lat"], "lon": p["lon"], "region": region_of(p["lat"], p["lon"])}
+       for s, p in positions.items() if region_of(p["lat"], p["lon"])}
+print("CATALOG " + json.dumps(cat, sort_keys=True))
