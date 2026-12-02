@@ -243,6 +243,8 @@ VARIANTS = {
     # robustness: cap each sample's z^2 at 25 (5 sigma) so broken arcs cannot dominate
     "v7clip": (V.SPEEDS_MS, V.TAUS_MIN, {"clip": 25.0}),
     "v7physclip": (np.arange(190, 251, 10), V.TAUS_MIN, {"clip": 25.0}),
+    # S only (the frozen regional rule needs nothing else): seconds per case
+    "v7physclipS": (np.arange(190, 251, 10), V.TAUS_MIN, {"clip": 25.0, "do_shift_null": False, "do_origin": False}),
 }
 
 
