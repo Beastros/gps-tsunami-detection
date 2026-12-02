@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-02T04:46:02.809835+00:00",
+ "built_utc": "2026-12-02T04:53:17.089085+00:00",
  "events": [
   {
    "usgs_id": "us6000u4j2",
@@ -14,7 +14,17 @@
    "first_arrival_basis": "observed",
    "quake_alert_lead_min": 68,
    "signal_lead_min": null,
-   "result_lead_min": null
+   "result_lead_min": null,
+   "stage": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoy_max_m": null,
+   "confirmed_h": null,
+   "gauge_max_m": null,
+   "gauges_arrived": 0,
+   "first_us_place": "Nawiliwili, Kauai",
+   "first_us_arrival_h": 7.25,
+   "next_place": null,
+   "next_arrival_utc": null
   },
   {
    "usgs_id": "us6000txpi",
@@ -25,11 +35,21 @@
    "provisional": false,
    "tsunami_observed": false,
    "first_gauge": "Pago Pago, AS",
-   "first_arrival_h": 3.23,
+   "first_arrival_h": 3.84,
    "first_arrival_basis": "estimated",
-   "quake_alert_lead_min": 61,
+   "quake_alert_lead_min": 97,
    "signal_lead_min": null,
-   "result_lead_min": null
+   "result_lead_min": null,
+   "stage": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoy_max_m": null,
+   "confirmed_h": null,
+   "gauge_max_m": null,
+   "gauges_arrived": 0,
+   "first_us_place": "Nawiliwili, Kauai",
+   "first_us_arrival_h": 8.12,
+   "next_place": null,
+   "next_arrival_utc": null
   },
   {
    "usgs_id": "us7000t1bu",
@@ -40,11 +60,21 @@
    "provisional": false,
    "tsunami_observed": false,
    "first_gauge": "Hilo, HI",
-   "first_arrival_h": 9.16,
+   "first_arrival_h": 8.97,
    "first_arrival_basis": "estimated",
-   "quake_alert_lead_min": 497,
+   "quake_alert_lead_min": 486,
    "signal_lead_min": null,
-   "result_lead_min": null
+   "result_lead_min": null,
+   "stage": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoy_max_m": null,
+   "confirmed_h": null,
+   "gauge_max_m": null,
+   "gauges_arrived": 0,
+   "first_us_place": "San Diego",
+   "first_us_arrival_h": 5.57,
+   "next_place": null,
+   "next_arrival_utc": null
   },
   {
    "usgs_id": "us6000t7zq",
@@ -55,11 +85,21 @@
    "provisional": false,
    "tsunami_observed": false,
    "first_gauge": "Wake Island",
-   "first_arrival_h": 4.59,
+   "first_arrival_h": 4.06,
    "first_arrival_basis": "estimated",
-   "quake_alert_lead_min": 239,
+   "quake_alert_lead_min": 207,
    "signal_lead_min": null,
-   "result_lead_min": null
+   "result_lead_min": null,
+   "stage": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoy_max_m": null,
+   "confirmed_h": null,
+   "gauge_max_m": null,
+   "gauges_arrived": 0,
+   "first_us_place": "Adak",
+   "first_us_arrival_h": 4.54,
+   "next_place": null,
+   "next_arrival_utc": null
   },
   {
    "usgs_id": "us7000sui3",
@@ -74,7 +114,17 @@
    "first_arrival_basis": "observed",
    "quake_alert_lead_min": 248,
    "signal_lead_min": null,
-   "result_lead_min": null
+   "result_lead_min": null,
+   "stage": "arriving",
+   "buoys_confirmed": 0,
+   "buoy_max_m": null,
+   "confirmed_h": null,
+   "gauge_max_m": 0.12,
+   "gauges_arrived": 1,
+   "first_us_place": "Adak",
+   "first_us_arrival_h": 2.38,
+   "next_place": null,
+   "next_arrival_utc": null
   },
   {
    "usgs_id": "us6000sxwq",
@@ -89,7 +139,17 @@
    "first_arrival_basis": "observed",
    "quake_alert_lead_min": 252,
    "signal_lead_min": null,
-   "result_lead_min": null
+   "result_lead_min": null,
+   "stage": "arriving",
+   "buoys_confirmed": 0,
+   "buoy_max_m": null,
+   "confirmed_h": null,
+   "gauge_max_m": 0.11,
+   "gauges_arrived": 1,
+   "first_us_place": "Adak",
+   "first_us_arrival_h": 4.62,
+   "next_place": null,
+   "next_arrival_utc": null
   }
  ]
 }
