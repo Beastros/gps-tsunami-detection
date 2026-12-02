@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T18:46:31Z",
+  "generated": "2026-12-02T19:01:04Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
   "count": 1,
@@ -12,7 +12,7 @@
       "lat": 59.243,
       "lon": -152.47,
       "depth": 69.7,
-      "dyfi_responses": 900,
+      "dyfi_responses": 940,
       "dyfi_maxmmi": 4.3
     }
   ]
