@@ -50,6 +50,11 @@ EVENTS = [  # (UTC date, label) - the largest quake that day is used
 ]
 CONTROL_OFFSETS = (-7, 7, -14, 14, -21, 21)
 CONTROLS_PER_EVENT = 2
+# Fresh quiet days (REGIONAL_SET=fresh), never used before the regional rule
+# was frozen on 2026-12-01: offsets disjoint from the ones the first run
+# could have picked.
+FRESH_OFFSETS = (-28, 28, -35, 35, -42, 42, -49, 49, -56, 56, -63, 63)
+FRESH_PER_EVENT = 6
 QUIET_MAG = 6.5
 SPEED_MS = 200.0
 MAX_ARRIVAL_H = 20.0
@@ -118,19 +123,24 @@ def build(out: Path):
         regs = regions_for(lat, lon)
         ev = {"id": f["id"], "kind": "tsunami", "label": label, "quake_utc": q.isoformat(),
               "lat": lat, "lon": lon, "mag": f["properties"]["mag"], "regions": regs}
-        cases.append(ev)
+        fresh = os.environ.get("REGIONAL_SET") == "fresh"
+        if not fresh:
+            cases.append(ev)
         print(f"+ {ev['id']} {q:%Y-%m-%d %H:%M} M{ev['mag']} {label}: {[r['region'] for r in regs]}")
         n = 0
-        for off in CONTROL_OFFSETS:
+        offsets, per = (FRESH_OFFSETS, FRESH_PER_EVENT) if fresh else (CONTROL_OFFSETS, CONTROLS_PER_EVENT)
+        for off in offsets:
             t = q + timedelta(days=off)
             if fdsn({"starttime": (t - timedelta(days=2)).isoformat(),
                      "endtime": (t + timedelta(days=2)).isoformat(), "minmagnitude": QUIET_MAG}):
                 continue
-            cases.append({**ev, "id": f"q_{ev['id']}_{off:+d}d", "kind": "quiet", "quake_utc": t.isoformat(),
+            if t > datetime.now(timezone.utc) - timedelta(days=3):
+                continue
+            cases.append({**ev, "id": f"{'f' if fresh else 'q'}_{ev['id']}_{off:+d}d", "kind": "quiet", "quake_utc": t.isoformat(),
                           "control_of": ev["id"], "label": f"QUIET ({off:+d} d) for {label}"})
             print(f"  ~ quiet {off:+d} d")
             n += 1
-            if n >= CONTROLS_PER_EVENT:
+            if n >= per:
                 break
             time.sleep(0.5)
     out.write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(), "cases": cases}, indent=1))

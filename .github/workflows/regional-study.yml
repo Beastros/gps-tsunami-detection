@@ -2,6 +2,11 @@ name: Regional dense-network study (NOAA CORS)
 
 on:
   workflow_dispatch:
+    inputs:
+      set:
+        description: "blank = events + 2 quiet days each; fresh = 6 new quiet days per event only"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -15,6 +20,8 @@ jobs:
         with: { python-version: '3.11', cache: pip }
       - run: pip install -r requirements.txt requests
       - run: python studies/regional_study.py build --out regional_events.json
+        env:
+          REGIONAL_SET: ${{ github.event.inputs.set }}
       - uses: actions/upload-artifact@v4
         with: { name: regional_events, path: regional_events.json }
 

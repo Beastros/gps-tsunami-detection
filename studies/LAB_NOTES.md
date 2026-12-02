@@ -32,3 +32,33 @@
 The statistics are now well behaved, with about 1 false alarm in 20–40 quiet days. Detection is limited by station density: 10–13 IGS stations spread across the Pacific. The published far-field detections (e.g. Tohoku over Hawaii) used dense regional networks.
 
 **Next step under consideration:** dense regional networks, for example NOAA CORS in Hawaii, Alaska, Guam and American Samoa.
+
+## 2026-12-01 (evening): regional dense networks (NOAA CORS)
+
+**Data.** Run 46782300708 (`studies/regional_study.py`).
+- 13 large far-field tsunamis (2006–2025), each crossed with the coastal regions it reached: Hawaii, Pacific Northwest, California and southern Alaska.
+- 2 quiet days per event, giving 49 tsunami case-regions and 98 quiet case-regions.
+- Up to 40 NOAA CORS stations per region, spaced at least 40 km apart.
+
+**Findings.**
+- The per-link circular-shift null is miscalibrated on dense data: 47 of 98 quiet days came out at p ≤ 0.01. Dense regional ionospheric ripples are coherent across links, which the shuffle breaks.
+- Judged against each region's own quiet-day distribution, the physical-speed variant (`v7physclip`: 190–250 m/s, z² capped at 25) puts these tsunamis above every quiet day of their region:
+  - Hawaii: Kamchatka 2025, Tohoku 2011 and Kuril 2006 (10.8, 7.5 and 5.3 robust SDs above the quiet median).
+  - Pacific NW: Tohoku 2011 and Kamchatka 2025.
+  - California: Illapel 2015.
+  - Alaska: none.
+- Leave-one-out quiet-day false alarms were about 1 in 26 per region.
+- This scoring rule was picked after seeing these numbers, so the result is exploratory.
+
+### Frozen regional rule (2026-12-01, before any fresh data)
+
+Detector `v7physclip` on one region's NOAA CORS links. **Alarm if S exceeds the region's threshold:**
+
+| Region | Threshold S | Basis |
+|---|---|---|
+| hawaii | 6.09 | max of 26 quiet days |
+| pnw_coast | 3.44 | max of 26 quiet days |
+| california_s | 4.01 | max of 26 quiet days |
+| alaska_south | 4.12 | max of 20 quiet days |
+
+**Next test.** Run 6 fresh quiet days per event, at offsets never used before (±28 to ±63 days), and count false alarms against these frozen thresholds.
