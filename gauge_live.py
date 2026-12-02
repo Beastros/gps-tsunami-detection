@@ -119,6 +119,9 @@ def assess_place(place, arrival_h, quake, now, series):
     return {**out, "status": "watching" if now_h < w1 else "none_seen"}
 
 
+_NETWORK_FETCH = fetch
+
+
 def assess(quake_utc, forecast_rows, now=None, fetch_fn=fetch):
     quake = datetime.fromisoformat(quake_utc.replace("Z", "+00:00"))
     now = now or datetime.now(timezone.utc)
@@ -129,8 +132,9 @@ def assess(quake_utc, forecast_rows, now=None, fetch_fn=fetch):
         a = p["arrival_h"]
         series = []
         if now >= quake + timedelta(hours=a - WINDOW_BEFORE_MIN / 60):
-            import time
-            time.sleep(0.5)                  # be gentle with NOAA's API
+            if fetch_fn is _NETWORK_FETCH:
+                import time
+                time.sleep(0.5)              # be gentle with NOAA's API
             series = fetch_fn(p["coops_id"], quake - timedelta(hours=26),
                               min(now, quake + timedelta(hours=a + WINDOW_AFTER_H)))
         rows.append(assess_place(p, a, quake, now, series))

@@ -58,7 +58,7 @@ def front_grid(tt):
 
 def buoy_series(b, quake):
     a = b["predicted_arrival_h"]
-    rows = dart_live.fetch_series(b["id"], quake - timedelta(days=7, hours=2), quake + timedelta(hours=a + 2.5))
+    rows = _cached_dart(b["id"], quake - timedelta(days=7, hours=2), quake + timedelta(hours=a + 2.5))
     rr = dart_live._resid(rows, quake) if rows else None
     if rr is None:
         return []
@@ -74,7 +74,7 @@ def gauge_series(p, quake):
     a = p.get("arrival_h")
     if a is None or not p.get("coops_id") or a > 24:
         return []
-    rows = gauge_live.fetch(p["coops_id"], quake + timedelta(hours=a - 3), quake + timedelta(hours=a + 5))
+    rows = _cached_gauge(p["coops_id"], quake + timedelta(hours=a - 3), quake + timedelta(hours=a + 5))
     if not rows:
         return []
     t = np.array([(x - quake).total_seconds() / 3600 for x, _ in rows])
@@ -83,6 +83,24 @@ def gauge_series(p, quake):
     v = v - (np.median(v[pre]) if pre.sum() > 3 else 0.0)
     keep = t >= a - 1.5
     return [[round(float(x), 3), round(float(y), 3)] for x, y in zip(t[keep], v[keep])]
+
+
+_DART_CACHE, _GAUGE_CACHE = {}, {}
+_real_dart_fetch, _real_gauge_fetch = dart_live.fetch_series, gauge_live.fetch
+
+
+def _cached_dart(bid, start, end):
+    """Download each buoy once for the whole replay, then hand out only data
+    recorded before `end` (the simulated now): no look-ahead."""
+    if bid not in _DART_CACHE:
+        _DART_CACHE[bid] = _real_dart_fetch(bid, _Q - timedelta(days=7, hours=3), _Q + timedelta(hours=26))
+    return [r for r in _DART_CACHE[bid] if start <= r[0] <= end]
+
+
+def _cached_gauge(sid, start, end):
+    if sid not in _GAUGE_CACHE:
+        _GAUGE_CACHE[sid] = _real_gauge_fetch(sid, _Q - timedelta(hours=27), _Q + timedelta(hours=30))
+    return [r for r in _GAUGE_CACHE[sid] if start <= r[0] <= end]
 
 
 def alert_log(ev):
@@ -96,13 +114,16 @@ def alert_log(ev):
     alerts._load_state = lambda: state
     alerts._save_state = lambda s: None
     q = datetime.fromisoformat(ev["quake_utc"])
+    global _Q
+    _Q = q
+    _DART_CACHE.clear(); _GAUGE_CACHE.clear()
     e = {k: ev[k] for k in ("usgs_id", "magnitude", "place", "lat", "lon", "quake_utc")}
     # moments: quake posted, every 5 min for the first 2 h, then every 15 min to 24 h
     mins = [USGS_POST_MIN] + list(range(10, 121, 5)) + list(range(135, 24 * 60 + 1, 15))
     for i, m in enumerate(mins):
         now = q + timedelta(minutes=m)
         alerts.NOW = now
-        due = event_tracker.update(e, now=now)
+        due = event_tracker.update(e, now=now, dart_fetch=_cached_dart, gauge_fetch=_cached_gauge)
         if i == 0:
             alerts.once(f"queued:{e['usgs_id']}", alerts.quake_alert, e)
         alerts.dispatch(due)

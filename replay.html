@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replay · GPS Tsunami Detection</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+:root{--bg:#040e1a;--surface:#0a1828;--surface2:#0e2034;--border:#1e3a5f;--text:#cce4ff;--text-hi:#f0f8ff;--dim:#6a9cc0;--accent:#00c8ff;--accent2:#00ff9d;--warn:#ffa726;--danger:#ff4a4a;--gold:#ffd54f;
+--font-d:'Orbitron',sans-serif;--font-m:'JetBrains Mono',monospace;--font-b:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+header{padding:14px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(180deg,#091422,var(--bg))}
+header .brand{font-family:var(--font-d);font-size:13px;letter-spacing:.12em;color:var(--text-hi)}
+.main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.picker button{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--font-m);font-size:12px;padding:8px 12px;border-radius:4px;cursor:pointer}
+.picker button.on{border-color:var(--accent);color:var(--text-hi);background:rgba(0,200,255,.08)}
+h1{font-family:var(--font-d);font-size:20px;letter-spacing:.06em;color:var(--text-hi)}
+.blurb{color:var(--dim);margin:2px 0 14px;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:12px 14px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px}
+.controls button{background:var(--accent);border:0;color:#04121f;font-family:var(--font-m);font-weight:500;padding:7px 14px;border-radius:4px;cursor:pointer;min-width:84px}
+.controls select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:4px;padding:6px;font-family:var(--font-m)}
+.controls input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.clock{font-family:var(--font-m);font-size:22px;color:var(--text-hi);min-width:120px}
+.clock small{display:block;font-size:11px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:8px 10px}
+.stat .k{font-family:var(--font-m);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.stat .v{font-family:var(--font-m);font-size:16px;color:var(--text-hi)}
+.phone{background:#0b1220;border:2px solid #24364d;border-radius:22px;padding:14px 12px;height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.phone .ph{font-family:var(--font-m);font-size:10px;color:var(--dim);text-align:center;letter-spacing:.1em}
+.msg{background:#16263b;border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--text-hi);animation:pop .35s ease}
+.msg .t{font-family:var(--font-m);font-size:10px;color:var(--dim);margin-bottom:3px}
+.msg.urgent{background:#3a1218;border:1px solid var(--danger)} .msg.high{background:#2d2110}
+.msg.empty{background:none;color:var(--dim);text-align:center;font-size:12px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.chart-t{font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.chart-t select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:3px;font-family:var(--font-m);font-size:11px;margin-left:6px}
+svg text{fill:var(--dim);font-family:var(--font-m);font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--dim);margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.note{font-size:12px;color:var(--dim);margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.phone{height:300px}.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.main{padding:14px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><span style="font-family:var(--font-m);font-size:11px;color:var(--dim)">REPLAY</span></header>
+<div class="main">
+  <div class="picker" id="picker"></div>
+  <h1 id="title">Loading…</h1>
+  <div class="blurb" id="blurb"></div>
+  <div class="grid">
+    <div>
+      <div class="panel"><svg id="map" width="100%"></svg>
+        <div class="legend"><span><i style="background:#ff4a4a"></i>epicentre</span><span><i style="background:rgba(255,138,101,.9)"></i>tsunami front (real ocean depth)</span><span><i style="background:#ff4a4a"></i>buoy confirmed</span><span><i style="background:#00ff9d"></i>buoy saw nothing</span><span><i style="background:#ffa726"></i>wave due / passing</span><span><i style="background:#3a5c7c"></i>no data</span><span><i style="background:#00c8ff;border-radius:1px"></i>tide gauge (lights up when waves measured)</span></div>
+        <div class="controls">
+          <button id="play">▶ Play</button>
+          <select id="speed"><option value="300">5 min/s</option><option value="900" selected>15 min/s</option><option value="1800">30 min/s</option><option value="3600">1 h/s</option></select>
+          <input type="range" id="scrub" min="0" max="1440" value="0" step="1">
+          <div class="clock" id="clock">T+0h00m<small></small></div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+    <div class="phone" id="phone"><div class="ph">YOUR PHONE</div></div>
+  </div>
+  <div class="charts">
+    <div class="panel"><div class="chart-t">Deep-ocean buoy <select id="bsel"></select></div><svg id="bchart" width="100%" height="190"></svg></div>
+    <div class="panel"><div class="chart-t">Coast tide gauge <select id="gsel"></select></div><svg id="gchart" width="100%" height="190"></svg></div>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+const BASE='https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hm=m=>{m=Math.max(0,Math.round(m));return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')+'m';};
+let R=null, grid=null, tMin=0, playing=false, last=null, world=null;
+const MAXMIN=24*60;
+
+async function main(){
+  const idx=await (await fetch(BASE+'replays/index.json',{cache:'no-store'})).json();
+  const want=new URLSearchParams(location.search).get('e')||idx.events[0].key;
+  const pk=document.getElementById('picker');
+  pk.innerHTML=idx.events.map(e=>'<button data-k="'+e.key+'">M'+e.magnitude+' '+esc(e.place)+' · '+e.quake_utc.slice(0,4)+'</button>').join('');
+  pk.querySelectorAll('button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','?e='+b.dataset.k);load(b.dataset.k);});
+  world=await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json().catch(()=>null);
+  load(want);
+}
+
+async function load(key){
+  document.querySelectorAll('#picker button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+  stop(); R=await (await fetch(BASE+'replays/'+key+'.json',{cache:'no-store'})).json();
+  const f=R.front, bin=atob(f.minutes_u16_b64), u=new Uint16Array(bin.length/2);
+  for(let i=0;i<u.length;i++) u[i]=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);
+  grid={nx:f.nx,ny:f.ny,lat:f.lat,lon:f.lon,v:Float64Array.from(u,x=>x===65535?NaN:x)};
+  const e=R.event;
+  document.getElementById('title').textContent='M'+e.magnitude+' '+e.place+' · '+new Date(e.quake_utc).toUTCString().slice(5,22)+' UTC';
+  document.getElementById('blurb').textContent=e.blurb||'';
+  document.getElementById('note').textContent=R.note+' Buoy records: NOAA NDBC; tide gauges: NOAA CO-OPS (water level minus predicted tide); wave front: travel times through ETOPO1 ocean depth.';
+  const bs=document.getElementById('bsel'); const bb=R.buoys.filter(b=>b.series.length);
+  bb.sort((a,b)=>(a.status==='confirmed'?0:1)-(b.status==='confirmed'?0:1)||a.predicted_arrival_h-b.predicted_arrival_h);
+  bs.innerHTML=bb.map(b=>'<option value="'+b.id+'">'+b.id+' '+esc(b.name||'')+' ('+b.status+')</option>').join('');
+  const gs=document.getElementById('gsel'); const gg=R.places.filter(p=>p.series.length);
+  gg.sort((a,b)=>(b.max_m||0)-(a.max_m||0));
+  gs.innerHTML=gg.map(p=>'<option value="'+esc(p.name)+'">'+esc(p.name)+(p.max_m!=null?' ('+p.max_m.toFixed(2)+' m)':'')+'</option>').join('');
+  bs.onchange=gs.onchange=()=>draw();
+  drawStatic(); setT(0);
+}
+
+let proj, gFront, gPts, gLab, mapW, mapH;
+function drawStatic(){
+  const svg=d3.select('#map'); svg.selectAll('*').remove();
+  mapW=Math.max(320,svg.node().getBoundingClientRect().width); mapH=Math.round(mapW*0.56);
+  svg.attr('height',mapH).attr('viewBox','0 0 '+mapW+' '+mapH);
+  proj=d3.geoEquirectangular().rotate([-200,0]).fitExtent([[4,4],[mapW-4,mapH-4]],{type:'Polygon',coordinates:[[[110,-60],[295,-60],[295,65],[110,65],[110,-60]]]});
+  const path=d3.geoPath(proj);
+  svg.append('rect').attr('width',mapW).attr('height',mapH).attr('fill','#061423');
+  gFront=svg.append('g');
+  if(world) svg.append('path').datum(topojson.feature(world,world.objects.countries)).attr('d',path).attr('fill','#13304d').attr('stroke','#1e3a5f').attr('stroke-width',.5);
+  for(const f of (R.isochrones.features||[])) if(f.properties.hours%3===0) svg.append('path').datum(f).attr('d',path).attr('fill','none').attr('stroke','#ff8a65').attr('stroke-opacity',.18).attr('stroke-dasharray','2,3');
+  gPts=svg.append('g'); gLab=svg.append('g');
+  const ep=proj([R.event.lon,R.event.lat]); svg.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',7).attr('fill','#ff4a4a').attr('stroke','#fff');
+}
+
+function geoContour(level){
+  // d3.contours on the lon/lat grid, then map grid coords -> lon/lat
+  const {nx,ny,lat,lon,v}=grid;
+  const vals=new Float64Array(nx*ny);
+  for(let i=0;i<ny;i++) for(let j=0;j<nx;j++){const x=v[i*nx+j]; vals[(ny-1-i)*nx+j]=isNaN(x)?1e9:x;}
+  const c=d3.contours().size([nx,ny]).thresholds([level]).smooth(true)(vals)[0];
+  const latTop=lat[ny-1], dlat=(lat[ny-1]-lat[0])/(ny-1), dlon=lon[1]-lon[0];
+  const mapc=ring=>ring.map(([x,y])=>{const yy=ny-1-y; return [lon[0]+x*dlon, lat[0]+yy*dlat];});
+  return c.coordinates.map(poly=>poly.map(mapc));
+}
+
+function setT(m){
+  tMin=Math.max(0,Math.min(MAXMIN,m));
+  document.getElementById('scrub').value=Math.round(tMin);
+  const q=new Date(R.event.quake_utc), now=new Date(q.getTime()+tMin*60000);
+  document.getElementById('clock').innerHTML='T+'+hm(tMin)+'<small>'+now.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' (your time zone)</small>';
+  draw();
+}
+
+function draw(){
+  if(!R) return;
+  const th=tMin/60, path=d3.geoPath(proj);
+  // wave front: area reached (faint) + leading edge (bright)
+  gFront.selectAll('*').remove();
+  if(tMin>2){
+    const polys=geoContour(tMin);
+    const lines=[];
+    for(const p of polys) for(const ring of p){ // draw rings as projected polylines (avoid antimeridian fill artefacts)
+      const pts=ring.map(c=>proj([((c[0]+180)%360)-180,c[1]])).filter(Boolean);
+      lines.push(pts);
+    }
+    gFront.selectAll('path').data(lines).enter().append('path')
+      .attr('d',d=>d3.line()(d)).attr('fill','rgba(255,138,101,.10)').attr('stroke','#ff8a65').attr('stroke-width',2).attr('stroke-opacity',.95);
+  }
+  // buoys
+  gPts.selectAll('*').remove(); gLab.selectAll('*').remove();
+  for(const b of R.buoys){
+    const xy=proj([b.lon,b.lat]); if(!xy) continue;
+    let col='#3a5c7c', r=4;
+    if(b.status==='confirmed'&&b.known_by_h!=null&&th>=b.known_by_h){col='#ff4a4a';r=6;}
+    else if(th>=b.predicted_arrival_h-0.4&&th<=b.predicted_arrival_h+1.5&&b.status!=='no_data'){col='#ffa726';r=5;}
+    else if(th>b.predicted_arrival_h+1.5&&b.status!=='no_data'&&b.status!=='confirmed'){col='#00ff9d';}
+    else if(b.status!=='no_data'&&th<b.predicted_arrival_h){col='#4f7da6';}
+    gPts.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',r).attr('fill',col).attr('stroke','#040e1a')
+      .append('title').text(b.id+' '+(b.name||'')+' · wave due '+hm(b.predicted_arrival_h*60)+(b.amplitude_m!=null?' · '+(b.amplitude_m*100).toFixed(0)+' cm':''));
+  }
+  const show=new Set(['Hilo','Honolulu','Crescent City','San Francisco','Los Angeles','Kodiak','Astoria','Midway','Pago Pago','Kahului']);
+  for(const p of R.places){
+    const xy=proj([p.lon,p.lat]); if(!xy) continue;
+    const hit=p.obs_arrival_h!=null&&p.status==='arrived'&&th>=p.obs_arrival_h;
+    gPts.append('rect').attr('x',xy[0]-4).attr('y',xy[1]-4).attr('width',8).attr('height',8)
+      .attr('fill',hit?'#00c8ff':'none').attr('stroke','#00c8ff').attr('stroke-opacity',th>=(p.arrival_h||99)-0.3||hit?1:.5)
+      .append('title').text(p.name+' · forecast '+(p.arrival_h!=null?hm(p.arrival_h*60):'—')+(p.max_m!=null?' · measured '+p.max_m.toFixed(2)+' m':''));
+    if(hit&&p.max_m!=null&&(show.has(p.name)||p.max_m>=0.3)) gLab.append('text').attr('x',xy[0]+7).attr('y',xy[1]+3).text(p.name+' '+p.max_m.toFixed(1)+' m').style('fill','#9fe4ff').style('font-size','11px');
+    else if(show.has(p.name)&&p.arrival_h!=null&&th<p.arrival_h&&th>p.arrival_h-3) gLab.append('text').attr('x',xy[0]+7).attr('y',xy[1]+3).text(p.name+' in '+hm((p.arrival_h-th)*60)).style('fill','#ffcc99');
+  }
+  // phone
+  const ph=document.getElementById('phone');
+  const msgs=R.alerts.filter(a=>a.t_h<=th);
+  const q=new Date(R.event.quake_utc);
+  ph.innerHTML='<div class="ph">YOUR PHONE</div>'+(msgs.length?msgs.map(a=>'<div class="msg '+(a.priority||'')+'"><div class="t">T+'+hm(a.t_h*60)+' · '+new Date(q.getTime()+a.t_h*3.6e6).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'</div>'+esc(a.text||a.title)+'</div>').join(''):'<div class="msg empty">Nothing yet. The quake has just struck; USGS posts it within minutes.</div>');
+  ph.scrollTop=ph.scrollHeight;
+  // stats
+  const S=R.summary, fc=S.first_confirmation;
+  const firstUS=R.places.filter(p=>p.arrival_h!=null&&['hawaii','west_coast','alaska'].includes(p.group)).sort((a,b)=>a.arrival_h-b.arrival_h)[0];
+  const st=[
+    ['Quake text', R.alerts.length?'T+'+hm(R.alerts[0].t_h*60):'—'],
+    ['Buoys confirm', fc?'T+'+hm(fc.known_by_h*60)+(th>=fc.known_by_h?' ✓':''):'not triggered'],
+    ['First US waves', firstUS?esc(firstUS.name)+' T+'+hm(firstUS.arrival_h*60):'—'],
+    ['Warning time', fc&&firstUS?hm((firstUS.arrival_h-fc.known_by_h)*60):'—'],
+  ];
+  document.getElementById('stats').innerHTML=st.map(s=>'<div class="stat"><div class="k">'+s[0]+'</div><div class="v">'+s[1]+'</div></div>').join('');
+  chart('#bchart', (R.buoys.find(b=>b.id===document.getElementById('bsel').value)||{}), 'buoy', th);
+  chart('#gchart', (R.places.find(p=>p.name===document.getElementById('gsel').value)||{}), 'gauge', th);
+}
+
+function chart(sel, obj, kind, th){
+  const svg=d3.select(sel); svg.selectAll('*').remove();
+  const s=obj.series||[]; if(!s.length){svg.append('text').attr('x',10).attr('y',30).text('no record');return;}
+  const w=Math.max(280,svg.node().getBoundingClientRect().width), h=190, m={l:44,r:10,t:10,b:24};
+  svg.attr('viewBox','0 0 '+w+' '+h);
+  const x=d3.scaleLinear().domain(d3.extent(s,d=>d[0])).range([m.l,w-m.r]);
+  const ext=d3.max(s,d=>Math.abs(d[1]))||0.05;
+  const y=d3.scaleLinear().domain([-ext*1.1,ext*1.1]).range([h-m.b,m.t]);
+  svg.append('g').attr('transform','translate(0,'+(h-m.b)+')').call(d3.axisBottom(x).ticks(5).tickFormat(v=>'+'+hm(v*60))).selectAll('line,path').attr('stroke','#1e3a5f');
+  svg.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(5).tickFormat(v=>(v*100).toFixed(0)+' cm')).selectAll('line,path').attr('stroke','#1e3a5f');
+  const pred=kind==='buoy'?obj.predicted_arrival_h:obj.arrival_h;
+  if(pred!=null){svg.append('line').attr('x1',x(pred)).attr('x2',x(pred)).attr('y1',m.t).attr('y2',h-m.b).attr('stroke','#ffa726').attr('stroke-dasharray','3,3');
+    svg.append('text').attr('x',x(pred)+4).attr('y',m.t+10).text('forecast').style('fill','#ffa726');}
+  const shown=s.filter(d=>d[0]<=th);
+  svg.append('path').datum(s).attr('d',d3.line().x(d=>x(d[0])).y(d=>y(d[1]))).attr('fill','none').attr('stroke','#1e3a5f').attr('stroke-width',1);
+  if(shown.length>1) svg.append('path').datum(shown).attr('d',d3.line().x(d=>x(d[0])).y(d=>y(d[1]))).attr('fill','none').attr('stroke',kind==='buoy'?'#ff8a65':'#00c8ff').attr('stroke-width',1.6);
+  if(kind==='buoy'&&obj.known_by_h!=null&&obj.status==='confirmed'){svg.append('line').attr('x1',x(obj.known_by_h)).attr('x2',x(obj.known_by_h)).attr('y1',m.t).attr('y2',h-m.b).attr('stroke','#ff4a4a');
+    svg.append('text').attr('x',x(obj.known_by_h)+4).attr('y',h-m.b-6).text('confirmed').style('fill','#ff4a4a');}
+  if(th>=x.domain()[0]&&th<=x.domain()[1]) svg.append('line').attr('x1',x(th)).attr('x2',x(th)).attr('y1',m.t).attr('y2',h-m.b).attr('stroke','#f0f8ff').attr('stroke-opacity',.5);
+}
+
+function tick(ts){
+  if(!playing) return;
+  if(last!=null){const sp=+document.getElementById('speed').value; setT(tMin+(ts-last)/1000*sp/60);}
+  last=ts;
+  if(tMin>=MAXMIN){stop();return;}
+  requestAnimationFrame(tick);
+}
+function stop(){playing=false;last=null;document.getElementById('play').textContent='▶ Play';}
+document.getElementById('play').onclick=()=>{if(playing){stop();return;} if(tMin>=MAXMIN) setT(0); playing=true; document.getElementById('play').textContent='❚❚ Pause'; requestAnimationFrame(tick);};
+document.getElementById('scrub').oninput=e=>{stop();setT(+e.target.value);};
+window.addEventListener('resize',()=>{if(R){drawStatic();draw();}});
+main().catch(e=>{document.getElementById('title').textContent='Replay data not available yet';console.error(e);});
+</script>
+</body>
+</html>
