@@ -286,16 +286,33 @@ pip install -r requirements.txt requests
 
 ---
 
-## Phone alerts
+## Tsunami tracking and phone alerts
 
-`alerts.py` sends a short alert to your phone when (1) a qualifying Pacific earthquake is queued for a tsunami check, (2) the detector produces a result (first provisional result, any change of verdict, and the final result), and (3) an M≥7.0 Pacific quake does not qualify (threshold: repository variable `ALERT_NEAR_MISS_MIN_MAG`). Each alert is sent once (`alert_state.json`). Configure any of these as GitHub repository secrets (or in `.env` locally):
+Every pipeline cycle (15 min) `event_tracker.py` follows each quake from the last 30 h through four steps. Each step sends **one** phone alert (`alerts.py`; de-duplicated in `alert_state.json`):
+
+| Step | What happens | Alert |
+|---|---|---|
+| 1 · Quake | M≥7.0 Pacific subduction quake (`ALERT_QUAKE_MIN_MAG`). `tsunami_travel.py` computes first-wave arrival times for 29 US/Pacific places from real ocean depth (ETOPO1, fast marching). | "Tsunami POSSIBLE", with arrival times for Hawaii, West Coast, Alaska |
+| 2 · Ocean buoys | `dart_live.py` watches each DART buoy in its predicted arrival window. **Confirmed** only when the buoy's own tsunami trigger fired (rapid event-mode data). | "TSUNAMI CONFIRMED" (wave size, arrival times) or "Stand down: no significant tsunami" |
+| 3 · Coast gauges | `gauge_live.py` watches NOAA tide gauges (water level minus predicted tide) around each forecast arrival. Counts only after buoy confirmation. | "Waves at Hilo: 1.3 m …" (first per region) |
+| 4 · Ionosphere | GPS detectors (research). | none: dashboard only |
+
+**Validation:**
+- **Travel times:** median error ~18 min against 806 observed far-field arrivals in the NOAA NCEI database (`studies/travel_validation.py`).
+- **Buoy stage, 2006–2025 backtest:** 11/13 large tsunamis confirmed, 0/26 quiet days falsely confirmed (`studies/lab/dart_backtest.py`).
+- **Kamchatka M8.8, 2025:** confirmed 20 min after the quake, about 6 h before waves reached Hawaii.
+- **Replay:** `studies/lab/alert_dryrun.py` replays past events and prints every text that would have been sent.
+
+Also sent: an M≥7.5 Pacific quake that is not a tsunami type (deep or strike-slip; `ALERT_NEAR_MISS_MIN_MAG`). Times are shown in `ALERT_TZ` (default America/New_York). This is a research system: official alerts are at [tsunami.gov](https://www.tsunami.gov).
+
+Configure any of these as GitHub repository secrets (or in `.env` locally):
 
 | Channel | Secrets | Notes |
 |---|---|---|
 | ntfy push (recommended, free) | `NTFY_TOPIC` | Install the ntfy app, subscribe to the same hard-to-guess topic name |
 | Email (Gmail) | `NOTIFY_EMAIL`, `NOTIFY_APP_PASSWORD`, optional `NOTIFY_TO` | Gmail app password, not your normal password |
 | Real SMS (Twilio, paid) | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_TO` | US numbers need A2P 10DLC registration |
-| Discord | `DISCORD_WEBHOOK_URL` | Existing detection / near-miss posts |
+| Discord | `DISCORD_WEBHOOK_URL` | Posts with @everyone so the phone app notifies |
 
 US carriers have shut down email-to-text gateways (`@vtext.com`, `@tmomail.net`, `@txt.att.net`), so emailing a phone number no longer produces a text. After adding secrets, run **Actions → Send test alert → Run workflow**.
 
