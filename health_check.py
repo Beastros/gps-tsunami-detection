@@ -67,7 +67,7 @@ if REPO_DIR != PIPELINE_DIR:
 REQUIRED = [
     "pipeline.py","usgs_listener.py","rinex_downloader.py","detector_runner.py",
     "scorer.py","space_weather.py","ionosonde_checker.py",
-    "notify.py","notify_discord.py","backtest.py","adaptive_thresholds.py",
+    "notify.py","backtest.py","adaptive_thresholds.py",
     "health_check.py",
 ]
 for f in REQUIRED:
@@ -164,25 +164,17 @@ try:
 except Exception as e:
     fail(f"ionosonde_checker check failed: {e}"); issues.append("ionosonde_checker integrity check failed")
 
-# ── 5. Pipeline dedup check ────────────────────────────────────────
-head("[ 5 ] Pipeline dedup check")
+# ── 5. Alert path check ────────────────────────────────────────────
+head("[ 5 ] Alert path check")
 pl = (PIPELINE_DIR / "pipeline.py").read_text(encoding="utf-8")
-nd_imports = pl.count("import notify_discord\n")
-da_blocks  = pl.count("discord_alerted")
-err_calls  = pl.count("send_pipeline_error")
-ok(f"notify_discord imported once ({nd_imports})") if nd_imports == 1 else (fail(f"notify_discord imported {nd_imports}x -- duplicate"), issues.append("Duplicate notify_discord import"))
-if da_blocks < 1:
-    fail("pipeline.py has no discord_alerted handling"); issues.append("discord_alerted missing")
+if "notify_discord" in pl:
+    fail("pipeline.py still calls notify_discord (duplicate Discord posts)"); issues.append("legacy notify_discord in pipeline")
 else:
-    ok(f"discord_alerted references in pipeline.py: {da_blocks}")
-    if da_blocks > 2:
-        warn(f"discord_alerted count={da_blocks} — verify for duplicate alert blocks")
-if err_calls < 1:
-    fail("send_pipeline_error not wired in pipeline.py"); issues.append("send_pipeline_error missing")
-elif err_calls > 1:
-    fail(f"send_pipeline_error appears {err_calls}x — duplicate exception handlers?"); issues.append("Duplicate send_pipeline_error")
+    ok("pipeline.py uses a single alert path (alerts.py)")
+if "event_tracker.run" in pl and "alerts.dispatch" in pl:
+    ok("event tracker + alert ladder wired into the pipeline")
 else:
-    ok("send_pipeline_error wired once in pipeline.py")
+    fail("event tracker / alert ladder not wired"); issues.append("event tracker not wired")
 
 # ── 6. USGS feed ───────────────────────────────────────────────────
 head("[ 6 ] USGS Earthquake Feed")

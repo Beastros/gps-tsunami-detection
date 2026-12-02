@@ -18,10 +18,18 @@ US carriers have shut down their email-to-text gateways (AT&T June 2025;
 Verizon and T-Mobile earlier), so an email sent to <number>@vtext.com etc. no
 longer arrives. Use ntfy (push) or Twilio (real SMS) instead.
 
-Alert types:
-  event_queued(event)        a qualifying Pacific earthquake was queued
-  detector_result(event)     the detector produced a (provisional or final) result
-  big_quake_not_queued(nm)   an M>=ALERT_NEAR_MISS_MIN_MAG Pacific quake did not qualify
+Alert ladder (one push per step per event; event_tracker.py decides when):
+  quake_alert(event)         M>=ALERT_QUAKE_MIN_MAG (7.0) Pacific quake queued: tsunami
+                             POSSIBLE, with forecast arrival times for Hawaii, the
+                             West Coast and Alaska (real ocean-depth travel times)
+  confirmed(event)           a deep-ocean DART buoy's own tsunami trigger fired:
+                             tsunami CONFIRMED, wave size at the buoy, arrival times
+  no_tsunami(event)          3+ buoys in the wave's path saw nothing: stand down
+  arrived((event, place))    waves measured at a US tide gauge (first per region)
+  big_quake_not_queued(nm)   M>=ALERT_NEAR_MISS_MIN_MAG (7.5) Pacific quake that is
+                             deep or strike-slip, so no tsunami check
+The GPS-ionosphere detectors are research: their results are on the dashboard,
+not pushed. Times are shown in ALERT_TZ (default America/New_York).
 
 Test all configured channels:  python alerts.py --test
 """
@@ -178,62 +186,146 @@ def send(title: str, body: str, sms_text: str | None = None,
 
 # ── Alert types ────────────────────────────────────────────────────────────
 
-def _when(ev: dict) -> str:
-    return (ev.get("quake_utc") or "")[:16].replace("T", " ") + " UTC"
+OFFICIAL = "Official alerts: tsunami.gov"
 
 
-def event_queued(ev: dict) -> dict:
+def _tz():
+    from zoneinfo import ZoneInfo
+    try:
+        return ZoneInfo(_env("ALERT_TZ", "America/New_York"))
+    except Exception:
+        return ZoneInfo("America/New_York")
+
+
+def _clock(iso: str) -> str:
+    """'7:24 pm ET' style local clock time."""
+    from datetime import datetime
+    t = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(_tz())
+    return t.strftime("%-I:%M %p").lower() + " " + (t.tzname() or "")
+
+
+def _in(hours: float) -> str:
+    m = int(round(hours * 60))
+    return f"{m // 60}h{m % 60:02d}m" if m >= 60 else f"{m} min"
+
+
+NOW = None   # dry runs set this to replay a past event at a chosen moment
+
+
+def _now():
+    from datetime import datetime, timezone
+    return NOW or datetime.now(timezone.utc)
+
+
+def _hours_from_now(iso: str) -> float:
+    from datetime import datetime
+    return (datetime.fromisoformat(iso.replace("Z", "+00:00")) - _now()).total_seconds() / 3600
+
+
+GROUP_LABEL = {"hawaii": "Hawaii", "west_coast": "West Coast", "alaska": "Alaska", "pacific_islands": "Pacific isl."}
+
+
+def _arrivals(ev: dict, n: int = 3, future_only: bool = True) -> list[str]:
+    import event_tracker
+    rows = (ev.get("tracker") or {}).get("forecast") or []
+    out = []
+    for r in event_tracker.headline_places(rows):
+        if not r.get("arrival_utc"):
+            continue
+        if future_only and _hours_from_now(r["arrival_utc"]) < -0.25:
+            continue
+        out.append(f"{GROUP_LABEL.get(r['group'], r['group'])} ({r['name']}) {_clock(r['arrival_utc'])}")
+        if len(out) >= n:
+            break
+    return out
+
+
+def _link(ev: dict) -> str:
+    return f"{DASHBOARD_URL}report.html?id={ev['usgs_id']}"
+
+
+def quake_alert(ev: dict) -> dict:
     mag, place = ev.get("magnitude", "?"), ev.get("place", "?")
-    depth = ev.get("depth_km")
-    title = f"Quake M{mag} {place}"
-    body = (f"M{mag} earthquake, {place}, {_when(ev)}"
-            + (f", depth {depth:.0f} km" if isinstance(depth, (int, float)) else "")
-            + ".\nQualifies for a tsunami check. GPS data is checked from about 3 h after the quake "
-              "and re-checked every 2 h; you will get the result here.")
-    sms = f"QUAKE M{mag} {place} {_when(ev)}. Tsunami check started; result in ~3-5 h. {DASHBOARD_URL}"
+    arr = _arrivals(ev)
+    title = f"M{mag} {place}: tsunami possible"
+    body = (f"M{mag} earthquake, {place}, at {_clock(ev['quake_utc'])}. A tsunami is possible but not confirmed.\n"
+            + ("If one formed, first waves would reach:\n  " + "\n  ".join(arr) + "\n" if arr else "")
+            + "Watching deep-ocean buoys in its path; you will get CONFIRMED or NO TSUNAMI next.\n"
+            + f"{_link(ev)}\n{OFFICIAL}")
+    sms = (f"M{mag} {place} {_clock(ev['quake_utc'])}. Tsunami POSSIBLE. "
+           + ("If so: " + "; ".join(arr) + ". " if arr else "")
+           + f"Watching buoys. {_link(ev)}")
     return send(title, body, sms, priority="high", tags=["warning", "ocean"])
 
 
-def detector_result(ev: dict) -> dict:
-    p = ev.get("prediction") or {}
-    mag, place = ev.get("magnitude", "?"), ev.get("place", "?")
-    stage = "provisional" if p.get("provisional") else "final"
-    detected = bool(p.get("detected"))
-    v6 = p.get("v6") or {}
-    strict = bool(v6.get("detected"))
-    conf = p.get("combined_confidence")
-    n = len(p.get("stations_processed") or [])
-    if strict:
-        head = "SIGNAL"
-        verdict = "tsunami-like ionospheric signal (strict moveout test significant"
-        verdict += f", p={v6.get('p_value')})"
-    else:
-        head = "No signal"
-        verdict = ("no significant tsunami signal (the original pair test is not reported: in the "
-                   "2016-2026 study it fired on ~90% of quakes and quiet days alike)")
-    title = f"{head} ({stage}): M{mag} {place}"
-    lines = [f"Detector result ({stage}) for M{mag} {place}, {_when(ev)}: {verdict}.",
-             f"Stations: {n}. Combined confidence: {conf if conf is not None else 'n/a'}. "
-             f"Strict test: {v6.get('reason', 'n/a')}."]
-    if detected and p.get("detection_method"):
-        lines.append(f"Method: {p['detection_method']}.")
-    wf = p.get("wave_forecast") or {}
-    if detected and wf.get("predicted_wave_m") is not None:
-        lines.append(f"Rough forecast at Hilo: {wf['predicted_wave_m'] * 100:.0f} cm (low accuracy).")
-    lines.append("Research system, not an official warning. Follow NOAA/NWS tsunami.gov for official alerts.")
-    sms = f"{head} ({stage}) M{mag} {place}. Research only; official: tsunami.gov"
-    return send(title, "\n".join(lines), sms,
-                priority="urgent" if strict else "default",
-                tags=["rotating_light"] if strict else ["white_check_mark"])
+def confirmed(ev: dict) -> dict:
+    d = (ev.get("tracker") or {}).get("dart") or {}
+    f = d.get("first_confirmation") or {}
+    amp = f.get("amplitude_m")
+    n = d.get("confirmed", 0)
+    arr = _arrivals(ev)
+    title = f"TSUNAMI CONFIRMED: M{ev.get('magnitude')} {ev.get('place')}"
+    seen = (f"Deep-ocean buoy {f.get('buoy')} ({f.get('name')}) measured a {amp * 100:.0f} cm wave"
+            if amp is not None else "A deep-ocean buoy measured the wave")
+    body = (f"{seen}; {n} buoy(s) confirm so far. (Open-ocean height; waves grow near shore.)\n"
+            + ("First waves:\n  " + "\n  ".join(arr) + "\n" if arr else "")
+            + f"{_link(ev)}\n{OFFICIAL}")
+    sms = (f"TSUNAMI CONFIRMED M{ev.get('magnitude')} {ev.get('place')}: buoy saw "
+           + (f"{amp * 100:.0f} cm. " if amp is not None else "the wave. ")
+           + ("First waves: " + "; ".join(arr) + ". " if arr else "") + OFFICIAL)
+    return send(title, body, sms, priority="urgent", tags=["rotating_light", "ocean"])
+
+
+def no_tsunami(ev: dict) -> dict:
+    d = (ev.get("tracker") or {}).get("dart") or {}
+    n = sum(1 for b in d.get("buoys", []) if b["status"] == "no_signal")
+    title = f"No tsunami seen: M{ev.get('magnitude')} {ev.get('place')}"
+    body = (f"{n} deep-ocean buoys in the wave's path saw nothing. A damaging distant tsunami is unlikely. "
+            f"Tide gauges are still watched.\n{_link(ev)}")
+    sms = f"No tsunami: {n} ocean buoys saw nothing after M{ev.get('magnitude')} {ev.get('place')}. Stand down."
+    return send(title, body, sms, priority="default", tags=["white_check_mark"])
+
+
+def arrived(arg) -> dict:
+    ev, p = arg
+    rows = (ev.get("tracker") or {}).get("forecast") or []
+    nxt = [r for r in rows if r.get("arrival_utc") and r.get("group") != p.get("group")
+           and _hours_from_now(r["arrival_utc"]) > 0.1]
+    nxt_txt = f" Next: {nxt[0]['name']} {_clock(nxt[0]['arrival_utc'])}." if nxt else ""
+    title = f"Waves arriving: {p['name']} {p['max_m']:+.2f} m"
+    body = (f"Tsunami waves measured at the {p['name']} tide gauge: {p['max_m']:.2f} m so far, "
+            f"first at {_clock(p['arrival_utc'])} (forecast {_clock(p['predicted_arrival_utc'])})."
+            f"{nxt_txt}\n{_link(ev)}\n{OFFICIAL}")
+    sms = f"Waves at {p['name']}: {p['max_m']:.2f} m at {_clock(p['arrival_utc'])}.{nxt_txt}"
+    return send(title, body, sms, priority="high", tags=["ocean"])
 
 
 def big_quake_not_queued(nm: dict) -> dict:
     mag, place = nm.get("magnitude") or nm.get("mag", "?"), nm.get("place", "?")
     reason = nm.get("reason", "did not meet the tsunami-check criteria")
-    title = f"Quake M{mag} {place} (no tsunami check)"
-    body = (f"M{mag} earthquake, {place}. Not queued for a tsunami check: {reason}.")
-    sms = f"QUAKE M{mag} {place}. Not checked: {reason}."
+    title = f"M{mag} {place}: not a tsunami type"
+    body = f"M{mag} earthquake, {place}. No tsunami check: {reason}. Quakes like this rarely make tsunamis."
+    sms = f"M{mag} {place}: {reason}; tsunami unlikely."
     return send(title, body, sms, priority="default", tags=["earth_americas"])
+
+
+def quake_min_mag() -> float:
+    try:
+        return float(_env("ALERT_QUAKE_MIN_MAG", "7.0"))
+    except ValueError:
+        return 7.0
+
+
+def dispatch(due: list) -> None:
+    """Send the tracker's due alerts once each, in ladder order."""
+    fns = {"confirmed": confirmed, "no_tsunami": no_tsunami, "arrived": arrived}
+    for key, kind, payload in due:
+        ev = payload[0] if isinstance(payload, tuple) else payload
+        if float(ev.get("magnitude") or 0) < quake_min_mag():
+            continue
+        if kind == "no_tsunami" and f"confirmed:{ev['usgs_id']}" in _load_state().get("sent", {}):
+            continue
+        once(key, fns[kind], payload)
 
 
 # ── De-duplication (alert_state.json, committed by CI like the other JSON) ──
@@ -273,18 +365,11 @@ def once(key: str, fn, *args) -> dict | None:
     return res
 
 
-def result_key(ev: dict) -> str:
-    p = ev.get("prediction") or {}
-    stage = "provisional" if p.get("provisional") else "final"
-    v = "strict" if (p.get("v6") or {}).get("detected") else "none"
-    return f"result:{ev['usgs_id']}:{stage}:{v}"
-
-
 def near_miss_min_mag() -> float:
     try:
-        return float(_env("ALERT_NEAR_MISS_MIN_MAG", "7.0"))
+        return float(_env("ALERT_NEAR_MISS_MIN_MAG", "7.5"))
     except ValueError:
-        return 7.0
+        return 7.5
 
 
 if __name__ == "__main__":

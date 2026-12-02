@@ -1,0 +1,127 @@
+"""
+Event tracker: forecast -> ocean buoys -> tide gauges, every pipeline cycle
+==========================================================================
+For each recent queued earthquake (default: the last 30 h) this keeps
+`event["tracker"]` up to date:
+
+  forecast   arrival time at every forecast place (tsunami_travel.py, real
+             ocean depth; validated median error ~18 min)
+  dart       live DART buoy status (dart_live.py)
+  gauges     live tide-gauge arrivals (gauge_live.py)
+  stage      quake -> confirmed | no_tsunami -> arriving
+
+and returns the phone alerts that became due (alerts.py sends them, once).
+Isochrones for the dashboard map are written to reports/<id>.iso.json.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+log = logging.getLogger(__name__)
+
+TRACK_HOURS = 30
+NO_TSUNAMI_MIN_BUOYS = 3
+REPORTS = Path("reports")
+
+
+def _age_h(ev, now):
+    q = datetime.fromisoformat(ev["quake_utc"].replace("Z", "+00:00"))
+    return (now - q).total_seconds() / 3600
+
+
+def headline_places(rows, now=None, quake_utc=None):
+    """Earliest arrival per region group (Hawaii, Alaska, West Coast, islands)."""
+    best = {}
+    for r in rows:
+        if r.get("arrival_h") is None:
+            continue
+        g = r.get("group")
+        if g not in best or r["arrival_h"] < best[g]["arrival_h"]:
+            best[g] = r
+    order = ["hawaii", "west_coast", "alaska", "pacific_islands"]
+    return [best[g] for g in order if g in best]
+
+
+def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
+    """Refresh ev['tracker']; return list of (alert_key, alert_kind, payload)."""
+    import tsunami_travel as T
+    import dart_live
+    import gauge_live
+
+    now = now or datetime.now(timezone.utc)
+    tr = ev.setdefault("tracker", {})
+    due = []
+    if "forecast" not in tr:
+        tt, rows = T.forecast(ev["lat"], ev["lon"], ev["quake_utc"])
+        tr["forecast"] = rows
+        tr["forecast_error_min"] = T.TYPICAL_ERROR_MIN
+        try:
+            REPORTS.mkdir(exist_ok=True)
+            (REPORTS / f"{ev['usgs_id']}.iso.json").write_text(json.dumps(tt.isochrones_geojson()))
+        except Exception as e:
+            log.warning(f"isochrones not written: {e}")
+        tr["_tt"] = tt          # not serialised (popped before saving)
+    tt = tr.get("_tt")
+    try:
+        kw = {"fetch": dart_fetch} if dart_fetch else {}
+        tr["dart"] = dart_live.assess(ev["quake_utc"], ev["lat"], ev["lon"], now=now, tt=tt, **kw)
+    except Exception as e:
+        log.warning(f"DART stage failed for {ev['usgs_id']}: {e}")
+    try:
+        kw = {"fetch_fn": gauge_fetch} if gauge_fetch else {}
+        tr["gauges"] = gauge_live.assess(ev["quake_utc"], tr["forecast"], now=now, **kw)
+    except Exception as e:
+        log.warning(f"Gauge stage failed for {ev['usgs_id']}: {e}")
+    tr["updated_utc"] = now.isoformat()
+
+    # ── stage and alerts ────────────────────────────────────────────
+    d = tr.get("dart") or {}
+    g = tr.get("gauges") or {}
+    eid = ev["usgs_id"]
+    if d.get("confirmed"):
+        tr["stage"] = "confirmed"
+        due.append((f"confirmed:{eid}", "confirmed", ev))
+    else:
+        done = [b for b in d.get("buoys", []) if b["status"] == "no_signal"]
+        pending = [b for b in d.get("buoys", []) if b["status"] in ("waiting", "watching", "possible")]
+        if len(done) >= NO_TSUNAMI_MIN_BUOYS and not any(b["status"] == "possible" for b in d.get("buoys", [])):
+            tr["stage"] = "no_tsunami"
+            due.append((f"no_tsunami:{eid}", "no_tsunami", ev))
+        else:
+            tr.setdefault("stage", "quake")
+    arrived = [p for p in g.get("places", []) if p["status"] == "arrived"]
+    if arrived:
+        tr["stage"] = "arriving"
+        for grp in ("hawaii", "west_coast", "alaska", "pacific_islands"):
+            first = [p for p in arrived if p.get("group") == grp]
+            if first:
+                p = min(first, key=lambda x: x["arrival_h"])
+                due.append((f"arrived:{eid}:{grp}", "arrived", (ev, p)))
+    return due
+
+
+def serialisable(ev):
+    tr = ev.get("tracker")
+    if tr:
+        tr.pop("_tt", None)
+    return ev
+
+
+def run(queue, now=None):
+    """Update every event young enough to track; return alerts due."""
+    now = now or datetime.now(timezone.utc)
+    due = []
+    for ev in queue.get("events", []):
+        if not ev.get("quake_utc") or ev.get("lat") is None:
+            continue
+        if _age_h(ev, now) > TRACK_HOURS:
+            continue
+        try:
+            due += update(ev, now)
+        except Exception as e:
+            log.warning(f"tracker failed for {ev.get('usgs_id')}: {e}")
+        serialisable(ev)
+    return due

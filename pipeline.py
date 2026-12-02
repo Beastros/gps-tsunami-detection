@@ -40,7 +40,6 @@ import detector_runner
 import scorer
 import alerts
 import pipeline_health
-import notify_discord
 import dyfi_poller
 
 LOG_FILE = "pipeline.log"
@@ -70,18 +69,19 @@ def run_pipeline():
     usgs_listener.write_poll_log(new, queue, near_misses)
     log.info(f"  {new} new candidates")
 
-    # Discord (same webhook as predictions): Pacific near-misses — phone push via Discord app
-    if near_misses:
-        try:
-            notify_discord.send_near_miss_alerts(near_misses)
-        except Exception as d_err:
-            log.warning("Discord near-miss notification failed: %s", d_err)
-
-    # Phone alerts: new qualifying events, and big Pacific quakes that did not qualify
-    if new > 0:
-        new_events = [e for e in queue["events"] if e.get("status") == "queued"][-new:]
+    # Event tracker: forecast arrival times, live DART buoys, live tide gauges.
+    # One alert path (alerts.py), one push per ladder step per event.
+    try:
+        import event_tracker
+        due = event_tracker.run(queue)
+        usgs_listener.save_queue(queue)
+        new_events = [e for e in queue["events"] if e.get("status") == "queued"][-new:] if new > 0 else []
         for _ev in new_events:
-            alerts.once(f"queued:{_ev['usgs_id']}", alerts.event_queued, _ev)
+            if float(_ev.get("magnitude") or 0) >= alerts.quake_min_mag():
+                alerts.once(f"queued:{_ev['usgs_id']}", alerts.quake_alert, _ev)
+        alerts.dispatch(due)
+    except Exception as t_err:
+        log.warning("Event tracker / alerts failed: %s", t_err)
     for _nm in near_misses or []:
         try:
             if float(_nm.get("mag") or 0) >= alerts.near_miss_min_mag() and _nm.get("reason") != "below threshold":
@@ -93,48 +93,16 @@ def run_pipeline():
     log.info("\n[2/4] RINEX cache refresh + retroactive check + event download...")
     retro_triggered = rinex_downloader.main() or []
     for _info in retro_triggered:
-        try:
-            notify_discord.send_retroactive_triggered(_info)
-        except Exception as d_err:
-            log.warning("Discord retro trigger alert failed: %s", d_err)
+        log.info(f"  retroactive re-run queued: {_info}")
 
     # Step 3: Run detector
     log.info("\n[3/4] Running detector...")
     detector_runner.main()
 
-    # Discord alerts for newly predicted events (incl. retroactive re-runs)
+    # GPS-ionosphere detector results are research: shown on the dashboard, not pushed.
     _queue = usgs_listener.load_queue()
     for _evt in _queue.get("events", []):
-        if _evt.get("status") == "predicted" and not _evt.get("discord_alerted"):
-            try:
-                if _evt.get("retroactive_trigger") or _evt.get("retro_trigger_reason"):
-                    notify_discord.send_retroactive_completed(_evt)
-                    _evt.pop("retroactive_pending", None)
-                else:
-                    notify_discord.send_detection_alert(_evt)
-            except Exception as d_err:
-                log.warning("Discord detection alert failed: %s", d_err)
-            _evt["discord_alerted"] = True
-    # Phone alert with the detector result: first result, a change of verdict, and
-    # the final result. Only for recent events (not retroactive re-runs of old ones).
-    for _evt in _queue.get("events", []):
-        if _evt.get("status") not in ("predicted", "scored") or not _evt.get("prediction"):
-            continue
-        try:
-            _age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(
-                _evt["quake_utc"].replace("Z", "+00:00"))).total_seconds() / 3600
-            if _age_h <= 72:
-                alerts.once(alerts.result_key(_evt), alerts.detector_result, _evt)
-        except Exception as a_err:
-            log.warning("Result phone alert failed: %s", a_err)
-    for _evt in _queue.get("events", []):
-        if _evt.get("retroactive_pending") and _evt.get("status") == "rinex_failed":
-            try:
-                notify_discord.send_retroactive_aborted(
-                    _evt, "Download returned 0 files; will retry on a later cycle if CDDIS fills in."
-                )
-            except Exception as d_err:
-                log.warning("Discord retro abort alert failed: %s", d_err)
+        if _evt.get("retroactive_pending") and _evt.get("status") in ("predicted", "scored", "rinex_failed"):
             _evt.pop("retroactive_pending", None)
     usgs_listener.save_queue(_queue)
 
@@ -184,7 +152,7 @@ def main(once=False):
         except Exception as e:
             log.error(f"Pipeline cycle error: {e}")
             import traceback; traceback.print_exc()
-            notify_discord.send_pipeline_error("pipeline", str(e))
+            # pipeline_health.py raises a phone alert if cycles keep failing
 
         if once:
             # ── Fast poll check ────────────────────────────────────────────
