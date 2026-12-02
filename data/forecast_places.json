@@ -26,7 +26,7 @@
    "coops_id": "1612340"
   },
   {
-   "name": "Nawiliwili (Kauai)",
+   "name": "Nawiliwili, Kauai",
    "state": "HI",
    "group": "hawaii",
    "lat": 21.954,
@@ -50,7 +50,7 @@
    "coops_id": "9431647"
   },
   {
-   "name": "Newport (South Beach)",
+   "name": "Newport",
    "state": "OR",
    "group": "west_coast",
    "lat": 44.625,
@@ -58,7 +58,7 @@
    "coops_id": "9435380"
   },
   {
-   "name": "Astoria / Seaside",
+   "name": "Astoria",
    "state": "OR",
    "group": "west_coast",
    "lat": 46.207,
@@ -218,7 +218,7 @@
    "coops_id": "1770000"
   },
   {
-   "name": "Guam (Apra Harbor)",
+   "name": "Guam",
    "state": "GU",
    "group": "pacific_islands",
    "lat": 13.439,

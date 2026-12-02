@@ -234,7 +234,7 @@ def _arrivals(ev: dict, n: int = 3, future_only: bool = True) -> list[str]:
             continue
         if future_only and _hours_from_now(r["arrival_utc"]) < -0.25:
             continue
-        out.append(f"{GROUP_LABEL.get(r['group'], r['group'])} ({r['name']}) {_clock(r['arrival_utc'])}")
+        out.append(f"{r['name']} {_clock(r['arrival_utc'])}")
         if len(out) >= n:
             break
     return out
@@ -261,17 +261,17 @@ def quake_alert(ev: dict) -> dict:
 def confirmed(ev: dict) -> dict:
     d = (ev.get("tracker") or {}).get("dart") or {}
     f = d.get("first_confirmation") or {}
-    amp = f.get("amplitude_m")
+    amp = d.get("max_amplitude_m") or f.get("amplitude_m")
     n = d.get("confirmed", 0)
     arr = _arrivals(ev)
     title = f"TSUNAMI CONFIRMED: M{ev.get('magnitude')} {ev.get('place')}"
-    seen = (f"Deep-ocean buoy {f.get('buoy')} ({f.get('name')}) measured a {amp * 100:.0f} cm wave"
-            if amp is not None else "A deep-ocean buoy measured the wave")
+    seen = (f"Deep-ocean buoy {f.get('buoy')} ({f.get('name')}) tripped its tsunami trigger; "
+            f"largest wave so far {amp * 100:.0f} cm" if amp is not None else "A deep-ocean buoy measured the wave")
     body = (f"{seen}; {n} buoy(s) confirm so far. (Open-ocean height; waves grow near shore.)\n"
             + ("First waves:\n  " + "\n  ".join(arr) + "\n" if arr else "")
             + f"{_link(ev)}\n{OFFICIAL}")
-    sms = (f"TSUNAMI CONFIRMED M{ev.get('magnitude')} {ev.get('place')}: buoy saw "
-           + (f"{amp * 100:.0f} cm. " if amp is not None else "the wave. ")
+    sms = (f"TSUNAMI CONFIRMED M{ev.get('magnitude')} {ev.get('place')}: ocean buoy wave "
+           + (f"{amp * 100:.0f} cm. " if amp is not None else "seen. ")
            + ("First waves: " + "; ".join(arr) + ". " if arr else "") + OFFICIAL)
     return send(title, body, sms, priority="urgent", tags=["rotating_light", "ocean"])
 
@@ -279,10 +279,12 @@ def confirmed(ev: dict) -> dict:
 def no_tsunami(ev: dict) -> dict:
     d = (ev.get("tracker") or {}).get("dart") or {}
     n = sum(1 for b in d.get("buoys", []) if b["status"] == "no_signal")
-    title = f"No tsunami seen: M{ev.get('magnitude')} {ev.get('place')}"
-    body = (f"{n} deep-ocean buoys in the wave's path saw nothing. A damaging distant tsunami is unlikely. "
-            f"Tide gauges are still watched.\n{_link(ev)}")
-    sms = f"No tsunami: {n} ocean buoys saw nothing after M{ev.get('magnitude')} {ev.get('place')}. Stand down."
+    title = f"No significant tsunami: M{ev.get('magnitude')} {ev.get('place')}"
+    body = (f"{n} deep-ocean buoys in the wave's path passed their arrival window without triggering. "
+            f"A damaging distant tsunami is unlikely; small sea-level wiggles are still possible near the quake. "
+            f"Tide gauges stay on the dashboard.\n{_link(ev)}")
+    sms = (f"Stand down: no significant tsunami from M{ev.get('magnitude')} {ev.get('place')}. "
+           f"{n} ocean buoys saw nothing.")
     return send(title, body, sms, priority="default", tags=["white_check_mark"])
 
 

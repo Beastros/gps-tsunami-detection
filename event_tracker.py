@@ -42,7 +42,7 @@ def headline_places(rows, now=None, quake_utc=None):
         if g not in best or r["arrival_h"] < best[g]["arrival_h"]:
             best[g] = r
     order = ["hawaii", "west_coast", "alaska", "pacific_islands"]
-    return [best[g] for g in order if g in best]
+    return sorted([best[g] for g in order if g in best], key=lambda r: r["arrival_h"])
 
 
 def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
@@ -70,11 +70,35 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
         tr["dart"] = dart_live.assess(ev["quake_utc"], ev["lat"], ev["lon"], now=now, tt=tt, **kw)
     except Exception as e:
         log.warning(f"DART stage failed for {ev['usgs_id']}: {e}")
+    prev_d = {b["id"]: b for b in (tr.get("dart") or {}).get("buoys", [])}
+    prev_g = {p["name"]: p for p in (tr.get("gauges") or {}).get("places", [])}
     try:
         kw = {"fetch_fn": gauge_fetch} if gauge_fetch else {}
         tr["gauges"] = gauge_live.assess(ev["quake_utc"], tr["forecast"], now=now, **kw)
     except Exception as e:
         log.warning(f"Gauge stage failed for {ev['usgs_id']}: {e}")
+    # sticky: once a buoy confirmed or a gauge saw the wave, a later data gap must not undo it
+    for b in (tr.get("dart") or {}).get("buoys", []):
+        old = prev_d.get(b["id"])
+        if old and old["status"] == "confirmed" and b["status"] != "confirmed":
+            b.clear(); b.update(old)
+    for p in (tr.get("gauges") or {}).get("places", []):
+        old = prev_g.get(p["name"])
+        if old and old["status"] == "arrived" and (p["status"] != "arrived" or (p.get("max_m") or 0) < old["max_m"]):
+            keep = p.get("max_m") if p["status"] == "arrived" else None
+            p.clear(); p.update(old)
+            if keep and keep > old["max_m"]:
+                p["max_m"] = keep
+    d = tr.get("dart") or {}
+    if d.get("buoys"):
+        conf = [b for b in d["buoys"] if b["status"] == "confirmed"]
+        d["confirmed"] = len(conf)
+        d["max_amplitude_m"] = max((b["amplitude_m"] for b in conf), default=None)
+    g = tr.get("gauges") or {}
+    if g.get("places"):
+        arr = [p for p in g["places"] if p["status"] == "arrived"]
+        g["arrived"] = len(arr)
+        g["max_m"] = max((p["max_m"] for p in arr), default=None)
     tr["updated_utc"] = now.isoformat()
 
     # ── stage and alerts ────────────────────────────────────────────
@@ -85,9 +109,10 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
         tr["stage"] = "confirmed"
         due.append((f"confirmed:{eid}", "confirmed", ev))
     else:
+        # 'possible' (slow standard-mode data) does not block the stand-down: in the
+        # 2006-2025 backtest every one of those on quiet days was false.
         done = [b for b in d.get("buoys", []) if b["status"] == "no_signal"]
-        pending = [b for b in d.get("buoys", []) if b["status"] in ("waiting", "watching", "possible")]
-        if len(done) >= NO_TSUNAMI_MIN_BUOYS and not any(b["status"] == "possible" for b in d.get("buoys", [])):
+        if len(done) >= NO_TSUNAMI_MIN_BUOYS:
             tr["stage"] = "no_tsunami"
             due.append((f"no_tsunami:{eid}", "no_tsunami", ev))
         else:
