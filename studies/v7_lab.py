@@ -143,9 +143,11 @@ def stack(z2, fronts, n_links):
     return best
 
 
-def shift_null(c, fronts, n_links, S_obs, n=200, seed=0):
+def shift_null(c, fronts, n_links, S_obs, n=200, seed=0, clip=None):
     """v7's frozen null: circular shift inside every link independently."""
     z2 = c["z"] ** 2
+    if clip:
+        z2 = np.minimum(z2, clip)
     link = c["link"]
     sizes = np.bincount(link, minlength=n_links)
     starts = np.r_[0, np.cumsum(sizes)[:-1]]
@@ -200,9 +202,11 @@ def fake_origins(c, epi_lat, epi_lon, quake_unix, min_rot_deg=40, step_deg=10, s
 
 # ── variants ──────────────────────────────────────────────────────────────
 
-def evaluate(c, meta, speeds, taus, do_shift_null=True, do_origin=True, origin_kw=None):
+def evaluate(c, meta, speeds, taus, do_shift_null=True, do_origin=True, origin_kw=None, clip=None):
     q = np.datetime64(meta["quake_utc"].replace("+00:00", "")).astype("datetime64[s]").astype(float)
     z2 = c["z"] ** 2
+    if clip:
+        z2 = np.minimum(z2, clip)
     fr, n_links = fronts_for(c, meta["lat"], meta["lon"], q, speeds, taus)
     S, v, tau, nl, on = stack(z2, fr, n_links)
     res = {"S": round(S, 3), "v": v, "tau": tau, "links_on": nl,
@@ -210,7 +214,7 @@ def evaluate(c, meta, speeds, taus, do_shift_null=True, do_origin=True, origin_k
     if v is None:
         return res
     if do_shift_null:
-        res["p_shift"] = round(shift_null(c, fr, n_links, S), 4)
+        res["p_shift"] = round(shift_null(c, fr, n_links, S, clip=clip), 4)
     if do_origin:
         fakes = []
         for la, lo in fake_origins(c, meta["lat"], meta["lon"], q, **(origin_kw or {})):
@@ -233,6 +237,9 @@ VARIANTS = {
     # physical prior, chosen from ocean depth before running: c = sqrt(g h),
     # h = 4-6 km over the Pacific paths -> 198-243 m/s
     "v7phys": (np.arange(190, 251, 10), V.TAUS_MIN),
+    # robustness: cap each sample's z^2 at 25 (5 sigma) so broken arcs cannot dominate
+    "v7clip": (V.SPEEDS_MS, V.TAUS_MIN, {"clip": 25.0}),
+    "v7physclip": (np.arange(190, 251, 10), V.TAUS_MIN, {"clip": 25.0}),
 }
 
 
@@ -260,8 +267,8 @@ def main():
         else:
             row["n_links"] = int(c["link"].max()) + 1
             for name in args.variants.split(","):
-                sp, ta = VARIANTS[name]
-                row[name] = evaluate(c, m, sp, ta)
+                sp, ta, *kw = VARIANTS[name]
+                row[name] = evaluate(c, m, sp, ta, **(kw[0] if kw else {}))
         row["sec"] = round(time.time() - t0, 1)
         print("LAB " + json.dumps(row), flush=True)
 
