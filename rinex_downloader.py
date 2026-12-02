@@ -450,8 +450,21 @@ def ensure_brdc_nav(year: int, doy: int, yr2: str, station_code: str,
     brdc = dest_dir / f"brdc{doy:03d}0.{yr2}n.gz"
     if not (brdc.exists() and brdc.stat().st_size > 500):
         for url, _ in build_cddis_candidates(year, doy, yr2, "brdc", "n"):
-            if url.endswith(".gz") and download_file(url, brdc, sess):
-                break
+            if url.endswith(".gz"):
+                if download_file(url, brdc, sess):
+                    break
+            elif url.endswith(".Z"):
+                # archive files before Dec 2020 are Unix-compressed; store as .gz
+                tmpz = dest_dir / f"brdc{doy:03d}0.{yr2}n.Z"
+                if download_file(url, tmpz, sess):
+                    try:
+                        import gzip as _gz
+                        import ncompress
+                        brdc.write_bytes(_gz.compress(ncompress.decompress(tmpz.read_bytes())))
+                        tmpz.unlink(missing_ok=True)
+                        break
+                    except Exception as e:
+                        log.warning(f"brdc .Z decompress failed: {e}")
         else:
             return False
     shutil.copy2(brdc, dest)
