@@ -1,0 +1,237 @@
+{
+ "note": "Coastal forecast points; mostly NOAA CO-OPS tide gauge locations (station id given) so forecasts can be checked against observed water levels.",
+ "places": [
+  {
+   "name": "Hilo",
+   "state": "HI",
+   "group": "hawaii",
+   "lat": 19.73,
+   "lon": -155.06,
+   "coops_id": "1617760"
+  },
+  {
+   "name": "Kahului",
+   "state": "HI",
+   "group": "hawaii",
+   "lat": 20.895,
+   "lon": -156.477,
+   "coops_id": "1615680"
+  },
+  {
+   "name": "Honolulu",
+   "state": "HI",
+   "group": "hawaii",
+   "lat": 21.307,
+   "lon": -157.867,
+   "coops_id": "1612340"
+  },
+  {
+   "name": "Nawiliwili (Kauai)",
+   "state": "HI",
+   "group": "hawaii",
+   "lat": 21.954,
+   "lon": -159.356,
+   "coops_id": "1611400"
+  },
+  {
+   "name": "Crescent City",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 41.745,
+   "lon": -124.184,
+   "coops_id": "9419750"
+  },
+  {
+   "name": "Port Orford",
+   "state": "OR",
+   "group": "west_coast",
+   "lat": 42.739,
+   "lon": -124.498,
+   "coops_id": "9431647"
+  },
+  {
+   "name": "Newport (South Beach)",
+   "state": "OR",
+   "group": "west_coast",
+   "lat": 44.625,
+   "lon": -124.043,
+   "coops_id": "9435380"
+  },
+  {
+   "name": "Astoria / Seaside",
+   "state": "OR",
+   "group": "west_coast",
+   "lat": 46.207,
+   "lon": -123.768,
+   "coops_id": "9439040"
+  },
+  {
+   "name": "Westport",
+   "state": "WA",
+   "group": "west_coast",
+   "lat": 46.904,
+   "lon": -124.105,
+   "coops_id": "9441102"
+  },
+  {
+   "name": "La Push",
+   "state": "WA",
+   "group": "west_coast",
+   "lat": 47.913,
+   "lon": -124.637,
+   "coops_id": "9442396"
+  },
+  {
+   "name": "Neah Bay",
+   "state": "WA",
+   "group": "west_coast",
+   "lat": 48.368,
+   "lon": -124.612,
+   "coops_id": "9443090"
+  },
+  {
+   "name": "Port Angeles",
+   "state": "WA",
+   "group": "west_coast",
+   "lat": 48.125,
+   "lon": -123.44,
+   "coops_id": "9444090"
+  },
+  {
+   "name": "San Francisco",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 37.807,
+   "lon": -122.465,
+   "coops_id": "9414290"
+  },
+  {
+   "name": "Monterey",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 36.605,
+   "lon": -121.889,
+   "coops_id": "9413450"
+  },
+  {
+   "name": "Port San Luis",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 35.169,
+   "lon": -120.754,
+   "coops_id": "9412110"
+  },
+  {
+   "name": "Santa Monica",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 34.008,
+   "lon": -118.5,
+   "coops_id": "9410840"
+  },
+  {
+   "name": "Los Angeles",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 33.72,
+   "lon": -118.272,
+   "coops_id": "9410660"
+  },
+  {
+   "name": "San Diego",
+   "state": "CA",
+   "group": "west_coast",
+   "lat": 32.714,
+   "lon": -117.174,
+   "coops_id": "9410170"
+  },
+  {
+   "name": "Sitka",
+   "state": "AK",
+   "group": "alaska",
+   "lat": 57.052,
+   "lon": -135.342,
+   "coops_id": "9451600"
+  },
+  {
+   "name": "Seward",
+   "state": "AK",
+   "group": "alaska",
+   "lat": 60.12,
+   "lon": -149.427,
+   "coops_id": "9455090"
+  },
+  {
+   "name": "Kodiak",
+   "state": "AK",
+   "group": "alaska",
+   "lat": 57.731,
+   "lon": -152.514,
+   "coops_id": "9457292"
+  },
+  {
+   "name": "Sand Point",
+   "state": "AK",
+   "group": "alaska",
+   "lat": 55.337,
+   "lon": -160.502,
+   "coops_id": "9459450"
+  },
+  {
+   "name": "Unalaska",
+   "state": "AK",
+   "group": "alaska",
+   "lat": 53.88,
+   "lon": -166.537,
+   "coops_id": "9462620"
+  },
+  {
+   "name": "Adak",
+   "state": "AK",
+   "group": "alaska",
+   "lat": 51.861,
+   "lon": -176.632,
+   "coops_id": "9461380"
+  },
+  {
+   "name": "Midway",
+   "state": "US",
+   "group": "pacific_islands",
+   "lat": 28.212,
+   "lon": -177.36,
+   "coops_id": "1619910"
+  },
+  {
+   "name": "Wake Island",
+   "state": "US",
+   "group": "pacific_islands",
+   "lat": 19.29,
+   "lon": 166.618,
+   "coops_id": "1890000"
+  },
+  {
+   "name": "Pago Pago",
+   "state": "AS",
+   "group": "pacific_islands",
+   "lat": -14.28,
+   "lon": -170.69,
+   "coops_id": "1770000"
+  },
+  {
+   "name": "Guam (Apra Harbor)",
+   "state": "GU",
+   "group": "pacific_islands",
+   "lat": 13.439,
+   "lon": 144.653,
+   "coops_id": "1630000"
+  },
+  {
+   "name": "Kwajalein",
+   "state": "MH",
+   "group": "pacific_islands",
+   "lat": 8.732,
+   "lon": 167.736,
+   "coops_id": "1820000"
+  }
+ ]
+}
