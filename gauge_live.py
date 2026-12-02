@@ -129,6 +129,8 @@ def assess(quake_utc, forecast_rows, now=None, fetch_fn=fetch):
         a = p["arrival_h"]
         series = []
         if now >= quake + timedelta(hours=a - WINDOW_BEFORE_MIN / 60):
+            import time
+            time.sleep(0.5)                  # be gentle with NOAA's API
             series = fetch_fn(p["coops_id"], quake - timedelta(hours=26),
                               min(now, quake + timedelta(hours=a + WINDOW_AFTER_H)))
         rows.append(assess_place(p, a, quake, now, series))

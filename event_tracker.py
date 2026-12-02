@@ -23,7 +23,7 @@ from pathlib import Path
 log = logging.getLogger(__name__)
 
 TRACK_HOURS = 30
-TRACKER_VERSION = 3          # bump when stage/alert rules change; old reports are rebuilt
+TRACKER_VERSION = 4          # bump when stage/alert rules change; old reports are rebuilt
 NO_TSUNAMI_MIN_BUOYS = 3
 REPORTS = Path("reports")
 
