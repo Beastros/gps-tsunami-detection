@@ -94,14 +94,15 @@ TRACKER_PLACE = {"hilo": "Hilo", "midway": "Midway", "wake": "Wake Island", "pag
 def _tracker(ev: dict, prev: dict, compute: bool) -> dict | None:
     """Forecast / DART / gauge tracker for the report: live copy if the event is
     being tracked, else the previous report's, else computed once after the fact."""
-    if ev.get("tracker", {}).get("forecast"):
+    import event_tracker
+    if ev.get("tracker", {}).get("forecast") and ev["tracker"].get("version") == event_tracker.TRACKER_VERSION:
         tr = ev["tracker"]
-    elif (prev.get("tracker") or {}).get("forecast"):
+    elif (prev.get("tracker") or {}).get("forecast") and prev["tracker"].get("version") == event_tracker.TRACKER_VERSION:
         return prev["tracker"]
     elif compute:
         import copy
-        import event_tracker
         e2 = copy.deepcopy(ev)
+        e2.pop("tracker", None)
         q = _utc(ev["quake_utc"])
         try:
             event_tracker.update(e2, now=min(datetime.now(timezone.utc), q + timedelta(hours=event_tracker.TRACK_HOURS)))
@@ -118,7 +119,7 @@ def _tracker(ev: dict, prev: dict, compute: bool) -> dict | None:
     keep_p = ("name", "state", "group", "status", "predicted_arrival_utc", "predicted_arrival_h", "arrival_utc",
               "arrival_h", "max_m", "peak_m", "error_min", "threshold_m")
     return {
-        "stage": tr.get("stage"), "updated_utc": tr.get("updated_utc"),
+        "stage": tr.get("stage"), "updated_utc": tr.get("updated_utc"), "version": tr.get("version"),
         "forecast_error_min": tr.get("forecast_error_min"),
         "forecast": [{k: r.get(k) for k in ("name", "state", "group", "lat", "lon", "arrival_h", "arrival_utc")}
                      for r in tr.get("forecast", [])],

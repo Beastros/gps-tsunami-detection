@@ -23,6 +23,7 @@ from pathlib import Path
 log = logging.getLogger(__name__)
 
 TRACK_HOURS = 30
+TRACKER_VERSION = 2          # bump when stage/alert rules change; old reports are rebuilt
 NO_TSUNAMI_MIN_BUOYS = 3
 REPORTS = Path("reports")
 
@@ -108,6 +109,7 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
         g["arrived"] = len(arr)
         g["max_m"] = max((p["max_m"] for p in arr), default=None)
     tr["updated_utc"] = now.isoformat()
+    tr["version"] = TRACKER_VERSION
 
     # ── stage and alerts ────────────────────────────────────────────
     d = tr.get("dart") or {}
