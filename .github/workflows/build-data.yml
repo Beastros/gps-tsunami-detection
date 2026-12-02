@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "bathy | arrivals"
+        description: "bathy | arrivals | replays"
         required: true
         default: "bathy"
 
@@ -31,13 +31,14 @@ jobs:
           case "$WHAT" in
             bathy) python scripts/build_bathy.py ;;
             arrivals) python scripts/build_arrivals.py ;;
+            replays) python scripts/build_replays.py ;;
             *) echo "unknown"; exit 1 ;;
           esac
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ replays/ 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Data: build ${{ github.event.inputs.what }}"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
