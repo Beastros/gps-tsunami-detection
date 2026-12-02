@@ -73,6 +73,7 @@ jobs:
             echo "::group::Cycle $cycle  $(date -u +%Y-%m-%dT%H:%MZ)"
             # Pick up code and data pushed since the last cycle (scripts are re-read each run).
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            pip install -q -r requirements.txt requests || echo "::warning::pip install failed"
             timeout 600 python dyfi_poller.py || echo "::warning::dyfi_poller failed"
             timeout 3000 python pipeline.py --once || echo "::warning::pipeline cycle failed"
             git add poll_log.json event_queue.json dyfi_pings.json running_log.json
