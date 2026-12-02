@@ -12,6 +12,10 @@ on:
       script:
         description: "Script name in studies/lab/ (e.g. tohoku_profile.py)"
         required: true
+      shards:
+        description: "Parallel copies (script reads SHARD / SHARDS env)"
+        required: false
+        default: "1"
 
 permissions:
   contents: read
@@ -20,6 +24,10 @@ permissions:
 jobs:
   exec:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(format('[{0}]', github.event.inputs.shards == '8' && '0,1,2,3,4,5,6,7' || '0')) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +51,8 @@ jobs:
           EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
           EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
           SCRIPT: ${{ github.event.inputs.script }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ github.event.inputs.shards }}
         run: |
           case "$SCRIPT" in */*|*..*) echo "script must be a plain file name in studies/lab/"; exit 1;; esac
           python "studies/lab/$SCRIPT"

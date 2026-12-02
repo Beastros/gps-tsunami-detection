@@ -26,8 +26,9 @@ for p in Path(META).rglob("shard*.json"):
     for r in json.load(open(p)):
         meta[r["usgs_id"]] = r
 files = {p.stem: p for p in Path(LINKS).rglob("*.npz")}
+SHARD, SHARDS = int(os.environ.get("SHARD", 0)), int(os.environ.get("SHARDS", 1))
 rows = []
-for cid, m in meta.items():
+for cid, m in sorted(meta.items())[SHARD::SHARDS]:
     if cid not in files:
         continue
     c = L.load_case(files[cid])
