@@ -6,8 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       runs:
-        description: "Comma-separated study run ids whose links/shard artifacts to fetch"
-        required: true
+        description: "Comma-separated study run ids whose links/shard artifacts to fetch (or 'none')"
+        required: false
+        default: "none"
       script:
         description: "Script name in studies/lab/ (e.g. tohoku_profile.py)"
         required: true
@@ -29,6 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUNS: ${{ github.event.inputs.runs }}
         run: |
+          [ "$RUNS" = "none" ] && exit 0
           for r in ${RUNS//,/ }; do
             gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'links*' -D "links/$r" || true
             gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'shard*' -D "meta/$r" || true
