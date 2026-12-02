@@ -206,6 +206,20 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
   .table-scroll,.events-scroll{overflow-x:auto}
   .map-legend{position:static!important;margin:8px;display:grid;grid-template-columns:1fr 1fr;line-height:1.9!important}
 }
+
+.act{border-radius:6px;padding:18px 20px;margin:4px 0 16px;border:1px solid;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;cursor:pointer}
+.act .big{font-family:var(--font-d);font-size:20px;letter-spacing:.08em}
+.act .what{font-size:14px;color:var(--text);margin-top:4px}
+.act .cd{font-family:var(--font-m);font-size:26px;color:var(--text-hi);text-align:right}
+.act .cd small{display:block;font-size:11px;color:var(--dim)}
+.act-confirmed,.act-arriving{border-color:var(--danger);background:rgba(255,74,74,.1)} .act-confirmed .big,.act-arriving .big{color:var(--danger)}
+.act-quake{border-color:var(--warn);background:rgba(255,167,38,.08)} .act-quake .big{color:var(--warn)}
+.act-no_tsunami{border-color:rgba(0,255,157,.5);background:rgba(0,255,157,.06)} .act-no_tsunami .big{color:var(--accent2)}
+.act-calm{border-color:var(--border);background:var(--surface);cursor:default} .act-calm .big{color:var(--accent2);font-size:15px}
+.ladder-explain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.ladder-explain div{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px 12px;font-size:12px;color:var(--dim)}
+.ladder-explain b{display:block;font-family:var(--font-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;font-weight:500}
+@media(max-width:800px){.ladder-explain{grid-template-columns:1fr 1fr}.act .cd{text-align:left}}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E6L8R0GG76"></script>
@@ -242,6 +256,13 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
 <!-- DASHBOARD -->
 <div id="tab-dashboard" class="tab-pane active">
 <div class="main">
+  <div id="active-event"></div>
+  <div class="ladder-explain">
+    <div><b>1 · Quake</b><span>USGS reports a big Pacific quake. Arrival times for every coast are computed from real ocean depth within minutes.</span></div>
+    <div><b>2 · Ocean buoys</b><span>Deep-ocean DART buoys in the wave's path confirm a tsunami, usually 20–60 min after the quake and hours before it reaches Hawaii or the West Coast.</span></div>
+    <div><b>3 · Coast gauges</b><span>NOAA tide gauges measure the waves as they arrive. Each step sends one phone alert.</span></div>
+    <div><b>4 · Ionosphere</b><span>Research: GPS signals over Hawaii and the West Coast, tested on 13 past tsunamis. Results stay on the dashboard.</span></div>
+  </div>
   <div class="sw-panel">
     <div class="sw-header">
       <span class="sw-title">SPACE WEATHER QUALITY</span>
@@ -960,36 +981,43 @@ function renderLog(d){
     .sort((a,b)=>String(b.quake_utc).localeCompare(String(a.quake_utc)));
   const lead = m => m==null ? '<span style="color:var(--dim)">&mdash;</span>'
     : '<span style="color:'+(m>=0?'var(--accent2)':'var(--danger)')+'">'+(m>=0?'':'&minus;')+Math.floor(Math.abs(m)/60)+'h '+String(Math.abs(m)%60).padStart(2,'0')+'m</span>';
+  const STAGE={confirmed:['TSUNAMI','var(--danger)'],arriving:['TSUNAMI','var(--danger)'],no_tsunami:['none','var(--accent2)'],quake:['watching','var(--warn)']};
+  const hm = h => h==null ? '&mdash;' : Math.floor(h)+'h '+String(Math.round((h%1)*60)).padStart(2,'0')+'m';
   const rows = all.map(e=>{
     const r = R[e.usgs_id] || {};
-    const verdict = r.verdict==='signal' ? '<span class="det-badge" style="color:var(--danger);border-color:var(--danger)">SIGNAL</span>'
-      : r.verdict==='no_signal' ? '<span class="det-badge" style="color:var(--accent2)">no signal</span>'
-      : r.verdict==='legacy' ? '<span class="det-badge" style="color:var(--warn)">pre-v7</span>'
-      : '<span style="color:var(--dim)">pending</span>';
-    const obs = r.tsunami_observed===true ? '<span style="color:var(--warn)">yes</span>' : r.tsunami_observed===false ? '<span style="color:var(--dim)">no</span>' : '<span style="color:var(--dim)">&mdash;</span>';
-    const arr = r.first_arrival_h!=null ? esc((r.first_gauge||'').split(',')[0])+' +'+r.first_arrival_h.toFixed(1)+'h'+(r.first_arrival_basis==='estimated'?' (est.)':'') : '&mdash;';
+    const sg = STAGE[r.stage];
+    const stage = sg ? '<span class="det-badge" style="color:'+sg[1]+';border-color:'+sg[1]+'">'+sg[0]+'</span>' : '<span style="color:var(--dim)">&mdash;</span>';
+    const buoys = r.buoys_confirmed ? '<span style="color:var(--danger)">'+r.buoys_confirmed+' &middot; '+(r.buoy_max_m*100).toFixed(0)+' cm</span>'
+      : r.stage==='no_tsunami' ? '<span style="color:var(--dim)">quiet</span>' : '<span style="color:var(--dim)">&mdash;</span>';
+    const coast = r.gauge_max_m!=null ? '<span style="color:var(--warn)">'+r.gauge_max_m.toFixed(2)+' m</span>' : '<span style="color:var(--dim)">&mdash;</span>';
+    const first = r.first_us_place ? esc(r.first_us_place)+' '+hm(r.first_us_arrival_h) : '&mdash;';
+    const warn = (r.confirmed_h!=null && r.first_us_arrival_h!=null) ? lead(Math.round((r.first_us_arrival_h-r.confirmed_h)*60)) : '<span style="color:var(--dim)">&mdash;</span>';
+    const iono = r.verdict==='signal' ? '<span style="color:var(--danger)">signal</span>' : r.verdict==='no_signal' ? '<span style="color:var(--dim)">none</span>' : '<span style="color:var(--dim)">&mdash;</span>';
     const href = 'report.html?id='+encodeURIComponent(e.usgs_id);
     return '<tr class="evt-row" onclick="location.href=\''+href+'\'" style="cursor:pointer">'
       +'<td>'+fmtDate(e.quake_utc)+'</td>'
-      +'<td>'+esc(e.place||'--')+(r.provisional?' <span style="color:var(--gold);font-size:10px">PROVISIONAL</span>':'')+'</td>'
+      +'<td>'+esc(e.place||'--')+'</td>'
       +'<td style="font-family:var(--font-m)">Mw '+(e.magnitude!=null?Number(e.magnitude).toFixed(1):'--')+'</td>'
-      +'<td>'+verdict+'</td>'
-      +'<td style="font-family:var(--font-m)">'+obs+'</td>'
-      +'<td style="font-family:var(--font-m);font-size:11px">'+arr+'</td>'
-      +'<td style="font-family:var(--font-m)" title="Quake alert time before the wave reached the first gauge">'+lead(r.quake_alert_lead_min)+'</td>'
-      +'<td style="font-family:var(--font-m)" title="Ionospheric signal time before the wave reached the first gauge">'+lead(r.signal_lead_min)+'</td>'
+      +'<td>'+stage+'</td>'
+      +'<td style="font-family:var(--font-m)">'+buoys+'</td>'
+      +'<td style="font-family:var(--font-m)">'+coast+'</td>'
+      +'<td style="font-family:var(--font-m);font-size:11px">'+first+'</td>'
+      +'<td style="font-family:var(--font-m)">'+warn+'</td>'
+      +'<td style="font-family:var(--font-m);font-size:11px">'+iono+'</td>'
       +'<td><a href="'+href+'" onclick="event.stopPropagation()">Report &rarr;</a></td>'
       +'</tr>';
   }).join('');
 
   el('events-body').innerHTML='<table class="data-table"><thead><tr>'
     +'<th>Date (UTC)</th><th>Location</th><th>Mw</th>'
-    +'<th title="v7 per-link wave-front detector">Ionosphere</th>'
-    +'<th title="Tsunami recorded by NOAA tide gauges">Tsunami seen</th>'
-    +'<th title="First tide gauge the wave reached (or estimated)">First wave</th>'
-    +'<th title="Quake alert lead time before that wave">Quake alert lead</th>'
-    +'<th title="Ionospheric signal lead time before that wave">Signal lead</th>'
+    +'<th title="Tsunami status from ocean buoys and tide gauges">Tsunami</th>'
+    +'<th title="Deep-ocean buoys that confirmed the wave, and the largest open-ocean wave">Ocean buoys</th>'
+    +'<th title="Largest wave measured at a NOAA coastal tide gauge">Coast max</th>'
+    +'<th title="First US coast the wave reaches (forecast from real ocean depth)">First US wave</th>'
+    +'<th title="How long before that first US wave the buoys confirmed the tsunami">Buoy warning</th>'
+    +'<th title="Research: GPS ionosphere detector">Ionosphere</th>'
     +'<th></th></tr></thead><tbody>'+rows+'</tbody></table>';
+  renderActive(all, R);
 }
 
 loadSW();
@@ -1004,6 +1032,27 @@ setInterval(function(){
 // When the tab becomes active again, immediately refresh data.
 window.addEventListener('focus',function(){loadPipeline();loadSW();loadDyfi();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){loadPipeline();loadSW();loadDyfi();}});
+function renderActive(all, R){
+  const box=document.getElementById('active-event'); if(!box) return;
+  const now=Date.now();
+  const act=all.filter(e=>R[e.usgs_id]&&R[e.usgs_id].stage&&(now-new Date(e.quake_utc))<30*3.6e6)
+               .sort((a,b)=>String(b.quake_utc).localeCompare(String(a.quake_utc)))[0];
+  if(!act){
+    const last=all.find(e=>R[e.usgs_id]&&R[e.usgs_id].stage);
+    box.innerHTML='<div class="act act-calm"><div><div class="big">NO ACTIVE TSUNAMI THREAT</div><div class="what">No large Pacific quake in the last 30 hours.'+(last?' Last tracked: M'+Number(last.magnitude).toFixed(1)+' '+esc(last.place)+' ('+fmtDate(last.quake_utc)+').':'')+'</div></div></div>';
+    return;
+  }
+  const r=R[act.usgs_id], st=r.stage;
+  const big={confirmed:'TSUNAMI CONFIRMED',arriving:'TSUNAMI · WAVES ARRIVING',no_tsunami:'NO SIGNIFICANT TSUNAMI',quake:'TSUNAMI POSSIBLE · WATCHING'}[st]||st;
+  let what='M'+Number(act.magnitude).toFixed(1)+' '+esc(act.place)+' · '+fmtDate(act.quake_utc)+'. ';
+  if(st==='confirmed'||st==='arriving') what+=r.buoys_confirmed+' ocean buoy'+(r.buoys_confirmed>1?'s':'')+' confirmed, up to '+(r.buoy_max_m*100).toFixed(0)+' cm in open ocean.'+(r.gauge_max_m!=null?' Coast so far: '+r.gauge_max_m.toFixed(2)+' m.':'');
+  else if(st==='no_tsunami') what+='Ocean buoys in the wave\'s path saw nothing.';
+  else what+='Waiting for the deep-ocean buoys in its path.';
+  let cd='';
+  if(r.next_arrival_utc&&st!=='no_tsunami'){const m=Math.round((new Date(r.next_arrival_utc)-now)/60000); if(m>0) cd='<div class="cd">'+(m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min')+'<small>until first waves at '+esc(r.next_place)+'</small></div>';}
+  box.innerHTML='<div class="act act-'+st+'" onclick="location.href=\'report.html?id='+encodeURIComponent(act.usgs_id)+'\'"><div><div class="big">'+big+'</div><div class="what">'+what+' <a href="report.html?id='+encodeURIComponent(act.usgs_id)+'">Open report &rarr;</a></div></div>'+cd+'</div>';
+}
+
 async function loadHealth(){
   const grid=el('health-grid'); if(!grid) return;
   let h=null;
