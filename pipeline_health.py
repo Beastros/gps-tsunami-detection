@@ -141,6 +141,24 @@ def check_ionosonde() -> dict:
         return _res("fail", f"ionosonde check failed: {e}")
 
 
+def check_tide_gauges() -> dict:
+    """NOAA CO-OPS gauges used by the coast stage: recent water level at a few key sites."""
+    try:
+        import gauge_live
+        probe = {"1617760": "Hilo", "9419750": "Crescent City", "9410660": "Los Angeles", "9455090": "Seward"}
+        end = _now()
+        got = []
+        for sid, name in probe.items():
+            rows = gauge_live._get("water_level", sid, end - timedelta(hours=3), end)
+            if rows and (end - rows[-1][0]) < timedelta(hours=2):
+                got.append(name)
+        status = "ok" if len(got) >= 3 else "warn" if got else "fail"
+        return _res(status, f"{len(got)}/{len(probe)} key gauges reporting in the last 2 h"
+                    + (f" ({', '.join(got)})" if got and len(got) < len(probe) else ""))
+    except Exception as e:
+        return _res("fail", f"tide gauge check failed: {e}")
+
+
 def check_alerts() -> dict:
     try:
         import alerts
@@ -165,7 +183,7 @@ CHECKS = {
     "last_event": ("Data reaching the detector", check_last_event),
     "dart": ("DART buoys (NOAA NDBC)", check_dart),
     "space_weather": ("Space weather (NOAA SWPC)", check_space_weather),
-    "ionosonde": ("Ionosondes (GIRO)", check_ionosonde),
+    "tide_gauges": ("NOAA tide gauges", check_tide_gauges),
     "alerts": ("Phone alerts", check_alerts),
 }
 
