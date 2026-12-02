@@ -115,8 +115,8 @@ def _bandpass(x, fs):
 def extract_links(obs_path, nav, sid, lat, lon, alt, keplerian_to_ecef):
     """List of links: dict(sid, sv, t [UTC datetime64 array, STEP_S], z, ipp_lat, ipp_lon)."""
     try:
-        import georinex as gr
-        obs = gr.load(str(obs_path), use="G")
+        from fast_rinex import load_gps
+        obs = load_gps(obs_path)
     except Exception as e:
         log.warning(f"v7 load failed {obs_path}: {e}")
         return []

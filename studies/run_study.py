@@ -50,7 +50,7 @@ BIG_START, BIG_END, BIG_MIN_MAG = "2000-01-01", "2015-12-31", 7.8
 BIG_CONTROL_OFFSETS_DAYS = (-7, 7, -14, 14, -21, 21, -28)
 PIPELINE_FILES = [
     "rinex_downloader.py", "detector_runner.py", "scorer.py", "space_weather.py",
-    "ionosonde_checker.py", "dart_checker.py", "dyfi_checker.py", "retroactive_rinex.py", "v7_links.py",
+    "ionosonde_checker.py", "dart_checker.py", "dyfi_checker.py", "retroactive_rinex.py", "v7_links.py", "fast_rinex.py",
     "dart_stations_pacific.json", "igs_station_catalog.json", "rinex_station_aliases.json",
 ]
 
