@@ -40,6 +40,8 @@ jobs:
         env:
           LINKS_DIR: links
           META_DIR: meta
+          EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+          EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
           SCRIPT: ${{ github.event.inputs.script }}
         run: |
           case "$SCRIPT" in */*|*..*) echo "script must be a plain file name in studies/lab/"; exit 1;; esac
