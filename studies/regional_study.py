@@ -70,7 +70,7 @@ def hav_km(la1, lo1, la2, lo2):
 
 
 def fdsn(params):
-    q = "&".join(f"{k}={v}" for k, v in {"format": "geojson", **params}.items())
+    q = urllib.parse.urlencode({"format": "geojson", **params})
     for attempt in range(4):
         try:
             return json.loads(urllib.request.urlopen(f"{FDSN}?{q}", timeout=60).read())["features"]
