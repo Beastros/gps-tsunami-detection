@@ -1,0 +1,43 @@
+name: Build static data (bathymetry, observed arrivals)
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "bathy | arrivals"
+        required: true
+        default: "bathy"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-push-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt requests
+      - name: Build
+        env:
+          WHAT: ${{ github.event.inputs.what }}
+        run: |
+          case "$WHAT" in
+            bathy) python scripts/build_bathy.py ;;
+            arrivals) python scripts/build_arrivals.py ;;
+            *) echo "unknown"; exit 1 ;;
+          esac
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Data: build ${{ github.event.inputs.what }}"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
