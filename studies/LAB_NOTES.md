@@ -62,3 +62,29 @@ Detector `v7physclip` on one region's NOAA CORS links. **Alarm if S exceeds the 
 | alaska_south | 4.12 | max of 20 quiet days |
 
 **Next test.** Run 6 fresh quiet days per event, at offsets never used before (±28 to ±63 days), and count false alarms against these frozen thresholds.
+
+## 2026-12-01 (night): fresh quiet days and causal timing
+
+**Fresh quiet days (run 46787129444).** These were never used to set anything. The frozen per-region thresholds fired on 6 of 217, about 3%:
+
+| Region | False alarms |
+|---|---|
+| Hawaii | 2/61 |
+| Pacific NW | 1/58 |
+| California | 3/58 |
+| Alaska | 0/40 |
+
+That matches the roughly 1-in-27 rate the thresholds were set for, so false-alarm calibration holds out of sample.
+
+**Causal timing (`studies/lab/causal_regional.py`).** The score uses only data recorded up to a cutoff around the estimated arrival. Thresholds are set from the original quiet days and tested on the fresh ones.
+
+- **Hawaii, arrival estimate − 30 min:** Kamchatka (S 11.5), Kermadec and Tohoku clear the threshold, with 3/77 fresh-quiet false alarms. At the estimate itself, Kamchatka, Tohoku and Simeonof clear it.
+- **The arrival estimate is late.** It uses distance / 200 m/s to the region's centroid. Observed first arrivals in Hawaii were about 1 h earlier: Tohoku about 7.4 h after the quake against an estimate of 8.5 h, and Kamchatka about 5.8 h against 7.1 h.
+- **So Hawaii detections land around or after the wave reaches the islands.** That fits the physics: the pierce points of Hawaii's receivers lie within a few hundred km of the islands, and the ionospheric response lags the sea surface by 10–30 min.
+- **West Coast and Alaska:** nothing is reliable before arrival.
+
+### Conclusion
+
+A dense Hawaii network confirms the largest far-field tsunamis (Kamchatka 2025, Tohoku 2011, Kuril 2006) with about 3–4% false alarms per event check. The confirmation arrives as the wave reaches Hawaii, not before.
+
+Its warning value is downstream. A Hawaii confirmation comes about 2–3 h before the same wave reaches California and the Pacific Northwest (Tohoku and Kamchatka). For Hawaii itself it gives no lead time, and for a Cascadia event it cannot help: waves reach the coast in 15–30 min. For Cascadia the quake alert is the warning.
