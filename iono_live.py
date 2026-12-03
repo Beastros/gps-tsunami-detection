@@ -36,7 +36,6 @@ THRESHOLD_S = 6.09
 VARIANT = "v7physclipS"
 RULE_FROZEN = "2026-12-01"
 CORS_LATENCY_H = 4.0          # daily files appear a few hours after the UTC day ends
-GIVE_UP_DAYS = 6
 MAX_PER_CYCLE = 1             # one event per pipeline cycle (each takes a few minutes)
 
 
@@ -133,10 +132,8 @@ def update_queue(queue: dict, now: datetime | None = None) -> int:
         cur = ev.get("ionosphere_live") or {}
         if cur.get("status") in ("done", "not_applicable", "gave_up", "no_data", "error"):
             continue
-        q = datetime.fromisoformat(ev["quake_utc"].replace("Z", "+00:00"))
-        if now - q > timedelta(days=GIVE_UP_DAYS):
-            if cur:
-                ev["ionosphere_live"] = {**cur, "status": "gave_up"}
+        if cur.get("attempts", 0) >= 4:
+            ev["ionosphere_live"] = {**cur, "status": "gave_up"}
             continue
         try:
             p = plan(ev)

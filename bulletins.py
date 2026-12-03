@@ -180,7 +180,10 @@ def parse_text(text: str) -> dict:
     level = _level(head, flat)
     obs = []
     for m in OBS_PTWC.finditer(up):
-        obs.append({"place": m.group(1).title(), "time_hhmm": m.group(6), "amplitude_m": float(m.group(7))})
+        la = float(m.group(2)) * (-1 if m.group(3) == "S" else 1)
+        lo = float(m.group(4)) * (-1 if m.group(5) == "W" else 1)
+        obs.append({"place": m.group(1).title(), "lat": la, "lon": lo, "time_hhmm": m.group(6),
+                    "amplitude_m": float(m.group(7))})
     if not obs:
         obs = _ntwc_obs(text)
     final = bool(re.search(r"(?:LAST|FINAL) (?:U\.S\. )?(?:NATIONAL TSUNAMI WARNING CENTER |PTWC )?(?:TSUNAMI )?"
@@ -254,7 +257,8 @@ def update_queue(queue: dict, now: datetime | None = None, max_age_h: float = 72
         q = datetime.fromisoformat(ev["quake_utc"].replace("Z", "+00:00"))
         age = (now - q).total_seconds() / 3600
         off = ev.get("official") or {}
-        if off and age > max_age_h and off.get("final_check"):
+        stale = any("lat" not in o for o in off.get("observed") or [])   # parsed before positions were kept
+        if off and age > max_age_h and off.get("final_check") and not stale:
             continue
         day = q.strftime("%Y-%m-%d")
         if day not in cache:

@@ -53,6 +53,12 @@ VALIDATION = [
 ]
 
 
+def _km(a, b, c, d):
+    a, b, c, d = map(math.radians, (a, b, c, d))
+    h = math.sin((c - a) / 2) ** 2 + math.cos(a) * math.cos(c) * math.sin((d - b) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(min(1, h)))
+
+
 def _utc(s):
     if not s:
         return None
@@ -70,7 +76,10 @@ def truth_of(r: dict) -> dict:
     obs = off.get("observed") or []
     if obs:
         top = max(obs, key=lambda o: o["amplitude_m"])
-        return {"max_m": top["amplitude_m"], "where": top["place"], "source": "warning-centre messages"}
+        e = r["event"]
+        d = None if top.get("lat") is None else round(_km(e["lat"], e["lon"], top["lat"], top["lon"]))
+        return {"max_m": top["amplitude_m"], "where": top["place"], "km_from_quake": d,
+                "source": "warning-centre messages"}
     tr = r.get("tracker") or {}
     arrived = [p for p in (tr.get("gauges") or {}).get("places", []) if p.get("status") == "arrived"]
     if arrived:
