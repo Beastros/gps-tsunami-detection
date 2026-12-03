@@ -111,3 +111,26 @@ Its warning value is downstream. A Hawaii confirmation comes about 2–3 h befor
 | Illapel | 40 min | 0.12 m | — |
 
 The event-mode requirement was chosen after seeing this backtest, but it is a physical criterion (the buoy's independent trigger), not a tuned number. Frozen 2026-12-02.
+
+## 2026-12-03: wave size from buoy amplitude, and a DART spike guard
+
+**Question.** Once buoys confirm a tsunami, can their open-ocean amplitude predict the largest wave at a US tide gauge?
+
+**Data.** `studies/lab/wave_size_data.py` (lab run 47039214360) → `data/wave_size_data.json`: every NCEI Pacific earthquake tsunami 2006–2025 (M ≥ 7.0) with a tide-gauge maximum at one of the 29 forecast places, and the frozen live DART stage run as of quake + 16 h. 28 events with far-field (> 1000 km) records, 361 place-event pairs, 272 with a usable buoy known at least 30 min before the forecast arrival.
+
+**Rules fixed before any fit** (`studies/wave_size_study.py`, committed first): M0 magnitude only; M1 directional-buoy amplitude × geometric spreading × shrunk site term; leave one event out; M1 goes live only if it beats M0 on median factor error and has ≥ 50% within a factor of 2.
+
+**Result (`studies/wave_size_results.json`):**
+
+| Leave-one-event-out | Median factor error | Within ×2 | NOAA class correct |
+|---|---|---|---|
+| M0, magnitude only (same 272 pairs) | 1.62 | 65% | 81% |
+| M1, buoy-scaled | 1.62 | 62% | 79% |
+
+**Decision: M1 does not go live.** It did not beat magnitude alone.
+
+**Noticed afterwards (exploratory, not a test):** most pairs are small far-field waves (under 0.3 m), where both models are equally rough. For the waves that matter, M1 was much better: waves ≥ 0.5 m (43 pairs, 7 events) median factor 1.61 vs 2.91 for M0; ≥ 0.3 m (75 pairs, 9 events) 1.61 vs 1.91. Magnitude alone badly underpredicts the biggest ones (Tohoku at Crescent City: 2.47 m measured, M0 0.43 m, M1 2.0 m). The fitted spreading exponent (−0.52) matches the physical R^−½, and the site terms put Crescent City, Kahului, Hilo and Port San Luis high, Astoria and Wake low, as expected.
+
+**So M1 runs in shadow** (`wave_size.py`): computed for every confirmed tsunami, shown in the report as an untested estimate, never texted, and graded by the scoreboard on new events. **Prospective rule, frozen now:** it may go live once 5 new events have a measured wave ≥ 0.3 m at a forecast place, if on those its median factor error is ≤ 2 and ≥ 50% are within a factor of 2.
+
+**DART spike guard (amendment to `dart_live.py`).** Building this data set showed "confirmed" buoys with 11.7, 20.0, 25.0 and 31.0 m amplitudes (Vanuatu 2009 at 21418, Santa Cruz 2013 at 52403 and 51407, Shumagin 2020 at 46413): data spikes, not tsunamis (the largest ever measured at a DART is ~1.9 m, Tohoku). A live spike like that would have sent a false "TSUNAMI CONFIRMED". Excursions above 5 m are now treated as bad data. This can only remove confirmations, so the 0/26 quiet-day result stands; the 11/13 tsunami result is unchanged (every affected event had other genuine confirmations).

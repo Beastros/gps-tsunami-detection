@@ -25,6 +25,7 @@ Thresholds (SIGNIFICANT_M, MINOR_M) were fixed on GRADED_FROM, before any live e
 from __future__ import annotations
 
 import json
+import math
 import statistics
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,6 +44,9 @@ VALIDATION = [
     {"stage": "Ocean buoys (DART)", "test": "13 large tsunamis 2006-2025, 26 quiet days, as of quake + 16 h",
      "result": "11/13 confirmed, 0/26 false; misses: Simeonof 2020, Kermadec 2021",
      "script": "studies/lab/dart_backtest.py"},
+    {"stage": "Wave size from buoy amplitude (shadow)", "test": "28 tsunamis 2006-2025, 272 place-event pairs, leave one event out",
+     "result": "no better than magnitude alone overall (median factor 1.62 vs 1.62): failed the go-live rule; better for waves >= 0.5 m (1.61 vs 2.91) but noticed after the fact",
+     "script": "studies/wave_size_study.py"},
     {"stage": "GPS ionosphere, Hawaii CORS (research)", "test": "13 tsunamis x regions; 217 fresh quiet days",
      "result": "Kamchatka 2025, Tohoku 2011, Kuril 2006 detected; ~3% false alarms; detection at arrival, not before",
      "script": "studies/regional_study.py"},
@@ -77,6 +81,27 @@ def truth_of(r: dict) -> dict:
     if (tr.get("dart") or {}).get("buoys"):
         return {"max_m": None, "where": None, "source": "no official messages found"}
     return {"max_m": None, "where": None, "source": None}
+
+
+def wave_size_pairs(r: dict) -> list[dict]:
+    """Shadow wave-size estimate vs the measured wave at the same place."""
+    ws = r.get("wave_size") or {}
+    if not ws.get("places"):
+        return []
+    gauges = {p["name"]: p for p in ((r.get("tracker") or {}).get("gauges") or {}).get("places", [])}
+    obs = {o["place"].lower(): o["amplitude_m"] for o in (r.get("official") or {}).get("observed") or []}
+    out = []
+    for p in ws["places"]:
+        g = gauges.get(p["name"]) or {}
+        m = g.get("max_m") if g.get("status") == "arrived" else None
+        if m is None:
+            key = p["name"].lower().replace(",", " ").split()[0]
+            hit = [v for k, v in obs.items() if k.split()[0] == key]
+            m = max(hit) if hit else None
+        if m:
+            out.append({"place": p["name"], "estimate_m": p["estimate_m"], "measured_m": m,
+                        "factor": round(10 ** abs(math.log10(p["estimate_m"] / m)), 2)})
+    return out
 
 
 def grade(verdict: str, final: bool, truth: dict) -> str:
@@ -140,8 +165,19 @@ def score_event(r: dict, now: datetime) -> dict:
         "truth": t,
         "grade": grade(verdict, final, t),
         "ionosphere": {k: (r.get("ionosphere_live") or {}).get(k) for k in ("status", "S", "threshold_S", "detected")},
-        "wave_size": (r.get("wave_size") or {}).get("places_top"),
+        "wave_size_pairs": wave_size_pairs(r),
     }
+
+
+def _ws_summary(rows):
+    big = [p for r in rows if not r["backfilled"] for p in r.get("wave_size_pairs") or [] if p["measured_m"] >= 0.3]
+    ev = {r["usgs_id"] for r in rows if not r["backfilled"]
+          and any(p["measured_m"] >= 0.3 for p in r.get("wave_size_pairs") or [])}
+    f = [p["factor"] for p in big]
+    return {"events_with_wave_0p3m": len(ev), "pairs": len(big),
+            "median_factor": None if not f else round(statistics.median(f), 2),
+            "within_x2": None if not f else round(sum(x <= 2 for x in f) / len(f), 2),
+            "rule": "live once 5 new events have a measured wave >= 0.3 m, if median factor <= 2 and >= 50% within x2"}
 
 
 def summarise(rows: list[dict]) -> dict:
@@ -161,6 +197,7 @@ def summarise(rows: list[dict]) -> dict:
         "median_head_to_head_min": med([r["head_to_head_min"] for r in rows]),
         "forecast_abs_error_median_min": med(errs), "forecast_error_n": len(errs),
         "median_buoy_lead_min": med([(r["buoy_lead"] or {}).get("min") for r in rows]),
+        "wave_size_shadow": _ws_summary(rows),
     }
 
 

@@ -108,6 +108,14 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
         arr = [p for p in g["places"] if p["status"] == "arrived"]
         g["arrived"] = len(arr)
         g["max_m"] = max((p["max_m"] for p in arr), default=None)
+    # research: wave-size estimate from buoy amplitude (shadow test, never texted)
+    try:
+        import wave_size
+        ws = wave_size.forecast(ev["lat"], ev["lon"], tr.get("forecast"), (tr.get("dart") or {}).get("buoys"))
+        if ws:
+            tr["wave_size"] = ws
+    except Exception as e:
+        log.warning(f"wave-size estimate failed for {ev['usgs_id']}: {e}")
     tr["updated_utc"] = now.isoformat()
     tr["version"] = TRACKER_VERSION
 

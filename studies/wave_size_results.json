@@ -1,0 +1,3689 @@
+{
+ "rules_frozen": "2026-12-03",
+ "n_events": 28,
+ "n_rows": 361,
+ "n_rows_with_buoy": 272,
+ "M0_all_rows": {
+  "n": 361,
+  "median_factor": 1.63,
+  "within_x2": 0.68,
+  "within_x3": 0.86,
+  "bias_log10": -0.008,
+  "class_accuracy": 0.85,
+  "big_waves_n": 78,
+  "big_waves_flagged": 59,
+  "false_big": 25
+ },
+ "M0_same_rows_as_M1": {
+  "n": 272,
+  "median_factor": 1.62,
+  "within_x2": 0.65,
+  "within_x3": 0.85,
+  "bias_log10": -0.024,
+  "class_accuracy": 0.81,
+  "big_waves_n": 75,
+  "big_waves_flagged": 58,
+  "false_big": 25
+ },
+ "M1": {
+  "n": 272,
+  "median_factor": 1.62,
+  "within_x2": 0.62,
+  "within_x3": 0.8,
+  "bias_log10": 0.007,
+  "class_accuracy": 0.79,
+  "big_waves_n": 75,
+  "big_waves_flagged": 53,
+  "false_big": 24
+ },
+ "decision": "do not ship: M1 not good enough",
+ "go_live": false,
+ "model": {
+  "c": 0.5863452955633748,
+  "d": -0.5195829101043966,
+  "site": {
+   "Nawiliwili, Kauai": -0.12726108836029804,
+   "Kahului": 0.3185592791217966,
+   "Hilo": 0.2680239521491191,
+   "Westport": -0.15096164496377923,
+   "La Push": 0.04175842356444485,
+   "Newport": -0.03675836651841372,
+   "Port Orford": 0.22998788165060827,
+   "Crescent City": 0.37473295721504435,
+   "Port San Luis": 0.303158071766533,
+   "Honolulu": -0.06668706246844089,
+   "Kwajalein": -0.20456852649478643,
+   "Sand Point": -0.16574110005760603,
+   "Sitka": -0.20795956876729835,
+   "Port Angeles": -0.08029934669332907,
+   "San Francisco": -0.003482327600486398,
+   "Pago Pago": 0.0665435525359351,
+   "Santa Monica": 0.07890353482981126,
+   "San Diego": -0.10876471419693162,
+   "Los Angeles": -0.03669524606802535,
+   "Seward": -0.141710653131564,
+   "Astoria": -0.407498480972864,
+   "Neah Bay": -0.22629895639981346,
+   "Unalaska": -0.16657986880965092,
+   "Midway": -0.03425239604738942,
+   "Monterey": 0.09599726242522227,
+   "Wake Island": -0.29331943249669207,
+   "Adak": -0.047180157345091844,
+   "Kodiak": 0.03219542420122758,
+   "Guam": -0.14044465640540726
+  },
+  "n": 272
+ },
+ "rows": [
+  {
+   "label": "TONGA M8",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.14,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Hilo",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Honolulu",
+   "obs_m": 0.14,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Kahului",
+   "obs_m": 0.25,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Los Angeles",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Santa Monica",
+   "obs_m": 0.1,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Crescent City",
+   "obs_m": 0.27,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Port Orford",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "San Francisco",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Sand Point",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "Port Angeles",
+   "obs_m": 0.04,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M8",
+   "place": "La Push",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.098,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.44,
+   "A_m": 0.06,
+   "buoy": "46413",
+   "lead_h": 1.8,
+   "m0_m": 0.152,
+   "m1_m": 0.114
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Kahului",
+   "obs_m": 0.8,
+   "A_m": 0.06,
+   "buoy": "46413",
+   "lead_h": 2.23,
+   "m0_m": 0.152,
+   "m1_m": 0.316
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Hilo",
+   "obs_m": 0.48,
+   "A_m": 0.06,
+   "buoy": "46413",
+   "lead_h": 2.42,
+   "m0_m": 0.152,
+   "m1_m": 0.282
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Westport",
+   "obs_m": 0.05,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.56,
+   "m0_m": 0.152,
+   "m1_m": 0.255
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "La Push",
+   "obs_m": 0.16,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.38,
+   "m0_m": 0.152,
+   "m1_m": 0.356
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Newport",
+   "obs_m": 0.17,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.66,
+   "m0_m": 0.152,
+   "m1_m": 0.285
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Port Orford",
+   "obs_m": 0.55,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.47,
+   "m0_m": 0.152,
+   "m1_m": 0.498
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Crescent City",
+   "obs_m": 0.88,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.69,
+   "m0_m": 0.152,
+   "m1_m": 0.685
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Port San Luis",
+   "obs_m": 0.56,
+   "A_m": 0.098,
+   "buoy": "46402",
+   "lead_h": 3.9,
+   "m0_m": 0.152,
+   "m1_m": 0.512
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Honolulu",
+   "obs_m": 0.17,
+   "A_m": 0.06,
+   "buoy": "46413",
+   "lead_h": 2.1,
+   "m0_m": 0.152,
+   "m1_m": 0.136
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Midway",
+   "obs_m": 0.47,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.152,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Wake Island",
+   "obs_m": 0.12,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.152,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Kwajalein",
+   "obs_m": 0.14,
+   "A_m": 0.06,
+   "buoy": "46413",
+   "lead_h": 1.02,
+   "m0_m": 0.152,
+   "m1_m": 0.106
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Adak",
+   "obs_m": 0.2,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.152,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Sand Point",
+   "obs_m": 0.11,
+   "A_m": 0.058,
+   "buoy": "21414",
+   "lead_h": 1.21,
+   "m0_m": 0.152,
+   "m1_m": 0.118
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Sitka",
+   "obs_m": 0.12,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 0.6,
+   "m0_m": 0.152,
+   "m1_m": 0.222
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Port Angeles",
+   "obs_m": 0.12,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 3.27,
+   "m0_m": 0.152,
+   "m1_m": 0.267
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "San Francisco",
+   "obs_m": 0.16,
+   "A_m": 0.098,
+   "buoy": "46402",
+   "lead_h": 3.82,
+   "m0_m": 0.152,
+   "m1_m": 0.27
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Pago Pago",
+   "obs_m": 0.22,
+   "A_m": 0.06,
+   "buoy": "46413",
+   "lead_h": 5.02,
+   "m0_m": 0.152,
+   "m1_m": 0.149
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Santa Monica",
+   "obs_m": 0.15,
+   "A_m": 0.098,
+   "buoy": "46402",
+   "lead_h": 4.48,
+   "m0_m": 0.152,
+   "m1_m": 0.318
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "San Diego",
+   "obs_m": 0.09,
+   "A_m": 0.098,
+   "buoy": "46402",
+   "lead_h": 4.64,
+   "m0_m": 0.152,
+   "m1_m": 0.205
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Los Angeles",
+   "obs_m": 0.11,
+   "A_m": 0.098,
+   "buoy": "46402",
+   "lead_h": 4.57,
+   "m0_m": 0.152,
+   "m1_m": 0.244
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Seward",
+   "obs_m": 0.04,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 0.63,
+   "m0_m": 0.152,
+   "m1_m": 0.339
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Astoria",
+   "obs_m": 0.04,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.68,
+   "m0_m": 0.152,
+   "m1_m": 0.134
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.3",
+   "place": "Neah Bay",
+   "obs_m": 0.09,
+   "A_m": 0.098,
+   "buoy": "46403",
+   "lead_h": 2.54,
+   "m0_m": 0.152,
+   "m1_m": 0.192
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Wake Island",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.114,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Midway",
+   "obs_m": 0.19,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.114,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Hilo",
+   "obs_m": 0.11,
+   "A_m": 0.041,
+   "buoy": "46413",
+   "lead_h": 2.4,
+   "m0_m": 0.114,
+   "m1_m": 0.197
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.1,
+   "A_m": 0.041,
+   "buoy": "46413",
+   "lead_h": 1.78,
+   "m0_m": 0.114,
+   "m1_m": 0.079
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Adak",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.114,
+   "m1_m": null
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Kahului",
+   "obs_m": 0.17,
+   "A_m": 0.041,
+   "buoy": "46413",
+   "lead_h": 2.21,
+   "m0_m": 0.114,
+   "m1_m": 0.221
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Honolulu",
+   "obs_m": 0.06,
+   "A_m": 0.041,
+   "buoy": "46413",
+   "lead_h": 2.08,
+   "m0_m": 0.114,
+   "m1_m": 0.094
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Sitka",
+   "obs_m": 0.08,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 1.63,
+   "m0_m": 0.114,
+   "m1_m": 0.058
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Neah Bay",
+   "obs_m": 0.03,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 3.57,
+   "m0_m": 0.114,
+   "m1_m": 0.054
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "La Push",
+   "obs_m": 0.13,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 3.41,
+   "m0_m": 0.114,
+   "m1_m": 0.093
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Port San Luis",
+   "obs_m": 0.11,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 4.34,
+   "m0_m": 0.114,
+   "m1_m": 0.164
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Crescent City",
+   "obs_m": 0.23,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 3.72,
+   "m0_m": 0.114,
+   "m1_m": 0.198
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "San Francisco",
+   "obs_m": 0.05,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 4.26,
+   "m0_m": 0.114,
+   "m1_m": 0.084
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Unalaska",
+   "obs_m": 0.06,
+   "A_m": 0.04,
+   "buoy": "21414",
+   "lead_h": 0.56,
+   "m0_m": 0.114,
+   "m1_m": 0.085
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Port Orford",
+   "obs_m": 0.27,
+   "A_m": 0.034,
+   "buoy": "46408",
+   "lead_h": 3.5,
+   "m0_m": 0.114,
+   "m1_m": 0.137
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Pago Pago",
+   "obs_m": 0.11,
+   "A_m": 0.041,
+   "buoy": "46413",
+   "lead_h": 5.02,
+   "m0_m": 0.114,
+   "m1_m": 0.1
+  },
+  {
+   "label": "S. KURIL ISLANDS M8.1",
+   "place": "Kwajalein",
+   "obs_m": 0.11,
+   "A_m": 0.041,
+   "buoy": "46413",
+   "lead_h": 1.02,
+   "m0_m": 0.114,
+   "m1_m": 0.068
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Kwajalein",
+   "obs_m": 0.04,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Pago Pago",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Midway",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Hilo",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Adak",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Honolulu",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Port San Luis",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Kahului",
+   "obs_m": 0.13,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "Santa Monica",
+   "obs_m": 0.11,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "SOLOMON ISLANDS M8.1",
+   "place": "San Diego",
+   "obs_m": 0.1,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.115,
+   "m1_m": null
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Los Angeles",
+   "obs_m": 0.06,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 5.66,
+   "m0_m": 0.098,
+   "m1_m": 0.254
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "San Diego",
+   "obs_m": 0.05,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 5.23,
+   "m0_m": 0.098,
+   "m1_m": 0.221
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Crescent City",
+   "obs_m": 0.16,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 7.13,
+   "m0_m": 0.098,
+   "m1_m": 0.59
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Hilo",
+   "obs_m": 0.37,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 4.16,
+   "m0_m": 0.098,
+   "m1_m": 0.122
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Kahului",
+   "obs_m": 0.28,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 4.52,
+   "m0_m": 0.098,
+   "m1_m": 0.139
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.03,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 4.8,
+   "m0_m": 0.098,
+   "m1_m": 0.053
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Pago Pago",
+   "obs_m": 0.17,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 5.38,
+   "m0_m": 0.098,
+   "m1_m": 0.074
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Midway",
+   "obs_m": 0.06,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 7.37,
+   "m0_m": 0.098,
+   "m1_m": 0.057
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Honolulu",
+   "obs_m": 0.04,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 4.76,
+   "m0_m": 0.098,
+   "m1_m": 0.061
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Santa Monica",
+   "obs_m": 0.07,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 5.67,
+   "m0_m": 0.098,
+   "m1_m": 0.334
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Port San Luis",
+   "obs_m": 0.08,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 5.81,
+   "m0_m": 0.098,
+   "m1_m": 0.549
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Port Angeles",
+   "obs_m": 0.05,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 9.32,
+   "m0_m": 0.098,
+   "m1_m": 0.211
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Sand Point",
+   "obs_m": 0.04,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 11.07,
+   "m0_m": 0.098,
+   "m1_m": 0.149
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Unalaska",
+   "obs_m": 0.1,
+   "A_m": 0.106,
+   "buoy": "32411",
+   "lead_h": 11.63,
+   "m0_m": 0.098,
+   "m1_m": 0.135
+  },
+  {
+   "label": "S. PERU M8",
+   "place": "Kwajalein",
+   "obs_m": 0.04,
+   "A_m": 0.026,
+   "buoy": "43412",
+   "lead_h": 8.84,
+   "m0_m": 0.098,
+   "m1_m": 0.037
+  },
+  {
+   "label": "NEAR NORTH COAST M7.6",
+   "place": "Wake Island",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "NEAR NORTH COAST M7.6",
+   "place": "Port San Luis",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "NEAR NORTH COAST M7.6",
+   "place": "Kwajalein",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "NEAR NORTH COAST M7.6",
+   "place": "Pago Pago",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "NEAR NORTH COAST M7.6",
+   "place": "Midway",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "KAMCHATKA M7.4",
+   "place": "Port Orford",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.039,
+   "m1_m": null
+  },
+  {
+   "label": "KAMCHATKA M7.4",
+   "place": "Wake Island",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.039,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M7.6",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M7.6",
+   "place": "Honolulu",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M7.6",
+   "place": "Kahului",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "TONGA M7.6",
+   "place": "Pago Pago",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.2,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 2.98,
+   "m0_m": 0.113,
+   "m1_m": 0.035
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Honolulu",
+   "obs_m": 0.18,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 2.99,
+   "m0_m": 0.113,
+   "m1_m": 0.04
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Hilo",
+   "obs_m": 0.17,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 3.07,
+   "m0_m": 0.113,
+   "m1_m": 0.097
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Kahului",
+   "obs_m": 0.36,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 3.45,
+   "m0_m": 0.113,
+   "m1_m": 0.103
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Midway",
+   "obs_m": 0.23,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 3.73,
+   "m0_m": 0.113,
+   "m1_m": 0.041
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Port Orford",
+   "obs_m": 0.22,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.2,
+   "m0_m": 0.113,
+   "m1_m": 0.05
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Newport",
+   "obs_m": 0.08,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.73,
+   "m0_m": 0.113,
+   "m1_m": 0.026
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Crescent City",
+   "obs_m": 0.33,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.21,
+   "m0_m": 0.113,
+   "m1_m": 0.073
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Port San Luis",
+   "obs_m": 0.28,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 7.93,
+   "m0_m": 0.113,
+   "m1_m": 0.062
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "San Francisco",
+   "obs_m": 0.1,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.17,
+   "m0_m": 0.113,
+   "m1_m": 0.031
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Monterey",
+   "obs_m": 0.15,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 7.79,
+   "m0_m": 0.113,
+   "m1_m": 0.037
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Wake Island",
+   "obs_m": 0.06,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 2.99,
+   "m0_m": 0.113,
+   "m1_m": 0.023
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Adak",
+   "obs_m": 0.1,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 7.39,
+   "m0_m": 0.113,
+   "m1_m": 0.027
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Los Angeles",
+   "obs_m": 0.13,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.32,
+   "m0_m": 0.113,
+   "m1_m": 0.027
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Santa Monica",
+   "obs_m": 0.15,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.27,
+   "m0_m": 0.113,
+   "m1_m": 0.035
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "La Push",
+   "obs_m": 0.17,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.96,
+   "m0_m": 0.113,
+   "m1_m": 0.029
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Westport",
+   "obs_m": 0.08,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.93,
+   "m0_m": 0.113,
+   "m1_m": 0.019
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Neah Bay",
+   "obs_m": 0.04,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 9.2,
+   "m0_m": 0.113,
+   "m1_m": 0.018
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Astoria",
+   "obs_m": 0.03,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 8.97,
+   "m0_m": 0.113,
+   "m1_m": 0.011
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Seward",
+   "obs_m": 0.02,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 9.45,
+   "m0_m": 0.113,
+   "m1_m": 0.022
+  },
+  {
+   "label": "SAMOA ISLANDS M8.1",
+   "place": "Port Angeles",
+   "obs_m": 0.09,
+   "A_m": 0.036,
+   "buoy": "51425",
+   "lead_h": 9.92,
+   "m0_m": 0.113,
+   "m1_m": 0.023
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Kahului",
+   "obs_m": 0.19,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Midway",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Honolulu",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Hilo",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Port San Luis",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Pago Pago",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Wake Island",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Adak",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Monterey",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Santa Monica",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Newport",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "VANUATU ISLANDS M7.6",
+   "place": "Neah Bay",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.052,
+   "m1_m": null
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Santa Monica",
+   "obs_m": 0.64,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 2.49,
+   "m0_m": 0.335,
+   "m1_m": 0.597
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Pago Pago",
+   "obs_m": 0.7,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 1.71,
+   "m0_m": 0.335,
+   "m1_m": 0.563
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Monterey",
+   "obs_m": 0.36,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 2.69,
+   "m0_m": 0.335,
+   "m1_m": 0.646
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Los Angeles",
+   "obs_m": 0.42,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 2.49,
+   "m0_m": 0.335,
+   "m1_m": 0.466
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "San Diego",
+   "obs_m": 0.4,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 2.08,
+   "m0_m": 0.335,
+   "m1_m": 0.393
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Midway",
+   "obs_m": 0.32,
+   "A_m": 0.098,
+   "buoy": "51425",
+   "lead_h": 2.24,
+   "m0_m": 0.335,
+   "m1_m": 0.334
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Wake Island",
+   "obs_m": 0.33,
+   "A_m": 0.098,
+   "buoy": "51425",
+   "lead_h": 2.94,
+   "m0_m": 0.335,
+   "m1_m": 0.165
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.37,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.93,
+   "m0_m": 0.335,
+   "m1_m": 0.333
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Honolulu",
+   "obs_m": 0.25,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.8,
+   "m0_m": 0.335,
+   "m1_m": 0.399
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Kahului",
+   "obs_m": 0.98,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.65,
+   "m0_m": 0.335,
+   "m1_m": 0.953
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Adak",
+   "obs_m": 0.38,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 8.13,
+   "m0_m": 0.335,
+   "m1_m": 0.357
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Unalaska",
+   "obs_m": 0.19,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 8.1,
+   "m0_m": 0.335,
+   "m1_m": 0.282
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Kodiak",
+   "obs_m": 0.36,
+   "A_m": 0.082,
+   "buoy": "46404",
+   "lead_h": 1.88,
+   "m0_m": 0.335,
+   "m1_m": 0.32
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Sand Point",
+   "obs_m": 0.38,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 7.63,
+   "m0_m": 0.335,
+   "m1_m": 0.27
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Seward",
+   "obs_m": 0.4,
+   "A_m": 0.082,
+   "buoy": "46404",
+   "lead_h": 2.1,
+   "m0_m": 0.335,
+   "m1_m": 0.204
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Sitka",
+   "obs_m": 0.21,
+   "A_m": 0.082,
+   "buoy": "46404",
+   "lead_h": 0.74,
+   "m0_m": 0.335,
+   "m1_m": 0.194
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Crescent City",
+   "obs_m": 0.64,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.83,
+   "m0_m": 0.335,
+   "m1_m": 1.164
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Port Angeles",
+   "obs_m": 0.19,
+   "A_m": 0.069,
+   "buoy": "46407",
+   "lead_h": 0.85,
+   "m0_m": 0.335,
+   "m1_m": 0.236
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Port Orford",
+   "obs_m": 0.32,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.87,
+   "m0_m": 0.335,
+   "m1_m": 0.864
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "La Push",
+   "obs_m": 0.22,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 5.03,
+   "m0_m": 0.335,
+   "m1_m": 0.542
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "San Francisco",
+   "obs_m": 0.32,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.25,
+   "m0_m": 0.335,
+   "m1_m": 0.497
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Hilo",
+   "obs_m": 0.86,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 3.26,
+   "m0_m": 0.335,
+   "m1_m": 0.861
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Astoria",
+   "obs_m": 0.05,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 4.88,
+   "m0_m": 0.335,
+   "m1_m": 0.213
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Newport",
+   "obs_m": 0.16,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 4.56,
+   "m0_m": 0.335,
+   "m1_m": 0.471
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Westport",
+   "obs_m": 0.14,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 4.9,
+   "m0_m": 0.335,
+   "m1_m": 0.363
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Neah Bay",
+   "obs_m": 0.23,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 5.3,
+   "m0_m": 0.335,
+   "m1_m": 0.276
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Port San Luis",
+   "obs_m": 0.8,
+   "A_m": 0.144,
+   "buoy": "43412",
+   "lead_h": 2.57,
+   "m0_m": 0.335,
+   "m1_m": 1.011
+  },
+  {
+   "label": "CENTRAL CHILE M8.8",
+   "place": "Guam",
+   "obs_m": 0.16,
+   "A_m": 0.098,
+   "buoy": "51425",
+   "lead_h": 5.06,
+   "m0_m": 0.335,
+   "m1_m": 0.26
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.88,
+   "A_m": 1.883,
+   "buoy": "21418",
+   "lead_h": 5.2,
+   "m0_m": 0.433,
+   "m1_m": 1.673
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Hilo",
+   "obs_m": 1.33,
+   "A_m": 1.883,
+   "buoy": "21418",
+   "lead_h": 5.85,
+   "m0_m": 0.433,
+   "m1_m": 4.085
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Kahului",
+   "obs_m": 2,
+   "A_m": 1.883,
+   "buoy": "21418",
+   "lead_h": 5.65,
+   "m0_m": 0.433,
+   "m1_m": 4.59
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Honolulu",
+   "obs_m": 0.71,
+   "A_m": 1.883,
+   "buoy": "21418",
+   "lead_h": 5.5,
+   "m0_m": 0.433,
+   "m1_m": 1.95
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Kwajalein",
+   "obs_m": 0.66,
+   "A_m": 0.789,
+   "buoy": "21413",
+   "lead_h": 2.19,
+   "m0_m": 0.433,
+   "m1_m": 1.097
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Midway",
+   "obs_m": 1.57,
+   "A_m": 1.883,
+   "buoy": "21418",
+   "lead_h": 2.73,
+   "m0_m": 0.433,
+   "m1_m": 2.531
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Adak",
+   "obs_m": 1.1,
+   "A_m": 0.546,
+   "buoy": "21419",
+   "lead_h": 1.52,
+   "m0_m": 0.433,
+   "m1_m": 1.148
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Wake Island",
+   "obs_m": 0.5,
+   "A_m": 0.789,
+   "buoy": "21413",
+   "lead_h": 0.76,
+   "m0_m": 0.433,
+   "m1_m": 1.026
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Unalaska",
+   "obs_m": 0.51,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 1.09,
+   "m0_m": 0.433,
+   "m1_m": 0.591
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Sand Point",
+   "obs_m": 0.61,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 1.76,
+   "m0_m": 0.433,
+   "m1_m": 0.553
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Crescent City",
+   "obs_m": 2.47,
+   "A_m": 0.546,
+   "buoy": "21419",
+   "lead_h": 6.87,
+   "m0_m": 0.433,
+   "m1_m": 2.0
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Port Orford",
+   "obs_m": 2.02,
+   "A_m": 0.546,
+   "buoy": "21419",
+   "lead_h": 6.65,
+   "m0_m": 0.433,
+   "m1_m": 1.423
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "La Push",
+   "obs_m": 0.71,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 4.94,
+   "m0_m": 0.433,
+   "m1_m": 0.716
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Neah Bay",
+   "obs_m": 0.43,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 5.11,
+   "m0_m": 0.433,
+   "m1_m": 0.383
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Newport",
+   "obs_m": 0.43,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 5.23,
+   "m0_m": 0.433,
+   "m1_m": 0.607
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Westport",
+   "obs_m": 0.46,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 5.13,
+   "m0_m": 0.433,
+   "m1_m": 0.457
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Monterey",
+   "obs_m": 0.7,
+   "A_m": 0.276,
+   "buoy": "21414",
+   "lead_h": 4.96,
+   "m0_m": 0.433,
+   "m1_m": 0.826
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "San Francisco",
+   "obs_m": 0.62,
+   "A_m": 0.276,
+   "buoy": "21414",
+   "lead_h": 5.23,
+   "m0_m": 0.433,
+   "m1_m": 0.653
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Port San Luis",
+   "obs_m": 2.02,
+   "A_m": 0.276,
+   "buoy": "21414",
+   "lead_h": 5.31,
+   "m0_m": 0.433,
+   "m1_m": 1.255
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Pago Pago",
+   "obs_m": 0.53,
+   "A_m": 0.789,
+   "buoy": "21413",
+   "lead_h": 6.43,
+   "m0_m": 0.433,
+   "m1_m": 1.504
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Astoria",
+   "obs_m": 0.18,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 5.24,
+   "m0_m": 0.433,
+   "m1_m": 0.263
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Kodiak",
+   "obs_m": 0.35,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 2.72,
+   "m0_m": 0.433,
+   "m1_m": 0.953
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Los Angeles",
+   "obs_m": 0.49,
+   "A_m": 0.276,
+   "buoy": "21414",
+   "lead_h": 5.99,
+   "m0_m": 0.433,
+   "m1_m": 0.591
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Port Angeles",
+   "obs_m": 0.59,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 5.83,
+   "m0_m": 0.433,
+   "m1_m": 0.533
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "San Diego",
+   "obs_m": 0.63,
+   "A_m": 0.276,
+   "buoy": "21414",
+   "lead_h": 6.05,
+   "m0_m": 0.433,
+   "m1_m": 0.478
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Santa Monica",
+   "obs_m": 0.85,
+   "A_m": 0.276,
+   "buoy": "21414",
+   "lead_h": 5.89,
+   "m0_m": 0.433,
+   "m1_m": 0.755
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Seward",
+   "obs_m": 0.47,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 3.2,
+   "m0_m": 0.433,
+   "m1_m": 0.563
+  },
+  {
+   "label": "HONSHU ISLAND M9.1",
+   "place": "Sitka",
+   "obs_m": 0.4,
+   "A_m": 0.279,
+   "buoy": "21415",
+   "lead_h": 3.17,
+   "m0_m": 0.433,
+   "m1_m": 0.442
+  },
+  {
+   "label": "KERMADEC ISLANDS M7.6",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "KERMADEC ISLANDS M7.6",
+   "place": "Kwajalein",
+   "obs_m": 0.02,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "KERMADEC ISLANDS M7.6",
+   "place": "Honolulu",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "KERMADEC ISLANDS M7.6",
+   "place": "Hilo",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.053,
+   "m1_m": null
+  },
+  {
+   "label": "ATKA, ALEUTIAN ISLANDS, AK M7.3",
+   "place": "Hilo",
+   "obs_m": 0.06,
+   "A_m": 0.022,
+   "buoy": "21414",
+   "lead_h": 2.33,
+   "m0_m": 0.033,
+   "m1_m": 0.069
+  },
+  {
+   "label": "ATKA, ALEUTIAN ISLANDS, AK M7.3",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.04,
+   "A_m": 0.022,
+   "buoy": "21414",
+   "lead_h": 1.9,
+   "m0_m": 0.033,
+   "m1_m": 0.028
+  },
+  {
+   "label": "ATKA, ALEUTIAN ISLANDS, AK M7.3",
+   "place": "Midway",
+   "obs_m": 0.04,
+   "A_m": 0.022,
+   "buoy": "21414",
+   "lead_h": 0.92,
+   "m0_m": 0.033,
+   "m1_m": 0.041
+  },
+  {
+   "label": "PHILIPPINE ISLANDS M7.6",
+   "place": "Wake Island",
+   "obs_m": 0.04,
+   "A_m": 0.036,
+   "buoy": "52405",
+   "lead_h": 2.98,
+   "m0_m": 0.053,
+   "m1_m": 0.025
+  },
+  {
+   "label": "PHILIPPINE ISLANDS M7.6",
+   "place": "Midway",
+   "obs_m": 0.04,
+   "A_m": 0.036,
+   "buoy": "52405",
+   "lead_h": 5.44,
+   "m0_m": 0.053,
+   "m1_m": 0.04
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Newport",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.056,
+   "m1_m": null
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Port Orford",
+   "obs_m": 0.23,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.056,
+   "m1_m": null
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Crescent City",
+   "obs_m": 0.44,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.056,
+   "m1_m": null
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "San Francisco",
+   "obs_m": 0.14,
+   "A_m": 0.082,
+   "buoy": "46419",
+   "lead_h": 1.3,
+   "m0_m": 0.056,
+   "m1_m": 0.158
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Monterey",
+   "obs_m": 0.14,
+   "A_m": 0.082,
+   "buoy": "46419",
+   "lead_h": 1.09,
+   "m0_m": 0.056,
+   "m1_m": 0.195
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Port San Luis",
+   "obs_m": 0.27,
+   "A_m": 0.082,
+   "buoy": "46419",
+   "lead_h": 1.52,
+   "m0_m": 0.056,
+   "m1_m": 0.292
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.03,
+   "A_m": 0.038,
+   "buoy": "46402",
+   "lead_h": 0.86,
+   "m0_m": 0.056,
+   "m1_m": 0.083
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Hilo",
+   "obs_m": 0.29,
+   "A_m": 0.069,
+   "buoy": "46411",
+   "lead_h": 1.45,
+   "m0_m": 0.056,
+   "m1_m": 0.295
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Kahului",
+   "obs_m": 0.79,
+   "A_m": 0.069,
+   "buoy": "46411",
+   "lead_h": 1.5,
+   "m0_m": 0.056,
+   "m1_m": 0.317
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Honolulu",
+   "obs_m": 0.2,
+   "A_m": 0.038,
+   "buoy": "46402",
+   "lead_h": 1.08,
+   "m0_m": 0.056,
+   "m1_m": 0.085
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Midway",
+   "obs_m": 0.09,
+   "A_m": 0.038,
+   "buoy": "46402",
+   "lead_h": 1.45,
+   "m0_m": 0.056,
+   "m1_m": 0.092
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Santa Monica",
+   "obs_m": 0.08,
+   "A_m": 0.082,
+   "buoy": "46419",
+   "lead_h": 2.16,
+   "m0_m": 0.056,
+   "m1_m": 0.176
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "San Diego",
+   "obs_m": 0.05,
+   "A_m": 0.082,
+   "buoy": "46419",
+   "lead_h": 2.37,
+   "m0_m": 0.056,
+   "m1_m": 0.111
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Pago Pago",
+   "obs_m": 0.08,
+   "A_m": 0.069,
+   "buoy": "46411",
+   "lead_h": 6.83,
+   "m0_m": 0.056,
+   "m1_m": 0.135
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Sand Point",
+   "obs_m": 0.06,
+   "A_m": 0.047,
+   "buoy": "46410",
+   "lead_h": 0.62,
+   "m0_m": 0.056,
+   "m1_m": 0.088
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Unalaska",
+   "obs_m": 0.07,
+   "A_m": 0.047,
+   "buoy": "46409",
+   "lead_h": 1.25,
+   "m0_m": 0.056,
+   "m1_m": 0.087
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Wake Island",
+   "obs_m": 0.04,
+   "A_m": 0.038,
+   "buoy": "46402",
+   "lead_h": 3.6,
+   "m0_m": 0.056,
+   "m1_m": 0.043
+  },
+  {
+   "label": "BRITISH COLUMBIA M7.7",
+   "place": "Los Angeles",
+   "obs_m": 0.08,
+   "A_m": 0.082,
+   "buoy": "46419",
+   "lead_h": 2.26,
+   "m0_m": 0.056,
+   "m1_m": 0.131
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Pago Pago",
+   "obs_m": 0.12,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 1.58,
+   "m0_m": 0.084,
+   "m1_m": 1.436
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Wake Island",
+   "obs_m": 0.05,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 2.16,
+   "m0_m": 0.084,
+   "m1_m": 0.635
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Midway",
+   "obs_m": 0.07,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 4.21,
+   "m0_m": 0.084,
+   "m1_m": 0.919
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Honolulu",
+   "obs_m": 0.06,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 2.65,
+   "m0_m": 0.084,
+   "m1_m": 0.057
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.01,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 2.54,
+   "m0_m": 0.084,
+   "m1_m": 0.054
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Kahului",
+   "obs_m": 0.12,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 3.17,
+   "m0_m": 0.084,
+   "m1_m": 0.135
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Port San Luis",
+   "obs_m": 0.14,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 7.99,
+   "m0_m": 0.084,
+   "m1_m": 0.106
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Santa Monica",
+   "obs_m": 0.08,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 8.41,
+   "m0_m": 0.084,
+   "m1_m": 0.064
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Monterey",
+   "obs_m": 0.04,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 7.77,
+   "m0_m": 0.084,
+   "m1_m": 0.071
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Neah Bay",
+   "obs_m": 0.07,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 10.84,
+   "m0_m": 0.084,
+   "m1_m": 0.462
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Sand Point",
+   "obs_m": 0.11,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 8.99,
+   "m0_m": 0.084,
+   "m1_m": 0.568
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Sitka",
+   "obs_m": 0.03,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 10.09,
+   "m0_m": 0.084,
+   "m1_m": 0.565
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Adak",
+   "obs_m": 0.09,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 7.47,
+   "m0_m": 0.084,
+   "m1_m": 0.863
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Crescent City",
+   "obs_m": 0.2,
+   "A_m": 0.029,
+   "buoy": "51425",
+   "lead_h": 8.0,
+   "m0_m": 0.084,
+   "m1_m": 0.124
+  },
+  {
+   "label": "SANTA CRUZ ISLANDS M7.9",
+   "place": "Kwajalein",
+   "obs_m": 0.12,
+   "A_m": 0.573,
+   "buoy": "52406",
+   "lead_h": 0.69,
+   "m0_m": 0.084,
+   "m1_m": 0.976
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Hilo",
+   "obs_m": 0.57,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 8.6,
+   "m0_m": 0.136,
+   "m1_m": 0.135
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.04,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 9.25,
+   "m0_m": 0.136,
+   "m1_m": 0.059
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Pago Pago",
+   "obs_m": 0.35,
+   "A_m": 0.245,
+   "buoy": "32401",
+   "lead_h": 12.83,
+   "m0_m": 0.136,
+   "m1_m": 0.156
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Midway",
+   "obs_m": 0.08,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 11.81,
+   "m0_m": 0.136,
+   "m1_m": 0.064
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Santa Monica",
+   "obs_m": 0.12,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 7.09,
+   "m0_m": 0.136,
+   "m1_m": 0.108
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Crescent City",
+   "obs_m": 0.16,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 8.54,
+   "m0_m": 0.136,
+   "m1_m": 0.206
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Kahului",
+   "obs_m": 0.53,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 8.96,
+   "m0_m": 0.136,
+   "m1_m": 0.152
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Honolulu",
+   "obs_m": 0.06,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 9.2,
+   "m0_m": 0.136,
+   "m1_m": 0.067
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Port Orford",
+   "obs_m": 0.08,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 8.58,
+   "m0_m": 0.136,
+   "m1_m": 0.151
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Los Angeles",
+   "obs_m": 0.08,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 7.07,
+   "m0_m": 0.136,
+   "m1_m": 0.084
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Sitka",
+   "obs_m": 0.04,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 11.25,
+   "m0_m": 0.136,
+   "m1_m": 0.049
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Adak",
+   "obs_m": 0.1,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 13.16,
+   "m0_m": 0.136,
+   "m1_m": 0.059
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Port Angeles",
+   "obs_m": 0.06,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 10.73,
+   "m0_m": 0.136,
+   "m1_m": 0.07
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Unalaska",
+   "obs_m": 0.05,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 13.04,
+   "m0_m": 0.136,
+   "m1_m": 0.048
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "La Push",
+   "obs_m": 0.08,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 9.75,
+   "m0_m": 0.136,
+   "m1_m": 0.092
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "San Francisco",
+   "obs_m": 0.05,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 7.94,
+   "m0_m": 0.136,
+   "m1_m": 0.091
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Kodiak",
+   "obs_m": 0.08,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 12.46,
+   "m0_m": 0.136,
+   "m1_m": 0.079
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Port San Luis",
+   "obs_m": 0.22,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 7.22,
+   "m0_m": 0.136,
+   "m1_m": 0.177
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Seward",
+   "obs_m": 0.05,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 12.65,
+   "m0_m": 0.136,
+   "m1_m": 0.054
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "San Diego",
+   "obs_m": 0.05,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 6.64,
+   "m0_m": 0.136,
+   "m1_m": 0.074
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Sand Point",
+   "obs_m": 0.09,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 12.47,
+   "m0_m": 0.136,
+   "m1_m": 0.047
+  },
+  {
+   "label": "NORTHERN CHILE M8.2",
+   "place": "Astoria",
+   "obs_m": 0.01,
+   "A_m": 0.04,
+   "buoy": "32413",
+   "lead_h": 9.59,
+   "m0_m": 0.136,
+   "m1_m": 0.038
+  },
+  {
+   "label": "ALEUTIAN ISLANDS, AK M7.9",
+   "place": "Unalaska",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.084,
+   "m1_m": null
+  },
+  {
+   "label": "ALEUTIAN ISLANDS, AK M7.9",
+   "place": "Kahului",
+   "obs_m": 0.1,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.084,
+   "m1_m": null
+  },
+  {
+   "label": "ALEUTIAN ISLANDS, AK M7.9",
+   "place": "Midway",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.084,
+   "m1_m": null
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Santa Monica",
+   "obs_m": 0.21,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 4.02,
+   "m0_m": 0.153,
+   "m1_m": 0.082
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Sand Point",
+   "obs_m": 0.19,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 9.26,
+   "m0_m": 0.153,
+   "m1_m": 0.037
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Port San Luis",
+   "obs_m": 0.29,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 4.12,
+   "m0_m": 0.153,
+   "m1_m": 0.139
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Port Orford",
+   "obs_m": 0.13,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 5.45,
+   "m0_m": 0.153,
+   "m1_m": 0.117
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Pago Pago",
+   "obs_m": 0.68,
+   "A_m": 0.033,
+   "buoy": "43412",
+   "lead_h": 2.77,
+   "m0_m": 0.153,
+   "m1_m": 0.092
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.14,
+   "A_m": 0.033,
+   "buoy": "43412",
+   "lead_h": 4.26,
+   "m0_m": 0.153,
+   "m1_m": 0.064
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Monterey",
+   "obs_m": 0.11,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 4.25,
+   "m0_m": 0.153,
+   "m1_m": 0.087
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Midway",
+   "obs_m": 0.15,
+   "A_m": 0.023,
+   "buoy": "51407",
+   "lead_h": 1.61,
+   "m0_m": 0.153,
+   "m1_m": 0.062
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Kahului",
+   "obs_m": 0.65,
+   "A_m": 0.033,
+   "buoy": "43412",
+   "lead_h": 3.97,
+   "m0_m": 0.153,
+   "m1_m": 0.174
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Honolulu",
+   "obs_m": 0.11,
+   "A_m": 0.033,
+   "buoy": "43412",
+   "lead_h": 4.15,
+   "m0_m": 0.153,
+   "m1_m": 0.076
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Hilo",
+   "obs_m": 0.91,
+   "A_m": 0.033,
+   "buoy": "43412",
+   "lead_h": 3.59,
+   "m0_m": 0.153,
+   "m1_m": 0.151
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Crescent City",
+   "obs_m": 0.32,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 5.41,
+   "m0_m": 0.153,
+   "m1_m": 0.159
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Kodiak",
+   "obs_m": 0.22,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 9.28,
+   "m0_m": 0.153,
+   "m1_m": 0.059
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Los Angeles",
+   "obs_m": 0.16,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 4.01,
+   "m0_m": 0.153,
+   "m1_m": 0.063
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "San Diego",
+   "obs_m": 0.12,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 3.58,
+   "m0_m": 0.153,
+   "m1_m": 0.054
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "San Francisco",
+   "obs_m": 0.12,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 4.82,
+   "m0_m": 0.153,
+   "m1_m": 0.068
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Seward",
+   "obs_m": 0.1,
+   "A_m": 0.029,
+   "buoy": "32411",
+   "lead_h": 10.94,
+   "m0_m": 0.153,
+   "m1_m": 0.044
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Unalaska",
+   "obs_m": 0.12,
+   "A_m": 0.033,
+   "buoy": "43412",
+   "lead_h": 8.32,
+   "m0_m": 0.153,
+   "m1_m": 0.054
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Newport",
+   "obs_m": 0.07,
+   "A_m": 0.026,
+   "buoy": "43413",
+   "lead_h": 6.13,
+   "m0_m": 0.153,
+   "m1_m": 0.064
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Neah Bay",
+   "obs_m": 0.08,
+   "A_m": 0.029,
+   "buoy": "32411",
+   "lead_h": 8.32,
+   "m0_m": 0.153,
+   "m1_m": 0.039
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Sitka",
+   "obs_m": 0.08,
+   "A_m": 0.029,
+   "buoy": "32411",
+   "lead_h": 9.54,
+   "m0_m": 0.153,
+   "m1_m": 0.039
+  },
+  {
+   "label": "CENTRAL CHILE M8.3",
+   "place": "Wake Island",
+   "obs_m": 0.07,
+   "A_m": 0.038,
+   "buoy": "51425",
+   "lead_h": 2.77,
+   "m0_m": 0.153,
+   "m1_m": 0.057
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Crescent City",
+   "obs_m": 0.25,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 1.94,
+   "m0_m": 0.084,
+   "m1_m": 0.191
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Hilo",
+   "obs_m": 0.18,
+   "A_m": 0.037,
+   "buoy": "46403",
+   "lead_h": 2.8,
+   "m0_m": 0.084,
+   "m1_m": 0.096
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Honolulu",
+   "obs_m": 0.03,
+   "A_m": 0.037,
+   "buoy": "46403",
+   "lead_h": 2.82,
+   "m0_m": 0.084,
+   "m1_m": 0.048
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Kahului",
+   "obs_m": 0.12,
+   "A_m": 0.037,
+   "buoy": "46403",
+   "lead_h": 2.74,
+   "m0_m": 0.084,
+   "m1_m": 0.113
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Midway",
+   "obs_m": 0.06,
+   "A_m": 0.037,
+   "buoy": "46403",
+   "lead_h": 2.56,
+   "m0_m": 0.084,
+   "m1_m": 0.051
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.03,
+   "A_m": 0.037,
+   "buoy": "46403",
+   "lead_h": 2.55,
+   "m0_m": 0.084,
+   "m1_m": 0.042
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Port Angeles",
+   "obs_m": 0.08,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 2.22,
+   "m0_m": 0.084,
+   "m1_m": 0.075
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Port Orford",
+   "obs_m": 0.16,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 1.7,
+   "m0_m": 0.084,
+   "m1_m": 0.141
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Port San Luis",
+   "obs_m": 0.16,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 2.88,
+   "m0_m": 0.084,
+   "m1_m": 0.141
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "San Francisco",
+   "obs_m": 0.05,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 2.69,
+   "m0_m": 0.084,
+   "m1_m": 0.076
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Neah Bay",
+   "obs_m": 0.06,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 1.5,
+   "m0_m": 0.084,
+   "m1_m": 0.055
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "La Push",
+   "obs_m": 0.08,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 1.34,
+   "m0_m": 0.084,
+   "m1_m": 0.104
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Westport",
+   "obs_m": 0.06,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 1.56,
+   "m0_m": 0.084,
+   "m1_m": 0.064
+  },
+  {
+   "label": "KODIAK ISLAND, AK M7.9",
+   "place": "Newport",
+   "obs_m": 0.07,
+   "A_m": 0.056,
+   "buoy": "46410",
+   "lead_h": 1.75,
+   "m0_m": 0.084,
+   "m1_m": 0.08
+  },
+  {
+   "label": "LOYALTY ISLANDS M7.5",
+   "place": "Honolulu",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.045,
+   "m1_m": null
+  },
+  {
+   "label": "LOYALTY ISLANDS M7.5",
+   "place": "Pago Pago",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.045,
+   "m1_m": null
+  },
+  {
+   "label": "N. KURIL ISLANDS M7.5",
+   "place": "Hilo",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.044,
+   "m1_m": null
+  },
+  {
+   "label": "N. KURIL ISLANDS M7.5",
+   "place": "Crescent City",
+   "obs_m": 0.11,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.044,
+   "m1_m": null
+  },
+  {
+   "label": "N. KURIL ISLANDS M7.5",
+   "place": "Kahului",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.044,
+   "m1_m": null
+  },
+  {
+   "label": "SHUMAGIN ISLANDS, AK M7.6",
+   "place": "Hilo",
+   "obs_m": 0.28,
+   "A_m": 0.052,
+   "buoy": "46402",
+   "lead_h": 2.72,
+   "m0_m": 0.051,
+   "m1_m": 0.12
+  },
+  {
+   "label": "SHUMAGIN ISLANDS, AK M7.6",
+   "place": "Kahului",
+   "obs_m": 0.13,
+   "A_m": 0.052,
+   "buoy": "46402",
+   "lead_h": 2.63,
+   "m0_m": 0.051,
+   "m1_m": 0.144
+  },
+  {
+   "label": "SHUMAGIN ISLANDS, AK M7.6",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.09,
+   "A_m": 0.052,
+   "buoy": "46402",
+   "lead_h": 2.38,
+   "m0_m": 0.051,
+   "m1_m": 0.051
+  },
+  {
+   "label": "SHUMAGIN ISLANDS, AK M7.6",
+   "place": "Crescent City",
+   "obs_m": 0.21,
+   "A_m": 0.052,
+   "buoy": "46402",
+   "lead_h": 2.43,
+   "m0_m": 0.051,
+   "m1_m": 0.185
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Honolulu",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Kahului",
+   "obs_m": 0.18,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Hilo",
+   "obs_m": 0.09,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Port San Luis",
+   "obs_m": 0.14,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Crescent City",
+   "obs_m": 0.19,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Adak",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Unalaska",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Sand Point",
+   "obs_m": 0.16,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Sitka",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "San Francisco",
+   "obs_m": 0.04,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Los Angeles",
+   "obs_m": 0.04,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "San Diego",
+   "obs_m": 0.04,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Kwajalein",
+   "obs_m": 0.03,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Midway",
+   "obs_m": 0.04,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Monterey",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Newport",
+   "obs_m": 0.06,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "S OF RAOUL ISLAND, KERMADEC ISLANDS M8.1",
+   "place": "Westport",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.117,
+   "m1_m": null
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Port San Luis",
+   "obs_m": 0.21,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 3.32,
+   "m0_m": 0.135,
+   "m1_m": 0.141
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Kahului",
+   "obs_m": 0.13,
+   "A_m": 1.602,
+   "buoy": "46403",
+   "lead_h": 2.98,
+   "m0_m": 0.135,
+   "m1_m": 4.37
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Crescent City",
+   "obs_m": 0.17,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 2.48,
+   "m0_m": 0.135,
+   "m1_m": 0.192
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Sitka",
+   "obs_m": 0.08,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.135,
+   "m1_m": null
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Adak",
+   "obs_m": 0.07,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.135,
+   "m1_m": null
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "San Diego",
+   "obs_m": 0.09,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 4.11,
+   "m0_m": 0.135,
+   "m1_m": 0.051
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Monterey",
+   "obs_m": 0.08,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 2.92,
+   "m0_m": 0.135,
+   "m1_m": 0.094
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "San Francisco",
+   "obs_m": 0.08,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 3.16,
+   "m0_m": 0.135,
+   "m1_m": 0.074
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Los Angeles",
+   "obs_m": 0.06,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 4.03,
+   "m0_m": 0.135,
+   "m1_m": 0.064
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Hilo",
+   "obs_m": 0.12,
+   "A_m": 1.602,
+   "buoy": "46403",
+   "lead_h": 3.06,
+   "m0_m": 0.135,
+   "m1_m": 3.807
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Newport",
+   "obs_m": 0.11,
+   "A_m": 0.032,
+   "buoy": "46415",
+   "lead_h": 1.19,
+   "m0_m": 0.135,
+   "m1_m": 0.072
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Port Orford",
+   "obs_m": 0.1,
+   "A_m": 0.057,
+   "buoy": "46414",
+   "lead_h": 2.25,
+   "m0_m": 0.135,
+   "m1_m": 0.143
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "La Push",
+   "obs_m": 0.07,
+   "A_m": 0.032,
+   "buoy": "46415",
+   "lead_h": 0.83,
+   "m0_m": 0.135,
+   "m1_m": 0.096
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Neah Bay",
+   "obs_m": 0.04,
+   "A_m": 0.032,
+   "buoy": "46415",
+   "lead_h": 1.0,
+   "m0_m": 0.135,
+   "m1_m": 0.051
+  },
+  {
+   "label": "KODIAK ISLAND, AK M8.2",
+   "place": "Port Angeles",
+   "obs_m": 0.05,
+   "A_m": 0.032,
+   "buoy": "46415",
+   "lead_h": 1.72,
+   "m0_m": 0.135,
+   "m1_m": 0.072
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Hilo",
+   "obs_m": 1.5,
+   "A_m": 0.334,
+   "buoy": "21415",
+   "lead_h": 3.95,
+   "m0_m": 0.326,
+   "m1_m": 0.911
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Kahului",
+   "obs_m": 1.74,
+   "A_m": 0.334,
+   "buoy": "21415",
+   "lead_h": 3.76,
+   "m0_m": 0.326,
+   "m1_m": 1.043
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Honolulu",
+   "obs_m": 0.33,
+   "A_m": 0.334,
+   "buoy": "21415",
+   "lead_h": 3.63,
+   "m0_m": 0.326,
+   "m1_m": 0.459
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.23,
+   "A_m": 0.334,
+   "buoy": "21415",
+   "lead_h": 3.33,
+   "m0_m": 0.326,
+   "m1_m": 0.409
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Guam",
+   "obs_m": 0.12,
+   "A_m": 0.182,
+   "buoy": "21419",
+   "lead_h": 3.06,
+   "m0_m": 0.326,
+   "m1_m": 0.266
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Pago Pago",
+   "obs_m": 0.95,
+   "A_m": 0.845,
+   "buoy": "21416",
+   "lead_h": 7.81,
+   "m0_m": 0.326,
+   "m1_m": 0.981
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Wake Island",
+   "obs_m": 0.22,
+   "A_m": 0.845,
+   "buoy": "21416",
+   "lead_h": 2.33,
+   "m0_m": 0.326,
+   "m1_m": 0.686
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Midway",
+   "obs_m": 0.96,
+   "A_m": 0.845,
+   "buoy": "21416",
+   "lead_h": 2.06,
+   "m0_m": 0.326,
+   "m1_m": 1.209
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Port San Luis",
+   "obs_m": 0.85,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 3.35,
+   "m0_m": 0.326,
+   "m1_m": 0.251
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Monterey",
+   "obs_m": 0.47,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 3.0,
+   "m0_m": 0.326,
+   "m1_m": 0.154
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "San Francisco",
+   "obs_m": 0.37,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 3.26,
+   "m0_m": 0.326,
+   "m1_m": 0.127
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Crescent City",
+   "obs_m": 1.21,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.34,
+   "m0_m": 0.326,
+   "m1_m": 0.332
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Newport",
+   "obs_m": 0.22,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.31,
+   "m0_m": 0.326,
+   "m1_m": 0.136
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "La Push",
+   "obs_m": 0.41,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.02,
+   "m0_m": 0.326,
+   "m1_m": 0.161
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Adak",
+   "obs_m": 0.7,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.326,
+   "m1_m": null
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Unalaska",
+   "obs_m": 0.29,
+   "A_m": 0.334,
+   "buoy": "21415",
+   "lead_h": 0.84,
+   "m0_m": 0.326,
+   "m1_m": 0.565
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Sand Point",
+   "obs_m": 0.24,
+   "A_m": 0.275,
+   "buoy": "21414",
+   "lead_h": 1.04,
+   "m0_m": 0.326,
+   "m1_m": 0.535
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Kodiak",
+   "obs_m": 0.25,
+   "A_m": 0.08,
+   "buoy": "46402",
+   "lead_h": 0.71,
+   "m0_m": 0.326,
+   "m1_m": 0.293
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Sitka",
+   "obs_m": 0.22,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 0.59,
+   "m0_m": 0.326,
+   "m1_m": 0.097
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Santa Monica",
+   "obs_m": 0.4,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 3.94,
+   "m0_m": 0.326,
+   "m1_m": 0.148
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Los Angeles",
+   "obs_m": 0.21,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 4.04,
+   "m0_m": 0.326,
+   "m1_m": 0.116
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "San Diego",
+   "obs_m": 0.25,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 4.11,
+   "m0_m": 0.326,
+   "m1_m": 0.094
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Port Orford",
+   "obs_m": 0.72,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.12,
+   "m0_m": 0.326,
+   "m1_m": 0.238
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Astoria",
+   "obs_m": 0.09,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.32,
+   "m0_m": 0.326,
+   "m1_m": 0.058
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Neah Bay",
+   "obs_m": 0.12,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.19,
+   "m0_m": 0.326,
+   "m1_m": 0.092
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Westport",
+   "obs_m": 0.14,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.21,
+   "m0_m": 0.326,
+   "m1_m": 0.107
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Port Angeles",
+   "obs_m": 0.35,
+   "A_m": 0.055,
+   "buoy": "46414",
+   "lead_h": 2.91,
+   "m0_m": 0.326,
+   "m1_m": 0.12
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M8.8",
+   "place": "Seward",
+   "obs_m": 0.16,
+   "A_m": 0.054,
+   "buoy": "46403",
+   "lead_h": 0.63,
+   "m0_m": 0.326,
+   "m1_m": 0.134
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Adak",
+   "obs_m": 0.05,
+   "A_m": null,
+   "buoy": null,
+   "lead_h": null,
+   "m0_m": 0.071,
+   "m1_m": null
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Honolulu",
+   "obs_m": 0.08,
+   "A_m": 0.068,
+   "buoy": "21415",
+   "lead_h": 3.66,
+   "m0_m": 0.071,
+   "m1_m": 0.09
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Crescent City",
+   "obs_m": 0.19,
+   "A_m": 0.03,
+   "buoy": "46413",
+   "lead_h": 3.95,
+   "m0_m": 0.071,
+   "m1_m": 0.154
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Hilo",
+   "obs_m": 0.17,
+   "A_m": 0.068,
+   "buoy": "21415",
+   "lead_h": 3.97,
+   "m0_m": 0.071,
+   "m1_m": 0.189
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Kahului",
+   "obs_m": 0.28,
+   "A_m": 0.068,
+   "buoy": "21415",
+   "lead_h": 3.79,
+   "m0_m": 0.071,
+   "m1_m": 0.212
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Nawiliwili, Kauai",
+   "obs_m": 0.04,
+   "A_m": 0.068,
+   "buoy": "21415",
+   "lead_h": 3.36,
+   "m0_m": 0.071,
+   "m1_m": 0.082
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Pago Pago",
+   "obs_m": 0.07,
+   "A_m": 0.049,
+   "buoy": "21416",
+   "lead_h": 7.81,
+   "m0_m": 0.071,
+   "m1_m": 0.056
+  },
+  {
+   "label": "KAMCHATKA PENINSULA, RUSSIA M7.8",
+   "place": "Midway",
+   "obs_m": 0.08,
+   "A_m": 0.049,
+   "buoy": "21416",
+   "lead_h": 2.04,
+   "m0_m": 0.071,
+   "m1_m": 0.071
+  }
+ ]
+}

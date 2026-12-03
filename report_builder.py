@@ -132,6 +132,18 @@ def _tracker(ev: dict, prev: dict, compute: bool) -> dict | None:
     }
 
 
+def _wave_size(ev: dict, tracker: dict | None) -> dict | None:
+    live = (ev.get("tracker") or {}).get("wave_size")
+    if live or not tracker:
+        return live
+    try:
+        import wave_size
+        return wave_size.forecast(ev["lat"], ev["lon"], tracker.get("forecast"), (tracker.get("dart") or {}).get("buoys"))
+    except Exception as ex:
+        log.debug("wave size %s: %s", ev.get("usgs_id"), ex)
+        return None
+
+
 def _alert_times(uid: str) -> dict:
     try:
         st = json.loads(Path("alert_state.json").read_text(encoding="utf-8")).get("sent", {})
@@ -262,7 +274,7 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
         "tec": tec,
         "official": ev.get("official") or prev.get("official"),
         "backfilled": bool(ev.get("backfilled")),
-        "wave_size": (ev.get("tracker") or {}).get("wave_size") or prev.get("wave_size"),
+        "wave_size": _wave_size(ev, tracker) or prev.get("wave_size"),
         "ionosphere_live": ev.get("ionosphere_live") or prev.get("ionosphere_live"),
         "combined_confidence": p.get("combined_confidence"),
         "outcome": s.get("outcome"),

@@ -53,6 +53,7 @@ MAX_BUOYS = 12
 STANDARD_MODE_LATENCY_H = 6.0     # 15-min data are sent 4x a day
 EVENT_MODE_LATENCY_MIN = 5.0
 DART_LIVE_FROZEN = "2026-12-02"
+MAX_PLAUSIBLE_M = 5.0     # amendment 2026-12-03: treat larger excursions as data spikes
 
 
 def parse_with_type(text):
@@ -155,6 +156,10 @@ def assess_buoy(buoy, arrival_h, quake, now, series):
     peak = float(np.max(np.abs(x)))
     above = np.abs(x) >= thr
     out["peak_m"] = round(peak, 4)
+    if peak > MAX_PLAUSIBLE_M:
+        # archive and realtime files carry occasional spikes of 10-30 m; no tsunami
+        # has measured more than ~2 m at a DART (Tohoku 2011, 1.9 m)
+        return {**out, "status": "no_data", "reason": f"implausible {peak:.1f} m spike in the data"}
     if above.sum() >= MIN_EXCEED:
         k = np.nonzero(above)[0]
         i_on = int(k[MIN_EXCEED - 1])            # time the second exceedance is recorded

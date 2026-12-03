@@ -175,6 +175,17 @@ function renderOfficial(r){
   return h;
 }
 
+function renderWaveSize(r){
+  const W=r.wave_size; if(!W||!(W.places||[]).length) return '';
+  const G={}; for(const p of (((r.tracker||{}).gauges||{}).places||[])) G[p.name]=p;
+  const obs={}; for(const o of ((r.official||{}).observed||[])) obs[o.place.toLowerCase()]=o.amplitude_m;
+  const meas=n=>{const g=G[n]; if(g&&g.status==='arrived'&&g.max_m!=null) return g.max_m; const k=Object.keys(obs).find(x=>x.startsWith(n.toLowerCase().split(/[ ,]/)[0])); return k?obs[k]:null;};
+  let h='<div class="section">Research · wave-size estimate from buoy amplitude (shadow test)</div><div class="panel scroll"><div class="small" style="margin-bottom:8px">Untested estimate, never texted. Scaled from the open-ocean wave at the buoy in the same direction; typical error about a factor of 2. In the 2006–2025 test it was no better than magnitude alone overall, better for the largest waves; it is being graded on new events before it can be trusted.</div><table><tr><th>Place</th><th>Estimate</th><th>Range (×½ to ×2)</th><th>Class</th><th>From buoy</th><th>Measured</th></tr>';
+  for(const p of W.places.slice(0,12)){const m=meas(p.name);
+    h+='<tr><td>'+esc(p.name)+'</td><td>'+p.estimate_m.toFixed(2)+' m</td><td>'+p.range_m[0].toFixed(2)+'–'+p.range_m[1].toFixed(2)+' m</td><td>'+esc(p.class)+'</td><td>'+esc(p.buoy)+' ('+cm(p.buoy_amplitude_m)+')</td><td>'+(m!=null?m.toFixed(2)+' m':'—')+'</td></tr>';}
+  return h+'</table></div>';
+}
+
 function drawForecastMap(r){
   const T=r.tracker; if(!T) return;
   const svg=d3.select('#fmap'); if(svg.empty()) return;
@@ -227,6 +238,7 @@ function render(r){
   h+='<div class="sub">'+esc(e.quake_utc.replace('T',' ').slice(0,16))+' UTC · depth '+(e.depth_km??'—')+' km · '+e.lat.toFixed(2)+', '+e.lon.toFixed(2)+(r.focal?' · '+esc(r.focal):'')+' · '+r.stations.length+' GPS stations · USGS '+esc(r.usgs_id)+'</div>';
   h+=renderTracker(r);
   h+=renderOfficial(r);
+  h+=renderWaveSize(r);
   h+='<div class="section" style="margin-top:40px;color:var(--accent)">Research · GPS ionosphere detectors</div>';
   const IO=r.ionosphere_live||{};
   let io;
