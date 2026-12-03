@@ -1581,43 +1581,727 @@
         "amplitude_m": 0.056,
         "detection_method": "variance_threshold"
       }
+    },
+    {
+      "usgs_id": "us7000srb1",
+      "quake_utc": "2026-06-07T23:37:41.970000+00:00",
+      "magnitude": 7.8,
+      "place": "25 km SW of Kablalan, Philippines",
+      "anchor": null,
+      "kp": null,
+      "algo_detected": true,
+      "gauge_tsunami": false,
+      "any_gauge_tsunami": false,
+      "corroborated_by": [],
+      "combined_confidence": 0.445,
+      "confidence_detected": true,
+      "confidence_threshold": 0.35,
+      "dart_score_prediction": 0.0,
+      "dart_status_prediction": "negative",
+      "space_weather_score": null,
+      "space_weather_gated": false,
+      "space_weather_flags": [],
+      "dart_reconciliation": {
+        "reconciled": true,
+        "agreement": "both_negative",
+        "pred_status": "negative",
+        "scoring_confirmed": false
+      },
+      "stations_processed": [
+        "mkea",
+        "kokb",
+        "hnlc",
+        "guam",
+        "usud",
+        "aira",
+        "pimo"
+      ],
+      "detection_reason": null,
+      "constellation_agreement": {
+        "constellations": {
+          "G": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 7
+          },
+          "R": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 6
+          },
+          "E": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 5
+          }
+        },
+        "n_available": 3,
+        "n_detecting": 3,
+        "detecting": [
+          "G",
+          "R",
+          "E"
+        ],
+        "agreement_score": 1.0,
+        "agreement_label": "agreement"
+      },
+      "dtec_corroborates": true,
+      "ionosonde_confirmed": false,
+      "lb_pairs_in_window": 497,
+      "dyfi_contribution": 0.04,
+      "dyfi_responses": 636,
+      "dyfi_maxmmi": 9.1,
+      "dyfi_confirmed": true,
+      "dart_detected": false,
+      "dart_confirming_buoys": 0,
+      "dart_buoys_checked": 6,
+      "dart_network": {
+        "quake_utc": "2026-06-07T23:37:41.970000+00:00",
+        "buoys_checked": 6,
+        "buoys_with_data": 6,
+        "buoys_considered": 10,
+        "confirming_buoys": 0,
+        "tsunami_detected": false,
+        "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
+        "results": {
+          "52405": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0174,
+            "noise_m": 0.005,
+            "background_max_m": 0.0342,
+            "threshold_m": 0.0513,
+            "samples_above": 0,
+            "samples_in_window": 253,
+            "expected_arrival_utc": "2026-06-08T01:12:17.570757+00:00",
+            "reason": "no signal above threshold (1.7 cm peak vs 5.1 cm)",
+            "name": "W of Agana, Guam",
+            "distance_km": 1135
+          },
+          "52404": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "NE of Manila, Philippines",
+            "distance_km": 1838
+          },
+          "52403": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SW of Truk",
+            "distance_km": 2281
+          },
+          "21420": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0286,
+            "noise_m": 0.0061,
+            "background_max_m": 0.0142,
+            "threshold_m": 0.0303,
+            "samples_above": 0,
+            "samples_in_window": 122,
+            "expected_arrival_utc": "2026-06-08T03:30:33.064024+00:00",
+            "reason": "no signal above threshold (2.9 cm peak vs 3.0 cm)",
+            "name": "SE of Miyazaki, Japan",
+            "distance_km": 2794
+          },
+          "52402": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0165,
+            "noise_m": 0.0042,
+            "background_max_m": 0.0219,
+            "threshold_m": 0.0328,
+            "samples_above": 0,
+            "samples_in_window": 98,
+            "expected_arrival_utc": "2026-06-08T04:08:07.921428+00:00",
+            "reason": "no signal above threshold (1.7 cm peak vs 3.3 cm)",
+            "name": "NW of Kwajalein",
+            "distance_km": 3245
+          },
+          "52401": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "NE of Saipan",
+            "distance_km": 3650
+          },
+          "21413": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0135,
+            "noise_m": 0.0054,
+            "background_max_m": 0.0156,
+            "threshold_m": 0.027,
+            "samples_above": 0,
+            "samples_in_window": 21,
+            "expected_arrival_utc": "2026-06-08T05:07:48.654796+00:00",
+            "reason": "no signal above threshold (1.3 cm peak vs 2.7 cm)",
+            "name": "SE of Tokyo, Japan",
+            "distance_km": 3961
+          },
+          "21418": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "NE of Tokyo, Japan",
+            "distance_km": 4383
+          },
+          "52406": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0308,
+            "noise_m": 0.0095,
+            "background_max_m": 0.0239,
+            "threshold_m": 0.0473,
+            "samples_above": 0,
+            "samples_in_window": 22,
+            "expected_arrival_utc": "2026-06-08T06:00:54.578880+00:00",
+            "reason": "no signal above threshold (3.1 cm peak vs 4.7 cm)",
+            "name": "NE of Guadalcanal",
+            "distance_km": 4599
+          },
+          "21419": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0236,
+            "noise_m": 0.0069,
+            "background_max_m": 0.023,
+            "threshold_m": 0.0345,
+            "samples_above": 0,
+            "samples_in_window": 25,
+            "expected_arrival_utc": "2026-06-08T06:54:57.138725+00:00",
+            "reason": "no signal above threshold (2.4 cm peak vs 3.4 cm)",
+            "name": "SE of Kuril Islands",
+            "distance_km": 5247
+          }
+        }
+      },
+      "gauge_network": {
+        "hilo": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "midway": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "wake": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "pago": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        }
+      },
+      "outcome": "FALSE_POSITIVE",
+      "outcome_confidence": "FALSE_POSITIVE",
+      "lead_time_min": null,
+      "amplitude_predicted_m": null,
+      "amplitude_actual_m": null,
+      "amplitude_error_pct": null,
+      "timing_error_min": null,
+      "notes": []
+    },
+    {
+      "usgs_id": "us6000u18k",
+      "quake_utc": "2026-10-09T17:56:05.537000+00:00",
+      "magnitude": 7.7,
+      "place": "10 km WSW of Pitaloza Arriba, Panama",
+      "anchor": "chat",
+      "kp": null,
+      "algo_detected": false,
+      "gauge_tsunami": false,
+      "any_gauge_tsunami": false,
+      "corroborated_by": [],
+      "combined_confidence": null,
+      "confidence_detected": false,
+      "confidence_threshold": 0.35,
+      "dart_score_prediction": null,
+      "dart_status_prediction": null,
+      "space_weather_score": null,
+      "space_weather_gated": false,
+      "space_weather_flags": [],
+      "dart_reconciliation": {
+        "reconciled": true,
+        "pred_status": null,
+        "scoring_confirmed": false
+      },
+      "stations_processed": [
+        "mkea"
+      ],
+      "detection_reason": "insufficient_stations",
+      "constellation_agreement": null,
+      "dtec_corroborates": false,
+      "ionosonde_confirmed": false,
+      "lb_pairs_in_window": null,
+      "dyfi_contribution": 0.04,
+      "dyfi_responses": 2025,
+      "dyfi_maxmmi": 7.9,
+      "dyfi_confirmed": true,
+      "dart_detected": false,
+      "dart_confirming_buoys": 0,
+      "dart_buoys_checked": 1,
+      "dart_network": {
+        "quake_utc": "2026-10-09T17:56:05.537000+00:00",
+        "buoys_checked": 1,
+        "buoys_with_data": 1,
+        "buoys_considered": 10,
+        "confirming_buoys": 0,
+        "tsunami_detected": false,
+        "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
+        "results": {
+          "32411": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "WSW of Panama City",
+            "distance_km": 1156
+          },
+          "43413": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0103,
+            "noise_m": 0.0043,
+            "background_max_m": 0.0195,
+            "threshold_m": 0.0293,
+            "samples_above": 0,
+            "samples_in_window": 138,
+            "expected_arrival_utc": "2026-10-09T20:55:40.287861+00:00",
+            "reason": "no signal above threshold (1.0 cm peak vs 2.9 cm)",
+            "name": "SSW of Acapulco, Mexico",
+            "distance_km": 2155
+          },
+          "32413": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "WNW of Lima, Peru",
+            "distance_km": 2188
+          },
+          "43412": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SW of Manzanillo, Mexico",
+            "distance_km": 3000
+          },
+          "32401": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "W of Iquique, Chile",
+            "distance_km": 3223
+          },
+          "32402": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "Coast of Caldera, Chile",
+            "distance_km": 3888
+          },
+          "46411": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "W of Mendocino Bay, CA",
+            "distance_km": 5800
+          },
+          "46407": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "W of Coos Bay, OR",
+            "distance_km": 6019
+          },
+          "46404": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "W of Astoria, OR",
+            "distance_km": 6245
+          },
+          "46419": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "WNW of Seattle, WA",
+            "distance_km": 6456
+          }
+        }
+      },
+      "gauge_network": {
+        "hilo": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "midway": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "wake": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "pago": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        }
+      },
+      "outcome": "TRUE_NEGATIVE",
+      "outcome_confidence": null,
+      "lead_time_min": null,
+      "amplitude_predicted_m": null,
+      "amplitude_actual_m": null,
+      "amplitude_error_pct": null,
+      "timing_error_min": null,
+      "notes": []
+    },
+    {
+      "usgs_id": "us6000uee5",
+      "quake_utc": "2026-11-30T03:07:41.480000+00:00",
+      "magnitude": 7.4,
+      "place": "295 km ESE of Attu Station, Alaska",
+      "anchor": "guam",
+      "kp": null,
+      "algo_detected": true,
+      "gauge_tsunami": true,
+      "any_gauge_tsunami": true,
+      "corroborated_by": [
+        "midway",
+        "wake"
+      ],
+      "combined_confidence": 0.102,
+      "confidence_detected": false,
+      "confidence_threshold": 0.35,
+      "dart_score_prediction": 0.0,
+      "dart_status_prediction": "negative",
+      "space_weather_score": null,
+      "space_weather_gated": false,
+      "space_weather_flags": [],
+      "dart_reconciliation": {
+        "reconciled": true,
+        "agreement": "both_negative",
+        "pred_status": "negative",
+        "scoring_confirmed": false
+      },
+      "stations_processed": [
+        "mkea",
+        "guam",
+        "holb",
+        "usud",
+        "aira",
+        "tskb",
+        "pimo",
+        "pohn"
+      ],
+      "detection_reason": null,
+      "constellation_agreement": {
+        "constellations": {
+          "G": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 8
+          },
+          "R": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 8
+          },
+          "E": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 6
+          }
+        },
+        "n_available": 3,
+        "n_detecting": 3,
+        "detecting": [
+          "G",
+          "R",
+          "E"
+        ],
+        "agreement_score": 1.0,
+        "agreement_label": "agreement"
+      },
+      "dtec_corroborates": true,
+      "ionosonde_confirmed": false,
+      "lb_pairs_in_window": 6,
+      "dyfi_contribution": 0.0,
+      "dyfi_responses": 24,
+      "dyfi_maxmmi": 3.8,
+      "dyfi_confirmed": false,
+      "dart_detected": false,
+      "dart_confirming_buoys": 0,
+      "dart_buoys_checked": 6,
+      "dart_network": {
+        "quake_utc": "2026-11-30T03:07:41.480000+00:00",
+        "buoys_checked": 6,
+        "buoys_with_data": 6,
+        "buoys_considered": 10,
+        "confirming_buoys": 0,
+        "tsunami_detected": false,
+        "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
+        "results": {
+          "21414": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SW of Adak, AK",
+            "distance_km": 321
+          },
+          "21415": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0593,
+            "noise_m": 0.0326,
+            "background_max_m": 0.0484,
+            "threshold_m": 0.1628,
+            "samples_above": 0,
+            "samples_in_window": 488,
+            "expected_arrival_utc": "2026-11-30T03:41:37.072838+00:00",
+            "reason": "no signal above threshold (5.9 cm peak vs 16.3 cm)",
+            "name": "S of Attu, Alaska",
+            "distance_km": 407
+          },
+          "46413": {
+            "has_data": true,
+            "detected": false,
+            "detection": null,
+            "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+            "expected_arrival_utc": "2026-11-30T04:09:57.589147+00:00",
+            "name": "SSE of Adak Island, AK",
+            "distance_km": 747
+          },
+          "46408": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.038,
+            "noise_m": 0.0235,
+            "background_max_m": 0.0416,
+            "threshold_m": 0.1173,
+            "samples_above": 0,
+            "samples_in_window": 59,
+            "expected_arrival_utc": "2026-11-30T04:26:08.156358+00:00",
+            "reason": "no signal above threshold (3.8 cm peak vs 11.7 cm)",
+            "name": "NW Pacific south of AK",
+            "distance_km": 941
+          },
+          "21416": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Kamchatka",
+            "distance_km": 1067
+          },
+          "46402": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0344,
+            "noise_m": 0.0087,
+            "background_max_m": 0.0422,
+            "threshold_m": 0.0634,
+            "samples_above": 0,
+            "samples_in_window": 170,
+            "expected_arrival_utc": "2026-11-30T04:56:58.093566+00:00",
+            "reason": "no signal above threshold (3.4 cm peak vs 6.3 cm)",
+            "name": "S of Dutch Harbor, AK",
+            "distance_km": 1311
+          },
+          "46403": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0192,
+            "noise_m": 0.008,
+            "background_max_m": 0.0493,
+            "threshold_m": 0.074,
+            "samples_above": 0,
+            "samples_in_window": 582,
+            "expected_arrival_utc": "2026-11-30T05:34:03.607978+00:00",
+            "reason": "no signal above threshold (1.9 cm peak vs 7.4 cm)",
+            "name": "SE of Shumagin Island, AK",
+            "distance_km": 1756
+          },
+          "21419": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Kuril Islands",
+            "distance_km": 1779
+          },
+          "46414": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.014,
+            "noise_m": 0.0061,
+            "background_max_m": 0.0626,
+            "threshold_m": 0.0938,
+            "samples_above": 0,
+            "samples_in_window": 133,
+            "expected_arrival_utc": "2026-11-30T05:57:40.394442+00:00",
+            "reason": "no signal above threshold (1.4 cm peak vs 9.4 cm)",
+            "name": "SE of Chirikof Island, AK",
+            "distance_km": 2040
+          },
+          "46409": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0139,
+            "noise_m": 0.0031,
+            "background_max_m": 0.0423,
+            "threshold_m": 0.0634,
+            "samples_above": 0,
+            "samples_in_window": 94,
+            "expected_arrival_utc": "2026-11-30T06:17:22.673835+00:00",
+            "reason": "no signal above threshold (1.4 cm peak vs 6.3 cm)",
+            "name": "SE of Kodiak, AK",
+            "distance_km": 2276
+          }
+        }
+      },
+      "gauge_network": {
+        "hilo": {
+          "signal": true,
+          "arrival_h": 7.77,
+          "amplitude_m": 0.058,
+          "method": "variance_threshold"
+        },
+        "midway": {
+          "signal": true,
+          "arrival_h": 4.87,
+          "amplitude_m": 0.053,
+          "method": "variance_threshold"
+        },
+        "wake": {
+          "signal": true,
+          "arrival_h": 2.07,
+          "amplitude_m": 0.094,
+          "method": "variance_threshold"
+        },
+        "pago": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        }
+      },
+      "outcome": "TRUE_POSITIVE",
+      "outcome_confidence": "FALSE_NEGATIVE",
+      "lead_time_min": 286,
+      "amplitude_predicted_m": 0.286,
+      "amplitude_actual_m": 0.058,
+      "amplitude_error_pct": 393.1,
+      "timing_error_min": null,
+      "notes": [
+        "Layer disagreement: binary=TRUE_POSITIVE confidence=FALSE_NEGATIVE (conf=0.102 threshold=0.35)"
+      ],
+      "tide_gauge_truth": {
+        "onset_utc": "2026-11-30T10:54:00+00:00",
+        "arrival_h_post_quake": 7.77,
+        "amplitude_m": 0.058,
+        "detection_method": "variance_threshold"
+      }
     }
   ],
   "summary": {
-    "total_scored": 6,
-    "true_positives": 3,
-    "true_negatives": 3,
-    "false_positives": 0,
+    "total_scored": 9,
+    "true_positives": 4,
+    "true_negatives": 4,
+    "false_positives": 1,
     "false_negatives": 0,
     "tpr": 1.0,
-    "fpr": 0.0,
+    "fpr": 0.2,
     "confidence_tp": 2,
     "confidence_tn": 3,
-    "confidence_fp": 0,
-    "confidence_fn": 1,
-    "confidence_tpr": 0.667,
-    "confidence_fpr": 0.0,
+    "confidence_fp": 1,
+    "confidence_fn": 2,
+    "confidence_tpr": 0.5,
+    "confidence_fpr": 0.25,
     "confidence_threshold": 0.35,
-    "mean_lead_time_min": -140.3,
-    "median_lead_time_min": 8.0,
-    "mean_amplitude_error_pct": 69.6,
-    "mean_confidence": 0.299,
+    "mean_lead_time_min": -33.8,
+    "median_lead_time_min": 61.5,
+    "mean_amplitude_error_pct": 150.4,
+    "mean_confidence": 0.292,
     "dart_confirmed_events": 2,
     "dart_pending_at_detection": 0,
     "confidence_calibration": {
       "0.0-0.2": {
-        "n": 3,
-        "hit_rate": 0.0
+        "n": 4,
+        "hit_rate": 0.25
       },
       "0.2-0.4": {
         "n": 1,
         "hit_rate": 1.0
+      },
+      "0.4-0.6": {
+        "n": 1,
+        "hit_rate": 0.0
       },
       "0.6-0.8": {
         "n": 2,
         "hit_rate": 1.0
       }
     },
-    "last_updated": "2026-12-01T04:37:54.505218+00:00"
+    "last_updated": "2026-12-03T05:23:54.343090+00:00"
   }
 }

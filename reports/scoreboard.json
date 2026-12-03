@@ -1,0 +1,376 @@
+{
+ "built_utc": "2026-12-03T05:25:28.456170+00:00",
+ "rules_frozen": "2026-12-03",
+ "thresholds": {
+  "significant_m": 0.3,
+  "minor_m": 0.05,
+  "final_after_h": 30
+ },
+ "summary": {
+  "events": 9,
+  "final": 9,
+  "grades": {
+   "correct all-clear": 6,
+   "undecided": 1,
+   "miss": 2
+  },
+  "texted": 0,
+  "median_quake_alert_min": null,
+  "median_official_first_min": 7,
+  "median_head_to_head_min": null,
+  "forecast_abs_error_median_min": null,
+  "forecast_error_n": 0,
+  "median_buoy_lead_min": null
+ },
+ "events": [
+  {
+   "usgs_id": "us6000uee5",
+   "place": "295 km ESE of Attu Station, Alaska",
+   "magnitude": 7.4,
+   "quake_utc": "2026-11-30T03:07:41.480000+00:00",
+   "age_h": 74.3,
+   "final": true,
+   "backfilled": true,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 7,
+   "official_level": "warning",
+   "official_audience": "Alaska, BC, US West Coast",
+   "official_us_alerts": [
+    "advisory (Alaska, BC, US West Coast)",
+    "warning (Alaska, BC, US West Coast)"
+   ],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 7,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "correct all-clear",
+   "ionosphere": {
+    "status": "done",
+    "S": 3.117,
+    "threshold_S": 6.09,
+    "detected": false
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us6000u4j2",
+   "place": "197 km WNW of Port-Olry, Vanuatu",
+   "magnitude": 6.9,
+   "quake_utc": "2026-10-24T02:31:28.641000+00:00",
+   "age_h": 962.9,
+   "final": true,
+   "backfilled": false,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 7,
+   "official_level": "threat",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 8,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "correct all-clear",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us6000u18k",
+   "place": "10 km WSW of Pitaloza Arriba, Panama",
+   "magnitude": 7.7,
+   "quake_utc": "2026-10-09T17:56:05.537000+00:00",
+   "age_h": 1307.5,
+   "final": true,
+   "backfilled": true,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 6,
+   "official_level": "threat",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "undecided",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 1,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "undecided",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us6000txpi",
+   "place": "80 km ENE of Tadine, New Caledonia",
+   "magnitude": 6.6,
+   "quake_utc": "2026-09-25T21:23:03.309000+00:00",
+   "age_h": 1640.0,
+   "final": true,
+   "backfilled": false,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 8,
+   "official_level": "information",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 9,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "correct all-clear",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us7000t1bu",
+   "place": "48 km SW of Aquiles Serd\u00e1n, Mexico",
+   "magnitude": 7.3,
+   "quake_utc": "2026-07-17T14:48:39.768000+00:00",
+   "age_h": 3326.6,
+   "final": true,
+   "backfilled": false,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 7,
+   "official_level": "threat",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 10,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.33,
+    "where": "Chiapas Mx",
+    "source": "warning-centre messages"
+   },
+   "grade": "miss",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us6000t7zq",
+   "place": "35 km ENE of Kuji, Japan",
+   "magnitude": 6.9,
+   "quake_utc": "2026-06-24T22:30:15.418000+00:00",
+   "age_h": 3870.9,
+   "final": true,
+   "backfilled": false,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 16,
+   "official_level": "information",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 6,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "correct all-clear",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us7000sui3",
+   "place": "136 km E of Petropavlovsk-Kamchatsky, Russia",
+   "magnitude": 6.6,
+   "quake_utc": "2026-06-19T06:52:34.507000+00:00",
+   "age_h": 4006.5,
+   "final": true,
+   "backfilled": false,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 11,
+   "official_level": "information",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 9,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "correct all-clear",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us7000srb1",
+   "place": "25 km SW of Kablalan, Philippines",
+   "magnitude": 7.8,
+   "quake_utc": "2026-06-07T23:37:41.970000+00:00",
+   "age_h": 4277.8,
+   "final": true,
+   "backfilled": true,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 6,
+   "official_level": "threat",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [
+    "advisory (Guam / CNMI)"
+   ],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 7,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.83,
+    "where": "Talengen Sulawesi I",
+    "source": "warning-centre messages"
+   },
+   "grade": "miss",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  },
+  {
+   "usgs_id": "us6000sxwq",
+   "place": "49 km ESE of \u014cfunato, Japan",
+   "magnitude": 6.7,
+   "quake_utc": "2026-05-15T11:22:01.649000+00:00",
+   "age_h": 4842.1,
+   "final": true,
+   "backfilled": false,
+   "texted": false,
+   "quake_alert_min": null,
+   "official_first_min": 14,
+   "official_level": "information",
+   "official_audience": "Pacific (non-US)",
+   "official_us_alerts": [],
+   "head_to_head_min": null,
+   "verdict": "no_tsunami",
+   "buoys_confirmed": 0,
+   "buoys_quiet": 4,
+   "buoy_max_m": null,
+   "confirmed_after_min": null,
+   "buoy_lead": null,
+   "forecast_errors": [],
+   "truth": {
+    "max_m": 0.0,
+    "where": null,
+    "source": "warning-centre messages (no wave reported)"
+   },
+   "grade": "correct all-clear",
+   "ionosphere": {
+    "status": null,
+    "S": null,
+    "threshold_S": null,
+    "detected": null
+   },
+   "wave_size": null
+  }
+ ],
+ "validation": [
+  {
+   "stage": "Arrival-time forecast",
+   "test": "806 observed far-field arrivals, 12 tsunamis (NCEI)",
+   "result": "median error 16-18 min; 80% within \u00b142 min",
+   "script": "studies/travel_validation.py"
+  },
+  {
+   "stage": "Ocean buoys (DART)",
+   "test": "13 large tsunamis 2006-2025, 26 quiet days, as of quake + 16 h",
+   "result": "11/13 confirmed, 0/26 false; misses: Simeonof 2020, Kermadec 2021",
+   "script": "studies/lab/dart_backtest.py"
+  },
+  {
+   "stage": "GPS ionosphere, Hawaii CORS (research)",
+   "test": "13 tsunamis x regions; 217 fresh quiet days",
+   "result": "Kamchatka 2025, Tohoku 2011, Kuril 2006 detected; ~3% false alarms; detection at arrival, not before",
+   "script": "studies/regional_study.py"
+  }
+ ]
+}
