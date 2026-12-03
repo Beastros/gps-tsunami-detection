@@ -12,6 +12,7 @@ import math
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -26,16 +27,41 @@ PLACES = json.loads((ROOT / "data" / "forecast_places.json").read_text())["place
 MATCH_KM = 15.0
 
 
-def get(path, **params):
+def _raw(path, **params):
     url = f"{API}/{path}?" + urllib.parse.urlencode(params)
-    for _ in range(4):
+    for attempt in range(3):
         try:
-            js = json.loads(urllib.request.urlopen(url, timeout=120).read())
-            return js if isinstance(js, list) else (js.get("items") or js.get("data") or [])
+            return json.loads(urllib.request.urlopen(url, timeout=120).read())
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                print("  400", url, flush=True)
+                return None
+            print("  retry", url, e, flush=True)
         except Exception as e:
             print("  retry", url, e, flush=True)
-            time.sleep(8)
-    return []
+        time.sleep(5 * (attempt + 1))
+    return None
+
+
+def _items(js):
+    if js is None:
+        return []
+    return js if isinstance(js, list) else (js.get("items") or js.get("data") or [])
+
+
+def get(path, **params):
+    """All pages (the API serves at most 200 items per page)."""
+    out, page = [], 1
+    while True:
+        js = _raw(path, **params, itemsPerPage=200, page=page)
+        if js is None and page == 1:
+            js = _raw(path, **params)
+        it = _items(js)
+        out += it
+        total = js.get("totalPages") if isinstance(js, dict) else None
+        if not it or len(it) < 200 or (total and page >= total) or page > 30:
+            return out
+        page += 1
 
 
 def km(a, b, c, d):
@@ -69,7 +95,7 @@ events = events[SHARD::SHARDS]
 print(f"shard {SHARD}/{SHARDS}: {len(events)} events", flush=True)
 out = []
 for e in events:
-    ru = get("runups", tsunamiEventId=e["id"], itemsPerPage=2000)
+    ru = get("runups", tsunamiEventId=e["id"])
     places = {}
     for r in ru:
         if r.get("typeMeasurementId") != 2 or r.get("latitude") is None:
