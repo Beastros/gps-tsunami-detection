@@ -1,24 +1,15 @@
-"""Probe public data sources (tsunami.gov message archive, NCEI) from CI.
-
-Prints the parts of each page that reveal how its data can be fetched
-(form actions, script/feed URLs, table rows). Exploration only.
-"""
+"""Probe public data sources (tsunami.gov message archive) from CI. Exploration only."""
 import re
 import requests
 
 UA = {"User-Agent": "gps-tsunami-detection research (github.com/Beastros/gps-tsunami-detection)"}
 
 
-def show(url, params=None, method="get", data=None, n=2500, grep=True):
+def show(url, params=None, n=3000):
     try:
-        r = requests.request(method, url, params=params, data=data, headers=UA, timeout=60)
+        r = requests.get(url, params=params, headers=UA, timeout=60)
         t = r.text
-        print(f"\n=== {method.upper()} {r.url} -> {r.status_code} {r.headers.get('content-type')} {len(t)} chars")
-        if grep:
-            for m in sorted(set(re.findall(r'(?:action|href|src)\s*=\s*["\']([^"\']+)["\']', t)))[:120]:
-                print("  link:", m)
-            for m in sorted(set(re.findall(r'["\']([^"\'\s]*\.(?:php|json|xml|txt)[^"\'\s]*)["\']', t)))[:80]:
-                print("  ref:", m)
+        print(f"\n=== GET {r.url} -> {r.status_code} {r.headers.get('content-type')} {len(t)} chars")
         print(t[:n])
         return t
     except Exception as e:
@@ -26,15 +17,18 @@ def show(url, params=None, method="get", data=None, n=2500, grep=True):
         return ""
 
 
-t = show("https://www.tsunami.gov/php/previousEvents.php", n=6000)
-for m in re.finditer(r"<form[^>]*>", t):
-    print("FORM:", m.group(0))
-for m in re.finditer(r'<(?:input|select)[^>]*name="([^"]+)"[^>]*>', t):
-    print("FIELD:", m.group(0)[:200])
-show("https://www.tsunami.gov/", n=4000)
-show("https://www.tsunami.gov/events/xml/PAAQAtom.xml", n=3000, grep=False)
-show("https://www.tsunami.gov/events/xml/PHEBAtom.xml", n=1500, grep=False)
-# Rat Islands M7.4, 30 Nov 2026 03:08 UTC: try a dated search on the archive form
-for params in ({"startDate": "2026-11-29", "endDate": "2026-12-01", "limit": "50"},
-               {"start": "2026-11-29", "end": "2026-12-01", "limit": "50"}):
-    show("https://www.tsunami.gov/php/previousEvents.php", params=params, n=5000)
+show("https://www.tsunami.gov/events/js/PAAQ.js", n=3000)
+show("https://www.tsunami.gov/events/js/PHEB.js", n=1500)
+show("https://www.tsunami.gov/events/js/previous.js", n=1500)
+t = show("https://www.tsunami.gov/php/previousEvents.php", n=0)
+for m in re.finditer(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)', t):
+    print("OPTION:", m.group(1), "|", m.group(2).strip())
+t = show("https://www.tsunami.gov/php/prevEventresults.php",
+         params={"twc": "Any", "start_date": "2026-11-29", "end_date": "2026-12-01", "bulletin_count": "60",
+                 "Submit": "Submit"}, n=0)
+body = re.sub(r"(?s)<head.*?</head>", "", t)
+i = body.find("<table")
+print(re.sub(r"\s+", " ", body[i:i + 8000]))
+for m in sorted(set(re.findall(r'href="([^"]+)"', body)))[:200]:
+    if "events/" in m:
+        print("  ev:", m)
