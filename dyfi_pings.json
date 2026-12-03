@@ -1,19 +1,7 @@
 {
-  "generated": "2026-12-03T02:46:23Z",
+  "generated": "2026-12-03T03:01:33Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
-  "count": 1,
-  "pings": [
-    {
-      "usgs_id": "aka2026xuzgkh",
-      "mag": 5.2,
-      "place": "33 km WSW of Nanwalek, Alaska",
-      "time_ms": 1796180245806,
-      "lat": 59.243,
-      "lon": -152.47,
-      "depth": 69.7,
-      "dyfi_responses": 940,
-      "dyfi_maxmmi": 4.3
-    }
-  ]
+  "count": 0,
+  "pings": []
 }
