@@ -93,9 +93,44 @@ PACIFIC_ZONES = [
     },
     {
         "name": "Central America",
-        "lat": (5, 20), "lon": (-100, -82),
+        # to -77: Panama's Pacific coast (an M7.7 there in 2026 fell outside -82)
+        "lat": (5, 20), "lon": (-100, -77),
         "anchor": "chat",
         "note": "Central America → CHAT corridor possible"
+    },
+    # Pacific-rim zones added 2026-12-03 after a coverage audit
+    # (scripts/backfill_events.py): the M7.8 Mindanao quake of 2026 was never
+    # tracked. No GPS anchor; the forecast, buoy and gauge stages work anywhere
+    # in the Pacific depth grid.
+    {
+        "name": "Philippines/Taiwan/Ryukyu",
+        "lat": (0, 30), "lon": (118, 135),
+        "anchor": None,
+        "note": "Philippine Trench, Manila Trench, Ryukyu"
+    },
+    {
+        "name": "Izu-Bonin/Marianas",
+        "lat": (10, 30), "lon": (135, 150),
+        "anchor": None,
+        "note": "Izu-Bonin and Mariana trenches (Guam)"
+    },
+    {
+        "name": "New Guinea/Molucca",
+        "lat": (-12, 0), "lon": (125, 155),
+        "anchor": None,
+        "note": "New Guinea, New Britain, Molucca Sea"
+    },
+    {
+        "name": "New Zealand",
+        "lat": (-50, -35), "lon": (165, -172),
+        "anchor": None,
+        "note": "Hikurangi and Puysegur"
+    },
+    {
+        "name": "Mexico",
+        "lat": (20, 32), "lon": (-118, -100),
+        "anchor": None,
+        "note": "Pacific Mexico north of 20N, Gulf of California"
     },
 ]
 
