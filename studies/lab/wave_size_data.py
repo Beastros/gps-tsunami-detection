@@ -54,7 +54,7 @@ def pacific(lat, lon):
 
 events = []
 for y in range(2006, 2026):
-    for e in get("events", minYear=y, maxYear=y, itemsPerPage=500):
+    for e in get("events", minYear=y, maxYear=y):
         mag = e.get("eqMagnitude") or 0
         if mag < 7.0 or e.get("causeCode") not in (1, None) or (e.get("eventValidity") or 0) < 3:
             continue
@@ -69,7 +69,7 @@ events = events[SHARD::SHARDS]
 print(f"shard {SHARD}/{SHARDS}: {len(events)} events", flush=True)
 out = []
 for e in events:
-    ru = get("runups", tsunamiEventId=e["id"], itemsPerPage=3000)
+    ru = get("runups", tsunamiEventId=e["id"], itemsPerPage=2000)
     places = {}
     for r in ru:
         if r.get("typeMeasurementId") != 2 or r.get("latitude") is None:
