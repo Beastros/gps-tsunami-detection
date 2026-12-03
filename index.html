@@ -389,67 +389,23 @@ header{border-bottom:1px solid var(--border);padding:16px 32px;display:flex;alig
 <div id="tab-about" class="tab-pane">
   <div style="max-width:780px;margin:48px auto;padding:0 32px;font-family:var(--font-b);color:var(--text);line-height:1.8">
 
-    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 24px">How It Works</h2>
+    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 24px">How it works</h2>
 
-    <p style="margin:0 0 20px">When a large underwater earthquake occurs, it displaces the seafloor and shoves the entire water column upward. That displacement sends a pressure wave not just across the ocean surface as a tsunami &mdash; it also propagates upward through the atmosphere all the way to the <strong style="color:var(--accent2)">ionosphere</strong>, a layer of charged particles approximately 300&nbsp;km above the Earth where GPS satellite signals pass through.</p>
+    <p style="margin:0 0 16px">A free, open alert ladder for Pacific tsunamis built only on public data. When USGS reports a shallow M7+ quake anywhere on the Pacific rim, the system texts within a couple of minutes with the forecast first-wave times for Hawaii, the West Coast and Alaska. Those times come from tsunami travel through the real ocean depth (median error about 18 minutes against 806 observed arrivals).</p>
 
-    <p style="margin:0 0 20px">That pressure wave slightly disturbs the electron density in the ionosphere. GPS receivers on the ground are sensitive enough to measure it as a change in <strong style="color:var(--accent2)">Total Electron Content (TEC)</strong> &mdash; the integrated number of electrons along the signal path. This phenomenon has been documented in the scientific literature. This pipeline attempts to detect it automatically, in real time, and fuse it with independent physical measurements to produce a calibrated confidence score.</p>
+    <p style="margin:0 0 16px">It then watches the deep-ocean <strong style="color:var(--accent2)">DART buoys</strong> in the wave's path. A tsunami counts as confirmed only when a buoy's own on-board trigger fires; if enough buoys pass their window quietly, it sends a stand-down. In a 2006&ndash;2025 backtest this confirmed 11 of 13 large tsunamis, usually 20&ndash;40 minutes after the quake and hours before the waves reached Hawaii, with no false confirmation on 26 quiet days. Finally <strong style="color:var(--accent2)">NOAA tide gauges</strong> report the waves as they arrive.</p>
 
-    <p style="margin:0 0 20px;font-size:13px;color:var(--dim)">The TEC path requires a perturbation to appear <strong style="color:var(--text-hi)">coherently</strong> across <strong style="color:var(--text-hi)">long-baseline</strong> station pairs (roughly 1,000&nbsp;km apart), at speeds consistent with open-ocean tsunami propagation (about 150&ndash;350&nbsp;m/s), aligned with the epicenter, in a post-earthquake time window. That consistency check is what knocks down most single-station ionospheric noise.</p>
+    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:32px 0 16px">Graded in public</h2>
+    <p style="margin:0 0 16px">Every event is graded automatically on the <a href="scoreboard.html" style="color:var(--accent)">scoreboard</a>: how fast our text went out compared with the official US Tsunami Warning Centers, whether the buoy verdict matched the waves that were actually measured, and how far off the arrival forecasts were. Each event report also lists every official tsunami.gov message for that quake.</p>
 
-    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:32px 0 16px">The 8-Channel Sensor Stack</h2>
+    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:32px 0 16px">The GPS ionosphere research</h2>
+    <p style="margin:0 0 16px">A tsunami also disturbs the ionosphere about 300&nbsp;km up, where GPS signals can sense it as a change in total electron content. This project began as an attempt to detect that automatically. Early versions looked perfect on a small backtest but fired on most quiet days in a larger study, so those numbers should not be quoted. The current per-link detector is well calibrated, but with about 13 GPS stations across the whole Pacific it only sees tsunamis passing close to a station.</p>
+    <p style="margin:0 0 16px">A dense network does better: NOAA's 20 GPS stations in Hawaii picked out the three biggest tsunamis to reach Hawaii since 2006 (Kamchatka 2025, Tohoku 2011, Kuril 2006) with about 3% false alarms on fresh quiet days. The signal appears as the wave reaches Hawaii, so it can confirm a tsunami for coasts further downstream but cannot warn Hawaii itself. This rule now runs on every event as research step 4; its result is shown in each report and never texted.</p>
 
-    <p style="margin:0 0 18px;font-size:13px;color:var(--dim);line-height:1.65">Eight parallel signals below: seven feed the detector&rsquo;s <strong style="color:var(--text-hi)">combined confidence</strong> at prediction time; <strong style="color:var(--text-hi)">DYFI</strong> is map pings plus a USGS felt/MMI snapshot written when each event is <strong style="color:var(--text-hi)">scored</strong> (Events table), using the same +0.04 / +0.02 weights as <code style="font-size:11px">dyfi_checker.py</code> &mdash; not yet mixed into the live detector fusion number.</p>
+    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:32px 0 16px">Data</h2>
+    <p style="margin:0 0 16px;font-size:13px;color:var(--dim)">USGS earthquakes and focal mechanisms &middot; NOAA NDBC DART buoys &middot; NOAA CO-OPS tide gauges &middot; tsunami.gov messages &middot; NOAA NCEI tsunami database (validation) &middot; ETOPO1 ocean depth &middot; NASA CDDIS and NOAA CORS GPS data &middot; NOAA SWPC space weather. Everything runs on GitHub Actions; code and validation notes are on <a href="https://github.com/Beastros/gps-tsunami-detection" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>.</p>
 
-    <div class="about-sensor-grid">
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">GPS TEC Coherence</div>
-        <div style="font-size:13px;color:var(--dim)">RINEX from NASA CDDIS for Pacific anchor stations. L1/L2 carrier-phase dual-frequency TEC along each satellite arc. Requires coherent perturbations across <strong style="color:var(--text-hi)">long-baseline</strong> pairs (~1,000&nbsp;km), speeds ~150&ndash;350&nbsp;m/s, and timing/direction consistent with the epicenter &mdash; that geometry test is the main guard against single-station ionospheric noise. Up to <strong style="color:var(--text-hi)">0.55</strong> of the score after the space-weather reliability multiplier and tsunamigenic prior.</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">GLONASS / Galileo Agreement</div>
-        <div style="font-size:13px;color:var(--dim)">Same RINEX files: GLONASS and Galileo arcs are checked against GPS for the same physical perturbation. <strong style="color:var(--text-hi)">Agreement</strong> across constellations adds confidence; disagreement flags ambiguous ionosphere. Contributes up to <strong style="color:var(--text-hi)">&plusmn;0.10</strong> to fusion (agreement / partial / mismatch).</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">dTEC/dt &mdash; Wave-Front Rate</div>
-        <div style="font-size:13px;color:var(--dim)">Time derivative of TEC along arcs. Tsunami-linked atmospheric gravity waves often show a characteristic onset rate versus quiet drift. When it corroborates the TEC path, fusion gains <strong style="color:var(--text-hi)">+0.05</strong>.</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">DART Ocean Pressure Buoys</div>
-        <div style="font-size:13px;color:var(--dim)">34 NOAA NDBC deep-ocean sensors (nearest 10 checked per event). A strong bottom-pressure anomaly in the tsunami travel-time window adds up to <strong style="color:var(--text-hi)">+0.45</strong>; a negative pass damps confidence. Independent of the ionosphere.</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">GIRO Digisonde foF2</div>
-        <div style="font-size:13px;color:var(--dim)">Seven GIRO DIDBase ionosonde stations in <code style="font-size:11px">ionosonde_checker.py</code>. foF2 perturbation in line with the event adds <strong style="color:var(--text-hi)">+0.12</strong> when the checker confirms; missing data is fail-open (no penalty).</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">Space Weather Quality Gate</div>
-        <div style="font-size:13px;color:var(--dim)">NOAA SWPC: Kp, IMF Bz, solar wind speed, GOES X-ray. Storm-time ionosphere mimics tsunami-like TEC swings. The gate <strong style="color:var(--text-hi)">scales TEC reliability</strong> (penalizes contaminated epochs) before TEC contributes to the score.</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">ShakeMap Focal Mechanism</div>
-        <div style="font-size:13px;color:var(--dim)">USGS moment tensor / focal mechanism. Strike-slip and non-tsunamigenic modes are <strong style="color:var(--text-hi)">hard-gated</strong> or down-weighted; shallow thrust raises a tsunamigenic prior that scales TEC contribution.</div>
-      </div>
-      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px">
-        <div style="font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px">DYFI &mdash; Shake-Report Pings (8th channel)</div>
-        <div style="font-size:13px;color:var(--dim)">USGS <strong style="color:#ffd54f">&ldquo;Did You Feel It&rdquo;</strong> &mdash; <em>human</em> felt-intensity reports, not ShakeMap contours and not the GPS TEC signal. <code style="font-size:11px">dyfi_poller.py</code> polls Mw&nbsp;5.0+ Pacific events; <code style="font-size:11px">dyfi_pings.json</code> feeds the Dashboard as <strong style="color:#ffd54f">amber pulsing rings</strong> sized by MMI (enough felt responses required for a ping). Pings drop after <strong style="color:var(--text-hi)">24&nbsp;h</strong>. At score time, <code style="font-size:11px">scorer.py</code> calls <code style="font-size:11px">dyfi_checker.py</code> for the same +0.04 / +0.02 / fail-open rules (abstains below <strong style="color:var(--text-hi)">20</strong> responses) and stores counts on each Events row.</div>
-      </div>
-    </div>
-
-    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:32px 0 16px">Why It Could Matter</h2>
-
-    <p style="margin:0 0 20px">Current operational tsunami warning relies primarily on DART buoys &mdash; physical sensors on the ocean floor that must wait for the wave to pass over them. The ionospheric signal travels through the atmosphere and may arrive at GPS stations before the wave reaches the nearest buoy. If that timing advantage holds on live events, even 20&ndash;30 minutes of additional warning time has real consequences for coastal communities.</p>
-
-    <h2 style="font-family:var(--font-d);font-size:18px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:32px 0 16px">Validation</h2>
-
-    <p style="margin:0 0 8px"><strong>Independent study, December 2026.</strong> The live pipeline, parameters unchanged, was run on every M&ge;7 Pacific quake from 2016 to April 2026 that its filters would queue, and on quiet control days with no M&ge;6 quake within &plusmn;2 days. The original pair test (v5) also fired on most quiet days, so on its own it does not yet separate tsunamis from ordinary ionospheric activity. Version 6 adds an epicentre-moveout test with a built-in significance check; the current numbers are on the Dashboard tab and in <a href="https://github.com/Beastros/gps-tsunami-detection/blob/main/studies/RESULTS.md" target="_blank" rel="noopener" style="color:var(--accent)">studies/RESULTS.md</a>.</p>
-    <p style="margin:0 0 8px">Original backtest (2025), 9 historical Pacific events:</p>
-    <div style="font-family:var(--font-m);font-size:12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:20px">
-      <div style="color:var(--accent2);margin-bottom:8px">TP=4 &nbsp; TN=5 &nbsp; FP=0 &nbsp; FN=0 &nbsp;&mdash;&nbsp; TPR=1.00 &nbsp; FPR=0.00</div>
-      <div style="color:var(--dim)">Tohoku 2011 Mw9.1 &middot; Chile 2010 Mw8.8 &middot; Kuril 2006 Mw8.3 &middot; Haida Gwaii 2012 Mw7.7 correctly detected.<br>Sumatra strike-slip 2012 &middot; Okhotsk deep 2013 &middot; Kermadec 2011 &middot; Tohoku foreshock 2011 &middot; Samoa 2009 correctly rejected.</div>
-    </div>
-
-    <p style="margin:0;color:var(--dim)">Every live prediction is scored against NOAA tide gauges (Hilo, Midway, Wake, Pago Pago) after the event. Results within the first day are provisional: the pipeline builds the quake day from hourly GPS files, re-runs every 2 hours, and scores the final run on the daily files. This is a research system, not an official warning; for official alerts see <a href="https://www.tsunami.gov" target="_blank" rel="noopener" style="color:var(--accent)">tsunami.gov</a>.</p>
+    <p style="margin:24px 0 0;color:var(--dim)">This is a research system, not an official warning. For official tsunami alerts see <a href="https://www.tsunami.gov" target="_blank" rel="noopener" style="color:var(--accent)">tsunami.gov</a> and follow your local emergency officials.</p>
 
   </div>
 </div>
