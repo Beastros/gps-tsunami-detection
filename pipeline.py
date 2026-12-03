@@ -94,6 +94,17 @@ def run_pipeline():
             _evt.pop("retroactive_pending", None)
     usgs_listener.save_queue(_queue)
 
+    # Step 3b: research step 4, Hawaii ionosphere on NOAA CORS (frozen regional rule; dashboard only)
+    try:
+        import iono_live
+        _q = usgs_listener.load_queue()
+        _n = iono_live.update_queue(_q)
+        usgs_listener.save_queue(_q)
+        if _n:
+            log.info(f"[IONO] Hawaii ionosphere scored for {_n} event(s)")
+    except Exception as i_err:
+        log.warning("Hawaii ionosphere step failed: %s", i_err)
+
     # Step 4: Score
     log.info("\n[4/4] Scoring predictions...")
     scorer.main()

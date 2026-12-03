@@ -126,7 +126,9 @@ function renderTracker(r){
     : '<div class="step wait"><div class="n">2 · Ocean buoys</div><div class="t">Watching</div><div class="d">'+(nextB?'next '+esc(nextB.id)+' '+(until(nextB.predicted_arrival_utc)||'now'):'waiting for data')+'</div></div>';
   const s3=arr.length?'<div class="step hit"><div class="n">3 · Coast tide gauges</div><div class="t">'+esc(arr[0].name)+' '+fmtH(arr[0].arrival_h)+'</div><div class="d">'+arr.length+' gauge'+(arr.length>1?'s':'')+' · max '+(G.max_m!=null?G.max_m.toFixed(2)+' m':'—')+'</div></div>'
     : '<div class="step '+(st==='no_tsunami'?'ok':'wait')+'"><div class="n">3 · Coast tide gauges</div><div class="t">'+(st==='no_tsunami'?'Nothing seen':'Not yet')+'</div><div class="d">'+((T.forecast||[])[0]?'first forecast: '+esc(T.forecast[0].name)+' '+fmtH(T.forecast[0].arrival_h):'')+'</div></div>';
-  const s4='<div class="step off '+(v7.detected?'hit':'')+'"><div class="n">4 · GPS ionosphere (research)</div><div class="t">'+(v7.detected?'Front seen':v7.reason?'No front':'Pending')+'</div><div class="d">'+(v7.detected?'p='+v7.p_value+', '+v7.speed_ms+' m/s':'experimental, see below')+'</div></div>';
+  const IO=r.ionosphere_live||{};
+  const s4=IO.status==='done'?'<div class="step off '+(IO.detected?'hit':'ok')+'"><div class="n">4 · Hawaii ionosphere (research)</div><div class="t">'+(IO.detected?'Front seen':'No front')+'</div><div class="d">score '+IO.S+' vs '+IO.threshold_S+' · '+IO.n_stations+' GPS sites</div></div>'
+    :'<div class="step off '+(v7.detected?'hit':'')+'"><div class="n">4 · GPS ionosphere (research)</div><div class="t">'+(IO.status==='waiting'?'Waiting for data':IO.status==='not_applicable'?(v7.detected?'Front seen':'Not run'):v7.detected?'Front seen':v7.reason?'No front':'Pending')+'</div><div class="d">'+(IO.status==='waiting'?'Hawaii GPS files complete '+loc(IO.ready_utc):v7.detected?'p='+v7.p_value+', '+v7.speed_ms+' m/s':'experimental, see below')+'</div></div>';
   h+='<div class="section">Evidence ladder</div><div class="ladder">'+s1+s2+s3+s4+'</div>';
 
   // map
@@ -225,8 +227,16 @@ function render(r){
   h+='<div class="sub">'+esc(e.quake_utc.replace('T',' ').slice(0,16))+' UTC · depth '+(e.depth_km??'—')+' km · '+e.lat.toFixed(2)+', '+e.lon.toFixed(2)+(r.focal?' · '+esc(r.focal):'')+' · '+r.stations.length+' GPS stations · USGS '+esc(r.usgs_id)+'</div>';
   h+=renderTracker(r);
   h+=renderOfficial(r);
-  h+='<div class="section" style="margin-top:40px;color:var(--accent)">Research · GPS ionosphere detector</div>';
-  h+='<div class="panel">'+what+'</div>';
+  h+='<div class="section" style="margin-top:40px;color:var(--accent)">Research · GPS ionosphere detectors</div>';
+  const IO=r.ionosphere_live||{};
+  let io;
+  if(IO.status==='done') io='<b>Hawaii dense network (NOAA CORS):</b> '+(IO.detected?'<span class="neg">a wave front moving out from the quake stands above the quiet-day level</span>':'no wave front above the quiet-day level')+'. Stack score S = '+IO.S+' against the frozen threshold '+IO.threshold_S+' (the largest of 26 quiet days), from '+IO.n_stations+' GPS sites and '+IO.n_links+' satellite links; best front '+(IO.speed_ms||'—')+' m/s. In testing this caught the three biggest tsunamis to reach Hawaii since 2006 and fired on about 3% of quiet days, so a single detection on a small event is weak evidence. The signal appears as the wave reaches Hawaii, so it confirms rather than warns.';
+  else if(IO.status==='waiting') io='<b>Hawaii dense network (NOAA CORS):</b> runs when the day\'s GPS files are complete, around '+loc(IO.ready_utc)+'.';
+  else if(IO.status==='not_applicable') io='<b>Hawaii dense network:</b> not run, '+esc(IO.reason||'the wave does not reach Hawaii from outside it')+'.';
+  else if(IO.status) io='<b>Hawaii dense network (NOAA CORS):</b> '+esc(IO.status)+(IO.reason?', '+esc(IO.reason):'')+'.';
+  else io='<b>Hawaii dense network (NOAA CORS):</b> not run for this event.';
+  h+='<div class="panel" style="margin-bottom:10px">'+io+'</div>';
+  h+='<div class="panel"><b>Pacific-wide network (v7, ~13 IGS sites):</b> '+what+'</div>';
 
   h+='<div class="section">Preparedness · '+esc(G[nk].name)+' ('+(nv.arrival_basis==='observed'?'wave observed':'estimated')+' '+fmtH(nv.arrival_h)+' after the quake)</div>';
   h+='<div class="cards">';

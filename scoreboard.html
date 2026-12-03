@@ -83,7 +83,7 @@ function render(s){
     const lead=r.buoy_lead?'<br><span class="small">buoy warning '+mins(r.buoy_lead.min)+' before '+esc(r.buoy_lead.place)+'</span>':'';
     h+='<tr><td><a href="report.html?id='+encodeURIComponent(r.usgs_id)+'">M'+r.magnitude+' '+esc(r.place)+'</a><br><span class="small">'+esc(r.quake_utc.slice(0,16).replace('T',' '))+' UTC</span></td>'
       +'<td>'+ours+'</td><td>'+off+us+'</td>'
-      +'<td>'+esc(VERD[r.verdict]||r.verdict)+'<br><span class="small">'+buoy+'</span>'+lead+'</td>'
+      +'<td>'+esc(VERD[r.verdict]||r.verdict)+'<br><span class="small">'+buoy+'</span>'+lead+(r.ionosphere&&r.ionosphere.status==='done'?'<br><span class="small">Hawaii ionosphere (research): '+(r.ionosphere.detected?'front seen':'nothing')+', S '+r.ionosphere.S+'</span>':'')+'</td>'
       +'<td>'+truth+'</td><td><span class="pill '+(GCLS[r.grade]||'g-none')+'">'+esc(r.grade)+'</span></td><td>'+ferr+'</td></tr>';
   }
   h+='</table><div class="explain"><b>Grades.</b> <i>Hit</i>: buoys confirmed and waves of '+T.minor_m*100+' cm or more were measured. <i>False alarm</i>: buoys confirmed but nothing was measured. <i>Correct all-clear</i>: buoys passed quietly and no wave reached '+T.significant_m+' m (the NOAA advisory level). <i>Miss</i>: we stood down (or never decided) and a wave of '+T.significant_m+' m or more was measured. <i>Not graded</i>: no measurement source was available. "Largest wave measured" comes from the observation tables in the warning centres\' own messages; if they report none, from our NOAA tide gauges after a buoy confirmation. Events below M7 are tracked but not texted. Events marked "added later" were missed by an earlier version of the quake filter and backfilled, so they carry no alert times.</div></div>';

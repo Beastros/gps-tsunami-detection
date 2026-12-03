@@ -139,6 +139,8 @@ def score_event(r: dict, now: datetime) -> dict:
         "forecast_errors": errs,
         "truth": t,
         "grade": grade(verdict, final, t),
+        "ionosphere": {k: (r.get("ionosphere_live") or {}).get(k) for k in ("status", "S", "threshold_S", "detected")},
+        "wave_size": (r.get("wave_size") or {}).get("places_top"),
     }
 
 

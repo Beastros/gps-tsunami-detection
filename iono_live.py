@@ -64,7 +64,6 @@ def plan(ev: dict) -> dict | None:
 def run_event(ev: dict, work: Path | None = None) -> dict:
     """Download, extract links, score. Same steps as regional_study.run for one case."""
     import numpy as np
-    from requests.auth import HTTPBasicAuth
     import rinex_downloader as rd
     import detector_runner as dr
     import v7_links
@@ -74,8 +73,18 @@ def run_event(ev: dict, work: Path | None = None) -> dict:
         return {"status": "not_applicable"}
     work = work or Path(tempfile.mkdtemp(prefix="iono_"))
     work.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("V7_DUMP_DIR", str(work))
-    v7_links.KEEP_RAW = True
+    keep_raw = v7_links.KEEP_RAW
+    v7_links.KEEP_RAW = True          # raw slant TEC is what the lab detector re-filters
+    try:
+        return _run(ev, p, work, rd, dr, v7_links, RS, L, np)
+    finally:
+        v7_links.KEEP_RAW = keep_raw
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def _run(ev, p, work, rd, dr, v7_links, RS, L, np):
+    from requests.auth import HTTPBasicAuth
     u, pw = rd.get_credentials()
     sess = rd.earthdata_session(HTTPBasicAuth(u, pw))
     links, stations = [], set()
