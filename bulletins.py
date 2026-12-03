@@ -123,8 +123,28 @@ def fetch_archive(start: datetime, end: datetime, count: int = 200) -> list[dict
 # ── message text ────────────────────────────────────────────────
 OBS_PTWC = re.compile(r"^\s*([A-Z][A-Z .,'()/-]*?[A-Z)])\s+(\d{1,2}\.\d)([NS])\s+(\d{1,3}\.\d)([EW])\s+(\d{4})Z?\s+"
                       r"(\d+\.\d+)\s*M", re.M)
-OBS_NTWC = re.compile(r"^\s{0,6}([A-Z][A-Za-z .,'()/-]*?[a-zA-Z)])\s{2,}(\d{3,4})\s*(?:AKST|AKDT|PST|PDT|HST|UTC|Z)?\s+"
-                      r"(\d+\.\d+)\s*(ft|m)\b", re.M | re.I)
+OBS_LINE = re.compile(r"^\s{0,3}(\S.*?\S)\s{2,}.*?(\d+\.\d+)\s*(FT|M)\s*$", re.I)
+
+
+def _ntwc_obs(text: str) -> list[dict]:
+    """NTWC table rows: 'Adak  Alaska   2321  PDT Jul 29   2.7ft' (inside OBSERVATIONS)."""
+    out, inside = [], False
+    for line in text.splitlines():
+        u = line.upper()
+        if u.startswith("OBSERVATIONS OF TSUNAMI"):
+            inside = True
+            continue
+        if inside and re.match(r"^[A-Z][A-Z ]{6,}$", line.strip()) and not line.startswith(" "):
+            break                                   # next section heading
+        if not inside:
+            continue
+        m = OBS_LINE.match(line)
+        if m and not line.strip().startswith(("*", "-", "SITE")):
+            v = float(m.group(2))
+            hhmm = re.search(r"\s(\d{4})\s+[A-Z]{3,4}\b", line)
+            out.append({"place": re.sub(r"\s+", " ", line[:30]).strip().title(), "time_hhmm": hhmm and hhmm.group(1),
+                        "amplitude_m": round(v * 0.3048, 2) if m.group(3).upper() == "FT" else v})
+    return out
 
 
 def parse_text(text: str) -> dict:
@@ -145,12 +165,10 @@ def parse_text(text: str) -> dict:
     for m in OBS_PTWC.finditer(up):
         obs.append({"place": m.group(1).title(), "time_hhmm": m.group(6), "amplitude_m": float(m.group(7))})
     if not obs:
-        for m in OBS_NTWC.finditer(text):
-            v = float(m.group(3))
-            obs.append({"place": m.group(1).strip().title(), "time_hhmm": m.group(2),
-                        "amplitude_m": round(v * 0.3048, 2) if m.group(4).lower() == "ft" else v})
-    final = bool(re.search(r"(LAST|FINAL) (?:U\.S\. )?(?:NATIONAL TSUNAMI WARNING CENTER |PTWC )?(?:MESSAGE|STATEMENT)", up)
-                 or "FINAL STATEMENT" in up)
+        obs = _ntwc_obs(text)
+    flat = re.sub(r"\s+", " ", up)
+    final = bool(re.search(r"(?:LAST|FINAL) (?:U\.S\. )?(?:NATIONAL TSUNAMI WARNING CENTER |PTWC )?(?:TSUNAMI )?"
+                           r"(?:THREAT )?(?:MESSAGE|STATEMENT)", flat))
     headline = ""
     for line in text.splitlines():
         s = line.strip()

@@ -23,10 +23,15 @@ for ev in CASES:
     for m in r["messages"]:
         print(f"  {m['issued_utc'][:16]} {m['centre']} #{m['number']} {m['wmo']:7s} {m['level']:12s} "
               f"final={m['final']} {m['label']} | {m['headline']}")
-shown = 0
-for p in sorted(Path("data/bulletins").glob("*.txt")):
-    if shown < 14 and any(k in p.name for k in ("WEAK51", "WEPA40", "WEHW40", "WEHW42")):
-        print(f"\n======== {p.name}\n{p.read_text()[:6000]}")
-        shown += 1
+seen = set()
+for p in sorted(Path("data/bulletins").glob("*.txt"), key=lambda p: (p.name.split("_")[1], int(p.name.split("_")[2]))):
+    c, ev, n, wmo = p.stem.split("_")
+    if c == "PHEB" and (wmo not in seen or (wmo in ("WEHW40", "WEPA40") and n in ("8", "17"))):
+        seen.add(wmo)
+        t = p.read_text()
+        print(f"\n======== {p.name}\n" + "\n".join(t.splitlines()[:45]))
+        k = t.find("OBSERV")
+        if k > 0:
+            print("[...]\n" + t[k:k + 2500])
 Path("lab_out").mkdir(exist_ok=True)
 Path("lab_out/bulletins_check.json").write_text(json.dumps(out, indent=1))
