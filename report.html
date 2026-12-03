@@ -66,7 +66,7 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><a href="replay.html" style="font-family:var(--font-m);font-size:11px">▶ REPLAYS</a><span class="small" id="built"></span></header>
+<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><span><a href="scoreboard.html" style="font-family:var(--font-m);font-size:11px;margin-right:14px">SCOREBOARD</a><a href="replay.html" style="font-family:var(--font-m);font-size:11px">▶ REPLAYS</a></span><span class="small" id="built"></span></header>
 <div class="main" id="root"><div class="err">Loading report…</div></div>
 <script>
 const BASE='https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/';
@@ -155,6 +155,24 @@ function renderTracker(r){
   return h;
 }
 
+const LV={warning:'Warning',advisory:'Advisory',watch:'Watch',threat:'Threat message',information:'Information',cancellation:'Cancelled / final'};
+function renderOfficial(r){
+  const O=r.official, e=r.event, q=new Date(e.quake_utc).getTime();
+  let h='<div class="section">Official messages · US Tsunami Warning Centers (tsunami.gov)</div><div class="panel scroll">';
+  if(!O){return h+'<div class="small">Not checked yet. The official message archive is read every 15 minutes for events up to 3 days old.</div></div>';}
+  if(!O.n_messages){return h+'<div class="small">No tsunami.gov message matched this earthquake (checked '+loc(O.checked_utc)+'). The warning centres usually issue at least an information statement for M6.5+ Pacific quakes, so this can also mean the archive was unreachable.</div></div>';}
+  const qa=r.alerts&&r.alerts.quake_alert?Math.round((new Date(r.alerts.quake_alert)-q)/60000):null;
+  const of=Math.round(O.first_issued_h*60);
+  h+='<div style="margin-bottom:10px">First official message '+fmtH(O.first_issued_h)+' after the quake'+(qa!=null?'; our quake text went out '+fmtH(qa/60)+' after it ('+(qa<=of?(of-qa)+' min earlier':(qa-of)+' min later')+').':'.')+' Highest level issued: <b class="'+(O.highest_level==='warning'?'neg':'')+'">'+esc(LV[O.highest_level]||O.highest_level)+'</b>'+(O.highest_level_audience?' for '+esc(O.highest_level_audience):'')+'.</div>';
+  if((O.observed||[]).length){h+='<div style="margin-bottom:10px">Waves the warning centres reported measuring: '+O.observed.slice(0,8).map(o=>esc(o.place)+' <b>'+o.amplitude_m.toFixed(2)+' m</b>').join(' · ')+(O.observed.length>8?' · +'+(O.observed.length-8)+' more':'')+'</div>';}
+  h+='<table><tr><th>Issued</th><th>After quake</th><th>Centre</th><th>For</th><th>Level</th><th>Headline</th></tr>';
+  for(const m of O.messages){
+    h+='<tr><td>'+loc(m.issued_utc)+'</td><td>'+fmtH(m.issued_h)+'</td><td>'+esc(m.centre==='PAAQ'?'NTWC Alaska':'PTWC Hawaii')+' #'+m.number+'</td><td>'+esc(m.audience||m.label)+'</td><td><span class="pill p-'+(m.level==='warning'?'confirmed':m.level==='advisory'||m.level==='threat'||m.level==='watch'?'waiting':'no_data')+'">'+esc(LV[m.level]||m.level)+'</span></td><td><a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.headline||m.label)+'</a></td></tr>';
+  }
+  h+='</table><div class="explain">Every message the two US Tsunami Warning Centers issued for this earthquake, read from the public tsunami.gov archive. NTWC (Palmer, AK) covers Alaska, British Columbia and the US West Coast; PTWC (Honolulu) covers Hawaii, Guam, American Samoa and sends threat messages to other Pacific countries. Measured wave heights are copied from the observation tables inside their messages.</div></div>';
+  return h;
+}
+
 function drawForecastMap(r){
   const T=r.tracker; if(!T) return;
   const svg=d3.select('#fmap'); if(svg.empty()) return;
@@ -206,6 +224,7 @@ function render(r){
   h+='<div class="title"><h1>M'+e.magnitude+' · '+esc(e.place)+'</h1>'+verdictBadge(r)+(r.provisional?' <span class="badge b-prov">PROVISIONAL</span>':'')+'</div>';
   h+='<div class="sub">'+esc(e.quake_utc.replace('T',' ').slice(0,16))+' UTC · depth '+(e.depth_km??'—')+' km · '+e.lat.toFixed(2)+', '+e.lon.toFixed(2)+(r.focal?' · '+esc(r.focal):'')+' · '+r.stations.length+' GPS stations · USGS '+esc(r.usgs_id)+'</div>';
   h+=renderTracker(r);
+  h+=renderOfficial(r);
   h+='<div class="section" style="margin-top:40px;color:var(--accent)">Research · GPS ionosphere detector</div>';
   h+='<div class="panel">'+what+'</div>';
 
