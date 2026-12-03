@@ -55827,21 +55827,18 @@
       "total_queued": 9,
       "pending": 0,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-03T14:01:03.508839+00:00",
+      "new_candidates": 0,
+      "total_queued": 9,
+      "pending": 0,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-03T13:46:20.357419+00:00",
-  "total_polls": 8282,
+  "last_updated": "2026-12-03T14:01:03.508839+00:00",
+  "total_polls": 8283,
   "recent_seismicity": [
-    {
-      "ts": "2026-06-26T03:46:37.180000+00:00",
-      "mag": 5.8,
-      "place": "4 km SSE of Yokoshiba, Japan",
-      "lat": 35.61,
-      "lon": 140.5,
-      "depth": 55.6,
-      "reason": "below threshold",
-      "delta": -0.7
-    },
     {
       "ts": "2026-06-26T13:29:01.877000+00:00",
       "mag": 5.7,
@@ -56831,6 +56828,16 @@
       "depth": 138.6,
       "reason": "too deep (139km)",
       "delta": null
+    },
+    {
+      "ts": "2026-12-03T10:59:48.966000+00:00",
+      "mag": 5.7,
+      "place": "262 km WSW of Adak, Alaska",
+      "lat": 51.16,
+      "lon": 179.76,
+      "depth": 18.0,
+      "reason": "below threshold",
+      "delta": -0.8
     }
   ],
   "expected_poll_interval_sec": 900
