@@ -8200,7 +8200,7 @@
       },
       "scored_utc": "2026-12-03T05:23:48.756400+00:00",
       "official": {
-        "checked_utc": "2026-12-03T05:23:57.032132+00:00",
+        "checked_utc": "2026-12-03T05:31:08.436915+00:00",
         "n_messages": 16,
         "first_issued_utc": "2026-06-07T23:43:57+00:00",
         "first_issued_h": 0.104,
@@ -8225,42 +8225,56 @@
         "observed": [
           {
             "place": "Talengen Sulawesi I",
+            "lat": 3.6,
+            "lon": 125.6,
             "time_hhmm": "0112",
             "amplitude_m": 0.83,
             "reported_in": "PHEB #4 WEPA40"
           },
           {
             "place": "Davao Ph",
+            "lat": 7.2,
+            "lon": 125.7,
             "time_hhmm": "0106",
             "amplitude_m": 0.46,
             "reported_in": "PHEB #4 WEPA40"
           },
           {
             "place": "Kema Sulawesi Id",
+            "lat": 1.4,
+            "lon": 125.1,
             "time_hhmm": "0126",
             "amplitude_m": 0.17,
             "reported_in": "PHEB #5 WEPA40"
           },
           {
             "place": "Bere Bere Maluku Id",
+            "lat": 2.4,
+            "lon": 128.7,
             "time_hhmm": "0249",
             "amplitude_m": 0.13,
             "reported_in": "PHEB #6 WEPA40"
           },
           {
             "place": "Malakal Koror Pw",
+            "lat": 7.3,
+            "lon": 134.5,
             "time_hhmm": "0201",
             "amplitude_m": 0.03,
             "reported_in": "PHEB #5 WEPA40"
           },
           {
             "place": "Kamesang Pw",
+            "lat": 7.5,
+            "lon": 134.5,
             "time_hhmm": "0129",
             "amplitude_m": 0.02,
             "reported_in": "PHEB #4 WEPA40"
           },
           {
             "place": "Pago Bay Guam Us",
+            "lat": 13.4,
+            "lon": 144.8,
             "time_hhmm": "0330",
             "amplitude_m": 0.02,
             "reported_in": "PHEB #6 WEPA40"
@@ -13716,7 +13730,7 @@
         "notes": []
       },
       "official": {
-        "checked_utc": "2026-12-03T05:23:59.145573+00:00",
+        "checked_utc": "2026-12-03T05:31:08.672547+00:00",
         "n_messages": 8,
         "first_issued_utc": "2026-07-17T14:55:22+00:00",
         "first_issued_h": 0.112,
@@ -13726,12 +13740,16 @@
         "observed": [
           {
             "place": "Chiapas Mx",
+            "lat": 14.7,
+            "lon": -92.4,
             "time_hhmm": "1559",
             "amplitude_m": 0.33,
             "reported_in": "PHEB #3 WEPA40"
           },
           {
             "place": "Puerto Madero Mx",
+            "lat": 14.7,
+            "lon": -92.4,
             "time_hhmm": "1551",
             "amplitude_m": 0.32,
             "reported_in": "PHEB #3 WEPA40"
@@ -18341,6 +18359,23 @@
           }
         ],
         "final_check": true
+      },
+      "ionosphere_live": {
+        "status": "done",
+        "region": "hawaii",
+        "S": 2.881,
+        "threshold_S": 6.09,
+        "detected": false,
+        "speed_ms": 250.0,
+        "tau_min": 20.0,
+        "links_on_front": 18,
+        "stations_on_front": 3,
+        "n_stations": 3,
+        "n_links": 116,
+        "arrival_h_est": 7.83,
+        "rule": "v7physclipS, S > 6.09 (frozen 2026-12-01)",
+        "computed_utc": "2026-12-03T05:31:04.429668+00:00",
+        "attempts": 1
       }
     },
     {
@@ -27610,6 +27645,7 @@
     "us6000uf5f",
     "us6000uf62",
     "us6000uf6s",
-    "us6000uf7v"
+    "us6000uf7v",
+    "us6000uf8t"
   ]
 }

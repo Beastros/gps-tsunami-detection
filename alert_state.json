@@ -2,8 +2,8 @@
  "last_delivery": {
   "detail": "discord=ok",
   "ok": true,
-  "title": "Pipeline problem: NOAA tide gauges",
-  "when": "2026-12-03T05:25:30.113791+00:00"
+  "title": "Recovered: NOAA tide gauges",
+  "when": "2026-12-03T05:31:11.111552+00:00"
  },
  "sent": {}
 }

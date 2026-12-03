@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-03T05:25:28.456170+00:00",
+ "built_utc": "2026-12-03T05:31:09.546592+00:00",
  "rules_frozen": "2026-12-03",
  "thresholds": {
   "significant_m": 0.3,
@@ -20,7 +20,14 @@
   "median_head_to_head_min": null,
   "forecast_abs_error_median_min": null,
   "forecast_error_n": 0,
-  "median_buoy_lead_min": null
+  "median_buoy_lead_min": null,
+  "wave_size_shadow": {
+   "events_with_wave_0p3m": 0,
+   "pairs": 0,
+   "median_factor": null,
+   "within_x2": null,
+   "rule": "live once 5 new events have a measured wave >= 0.3 m, if median factor <= 2 and >= 50% within x2"
+  }
  },
  "events": [
   {
@@ -28,7 +35,7 @@
    "place": "295 km ESE of Attu Station, Alaska",
    "magnitude": 7.4,
    "quake_utc": "2026-11-30T03:07:41.480000+00:00",
-   "age_h": 74.3,
+   "age_h": 74.4,
    "final": true,
    "backfilled": true,
    "texted": false,
@@ -60,14 +67,14 @@
     "threshold_S": 6.09,
     "detected": false
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us6000u4j2",
    "place": "197 km WNW of Port-Olry, Vanuatu",
    "magnitude": 6.9,
    "quake_utc": "2026-10-24T02:31:28.641000+00:00",
-   "age_h": 962.9,
+   "age_h": 963.0,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -91,19 +98,19 @@
    },
    "grade": "correct all-clear",
    "ionosphere": {
-    "status": null,
-    "S": null,
-    "threshold_S": null,
-    "detected": null
+    "status": "done",
+    "S": 2.881,
+    "threshold_S": 6.09,
+    "detected": false
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us6000u18k",
    "place": "10 km WSW of Pitaloza Arriba, Panama",
    "magnitude": 7.7,
    "quake_utc": "2026-10-09T17:56:05.537000+00:00",
-   "age_h": 1307.5,
+   "age_h": 1307.6,
    "final": true,
    "backfilled": true,
    "texted": false,
@@ -132,14 +139,14 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us6000txpi",
    "place": "80 km ENE of Tadine, New Caledonia",
    "magnitude": 6.6,
    "quake_utc": "2026-09-25T21:23:03.309000+00:00",
-   "age_h": 1640.0,
+   "age_h": 1640.1,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -168,14 +175,14 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us7000t1bu",
    "place": "48 km SW of Aquiles Serd\u00e1n, Mexico",
    "magnitude": 7.3,
    "quake_utc": "2026-07-17T14:48:39.768000+00:00",
-   "age_h": 3326.6,
+   "age_h": 3326.7,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -195,6 +202,7 @@
    "truth": {
     "max_m": 0.33,
     "where": "Chiapas Mx",
+    "km_from_quake": 52,
     "source": "warning-centre messages"
    },
    "grade": "miss",
@@ -204,14 +212,14 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us6000t7zq",
    "place": "35 km ENE of Kuji, Japan",
    "magnitude": 6.9,
    "quake_utc": "2026-06-24T22:30:15.418000+00:00",
-   "age_h": 3870.9,
+   "age_h": 3871.0,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -240,14 +248,14 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us7000sui3",
    "place": "136 km E of Petropavlovsk-Kamchatsky, Russia",
    "magnitude": 6.6,
    "quake_utc": "2026-06-19T06:52:34.507000+00:00",
-   "age_h": 4006.5,
+   "age_h": 4006.6,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -276,14 +284,14 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us7000srb1",
    "place": "25 km SW of Kablalan, Philippines",
    "magnitude": 7.8,
    "quake_utc": "2026-06-07T23:37:41.970000+00:00",
-   "age_h": 4277.8,
+   "age_h": 4277.9,
    "final": true,
    "backfilled": true,
    "texted": false,
@@ -305,6 +313,7 @@
    "truth": {
     "max_m": 0.83,
     "where": "Talengen Sulawesi I",
+    "km_from_quake": 230,
     "source": "warning-centre messages"
    },
    "grade": "miss",
@@ -314,14 +323,14 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   },
   {
    "usgs_id": "us6000sxwq",
    "place": "49 km ESE of \u014cfunato, Japan",
    "magnitude": 6.7,
    "quake_utc": "2026-05-15T11:22:01.649000+00:00",
-   "age_h": 4842.1,
+   "age_h": 4842.2,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -350,7 +359,7 @@
     "threshold_S": null,
     "detected": null
    },
-   "wave_size": null
+   "wave_size_pairs": []
   }
  ],
  "validation": [
@@ -365,6 +374,12 @@
    "test": "13 large tsunamis 2006-2025, 26 quiet days, as of quake + 16 h",
    "result": "11/13 confirmed, 0/26 false; misses: Simeonof 2020, Kermadec 2021",
    "script": "studies/lab/dart_backtest.py"
+  },
+  {
+   "stage": "Wave size from buoy amplitude (shadow)",
+   "test": "28 tsunamis 2006-2025, 272 place-event pairs, leave one event out",
+   "result": "no better than magnitude alone overall (median factor 1.62 vs 1.62): failed the go-live rule; better for waves >= 0.5 m (1.61 vs 2.91) but noticed after the fact",
+   "script": "studies/wave_size_study.py"
   },
   {
    "stage": "GPS ionosphere, Hawaii CORS (research)",
