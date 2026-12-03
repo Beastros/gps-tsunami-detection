@@ -160,7 +160,6 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
     v7 = p.get("v7") or {}
     v6 = p.get("v6") or {}
     det = p.get("detection") or {}
-    alerts = _alert_times(uid)
 
     signal_h, signal_src = None, None
     if v7.get("detected") and v7.get("first_front_h") is not None:
@@ -168,7 +167,6 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
     elif v6.get("detected") and v6.get("onset_post_h") is not None:
         signal_h, signal_src = v6["onset_post_h"], "v6 moveout"
     result_utc = _utc(ev.get("first_result_utc") or p.get("run_utc") or ev.get("detector_run_utc"))
-    quake_alert_utc = _utc(alerts.get("quake_alert"))
     queued_utc = _utc(ev.get("queued_utc") or ev.get("detected_utc"))
 
     prev = {}
@@ -178,6 +176,10 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
             prev = json.loads(rp.read_text(encoding="utf-8"))
         except Exception:
             prev = {}
+
+    # alert_state.json forgets sends after 14 days: keep the times the report already recorded
+    alerts = {**(prev.get("alerts") or {}), **_alert_times(uid)}
+    quake_alert_utc = _utc(alerts.get("quake_alert"))
 
     tracker = _tracker(ev, prev, fetch_gauges)
     fc = {r["name"]: r for r in (tracker or {}).get("forecast", [])}
@@ -258,6 +260,10 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
         "dart": dart,
         "tracker": tracker,
         "tec": tec,
+        "official": ev.get("official") or prev.get("official"),
+        "backfilled": bool(ev.get("backfilled")),
+        "wave_size": (ev.get("tracker") or {}).get("wave_size") or prev.get("wave_size"),
+        "ionosphere_live": ev.get("ionosphere_live") or prev.get("ionosphere_live"),
         "combined_confidence": p.get("combined_confidence"),
         "outcome": s.get("outcome"),
     }

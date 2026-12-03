@@ -57,6 +57,8 @@ jobs:
           case "$SCRIPT" in */*|*..*) echo "script must be a plain file name in studies/lab/"; exit 1;; esac
           mkdir -p lab_out
           python "studies/lab/$SCRIPT"
+          # Artifacts are not reachable from every client: print results into the log too.
+          for f in lab_out/*.json; do [ -f "$f" ] && echo "LABOUT $(basename "$f") $(tr -d '\n' < "$f")"; done
       - name: Save lab_out/ (JSON results, if the script wrote any)
         if: always()
         uses: actions/upload-artifact@v4

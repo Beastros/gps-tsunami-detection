@@ -102,6 +102,16 @@ def run_pipeline():
     log.info("\n[DYFI] Updating shake ping map...")
     dyfi_poller.run()
 
+    # Step 5a: official tsunami.gov messages for each recent event (shown beside ours)
+    try:
+        import bulletins
+        _q = usgs_listener.load_queue()
+        _n = bulletins.update_queue(_q)
+        usgs_listener.save_queue(_q)
+        log.info(f"\n[OFFICIAL] tsunami.gov messages checked for {_n} event(s)")
+    except Exception as b_err:
+        log.warning("Official bulletin check failed: %s", b_err)
+
     # Step 5b: event reports (reports/<id>.json, shown by report.html)
     try:
         import report_builder
@@ -109,6 +119,14 @@ def run_pipeline():
         log.info(f"\n[REPORTS] {_n} event report(s) built")
     except Exception as r_err:
         log.warning("Report build failed: %s", r_err)
+
+    # Step 5c: scoreboard (reports/scoreboard.json, shown by scoreboard.html)
+    try:
+        import scoreboard
+        _s = scoreboard.build()["summary"]
+        log.info(f"[SCOREBOARD] {_s['events']} events, grades {_s['grades']}")
+    except Exception as s_err:
+        log.warning("Scoreboard failed: %s", s_err)
 
     # Step 6: live health checks -> health.json (dashboard lights + phone alert on failure)
     log.info("\n[HEALTH] Checking every data source and the alert path...")

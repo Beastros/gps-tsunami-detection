@@ -63,6 +63,10 @@ for y in range(2006, 2026):
         events.append(e)
 print(f"{len(events)} candidate NCEI events", flush=True)
 
+import os
+SHARD, SHARDS = int(os.environ.get("SHARD", "0")), int(os.environ.get("SHARDS", "1") or 1)
+events = events[SHARD::SHARDS]
+print(f"shard {SHARD}/{SHARDS}: {len(events)} events", flush=True)
 out = []
 for e in events:
     ru = get("runups", tsunamiEventId=e["id"], itemsPerPage=3000)
@@ -104,6 +108,6 @@ for e in events:
           flush=True)
 
 Path("lab_out").mkdir(exist_ok=True)
-Path("lab_out/wave_size_data.json").write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
+Path(f"lab_out/wave_size_data_{SHARD}.json").write_text(json.dumps({"built_utc": datetime.now(timezone.utc).isoformat(),
                                                            "events": out}, indent=1))
 print("wrote", len(out), "events")
