@@ -55,4 +55,13 @@ jobs:
           SHARDS: ${{ github.event.inputs.shards }}
         run: |
           case "$SCRIPT" in */*|*..*) echo "script must be a plain file name in studies/lab/"; exit 1;; esac
+          mkdir -p lab_out
           python "studies/lab/$SCRIPT"
+      - name: Save lab_out/ (JSON results, if the script wrote any)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab_out-${{ matrix.shard }}
+          path: lab_out/
+          if-no-files-found: ignore
+          retention-days: 30
