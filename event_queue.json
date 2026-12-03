@@ -13878,6 +13878,23 @@
           }
         ],
         "final_check": true
+      },
+      "ionosphere_live": {
+        "status": "done",
+        "region": "hawaii",
+        "S": 3.073,
+        "threshold_S": 6.09,
+        "detected": false,
+        "speed_ms": 220.0,
+        "tau_min": 20.0,
+        "links_on_front": 7,
+        "stations_on_front": 3,
+        "n_stations": 4,
+        "n_links": 311,
+        "arrival_h_est": 9.39,
+        "rule": "v7physclipS, S > 6.09 (frozen 2026-12-01)",
+        "computed_utc": "2026-12-03T06:16:23.286667+00:00",
+        "attempts": 1
       }
     },
     {
