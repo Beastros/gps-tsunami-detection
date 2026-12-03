@@ -1629,6 +1629,39 @@
       }
     },
     {
+      "usgs_id": "us7000srb1",
+      "detected_utc": null,
+      "quake_utc": "2026-06-07T23:37:41.970000+00:00",
+      "magnitude": 7.8,
+      "depth_km": 57.0,
+      "lat": 5.599,
+      "lon": 125.056,
+      "place": "25 km SW of Kablalan, Philippines",
+      "zones": [
+        "Philippines/Taiwan/Ryukyu"
+      ],
+      "primary_anchor": null,
+      "anchor_note": "Philippine Trench, Manila Trench, Ryukyu",
+      "detection_window": null,
+      "status": "queued",
+      "rinex_downloaded": false,
+      "detector_run": false,
+      "scored": false,
+      "result": null,
+      "focal_mechanism": {
+        "rake_deg": 76.8,
+        "fault_type": "thrust",
+        "rake_score": 0.973,
+        "product_type": "moment-tensor",
+        "source": "us",
+        "available": true
+      },
+      "tsunamigenic_index": 0.681,
+      "low_tsunami_potential": false,
+      "backfilled": true,
+      "backfilled_utc": "2026-12-03T04:32:59.395999+00:00"
+    },
+    {
       "usgs_id": "us7000sui3",
       "detected_utc": "2026-06-19T07:39:45.859068+00:00",
       "quake_utc": "2026-06-19T06:52:34.507000+00:00",
@@ -7695,6 +7728,51 @@
       }
     },
     {
+      "usgs_id": "us6000u18k",
+      "detected_utc": null,
+      "quake_utc": "2026-10-09T17:56:05.537000+00:00",
+      "magnitude": 7.7,
+      "depth_km": 10,
+      "lat": 7.607,
+      "lon": -80.757,
+      "place": "10 km WSW of Pitaloza Arriba, Panama",
+      "zones": [
+        "Central America"
+      ],
+      "primary_anchor": "chat",
+      "anchor_note": "Central America \u2192 CHAT corridor possible",
+      "detection_window": {
+        "anchor": "chat",
+        "anchor_dist_km": 11058,
+        "hawaii_dist_km": 8088,
+        "tec_onset_anchor_h": 15.4,
+        "tec_onset_window": [
+          14.9,
+          16.9
+        ],
+        "wave_arrival_hawaii_h": 11.2,
+        "expected_lead_time_min": -247,
+        "rinex_download_after_h": 15.9
+      },
+      "status": "queued",
+      "rinex_downloaded": false,
+      "detector_run": false,
+      "scored": false,
+      "result": null,
+      "focal_mechanism": {
+        "rake_deg": -155.3,
+        "fault_type": "strike-slip",
+        "rake_score": 0.063,
+        "product_type": "moment-tensor",
+        "source": "us",
+        "available": true
+      },
+      "tsunamigenic_index": 0.063,
+      "low_tsunami_potential": true,
+      "backfilled": true,
+      "backfilled_utc": "2026-12-03T04:33:00.449027+00:00"
+    },
+    {
       "usgs_id": "us6000u4j2",
       "detected_utc": "2026-10-24T06:58:21.353743+00:00",
       "quake_utc": "2026-10-24T02:31:28.641000+00:00",
@@ -10470,6 +10548,51 @@
           "detection_method": "variance_threshold"
         }
       }
+    },
+    {
+      "usgs_id": "us6000uee5",
+      "detected_utc": null,
+      "quake_utc": "2026-11-30T03:07:41.480000+00:00",
+      "magnitude": 7.4,
+      "depth_km": 10,
+      "lat": 51.769,
+      "lon": 177.149,
+      "place": "295 km ESE of Attu Station, Alaska",
+      "zones": [
+        "Alaska/Aleutian"
+      ],
+      "primary_anchor": "guam",
+      "anchor_note": "Alaska corridor \u2192 GUAM or no anchor depending on geometry",
+      "detection_window": {
+        "anchor": "guam",
+        "anchor_dist_km": 5139,
+        "hawaii_dist_km": 4301,
+        "tec_onset_anchor_h": 7.1,
+        "tec_onset_window": [
+          6.6,
+          8.6
+        ],
+        "wave_arrival_hawaii_h": 6.0,
+        "expected_lead_time_min": -70,
+        "rinex_download_after_h": 7.6
+      },
+      "status": "queued",
+      "rinex_downloaded": false,
+      "detector_run": false,
+      "scored": false,
+      "result": null,
+      "focal_mechanism": {
+        "rake_deg": -157.0,
+        "fault_type": "strike-slip",
+        "rake_score": 0.059,
+        "product_type": "moment-tensor",
+        "source": "us",
+        "available": true
+      },
+      "tsunamigenic_index": 0.059,
+      "low_tsunami_potential": true,
+      "backfilled": true,
+      "backfilled_utc": "2026-12-03T04:33:01.188825+00:00"
     }
   ],
   "seen_ids": [
