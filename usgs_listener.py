@@ -229,15 +229,22 @@ def assess_event(feature):
     if focal and focal.get("available"):
         tsunamigenic_index = compute_tsunamigenic_index(focal["rake_score"], depth_km)
         if tsunamigenic_index < TSUNAMIGENIC_SKIP_THRESHOLD:
-            log.info(
-                f"  ShakeMap SKIP: {feature.get('id','')} "
-                f"{focal['fault_type']} rake={focal['rake_deg']}° "
-                f"index={tsunamigenic_index:.2f} < {TSUNAMIGENIC_SKIP_THRESHOLD}"
-            )
-            return None
-        log.info(
+            # M7+ is always tracked and texted: official centres still issue
+            # warnings for big strike-slip quakes (e.g. the M7.4 Rat Islands,
+            # 30 Nov 2026), and the buoy stage settles it either way.
+            if mag < ALWAYS_TRACK_MAG:
+                log.info(
+                    f"  ShakeMap SKIP: {feature.get('id','')} "
+                    f"{focal.get('fault_type')} rake={focal.get('rake_deg')}° "
+                    f"index={tsunamigenic_index:.2f} < {TSUNAMIGENIC_SKIP_THRESHOLD}"
+                )
+                return None
+            log.info(f"  ShakeMap: {focal.get('fault_type')} index={tsunamigenic_index:.2f}, "
+                     f"tracked anyway (M{mag} >= {ALWAYS_TRACK_MAG})")
+        else:
+          log.info(
             f"  ShakeMap OK: {focal['fault_type']} "
-            f"rake={focal['rake_deg']}° index={tsunamigenic_index:.2f}"
+            f"rake={focal.get('rake_deg')}° index={tsunamigenic_index:.2f}"
         )
     else:
         log.debug(f"  ShakeMap: no focal data for {feature.get('id','')} — including")
@@ -270,6 +277,8 @@ def assess_event(feature):
         "result": None,
         "focal_mechanism": focal if focal else {"available": False},
         "tsunamigenic_index": tsunamigenic_index,
+        "low_tsunami_potential": bool(tsunamigenic_index is not None
+                                      and tsunamigenic_index < TSUNAMIGENIC_SKIP_THRESHOLD),
     }
 
     return event
@@ -291,7 +300,8 @@ def fetch_feed():
 # Fetches USGS moment tensor data and scores tsunamigenic potential.
 # Rake angle: +90=thrust (high), -90=normal (med), 0/180=strike-slip (low)
 
-TSUNAMIGENIC_SKIP_THRESHOLD = 0.25  # below this = hard skip
+TSUNAMIGENIC_SKIP_THRESHOLD = 0.25  # below this = hard skip (only under ALWAYS_TRACK_MAG)
+ALWAYS_TRACK_MAG = 7.0              # every Pacific quake this big is tracked and texted
 FOCAL_TIMEOUT               = 12    # seconds per USGS detail API call
 
 

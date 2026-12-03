@@ -247,6 +247,17 @@ def _link(ev: dict) -> str:
 def quake_alert(ev: dict) -> dict:
     mag, place = ev.get("magnitude", "?"), ev.get("place", "?")
     arr = _arrivals(ev)
+    if ev.get("low_tsunami_potential"):
+        ft = (ev.get("focal_mechanism") or {}).get("fault_type") or "sideways"
+        title = f"M{mag} {place}: big tsunami unlikely ({ft})"
+        body = (f"M{mag} earthquake, {place}, at {_clock(ev['quake_utc'])}. The fault moved {ft}, which rarely "
+                f"makes a large tsunami, but official centres may still issue a local warning. Watching ocean buoys; "
+                f"you will get CONFIRMED or STAND DOWN next.\n"
+                + ("If a tsunami formed, first waves would reach:\n  " + "\n  ".join(arr) + "\n" if arr else "")
+                + f"{_link(ev)}\n{OFFICIAL}")
+        sms = (f"M{mag} {place} {_clock(ev['quake_utc'])}. {ft.capitalize()} fault: big tsunami unlikely; "
+               f"watching buoys. Check tsunami.gov for local warnings. {_link(ev)}")
+        return send(title, body, sms, priority="high", tags=["warning", "ocean"])
     title = f"M{mag} {place}: tsunami possible"
     body = (f"M{mag} earthquake, {place}, at {_clock(ev['quake_utc'])}. A tsunami is possible but not confirmed.\n"
             + ("If one formed, first waves would reach:\n  " + "\n  ".join(arr) + "\n" if arr else "")
