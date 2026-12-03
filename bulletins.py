@@ -147,35 +147,45 @@ def _ntwc_obs(text: str) -> list[dict]:
     return out
 
 
+def _level(head: str, flat: str) -> str:
+    if re.search(r"CANCEL|NO LONGER (?:A|IN EFFECT)|HAS EXPIRED", head):
+        return "cancellation"
+    for key in ("WARNING", "ADVISORY", "WATCH"):
+        if re.search(rf"TSUNAMI {key}", head):
+            return key.lower()
+    if "NO LONGER A TSUNAMI THREAT" in flat:
+        return "cancellation"
+    if re.search(r"HAZARDOUS TSUNAMI WAVES (?:ARE|IS|WERE) (?:POSSIBLE|FORECAST|OBSERVED)", flat):
+        return "threat"
+    for key in ("WARNING", "ADVISORY", "WATCH"):
+        if re.search(rf"(?:A|THE) TSUNAMI {key}S? (?:IS|ARE|REMAINS?|CONTINUES?) (?:NOW )?(?:IN EFFECT|ISSUED)", flat):
+            return key.lower()
+    return "information"
+
+
 def parse_text(text: str) -> dict:
     """Alert level, final/cancel flags and measured wave heights from one message."""
     up = text.upper()
-    level = "information"
-    if "CANCEL" in up or "NO LONGER A TSUNAMI THREAT" in up or "NO LONGER IN EFFECT" in up:
-        level = "cancellation"
-    for key in ("warning", "advisory", "watch"):
-        if re.search(rf"TSUNAMI {key.upper()}S?\b[^\n]*\b(?:IN EFFECT|IS NOW IN EFFECT|REMAINS IN EFFECT|ISSUED)", up) \
-                or re.search(rf"\.\.\.\s*(?:A |THE )?TSUNAMI {key.upper()}S? (?:IS|ARE|REMAINS?) (?:NOW )?IN EFFECT", up):
-            level = key
-            break
+    flat = re.sub(r"\s+", " ", up.replace("...", " "))
+    head = ""
+    m = re.search(r"^SUBJECT\s*-\s*(.+)$", up, re.M)            # PTWC messages for US states
+    if m:
+        head = m.group(1).strip()
     else:
-        if level != "cancellation" and re.search(r"HAZARDOUS TSUNAMI WAVES (?:ARE|IS) (?:FORECAST|POSSIBLE)", up):
-            level = "threat"
+        for line in text.splitlines():                           # "...A TSUNAMI WARNING IS NOW IN EFFECT..."
+            t = line.strip()
+            if t.startswith("...") and len(t) > 8:
+                head = t.strip(". ").upper()
+                break
+    level = _level(head, flat)
     obs = []
     for m in OBS_PTWC.finditer(up):
         obs.append({"place": m.group(1).title(), "time_hhmm": m.group(6), "amplitude_m": float(m.group(7))})
     if not obs:
         obs = _ntwc_obs(text)
-    flat = re.sub(r"\s+", " ", up)
     final = bool(re.search(r"(?:LAST|FINAL) (?:U\.S\. )?(?:NATIONAL TSUNAMI WARNING CENTER |PTWC )?(?:TSUNAMI )?"
                            r"(?:THREAT )?(?:MESSAGE|STATEMENT)", flat))
-    headline = ""
-    for line in text.splitlines():
-        s = line.strip()
-        if s.startswith("...") and len(s) > 8:
-            headline = s.strip(". ").capitalize()
-            break
-    return {"level": level, "final": final, "observations": obs, "headline": headline[:160]}
+    return {"level": level, "final": final, "observations": obs, "headline": head.capitalize()[:160]}
 
 
 def message_text(msg: dict, cache: Path | None = CACHE) -> str | None:
