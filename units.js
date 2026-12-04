@@ -7,7 +7,7 @@
     if(inch<0.5) s=(opt&&opt.compact)?'<1 in':'under 1 in';
     else if(inch<11.5) s=Math.round(inch)+' in';
     else { var f=Math.floor(inch/12), r=Math.round(inch-12*f); if(r===12){f++;r=0;}
-      s=r?f+' ft '+r+' in':f+' ft'; }
+      s=(r&&f<10)?f+' ft '+r+' in':Math.round(inch/12)+' ft'; }
     return (neg&&inch>=0.5?'−':'')+s;
   }
   // signed, for rises: "+11 in"

@@ -53,6 +53,7 @@ async function loadDemo(key){
   const maxH=Math.min(24,Math.max(...places.map(p=>(p.obs_arrival_h||p.arrival_h)))+1.2);
   return {kind:'demo',key,event:R.event,places,buoys:R.buoys,alerts:R.alerts,iso:R.isochrones,
     front:{nx:f.nx,ny:f.ny,lat:f.lat,lon:f.lon,v:u,missing:f.missing},summary:R.summary,
+    obs:(R.coast_obs||[]).map(o=>({lat:o[0],lon:o[1],h:o[2],kind:o[3],arr:o[4],name:o[5]})),
     anchor:HIST?Date.parse(R.event.quake_utc):Date.now()-start*3.6e6,t0:start,maxH,blurb:R.event.blurb};
 }
 async function loadLive(forceId){
@@ -92,6 +93,25 @@ function zoomTo(){
   document.getElementById('pmap').setAttribute('viewBox',vb);
   document.getElementById('hevt').setAttribute('viewBox',vb);
 }
+function prepObs(){
+  if(!S.obs||!S.obs.length) return;
+  const F=S.front, e=S.event;
+  for(const o of S.obs){
+    if(o.arr!=null) continue;
+    let best=null;
+    if(F){
+      const dl=(F.lon[F.nx-1]-F.lon[0])/(F.nx-1), da=(F.lat[F.ny-1]-F.lat[0])/(F.ny-1);
+      const lo=o.lon<F.lon[0]?o.lon+360:o.lon, j0=Math.round((lo-F.lon[0])/dl), i0=Math.round((o.lat-F.lat[0])/da);
+      for(let di=-4;di<=4;di++) for(let dj=-4;dj<=4;dj++){
+        const i=i0+di,j=j0+dj; if(i<0||j<0||i>=F.ny||j>=F.nx) continue;
+        const m=F.v[i*F.nx+j]; if(m!==F.missing&&(best==null||m<best)) best=m;
+      }
+    }
+    if(best!=null) o.arr=best/60;
+    else { const R=6371, r=Math.PI/180, d=2*R*Math.asin(Math.sqrt(Math.sin((o.lat-e.lat)*r/2)**2+Math.cos(o.lat*r)*Math.cos(e.lat*r)*Math.sin((o.lon-e.lon)*r/2)**2)); o.arr=d/720; }
+  }
+}
+const ocol=h=>h>=3?'#ff2d95':hcol(h);
 function prepFront(){
   const F=S.front; if(!F) return;
   const out=[];
@@ -193,6 +213,18 @@ function buildSvg(){
     g.append('circle').attr('class','hot').attr('r',9).attr('fill','transparent')
       .on('mousemove',ev=>tip(ev,()=>buoyTip(b))).on('mouseleave',untip).on('click',()=>CFG.onPick&&CFG.onPick('buoy',b.id));
   }
+  // coastal heights measured afterwards (replays only)
+  G.obs=svg.append('g');
+  (S.obs||[]).forEach((o,i)=>{
+    const xy=proj([o.lon,o.lat]); if(!xy) return;
+    const g=G.obs.append('g').attr('transform','translate('+xy+')').style('opacity',0); o._g=g; o.id='o'+i;
+    const r=1.8+Math.min(4.5,Math.sqrt(o.h)*1.3)*(FS/10), c=ocol(o.h);
+    if(o.kind==='r') g.append('path').attr('d','M0,'+(-r*1.25)+'L'+(r*1.1)+','+(r*0.8)+'L'+(-r*1.1)+','+(r*0.8)+'Z').attr('fill',c).attr('fill-opacity',.75).attr('stroke','#05101c').attr('stroke-width',.5);
+    else g.append('circle').attr('r',r).attr('fill','none').attr('stroke',c).attr('stroke-width',1.4);
+    g.append('text').attr('class','o-lbl').attr('x',r+3).attr('y',3).attr('font-size',FS*0.9).attr('font-family','JetBrains Mono,monospace').attr('fill',c);
+    g.append('circle').attr('class','hot').attr('r',Math.max(6,r+2)).attr('fill','transparent')
+      .on('mousemove',ev=>tip(ev,()=>obsTip(o))).on('mouseleave',untip);
+  });
   // places
   G.places=svg.append('g');
   for(const p of S.places){
@@ -225,6 +257,8 @@ function layoutLabels(){
     const pri=s==='soon'||s==='due'?5:s==='done'&&p.max_m!=null?4+Math.min(1,p.max_m):KEY.has(p.name)?2:0;
     if(pri>0) cand.push({id:p.name,ll:[p.lon,p.lat],w:txtLen,pri});
   }
+  const shownObs=(S.obs||[]).filter(o=>o._g&&t>=o.arr).sort((a,b)=>b.h-a.h).slice(0,4);
+  for(const o of shownObs) cand.push({id:o.id,ll:[o.lon,o.lat],w:6*FS*0.6,pri:1.5});
   cand.sort((a,b)=>b.pri-a.pri);
   // markers themselves are obstacles too
   for(const c of cand){const p=proj(c.ll); if(p) boxes.push([p[0]-4,p[1]-4,8,8]);}
@@ -250,6 +284,9 @@ function buoyState(b){
   return 'idle';
 }
 function updateSvg(){
+  for(const o of S.obs||[]){ if(!o._g) continue; const on=t>=o.arr;
+    o._g.style('opacity',on?(t-o.arr<0.15?1:0.85):0);
+    o._g.select('.o-lbl').text(on&&LBL.has(o.id)?ftin(o.h):''); }
   G.epi.style('opacity',t<0?0:1);
   const cur=Math.floor(t);
   G.iso.selectAll('path').attr('opacity',function(){const h=+this.dataset.h;if(t<0)return 0;if(!S.front&&h===cur)return 0.95;return h<=t?(S.front?0.42:0.55):0.12;})
@@ -301,6 +338,12 @@ function placeTip(p){
   else h+='<div class="cd'+(s==='soon'?' soon':'')+'">'+hms((p.arrival_h-t)*3600)+'</div><div class="k">until first waves (forecast error ~±20 min)</div>';
   return h+spark(p.series,t,hcol(p.max_m),p.arrival_h);
 }
+function obsTip(o){
+  return '<b>'+esc(o.name||'Coast')+'</b> <span class="k">measured afterwards</span>'
+    +'<div class="cd" style="color:'+ocol(o.h)+'">'+ftin(o.h)+'</div>'
+    +'<div class="k">'+(o.kind==='r'?'run-up: how high the water reached on land (field survey or eyewitness)':'tide gauge: largest wave above the tide, in the harbour')+'</div>'
+    +'<div class="k" style="margin-top:4px">reached about T+'+hm(o.arr)+' · NOAA NCEI database. The live system did not watch this coast.</div>';
+}
 function buoyTip(b){
   const s=buoyState(b);
   let h='<b>DART '+esc(b.id)+'</b> <span class="k">'+esc(b.name||'')+'</span>';
@@ -350,6 +393,15 @@ function hudNext(){
   if(done.length){
     h+='<div class="hn-sep">Measured at the coast</div>';
     for(const p of done.slice(0,5)) h+='<div class="hn-row done'+(hoverName===p.name?' hl':'')+'" data-n="'+esc(p.name)+'" style="--hc:'+hcol(p.max_m)+'"><span class="hn-ico"></span><div><div class="hn-name">'+esc(p.name)+'</div><div class="hn-sub">'+clock(p.obs_arrival_h??p.arrival_h)+'</div></div><div class="hn-cd">'+(p.max_m!=null?ftin(p.max_m):'✓')+'</div></div>';
+  }
+  const ob=(S.obs||[]).filter(o=>t>=o.arr);
+  if(ob.length){
+    const top=ob.slice().sort((a,b)=>b.h-a.h);
+    const tg=top.find(o=>o.kind==='g'), ru=top.find(o=>o.kind==='r');
+    h+='<div class="hn-sep">Other coasts · measured afterwards</div>';
+    if(ru) h+='<div class="hn-row done" style="--hc:'+ocol(ru.h)+'"><span class="hn-ico" style="transform:none;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></span><div><div class="hn-name">'+esc(ru.name||'Run-up')+'</div><div class="hn-sub">highest run-up on land so far</div></div><div class="hn-cd">'+ftin(ru.h)+'</div></div>';
+    if(tg) h+='<div class="hn-row done" style="--hc:'+ocol(tg.h)+'"><span class="hn-ico" style="border-radius:50%;transform:none"></span><div><div class="hn-name">'+esc(tg.name||'Tide gauge')+'</div><div class="hn-sub">highest tide gauge so far</div></div><div class="hn-cd">'+ftin(tg.h)+'</div></div>';
+    h+='<div class="hn-sub" style="padding:4px 6px">'+ob.length+' coastal measurements reached so far, compiled afterwards by NOAA NCEI. The live system did not have these.</div>';
   }
   const el=document.getElementById('hud-next'); el.innerHTML=h;
   el.querySelectorAll('.hn-row').forEach(r=>{r.onmouseenter=()=>{hoverName=r.dataset.n;};r.onmouseleave=()=>{hoverName=null;};});
@@ -453,7 +505,7 @@ async function start(){
   try{ S=DEMO?await loadDemo(DEMO):Q.get('report')?await loadLive(Q.get('report')):await loadLive(); }catch(e){console.warn('event layer',e);S=null;}
   if(!S){calm();return;}
   heroEl.className='hero active'; t=S.t0; KEY=keyPlaces();
-  zoomTo(); prepFront(); prepContour(); sizeCanvas(); fitRail(); buildSvg(); buildBar();
+  zoomTo(); prepObs(); prepFront(); prepContour(); sizeCanvas(); fitRail(); buildSvg(); buildBar();
   addEventListener('resize',()=>{sizeCanvas();});
   addEventListener('keydown',ev=>{if(S.kind!=='demo'||ev.target.tagName==='INPUT')return;
     if(ev.code==='Space'){ev.preventDefault();togglePlay();} if(ev.key==='ArrowRight')seek(t+1/6); if(ev.key==='ArrowLeft')seek(t-1/6);});
