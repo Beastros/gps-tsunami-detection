@@ -309,7 +309,7 @@ a.sb-card:hover{border-color:var(--accent)}
       <summary>Legend</summary>
       <div class="map-legend">
         <div><span class="lg" style="background:#00c8ff"></span><span class="lg" style="background:#a55eea"></span><span class="lg" style="background:#f9ca24"></span> GPS anchor station</div>
-        <div><span class="lg ring" style="border-color:#0abde3"></span> DART buoy · <span style="color:#ffa726">amber</span> wave passing · <span style="color:#ff4a4a">red</span> confirmed · <span style="color:#00ff9d">green</span> quiet</div>
+        <div><span class="lg ring" style="border-color:#0abde3"></span> DART buoy · <span style="color:#ffa726">amber</span> wave passing · <span style="color:#ffd54f">yellow</span> possible · <span style="color:#ff4a4a">red</span> confirmed · <span style="color:#00ff9d">green</span> quiet</div>
         <div><span class="lg sq"></span> Coast · countdown to first waves; colour = measured height</div>
         <div><span class="lg" style="background:linear-gradient(90deg,#0a3a5a,#00e5ff)"></span> Wave front from real ocean depth</div>
         <div><span style="color:#ffa726">▲</span> run-up · <span style="color:#ffa726">○</span> tide gauge, measured afterwards (demos only) · <span style="color:#ff2d95">magenta</span> over 10 ft</div>
@@ -1447,7 +1447,9 @@ function updateAlertBanner(queue){
 }
 
 </script>
-<script src="globe.js">
+<script src="globe_rules.js"></script>
+<script src="globe.js"></script>
+<script>
 (function(){
   var B='https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/';
   function mins(m){return m==null?'—':(Math.abs(m)>=90?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min');}
