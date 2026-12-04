@@ -14,6 +14,7 @@ Statuses: ok (green), warn (amber), fail (red), off (not configured / not checke
 from __future__ import annotations
 
 import json
+import time
 import logging
 import os
 from datetime import datetime, timedelta, timezone
@@ -26,6 +27,7 @@ log = logging.getLogger(__name__)
 HEALTH_FILE = Path("health.json")
 TIMEOUT = 25
 USGS_FEED = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson"
+FAIL_CYCLES = 2          # consecutive failing cycles before a health page
 SWPC_KP = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
 NDBC = "https://www.ndbc.noaa.gov/data/realtime2/{}.dart"
 DART_PROBES = ("51407", "21413", "46404", "52406")     # Hawaii, Japan, Oregon, Solomon Sea
@@ -114,13 +116,22 @@ def check_dart() -> dict:
 
 
 def check_space_weather() -> dict:
-    try:
-        r = requests.get(SWPC_KP, timeout=TIMEOUT)
-        r.raise_for_status()
-        rows = r.json()
-        return _res("ok", f"NOAA SWPC Kp feed reachable ({len(rows)} rows)")
-    except Exception as e:
-        return _res("fail", f"SWPC unreachable: {e}")
+    """Kp feed. Only the research detector uses it, so a problem here is a warning, never a page.
+    SWPC occasionally serves a truncated file: retry once before reporting."""
+    err = None
+    for attempt in range(2):
+        try:
+            r = requests.get(SWPC_KP, timeout=TIMEOUT)
+            r.raise_for_status()
+            rows = r.json()
+            return _res("ok", f"NOAA SWPC Kp feed reachable ({len(rows)} rows)")
+        except ValueError as e:
+            err = f"SWPC sent a malformed file ({e})"
+        except Exception as e:
+            err = f"SWPC unreachable: {e}"
+        if attempt == 0:
+            time.sleep(5)
+    return _res("warn", err + " (research input only; alerts unaffected)")
 
 
 def check_ionosonde() -> dict:
@@ -202,6 +213,8 @@ def run_checks(notify: bool = True) -> dict:
         r["label"] = label
         old = (prev.get("checks") or {}).get(key, {})
         r["since_utc"] = old.get("since_utc") if old.get("status") == r["status"] else r["checked_utc"]
+        r["fail_streak"] = (old.get("fail_streak", 0) + 1) if r["status"] == "fail" else 0
+        r["paged"] = bool(old.get("paged")) and r["status"] == "fail"
         checks[key] = r
     worst = "ok"
     for r in checks.values():
@@ -211,19 +224,23 @@ def run_checks(notify: bool = True) -> dict:
             worst = "warn"
     health = {"generated_utc": _now().isoformat(), "overall": worst, "checks": checks,
               "cycle_interval_min": 15}
-    HEALTH_FILE.write_text(json.dumps(health, indent=1), encoding="utf-8")
-
     if notify and prev.get("checks"):
-        _notify_changes(prev["checks"], checks)
+        _notify_changes(prev["checks"], checks)      # marks paged checks before saving
+    HEALTH_FILE.write_text(json.dumps(health, indent=1), encoding="utf-8")
     return health
 
 
 def _notify_changes(old: dict, new: dict) -> None:
     import alerts
+    # page only once a check has failed FAIL_CYCLES cycles in a row (one bad
+    # response from a NOAA server is not an outage), and announce recovery only
+    # for problems we actually paged about
     broke = [(k, v) for k, v in new.items()
-             if v["status"] == "fail" and (old.get(k) or {}).get("status") != "fail"]
+             if v["status"] == "fail" and v.get("fail_streak", 0) >= FAIL_CYCLES and not v.get("paged")]
+    for _, v in broke:
+        v["paged"] = True
     fixed = [(k, v) for k, v in new.items()
-             if (old.get(k) or {}).get("status") == "fail" and v["status"] in ("ok", "warn")]
+             if (old.get(k) or {}).get("paged") and v["status"] in ("ok", "warn")]
     if broke:
         lines = [f"• {v['label']}: {v['detail']}" for _, v in broke]
         alerts.send(f"Pipeline problem: {', '.join(v['label'] for _, v in broke)}",
