@@ -88,6 +88,7 @@ async function main(){
 function verdictBadge(r){
   if(r.verdict==='signal') return '<span class="badge b-signal">IONOSPHERE: SIGNAL</span>';
   if(r.verdict==='no_signal') return '<span class="badge b-none">IONOSPHERE: NO SIGNAL</span>';
+  if(r.backfilled) return '<span class="badge b-legacy">ADDED AFTER THE EVENT</span>';
   if(r.verdict==='legacy') return '<span class="badge b-legacy">PROCESSED BEFORE v7</span>';
   return '<span class="badge b-legacy">PENDING</span>';
 }
@@ -96,7 +97,10 @@ const loc=iso=>{if(!iso)return '—';const d=new Date(iso);return d.toLocaleStri
 const until=iso=>{if(!iso)return '';const m=Math.round((new Date(iso)-Date.now())/60000);if(m<=0)return '';return 'in '+(m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min');};
 const cm=m=>m==null?'—':(m*100).toFixed(0)+' cm';
 const STATUS={bump:'small bump, unconfirmed',confirmed:'wave confirmed',possible:'possible (slow data)',no_signal:'nothing seen',waiting:'not due yet',watching:'watching now',no_data:'no data',arrived:'waves arrived',none_seen:'nothing seen'};
-const pill=s=>'<span class="pill p-'+s+'">'+(STATUS[s]||s)+'</span>';
+// wording once the 30-hour tracking window has closed: nothing is "now" or "yet" any more
+const STATUS_CLOSED={waiting:'due after 30 h',watching:'no decision',possible:'possible (slow data), not confirmed'};
+let CLOSED=false;
+const pill=s=>'<span class="pill p-'+s+'">'+((CLOSED&&STATUS_CLOSED[s])||STATUS[s]||s)+'</span>';
 
 function renderTracker(r){
   const T=r.tracker, e=r.event, v7=(r.detectors||{}).v7||{};
@@ -105,34 +109,40 @@ function renderTracker(r){
   const quiet=(D.buoys||[]).filter(b=>b.status==='no_signal').length;
   const nextB=(D.buoys||[]).filter(b=>b.status==='waiting').sort((a,b)=>a.predicted_arrival_h-b.predicted_arrival_h)[0];
   const arr=(G.places||[]).filter(p=>p.status==='arrived').sort((a,b)=>a.arrival_h-b.arrival_h);
+  const live=(Date.now()-new Date(e.quake_utc))<30*3.6e6;
+  CLOSED=!live;
+  const reported=(D.buoys||[]).filter(b=>b.status!=='no_data'&&b.status!=='waiting').length;
   let h='', st=T.stage||'quake', big, why;
   if(st==='confirmed'||st==='arriving'){
     big=st==='arriving'?'TSUNAMI · WAVES ARRIVING':'TSUNAMI CONFIRMED';
-    why='Deep-ocean buoy '+esc(F?F.buoy:'')+' ('+esc(F?F.name:'')+') tripped its own tsunami trigger '+(F?fmtH(F.known_by_h):'')+' after the quake. Largest open-ocean wave so far: '+cm(D.max_amplitude_m)+' ('+D.confirmed+' buoy'+(D.confirmed>1?'s':'')+'). Waves grow several times larger near shore.';
+    why='Deep-ocean buoy '+esc(F?F.buoy:'')+' ('+esc(F?F.name:'')+') tripped its own tsunami trigger '+(F?fmtH(F.known_by_h):'')+' after the quake. Largest open-ocean wave'+(live?' so far':'')+': '+cm(D.max_amplitude_m)+' ('+D.confirmed+' buoy'+(D.confirmed>1?'s':'')+'). Waves grow several times larger near shore.';
     if(arr.length) why+=' Measured at the coast: '+arr.slice(0,3).map(p=>esc(p.name)+' '+p.max_m.toFixed(2)+' m').join(', ')+'.';
   } else if(st==='no_tsunami'){
-    big='NO SIGNIFICANT TSUNAMI'; why=quiet+' deep-ocean buoys in the wave\'s path passed their arrival window without triggering. A damaging distant tsunami is unlikely.';
+    big='NO SIGNIFICANT TSUNAMI'; why=quiet+' deep-ocean buoys in the wave\'s path passed their arrival window without triggering. '+(live?'A damaging distant tsunami is unlikely.':'A damaging distant tsunami was judged unlikely.');
+  } else if(!live){
+    big='NO DECISION · TRACKING CLOSED';
+    why='The 30-hour tracking window closed without any buoy triggering, but '+(reported?'only '+reported+' of '+(D.buoys||[]).length+' buoys in the wave\'s path reported':'no buoy in the wave\'s path reported')+' usable data in time, too few to rule a distant tsunami in or out. See the official messages below for what was measured.';
   } else {
     big='WATCHING · TSUNAMI POSSIBLE, NOT CONFIRMED'; why='The buoys in the wave\'s path have not triggered yet.'+(nextB?' Next buoy due: '+esc(nextB.id)+' ('+esc(nextB.name)+') '+(until(nextB.predicted_arrival_utc)||'now')+'.':'');
   }
-  h+='<div class="stage st-'+st+'"><div class="big">'+big+'</div><div class="why">'+why+'</div></div>';
-  const live=(Date.now()-new Date(e.quake_utc))<30*3.6e6;
+  h+='<div class="stage st-'+(st==='quake'&&!live?'none':st)+'"><div class="big">'+big+'</div><div class="why">'+why+'</div></div>';
   h+='<div class="small" style="margin-bottom:4px">'+(live?'Updated '+loc(T.updated_utc):'Final check, '+fmtH((new Date(T.updated_utc)-new Date(e.quake_utc))/3.6e6)+' after the quake')+' · arrival forecasts from real ocean depth, typical error ±'+(T.forecast_error_min||20)+' min · research system, official alerts at <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a></div>';
 
   // evidence ladder
   const s1='<div class="step hit"><div class="n">1 · Earthquake</div><div class="t">M'+e.magnitude+'</div><div class="d">'+loc(e.quake_utc)+(r.alerts&&r.alerts.quake_alert?' · alert sent '+fmtH((new Date(r.alerts.quake_alert)-new Date(e.quake_utc))/3.6e6):'')+'</div></div>';
   const s2=F?'<div class="step hit"><div class="n">2 · Ocean buoys</div><div class="t">Confirmed '+fmtH(F.known_by_h)+'</div><div class="d">'+D.confirmed+' buoy'+(D.confirmed>1?'s':'')+' · up to '+cm(D.max_amplitude_m)+'</div></div>'
     : st==='no_tsunami'?'<div class="step ok"><div class="n">2 · Ocean buoys</div><div class="t">Nothing seen</div><div class="d">'+quiet+' buoys quiet</div></div>'
+    : !live?'<div class="step"><div class="n">2 · Ocean buoys</div><div class="t">No decision</div><div class="d">'+reported+' of '+(D.buoys||[]).length+' buoys reported, none triggered</div></div>'
     : '<div class="step wait"><div class="n">2 · Ocean buoys</div><div class="t">Watching</div><div class="d">'+(nextB?'next '+esc(nextB.id)+' '+(until(nextB.predicted_arrival_utc)||'now'):'waiting for data')+'</div></div>';
   const s3=arr.length?'<div class="step hit"><div class="n">3 · Coast tide gauges</div><div class="t">'+esc(arr[0].name)+' '+fmtH(arr[0].arrival_h)+'</div><div class="d">'+arr.length+' gauge'+(arr.length>1?'s':'')+' · max '+(G.max_m!=null?G.max_m.toFixed(2)+' m':'—')+'</div></div>'
-    : '<div class="step '+(st==='no_tsunami'?'ok':'wait')+'"><div class="n">3 · Coast tide gauges</div><div class="t">'+(st==='no_tsunami'?'Nothing seen':'Not yet')+'</div><div class="d">'+((T.forecast||[])[0]?'first forecast: '+esc(T.forecast[0].name)+' '+fmtH(T.forecast[0].arrival_h):'')+'</div></div>';
+    : '<div class="step '+(st==='no_tsunami'?'ok':live?'wait':'')+'"><div class="n">3 · Coast tide gauges</div><div class="t">'+(st==='no_tsunami'?'Nothing seen':live?'Not yet':'None counted')+'</div><div class="d">'+((T.forecast||[])[0]?'first forecast: '+esc(T.forecast[0].name)+' '+fmtH(T.forecast[0].arrival_h):'')+'</div></div>';
   const IO=r.ionosphere_live||{};
   const s4=IO.status==='done'?'<div class="step off '+(IO.detected?'hit':'ok')+'"><div class="n">4 · Hawaii ionosphere (research)</div><div class="t">'+(IO.detected?'Front seen':'No front')+'</div><div class="d">score '+IO.S+' vs '+IO.threshold_S+' · '+IO.n_stations+' GPS sites</div></div>'
-    :'<div class="step off '+(v7.detected?'hit':'')+'"><div class="n">4 · GPS ionosphere (research)</div><div class="t">'+(IO.status==='waiting'?'Waiting for data':IO.status==='not_applicable'?(v7.detected?'Front seen':'Not run'):v7.detected?'Front seen':v7.reason?'No front':'Pending')+'</div><div class="d">'+(IO.status==='waiting'?'Hawaii GPS files complete '+loc(IO.ready_utc):v7.detected?'p='+v7.p_value+', '+v7.speed_ms+' m/s':'experimental, see below')+'</div></div>';
+    :'<div class="step off '+(v7.detected?'hit':'')+'"><div class="n">4 · GPS ionosphere (research)</div><div class="t">'+(IO.status==='waiting'?'Waiting for data':IO.status==='not_applicable'?(v7.detected?'Front seen':'Not run'):v7.detected?'Front seen':v7.reason?'No front':live?'Pending':'Not run')+'</div><div class="d">'+(IO.status==='waiting'?'Hawaii GPS files complete '+loc(IO.ready_utc):v7.detected?'p='+v7.p_value+', '+v7.speed_ms+' m/s':'experimental, see below')+'</div></div>';
   h+='<div class="section">Evidence ladder</div><div class="ladder">'+s1+s2+s3+s4+'</div>';
 
   // map
-  h+='<div class="section">Where and when · travel-time contours from real ocean depth</div><div class="panel"><svg id="fmap" width="100%"></svg><div class="legend"><span><i style="background:#ff4a4a"></i>epicentre</span><span>lines: first-wave arrival, hours after the quake</span><span><i style="background:#ff4a4a"></i>buoy confirmed</span><span><i style="background:#00ff9d"></i>buoy saw nothing</span><span><i style="background:#ffa726"></i>buoy not due / watching</span><span><i style="background:#6a9cc0"></i>no data</span><span>squares: coastal tide gauges (filled = waves measured)</span></div></div>';
+  h+='<div class="section">Where and when · travel-time contours from real ocean depth</div><div class="panel"><svg id="fmap" width="100%"></svg><div class="legend"><span><i style="background:#ff4a4a"></i>epicentre</span><span>lines: first-wave arrival, hours after the quake</span><span><i style="background:#ff4a4a"></i>buoy confirmed</span><span><i style="background:#00ff9d"></i>buoy saw nothing</span><span><i style="background:#ffa726"></i>'+(live?'buoy not due / watching':'buoy undecided')+'</span><span><i style="background:#6a9cc0"></i>no data</span><span>squares: coastal tide gauges (filled = waves measured)</span></div></div>';
 
   // arrival table
   const gp={}; for(const p of (G.places||[])) gp[p.name]=p;
@@ -226,12 +236,12 @@ function render(r){
   const observed=Object.entries(P).filter(([k,v])=>v.arrival_basis==='observed').sort((a,b)=>a[1].arrival_h-b[1].arrival_h);
   const nearest=observed[0]||Object.entries(P).sort((a,b)=>a[1].arrival_h-b[1].arrival_h)[0];
   const nk=nearest[0], nv=nearest[1];
-  const truth=r.tsunami_observed===true?'A tsunami was recorded by the tide gauges.':r.tsunami_observed===false?'No tsunami was recorded by the tide gauges.':'Tide-gauge check not done yet.';
+  const truth=r.tsunami_observed===true?'A tsunami was recorded by the tide gauges.':r.tsunami_observed===false?'No tsunami was recorded by the tide gauges.':'No tide-gauge check on record.';
   const v7=r.detectors.v7||{};
   let what;
   if(r.verdict==='signal') what='The detector found ionospheric ripples lining up with a wave front moving outward from the quake at '+v7.speed_ms+' m/s (chance probability '+v7.p_value+'). '+truth;
   else if(r.verdict==='no_signal') what='No wave front stood out from normal ionospheric activity (chance probability '+(v7.p_value??'—')+'). '+truth;
-  else what='This event was processed before the per-link detector (v7) existed; it will be reprocessed. '+truth;
+  else what=''+(r.backfilled?'This event was added after the fact and was not run through the live per-link detector (v7). ':'This event was processed before the per-link detector (v7) existed, so it has no v7 result. ')+''+truth;
 
   let h='';
   h+='<div class="title"><h1>M'+e.magnitude+' · '+esc(e.place)+'</h1>'+verdictBadge(r)+(r.provisional?' <span class="badge b-prov">PROVISIONAL</span>':'')+'</div>';

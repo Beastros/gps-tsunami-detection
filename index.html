@@ -945,7 +945,8 @@ function renderLog(d){
   const hm = h => h==null ? '&mdash;' : Math.floor(h)+'h '+String(Math.round((h%1)*60)).padStart(2,'0')+'m';
   const rows = all.map(e=>{
     const r = R[e.usgs_id] || {};
-    const sg = STAGE[r.stage];
+    const closed = (Date.now()-new Date(e.quake_utc))>=30*3.6e6;
+    const sg = (r.stage==='quake' && closed) ? ['undecided','var(--dim)'] : STAGE[r.stage];
     const stage = sg ? '<span class="det-badge" style="color:'+sg[1]+';border-color:'+sg[1]+'">'+sg[0]+'</span>' : '<span style="color:var(--dim)">&mdash;</span>';
     const buoys = r.buoys_confirmed ? '<span style="color:var(--danger)">'+r.buoys_confirmed+' &middot; '+(r.buoy_max_m*100).toFixed(0)+' cm</span>'
       : r.stage==='no_tsunami' ? '<span style="color:var(--dim)">quiet</span>' : '<span style="color:var(--dim)">&mdash;</span>';
