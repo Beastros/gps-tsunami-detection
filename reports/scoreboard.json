@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-04T01:01:18.891237+00:00",
+ "built_utc": "2026-12-04T01:02:41.744386+00:00",
  "rules_frozen": "2026-12-03",
  "thresholds": {
   "significant_m": 0.3,
@@ -146,7 +146,7 @@
    "place": "80 km ENE of Tadine, New Caledonia",
    "magnitude": 6.6,
    "quake_utc": "2026-09-25T21:23:03.309000+00:00",
-   "age_h": 1659.6,
+   "age_h": 1659.7,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -255,7 +255,7 @@
    "place": "136 km E of Petropavlovsk-Kamchatsky, Russia",
    "magnitude": 6.6,
    "quake_utc": "2026-06-19T06:52:34.507000+00:00",
-   "age_h": 4026.1,
+   "age_h": 4026.2,
    "final": true,
    "backfilled": false,
    "texted": false,
