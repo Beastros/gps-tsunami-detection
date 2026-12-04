@@ -85,7 +85,7 @@ def coast_obs(ev: dict) -> list:
         t, la, lo = r.get("typeMeasurementId"), r.get("latitude"), r.get("longitude")
         if la is None or lo is None or t == 3:          # 3 = deep-ocean gauge (we show DART ourselves)
             continue
-        h = r.get("maxWaterHeight") if t == 2 else (r.get("runupHt") or r.get("maxWaterHeight"))
+        h = (r.get("maxWaterHeight") or r.get("runupHt")) if t == 2 else (r.get("runupHt") or r.get("maxWaterHeight"))
         if h is None or h <= 0:
             continue
         if any(_km(la, lo, p["lat"], p["lon"]) < SKIP_NEAR_PLACE_KM for p in places):
