@@ -131,6 +131,19 @@ def alert_log(ev):
     return sent, e["tracker"]
 
 
+def _details(ev):
+    """USGS depth, mechanism, PAGER etc. for the epicentre card."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import quake_details
+        d = quake_details.quake_details(ev["usgs_id"])
+        d.pop("usgs_id", None)
+        return d
+    except Exception as e:
+        print(f"  quake details failed: {e}")
+        return {}
+
+
 def _coast_obs(ev):
     """Coastal heights measured afterwards (NCEI); shown separately on the replay page."""
     try:
@@ -163,7 +176,8 @@ def build(ev):
         places.append(pl)
         print(f"  gauge {r['name']:22s} {str(p.get('status')):9s} {len(pl['series'])} pts")
     d = tr["dart"]
-    out = {"key": ev["key"], "event": {k: ev[k] for k in ("usgs_id", "magnitude", "place", "lat", "lon", "quake_utc", "blurb")},
+    out = {"key": ev["key"], "event": {**{k: ev[k] for k in ("usgs_id", "magnitude", "place", "lat", "lon", "quake_utc", "blurb")},
+                                       **_details(ev)},
            "front": front_grid(tt), "isochrones": tt.isochrones_geojson(),
            "buoys": buoys, "places": places, "alerts": sent,
            "summary": {"first_confirmation": d.get("first_confirmation"), "buoys_confirmed": d.get("confirmed"),
