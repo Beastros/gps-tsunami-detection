@@ -67,8 +67,10 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 .pnav{display:flex;gap:4px;align-items:center}.pnav a{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:6px 10px;border-radius:3px;text-decoration:none}.pnav a:hover{color:var(--accent);background:rgba(0,200,255,.07)}.pnav a.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 @media(max-width:640px){.pnav a{padding:5px 6px;font-size:10px}}
 .globe-link{font-family:var(--font-m);font-size:11px;color:var(--accent);border:1px solid rgba(0,200,255,.4);border-radius:3px;padding:4px 10px;text-decoration:none;margin-left:6px;white-space:nowrap}.globe-link:hover{background:rgba(0,200,255,.1)}
+.lbl-zoom{display:none}.mz-zoomed .lbl-zoom{display:inline}
 </style>
 <script src="units.js"></script>
+<script src="mapzoom.js"></script>
 </head>
 <body>
 <header><a class="brand" href="./">GPS TSUNAMI DETECTION</a><nav class="pnav"><a href="./">Dashboard</a><a href="scoreboard.html">Scoreboard</a><a href="replay.html">Replays</a></nav><span class="small" id="built"></span></header>
@@ -230,7 +232,7 @@ function drawForecastMap(r){
   const label=new Set(['Hilo','Honolulu','Crescent City','San Francisco','Los Angeles','Kodiak','Astoria','Midway','Pago Pago','Guam']);
   for(const f of (T.forecast||[])){const xy=proj([f.lon,f.lat]); if(!xy) continue; const p=gp[f.name]||{};
     gPts.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',p.status==='arrived'?'#00c8ff':'none').attr('stroke','#00c8ff').append('title').text(f.name+': forecast '+fmtH(f.arrival_h)+(p.max_m!=null?', measured '+ftin(p.max_m):''));
-    if(label.has(f.name)) gPts.append('text').attr('x',xy[0]+6).attr('y',xy[1]+3).text(f.name+' '+fmtH(f.arrival_h)).style('fill','#9fd8ff');}
+    gPts.append('text').attr('class',label.has(f.name)?'':'lbl-zoom').attr('x',xy[0]+6).attr('y',xy[1]+3).attr('data-ox',xy[0]).attr('data-oy',xy[1]).text(f.name+' '+fmtH(f.arrival_h)).style('fill','#9fd8ff');}
   const ep=proj([e.lon,e.lat]); if(ep) gPts.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',7).attr('fill','#ff4a4a').attr('stroke','#fff');
 }
 
@@ -290,6 +292,7 @@ function render(r){
   h+='<div class="explain" style="margin-top:24px">Research system, not an official warning. For official tsunami alerts see <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a>. Raw data: <a href="'+BASE+'reports/'+encodeURIComponent(r.usgs_id)+'.json" target="_blank" rel="noopener">report JSON</a>.</div>';
   $('#root').innerHTML=h;
   drawForecastMap(r); drawTimeline(r); drawTT(r); drawMap(r); drawTEC(r); drawGauges(r);
+  if(window.mapZoom){['#fmap','#map'].forEach(id=>{const el=document.querySelector(id); if(el) mapZoom.zoomSvg(el);});}
   if(r.tracker&&(Date.now()-new Date(r.event.quake_utc))<30*3.6e6) setTimeout(main,120000);
 }
 
@@ -357,7 +360,7 @@ function drawMap(r){
   for(let hh=2;hh<=20;hh+=2){const rad=hh*3600*200/1000/111.2; svg.append('path').datum(d3.geoCircle().center([e.lon,e.lat]).radius(rad)()).attr('d',path).attr('fill','none').attr('stroke','#ff4a4a').attr('stroke-opacity',.18).attr('stroke-dasharray','3,4');}
   const pt=(lon,lat)=>proj([lon,lat]);
   for(const p of (r.front_points||[])){const xy=pt(p[1],p[0]); if(xy) svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',1.8).attr('fill','#ffa726').attr('opacity',.7);}
-  for(const [sid,s] of Object.entries(r.tec||{})){const xy=pt(s.lon,s.lat); if(!xy) continue; svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',3.5).attr('fill','#00c8ff'); svg.append('text').attr('x',xy[0]+5).attr('y',xy[1]-4).text(sid.toUpperCase()).style('fill','#7fd7ff');}
+  for(const [sid,s] of Object.entries(r.tec||{})){const xy=pt(s.lon,s.lat); if(!xy) continue; svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',3.5).attr('fill','#00c8ff'); svg.append('text').attr('x',xy[0]+5).attr('y',xy[1]-4).attr('data-ox',xy[0]).attr('data-oy',xy[1]).text(sid.toUpperCase()).style('fill','#7fd7ff');}
   for(const g of Object.values(r.gauges)){const xy=pt(g.lon,g.lat); if(!xy) continue; svg.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',g.observed?'#00ff9d':'none').attr('stroke','#00ff9d');}
   const ep=pt(e.lon,e.lat); if(ep){svg.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',6).attr('fill','#ff4a4a').attr('stroke','#fff').attr('stroke-width',1);}
 }

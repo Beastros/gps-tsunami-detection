@@ -259,6 +259,7 @@ a.sb-card:hover{border-color:var(--accent)}
   gtag('config', 'G-E6L8R0GG76');
 </script>
 <script src="units.js"></script>
+<script src="mapzoom.js"></script>
 <link rel="stylesheet" href="globe.css">
 </head>
 <body>
@@ -1312,7 +1313,7 @@ function initMap() {
           .attr('stroke',st.color).attr('stroke-width',0.8).attr('stroke-dasharray','2,3')
           .attr('opacity',0.55).attr('pointer-events','none');
       }
-      svg.append('text').attr('x',lx).attr('y',ly)
+      svg.append('text').attr('x',lx).attr('y',ly).attr('data-ox',p[0]).attr('data-oy',p[1])
         .attr('fill',st.color).attr('font-size',9).attr('font-weight',600)
         .attr('font-family','JetBrains Mono,monospace').attr('pointer-events','none').text(st.id);
     });

@@ -32,7 +32,7 @@ const SPEEDS=[[1,'1×'],[10,'10×'],[60,'1 min/s'],[300,'5 min/s'],[900,'15 min/
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const heroEl=document.getElementById('hero'), mapEl=document.getElementById('hero-map');
 let S=null, t=0, speed=+(Q.get('speed')||CFG.speed||60), playing=true, lastTs=null, proj=null;
-let VB={x:0,y:0,w:960,h:500}, cells=null, baseCv=null, basePtr=0, fired=new Set(), hoverName=null;
+let BASEVB={x:0,y:0,w:960,h:500}, ZK=1, MZ=null, VB={x:0,y:0,w:960,h:500}, cells=null, baseCv=null, basePtr=0, fired=new Set(), hoverName=null;
 
 const pad=n=>String(n).padStart(2,'0');
 function hms(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/3600)+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60);}
@@ -88,10 +88,28 @@ function zoomTo(){
   if(w/h<A){const nw=h*A;x0-=(nw-w)/2;w=nw;} else {const nh=w/A;y0-=(nh-h)/2;h=nh;}
   if(w>W){w=W;h=H;x0=0;y0=0;}
   x0=Math.max(0,Math.min(W-w,x0)); y0=Math.max(0,Math.min(H-h,y0));
-  VB={x:x0,y:y0,w,h};
+  VB={x:x0,y:y0,w,h}; BASEVB={...VB}; ZK=1; if(MZ) MZ.reset();
   const vb=x0+' '+y0+' '+w+' '+h;
   document.getElementById('pmap').setAttribute('viewBox',vb);
   document.getElementById('hevt').setAttribute('viewBox',vb);
+}
+function setView(tr){
+  const r=document.getElementById('pmap').getBoundingClientRect(); if(!r.width) return;
+  const s=BASEVB.w/r.width;
+  VB={x:BASEVB.x-tr.x/tr.k*s, y:BASEVB.y-tr.y/tr.k*s, w:BASEVB.w/tr.k, h:BASEVB.h/tr.k};
+  const vb=VB.x+' '+VB.y+' '+VB.w+' '+VB.h;
+  document.getElementById('pmap').setAttribute('viewBox',vb);
+  document.getElementById('hevt').setAttribute('viewBox',vb);
+  ZK=tr.k; mapZoom.counterScale(document.getElementById('pmap'),1/ZK);
+  scaleMarks(); if(baseCv){baseCv.getContext('2d').clearRect(0,0,baseCv.width,baseCv.height);basePtr=0;}
+  lastFrontT=null; if(S){layoutLabels(); if(!playing){drawFront();drawContour();updateSvg();}}
+}
+function scaleMarks(){
+  if(!S) return; const sc=' scale('+(1/ZK)+')';
+  for(const p of S.places) if(p._g) p._g.attr('transform','translate('+p._xy+')'+sc);
+  for(const b of S.buoys) if(b._g) b._g.attr('transform','translate('+b._xy+')'+sc);
+  for(const o of S.obs||[]) if(o._g) o._g.attr('transform','translate('+o._xy+')'+sc);
+  if(G.epi) G.epi.attr('transform','translate('+G.epiXY+')'+sc);
 }
 function prepObs(){
   if(!S.obs||!S.obs.length) return;
@@ -136,6 +154,9 @@ function sizeCanvas(){
 function drawFront(){
   const cv=document.getElementById('hfront'), ctx=cv.getContext('2d');
   ctx.clearRect(0,0,cv.width,cv.height);
+  // zoomed in, the 0.5° cells turn into blocks: the vector outline and fill carry the front instead
+  if(ZK>=1.8){ if(cells&&t>=0){} G.front&&G.front.attr('fill','rgba(0,200,255,0.10)'); return; }
+  if(G.front) G.front.attr('fill','rgba(0,200,255,0.05)');
   if(!cells||t<0) {basePtr=0; if(baseCv) baseCv.getContext('2d').clearRect(0,0,baseCv.width,baseCv.height); return;}
   const k=cv.width/VB.w, ox=VB.x, oy=VB.y, sz=Math.max(1.5,1.55*k), tm=t*60;
   // reached area: drawn once per cell, cumulative
@@ -196,7 +217,7 @@ function buildSvg(){
       .attr('stroke-width',.6).attr('opacity',.18).attr('data-h',f.properties.hours);
   }
   const e=S.event, ep=proj([e.lon,e.lat]);
-  G.epi=svg.append('g').attr('transform','translate('+ep+')');
+  G.epiXY=ep; G.epi=svg.append('g').attr('transform','translate('+ep+')');
   G.epi.append('circle').attr('class','rip').attr('stroke','#ff4a4a').attr('stroke-width',1.5);
   G.epi.append('circle').attr('class','rip rip2').attr('stroke','#ff4a4a').attr('stroke-width',1.2);
   G.epi.append('circle').attr('r',5).attr('fill','#ff4a4a').attr('stroke','#fff').attr('stroke-width',1.2);
@@ -206,7 +227,7 @@ function buildSvg(){
   for(const b of S.buoys){
     const p=proj([b.lon,b.lat]); if(!p) continue;
     const g=G.buoys.append('g').attr('transform','translate('+p+')');
-    b._g=g;
+    b._g=g; b._xy=p;
     g.append('circle').attr('class','b-halo').attr('r',10).attr('fill','none').attr('stroke','#ffa726').attr('stroke-width',1).attr('opacity',0);
     g.append('circle').attr('class','b-dot').attr('r',4.2).attr('fill','#040e1a').attr('stroke','#0abde3').attr('stroke-width',1.6);
     g.append('text').attr('class','b-lbl').attr('x',7).attr('y',3).attr('font-size',FS*0.95).attr('font-family','JetBrains Mono,monospace').attr('fill','#ff6b6b');
@@ -217,7 +238,7 @@ function buildSvg(){
   G.obs=svg.append('g');
   (S.obs||[]).forEach((o,i)=>{
     const xy=proj([o.lon,o.lat]); if(!xy) return;
-    const g=G.obs.append('g').attr('transform','translate('+xy+')').style('opacity',0); o._g=g; o.id='o'+i;
+    const g=G.obs.append('g').attr('transform','translate('+xy+')').style('opacity',0); o._g=g; o._xy=xy; o.id='o'+i;
     const r=1.8+Math.min(4.5,Math.sqrt(o.h)*1.3)*(FS/10), c=ocol(o.h);
     if(o.kind==='r') g.append('path').attr('d','M0,'+(-r*1.25)+'L'+(r*1.1)+','+(r*0.8)+'L'+(-r*1.1)+','+(r*0.8)+'Z').attr('fill',c).attr('fill-opacity',.75).attr('stroke','#05101c').attr('stroke-width',.5);
     else g.append('circle').attr('r',r).attr('fill','none').attr('stroke',c).attr('stroke-width',1.4);
@@ -230,7 +251,7 @@ function buildSvg(){
   for(const p of S.places){
     const xy=proj([p.lon,p.lat]); if(!xy) continue; /* place marker */
     const g=G.places.append('g').attr('transform','translate('+xy+')');
-    p._g=g;
+    p._g=g; p._xy=xy;
     g.append('circle').attr('class','p-rip rip').attr('stroke','#00e5ff').attr('stroke-width',1.2).style('display','none');
     g.append('rect').attr('class','p-dot').attr('x',-3.6).attr('y',-3.6).attr('width',7.2).attr('height',7.2).attr('transform','rotate(45)')
       .attr('fill','#040e1a').attr('stroke','#00c8ff').attr('stroke-width',1.4);
@@ -247,23 +268,24 @@ function keyPlaces(){
 let KEY=new Set(), LBL=new Set();
 function layoutLabels(){
   // greedy: most important first, skip anything that would overlap (viewBox units)
-  const k=VB.w/960, boxes=[], out=new Set();
+  const z=1/ZK, boxes=[], out=new Set();
+  const inView=ll=>{const p=proj(ll);return p&&p[0]>=VB.x&&p[0]<=VB.x+VB.w&&p[1]>=VB.y&&p[1]<=VB.y+VB.h;};
   const fits=(x,y,w,h)=>!boxes.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]);
   const cand=[];
   const conf=S.buoys.filter(b=>b._g&&buoyState(b)==='confirmed').sort((a,b)=>(b.amplitude_m||0)-(a.amplitude_m||0)).slice(0,3);
   for(const b of conf) cand.push({id:'b'+b.id,ll:[b.lon,b.lat],w:30,pri:3});
   for(const p of S.places){ if(!p._g) continue; const s=placeState(p);
     const txtLen=(p.name.length+8)*FS*0.6;
-    const pri=s==='soon'||s==='due'?5:s==='done'&&p.max_m!=null?4+Math.min(1,p.max_m):KEY.has(p.name)?2:0;
+    const pri=s==='soon'||s==='due'?5:s==='done'&&p.max_m!=null?4+Math.min(1,p.max_m):KEY.has(p.name)?2:ZK>=1.8?1:0;
     if(pri>0) cand.push({id:p.name,ll:[p.lon,p.lat],w:txtLen,pri});
   }
-  const shownObs=(S.obs||[]).filter(o=>o._g&&t>=o.arr).sort((a,b)=>b.h-a.h).slice(0,4);
+  const shownObs=(S.obs||[]).filter(o=>o._g&&t>=o.arr&&inView([o.lon,o.lat])).sort((a,b)=>b.h-a.h).slice(0,Math.min(80,Math.round(4*ZK*ZK)));
   for(const o of shownObs) cand.push({id:o.id,ll:[o.lon,o.lat],w:6*FS*0.6,pri:1.5});
   cand.sort((a,b)=>b.pri-a.pri);
   // markers themselves are obstacles too
-  for(const c of cand){const p=proj(c.ll); if(p) boxes.push([p[0]-4,p[1]-4,8,8]);}
+  for(const c of cand){const p=proj(c.ll); if(p) boxes.push([p[0]-4*z,p[1]-4*z,8*z,8*z]);}
   for(const c of cand){const p=proj(c.ll); if(!p) continue;
-    const x=p[0]+7,y=p[1]-FS*0.7,w=c.w,h=FS*1.25;
+    const x=p[0]+7*z,y=p[1]-FS*0.7*z,w=c.w*z,h=FS*1.25*z;
     if(fits(x,y,w,h)){boxes.push([x,y,w,h]);out.add(c.id);}
   }
   LBL=out;
@@ -478,7 +500,7 @@ function frame(ts){
   else if(playing&&lastTs!=null){t+=(ts-lastTs)/1000*speed/3600; if(t>=S.maxH){t=S.maxH;playing=false;document.getElementById('hb-play').textContent='↺';}}
   lastTs=ts;
   drawFront(); drawContour(); updateSvg(); updBar(); toasts(); renderTip();
-  if(ts-lastHud>200){layoutLabels();hudTitle();hudNext();ladder();lastHud=ts;if(CFG.onFrame)CFG.onFrame(t,S);}
+  if(ts-lastHud>200){if(ZK>1.01)mapZoom.counterScale(document.getElementById('pmap'),1/ZK);layoutLabels();hudTitle();hudNext();ladder();lastHud=ts;if(CFG.onFrame)CFG.onFrame(t,S);}
   requestAnimationFrame(frame);
 }
 function calmLadder(){
@@ -502,6 +524,7 @@ async function calm(){
 async function start(){
   await new Promise(res=>{const w=()=>window._mapProj?res():setTimeout(w,150);w();});
   proj=window._mapProj;
+  if(window.mapZoom) MZ=mapZoom.attach(mapEl,setView,16);
   try{ S=DEMO?await loadDemo(DEMO):Q.get('report')?await loadLive(Q.get('report')):await loadLive(); }catch(e){console.warn('event layer',e);S=null;}
   if(!S){calm();return;}
   heroEl.className='hero active'; t=S.t0; KEY=keyPlaces();
