@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-04T18:16:09.197196+00:00",
+ "built_utc": "2026-12-04T18:16:46.779355+00:00",
  "rules_frozen": "2026-12-03",
  "thresholds": {
   "significant_m": 0.3,
@@ -35,7 +35,7 @@
    "place": "295 km ESE of Attu Station, Alaska",
    "magnitude": 7.4,
    "quake_utc": "2026-11-30T03:07:41.480000+00:00",
-   "age_h": 111.1,
+   "age_h": 111.2,
    "final": true,
    "backfilled": true,
    "texted": false,
@@ -74,7 +74,7 @@
    "place": "197 km WNW of Port-Olry, Vanuatu",
    "magnitude": 6.9,
    "quake_utc": "2026-10-24T02:31:28.641000+00:00",
-   "age_h": 999.7,
+   "age_h": 999.8,
    "final": true,
    "backfilled": false,
    "texted": false,
@@ -291,7 +291,7 @@
    "place": "25 km SW of Kablalan, Philippines",
    "magnitude": 7.8,
    "quake_utc": "2026-06-07T23:37:41.970000+00:00",
-   "age_h": 4314.6,
+   "age_h": 4314.7,
    "final": true,
    "backfilled": true,
    "texted": false,
