@@ -132,3 +132,14 @@
   .map-legend-d{display:none}
   .ht-t{font-size:24px}
 }
+
+/* rich hover cards (globe engine and station map) */
+.htip,#mtt{min-width:230px!important;max-width:300px!important;padding:10px 12px!important;border-radius:6px!important;border:1px solid #2a4a68!important;background:rgba(6,14,26,.97)!important;box-shadow:0 10px 28px rgba(0,0,0,.55);font-size:11.5px!important;line-height:1.45!important;z-index:20!important}
+#mtt b{font-size:12.5px}
+.htip .tr,#mtt .tr{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-top:1px solid rgba(30,58,95,.55);font-size:11px}
+.htip .tr:first-of-type,#mtt .tr:first-of-type{margin-top:5px}
+.htip .tr span:first-child,#mtt .tr span:first-child{color:#6a9cc0;white-space:nowrap}
+.htip .tr span:last-child,#mtt .tr span:last-child{color:#e6f3ff;text-align:right}
+.htip .tf,#mtt .tf{margin-top:6px;font-size:10.5px;color:#6a9cc0;line-height:1.4}
+
+#pmap path,#pmap text,#pmap line,#hevt path,#hevt text{pointer-events:none}

@@ -67,10 +67,11 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 .pnav{display:flex;gap:4px;align-items:center}.pnav a{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:6px 10px;border-radius:3px;text-decoration:none}.pnav a:hover{color:var(--accent);background:rgba(0,200,255,.07)}.pnav a.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 @media(max-width:640px){.pnav a{padding:5px 6px;font-size:10px}}
 .globe-link{font-family:var(--font-m);font-size:11px;color:var(--accent);border:1px solid rgba(0,200,255,.4);border-radius:3px;padding:4px 10px;text-decoration:none;margin-left:6px;white-space:nowrap}.globe-link:hover{background:rgba(0,200,255,.1)}
-.lbl-zoom{display:none}.mz-zoomed .lbl-zoom{display:inline}
+#fmap path,#map path,#fmap text,#map text{pointer-events:none}.lbl-zoom{display:none}.mz-zoomed .lbl-zoom{display:inline}
 </style>
 <script src="units.js"></script>
 <script src="mapzoom.js"></script>
+<link rel="stylesheet" href="globe.css">
 </head>
 <body>
 <header><a class="brand" href="./">GPS TSUNAMI DETECTION</a><nav class="pnav"><a href="./">Dashboard</a><a href="scoreboard.html">Scoreboard</a><a href="replay.html">Replays</a></nav><span class="small" id="built"></span></header>
@@ -203,6 +204,17 @@ function renderWaveSize(r){
   return h+'</table></div>';
 }
 
+// rich hover cards on the report maps
+const KMr=(a,b)=>{const q=Math.PI/180,h=Math.sin((b.lat-a.lat)*q/2)**2+Math.cos(a.lat*q)*Math.cos(b.lat*q)*Math.sin((b.lon-a.lon)*q/2)**2;return 2*6371*Math.asin(Math.sqrt(h));};
+const distr=(e,o)=>{const k=KMr(e,o);return Math.round(k).toLocaleString()+' km ('+Math.round(k*0.6214).toLocaleString()+' mi)';};
+const trow=(k,v)=>v==null||v===''?'':'<div class="tr"><span>'+k+'</span><span>'+v+'</span></div>';
+function rtip(svgNode,html,ev){
+  let el=document.getElementById('rtip'); if(!el){el=document.createElement('div');el.id='rtip';el.className='htip';el.style.position='fixed';document.body.appendChild(el);}
+  el.innerHTML=html; el.style.display='block';
+  let x=ev.clientX+14,y=ev.clientY+12; if(x+300>innerWidth)x-=320; if(y+220>innerHeight)y-=230; el.style.left=x+'px'; el.style.top=y+'px';
+}
+function runtip(){const el=document.getElementById('rtip'); if(el) el.style.display='none';}
+function hoverable(sel,fn){sel.style('cursor','pointer').style('pointer-events','all').on('mousemove',ev=>rtip(null,fn(),ev)).on('mouseleave',runtip);}
 function drawForecastMap(r){
   const T=r.tracker; if(!T) return;
   const svg=d3.select('#fmap'); if(svg.empty()) return;
@@ -227,13 +239,26 @@ function drawForecastMap(r){
   }).catch(()=>{});
   const col={confirmed:'#ff4a4a',no_signal:'#00ff9d',waiting:'#ffa726',watching:'#ffa726',possible:'#ffd54f',no_data:'#6a9cc0'};
   for(const b of ((T.dart||{}).buoys||[])){const xy=proj([b.lon,b.lat]); if(!xy) continue;
-    gPts.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',4.5).attr('fill',col[b.status]||'#6a9cc0').attr('stroke','#040e1a').append('title').text(b.id+' '+(b.name||'')+': '+(STATUS[b.status]||b.status));}
+    hoverable(gPts.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',4.5).attr('fill',col[b.status]||'#6a9cc0').attr('stroke','#040e1a'),()=>
+      '<b>DART '+esc(b.id)+'</b> <span class="k">'+esc(b.name||'')+'</span><div class="cd" style="color:'+(col[b.status]||'#6a9cc0')+';font-size:16px">'+esc(STATUS[b.status]||b.status)+'</div>'
+      +trow('Wave due',loc(b.predicted_arrival_utc)+' · '+fmtH(b.predicted_arrival_h))+trow('Distance from quake',distr(e,b))
+      +(b.amplitude_m!=null?trow('Open-ocean wave',ftin(b.amplitude_m)):b.peak_m!=null?trow('Largest wiggle',ftin(b.peak_m)):'')
+      +(b.known_by_h!=null?trow('Known at',fmtH(b.known_by_h)+' after the quake'):'')+(b.threshold_m!=null?trow('Trigger line',ftin(b.threshold_m)):'')
+      +(b.data_latency?trow('Data',esc(b.data_latency)):'')+(b.reason?'<div class="tf">'+esc(b.reason)+'</div>':''));}
   const gp={}; for(const p of ((T.gauges||{}).places||[])) gp[p.name]=p;
   const label=new Set(['Hilo','Honolulu','Crescent City','San Francisco','Los Angeles','Kodiak','Astoria','Midway','Pago Pago','Guam']);
   for(const f of (T.forecast||[])){const xy=proj([f.lon,f.lat]); if(!xy) continue; const p=gp[f.name]||{};
-    gPts.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',p.status==='arrived'?'#00c8ff':'none').attr('stroke','#00c8ff').append('title').text(f.name+': forecast '+fmtH(f.arrival_h)+(p.max_m!=null?', measured '+ftin(p.max_m):''));
+    hoverable(gPts.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',p.status==='arrived'?'#00c8ff':'none').attr('stroke','#00c8ff'),()=>
+      '<b>'+esc(f.name)+(f.state?', '+esc(f.state):'')+'</b><div class="cd" style="font-size:16px">'+(p.status==='arrived'&&p.max_m!=null?ftin(p.max_m):STATUS[p.status]||'forecast')+'</div>'
+      +trow('Forecast first waves',loc(f.arrival_utc)+' · '+fmtH(f.arrival_h))+trow('Distance from quake',distr(e,f))
+      +trow('Average wave speed',Math.round(KMr(e,f)/f.arrival_h).toLocaleString()+' km/h')
+      +(p.arrival_utc?trow('Measured first wave',loc(p.arrival_utc)):'')+(p.error_min!=null?trow('Forecast error',(p.error_min>0?'+':'')+p.error_min+' min'):'')
+      +(p.max_m!=null?trow('Largest wave',ftin(p.max_m)):p.peak_m!=null?trow('Largest wiggle (not counted)',ftin(p.peak_m)):'')
+      +(p.reason?'<div class="tf">'+esc(p.reason)+'</div>':''));
     gPts.append('text').attr('class',label.has(f.name)?'':'lbl-zoom').attr('x',xy[0]+6).attr('y',xy[1]+3).attr('data-ox',xy[0]).attr('data-oy',xy[1]).text(f.name+' '+fmtH(f.arrival_h)).style('fill','#9fd8ff');}
-  const ep=proj([e.lon,e.lat]); if(ep) gPts.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',7).attr('fill','#ff4a4a').attr('stroke','#fff');
+  const ep=proj([e.lon,e.lat]); if(ep) hoverable(gPts.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',7).attr('fill','#ff4a4a').attr('stroke','#fff'),()=>
+    '<b>M'+e.magnitude+' earthquake</b><div class="cd" style="color:#ff6b6b;font-size:15px">'+esc(e.place)+'</div>'+trow('Struck',loc(e.quake_utc))+trow('Depth',e.depth_km!=null?Math.round(e.depth_km)+' km':null)
+    +trow('Fault type',(e.focal_mechanism||{}).fault_type||e.fault_type||null)+trow('Buoys confirmed',(T.dart||{}).confirmed||0)+trow('Stage',esc(T.stage||'')));
 }
 
 function render(r){
@@ -360,9 +385,9 @@ function drawMap(r){
   for(let hh=2;hh<=20;hh+=2){const rad=hh*3600*200/1000/111.2; svg.append('path').datum(d3.geoCircle().center([e.lon,e.lat]).radius(rad)()).attr('d',path).attr('fill','none').attr('stroke','#ff4a4a').attr('stroke-opacity',.18).attr('stroke-dasharray','3,4');}
   const pt=(lon,lat)=>proj([lon,lat]);
   for(const p of (r.front_points||[])){const xy=pt(p[1],p[0]); if(xy) svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',1.8).attr('fill','#ffa726').attr('opacity',.7);}
-  for(const [sid,s] of Object.entries(r.tec||{})){const xy=pt(s.lon,s.lat); if(!xy) continue; svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',3.5).attr('fill','#00c8ff'); svg.append('text').attr('x',xy[0]+5).attr('y',xy[1]-4).attr('data-ox',xy[0]).attr('data-oy',xy[1]).text(sid.toUpperCase()).style('fill','#7fd7ff');}
-  for(const g of Object.values(r.gauges)){const xy=pt(g.lon,g.lat); if(!xy) continue; svg.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',g.observed?'#00ff9d':'none').attr('stroke','#00ff9d');}
-  const ep=pt(e.lon,e.lat); if(ep){svg.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',6).attr('fill','#ff4a4a').attr('stroke','#fff').attr('stroke-width',1);}
+  for(const [sid,s] of Object.entries(r.tec||{})){const xy=pt(s.lon,s.lat); if(!xy) continue; hoverable(svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',3.5).attr('fill','#00c8ff'),()=>'<b>GPS station '+esc(sid.toUpperCase())+'</b>'+trow('Distance from quake',distr(e,s))+trow('Data','NASA CDDIS RINEX')+'<div class="tf">Research: ionosphere (total electron content) above this station; never used for texts.</div>'); svg.append('text').attr('x',xy[0]+5).attr('y',xy[1]-4).attr('data-ox',xy[0]).attr('data-oy',xy[1]).text(sid.toUpperCase()).style('fill','#7fd7ff');}
+  for(const g of Object.values(r.gauges)){const xy=pt(g.lon,g.lat); if(!xy) continue; hoverable(svg.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',g.observed?'#00ff9d':'none').attr('stroke','#00ff9d'),()=>'<b>'+esc(g.name)+' tide gauge</b><div class="cd" style="font-size:15px;color:'+(g.observed?'#00ff9d':'#6a9cc0')+'">'+(g.observed?'wave seen':'no wave seen')+'</div>'+trow('Distance from quake',distr(e,g))+trow('Estimated arrival',fmtH(g.est_arrival_h))+(g.obs_arrival_h!=null?trow('Observed',fmtH(g.obs_arrival_h)):'')+(g.obs_amplitude_m!=null?trow('Amplitude',ftin(g.obs_amplitude_m)):''));}
+  const ep=pt(e.lon,e.lat); if(ep){hoverable(svg.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',6).attr('fill','#ff4a4a').attr('stroke','#fff').attr('stroke-width',1),()=>'<b>M'+e.magnitude+' epicentre</b>'+trow('Where',esc(e.place))+trow('Struck',loc(e.quake_utc)));}
 }
 
 function drawTEC(r){

@@ -305,13 +305,14 @@ a.sb-card:hover{border-color:var(--accent)}
       <div class="hb-clock" id="hb-clock"></div>
       <a class="hb-exit" id="hb-exit" href="./" title="Leave the demo">✕</a>
     </div>
-    <details class="map-legend-d">
+    <details class="map-legend-d" open>
       <summary>Legend</summary>
       <div class="map-legend">
         <div><span class="lg" style="background:#00c8ff"></span><span class="lg" style="background:#a55eea"></span><span class="lg" style="background:#f9ca24"></span> GPS anchor station</div>
         <div><span class="lg ring" style="border-color:#0abde3"></span> DART buoy · <span style="color:#ffa726">amber</span> wave passing · <span style="color:#ff4a4a">red</span> confirmed · <span style="color:#00ff9d">green</span> quiet</div>
         <div><span class="lg sq"></span> Coast · countdown to first waves; colour = measured height</div>
         <div><span class="lg" style="background:linear-gradient(90deg,#0a3a5a,#00e5ff)"></span> Wave front from real ocean depth</div>
+        <div><span style="color:#ffa726">▲</span> run-up · <span style="color:#ffa726">○</span> tide gauge, measured afterwards (demos only) · <span style="color:#ff2d95">magenta</span> over 10 ft</div>
         <div><span class="lg dia"></span> Ionosonde · <span class="lg ring" style="border-color:#ff9f43"></span> felt report · <span class="lg line"></span> subduction zone</div>
       </div>
     </details>
@@ -1157,13 +1158,17 @@ function renderDyfiPings(pings){
     g.append('circle').attr('cx',pt[0]).attr('cy',pt[1]).attr('r',2.5)
       .attr('fill','#ff9f43').attr('opacity',0.95);
     g.on('mouseover',function(e){
-      showTip('<b style="color:#ff9f43">DYFI Felt Shaking</b><br>Mw '
-        +ping.mag+' · '+ping.place+'<br>'
-        +(ping.dyfi_responses||0)+' felt reports'
-        +(ping.dyfi_maxmmi?' · MMI '+ping.dyfi_maxmmi.toFixed(1):''),e);
-    }).on('mouseout',hideTip);
+      _tip(_card('Felt report · M'+ping.mag,'#ff9f43',[['Where',ping.place],['Position',_ll(ping.lat,ping.lon)],['When',ping.time_ms?(new Date(ping.time_ms).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+_ago(ping.time_ms)):null],['Depth',ping.depth!=null?Math.round(ping.depth)+' km':null],['People reporting',(ping.dyfi_responses||0).toLocaleString()],ping.dyfi_maxmmi?['Strongest shaking','intensity '+ping.dyfi_maxmmi.toFixed(1)+' (Modified Mercalli)']:null],'USGS "Did You Feel It?" reports from the public.'),e);
+    }).on('mouseout',_untip);
   });
 }
+// ── rich hover cards for the station map ─────────────────────────
+function _ll(lat,lon){return Math.abs(lat).toFixed(2)+'°'+(lat>=0?'N':'S')+', '+Math.abs(lon>180?lon-360:lon).toFixed(2)+'°'+((lon>180?lon-360:lon)>=0?'E':'W');}
+function _ago(ts){var m=Math.round((Date.now()-new Date(ts))/60000);return m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago';}
+function _card(title,color,rows,foot){return '<b style="color:'+color+'">'+title+'</b>'+rows.filter(Boolean).map(function(r){return '<div class="tr"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>';}).join('')+(foot?'<div class="tf">'+foot+'</div>':'');}
+function _tip(html,e){var tt=document.getElementById('mtt'),box=tt.parentNode.getBoundingClientRect();tt.innerHTML=html;tt.style.display='block';
+  var x=e.clientX-box.left+14,y=e.clientY-box.top+12; if(x+290>box.width)x-=310; if(y+200>box.height)y-=210; tt.style.left=x+'px';tt.style.top=y+'px';}
+function _untip(){document.getElementById('mtt').style.display='none';}
 function initMap() {
   var W=960, H=500;
   var svg=d3.select('#pmap').attr('viewBox','0 0 '+W+' '+H).style('height','auto');
@@ -1172,13 +1177,8 @@ function initMap() {
   var tt=document.getElementById('mtt');
   var mapEl=document.getElementById('pmap');
 
-  function showTip(html,e){
-    tt.innerHTML=html; tt.style.display='block';
-    var r=mapEl.getBoundingClientRect();
-    var mx=e.clientX-r.left, my=e.clientY-r.top;
-    tt.style.left=(mx+12)+'px'; tt.style.top=(my-10)+'px';
-  }
-  function hideTip(){ tt.style.display='none'; }
+  function showTip(html,e){ _tip(html,e); }
+  function hideTip(){ _untip(); }
 
   var GPS=[
     {id:'MKEA',lat:19.801,lon:-155.456,note:'Mauna Kea HI \u00b7 3763m',color:'#00c8ff',lx:14,ly:18},
@@ -1281,8 +1281,8 @@ function initMap() {
         if(!p)return;
         svg.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',3.5)
           .attr('fill','none').attr('stroke','#0abde3').attr('stroke-width',1.4).attr('opacity',0.8)
-          .style('cursor','pointer')
-          .on('mouseover',function(e){showTip('<b style="color:#0abde3">DART '+b.id+'</b><br>'+b.name+'<br><span style="color:#6a9cc0">NOAA NDBC pressure sensor</span>',e);})
+          .style('cursor','pointer').style('pointer-events','all')
+          .on('mouseover',function(e){showTip(_card('DART buoy '+b.id,'#0abde3',[['Where',b.name],['Position',_ll(b.lat,b.lon)],['Sensor','pressure recorder on the sea floor'],['Normal reports','every 15 min (hourly upload)'],['When triggered','every 15 s, then 1 min']],'Step 2 of the alert ladder: a tsunami counts as confirmed only when this buoy\'s own on-board trigger fires. NOAA NDBC station '+b.id+'.'),e);})
           .on('mouseout',hideTip);
       });
     });
@@ -1292,10 +1292,10 @@ function initMap() {
       if(!p)return;
       var s2=5;
       svg.append('rect').attr('x',p[0]-s2/2).attr('y',p[1]-s2/2).attr('width',s2).attr('height',s2)
-        .attr('fill','none').attr('stroke','#ffd32a').attr('stroke-width',1.4)
+        .attr('fill','none').attr('stroke','#ffd32a').attr('stroke-width',1.4).style('pointer-events','all')
         .attr('transform','rotate(45,'+p[0]+','+p[1]+')').attr('opacity',0.85)
         .style('cursor','pointer')
-        .on('mouseover',function(e){showTip('<b style="color:#ffd32a">'+io.id+'</b><br>'+io.name+'<br><span style="color:#6a9cc0">GIRO Digisonde foF2</span>',e);})
+        .on('mouseover',function(e){showTip(_card('Ionosonde '+io.id,'#ffd32a',[['Where',io.name],['Position',_ll(io.lat,io.lon)],['Measures','peak electron density of the ionosphere (foF2)'],['Network','GIRO Digisonde']],'Research input only: used to check whether the ionosphere was disturbed by space weather, not by a tsunami.'),e);})
         .on('mouseout',hideTip);
     });
 
@@ -1305,7 +1305,7 @@ function initMap() {
       svg.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',9).attr('fill',st.color).attr('opacity',0.15);
       svg.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4.5).attr('fill',st.color)
         .style('cursor','pointer')
-        .on('mouseover',function(e){showTip('<b style="color:'+st.color+'">'+st.id+'</b><br>'+st.note+'<br><span style="color:#6a9cc0">GPS anchor station</span>',e);})
+        .on('mouseover',function(e){showTip(_card('GPS station '+st.id,st.color,[['Where',st.note.split(' \u00b7 ')[0]],['Elevation',(st.note.split(' \u00b7 ')[1]||'—').replace(/(\d+)m/,function(_,m){return m+' m ('+Math.round(m*3.281).toLocaleString()+' ft)';})],['Position',_ll(st.lat,st.lon)],['Data','NASA CDDIS, hourly RINEX files'],['Signals','GPS, GLONASS, Galileo']],'Research: tracks ionospheric disturbances overhead (total electron content) for the GPS detector. Never used for texts.'),e);})
         .on('mouseout',hideTip);
       var lx=p[0]+(st.lx!=null?st.lx:7),ly=p[1]+(st.ly!=null?st.ly:3);
       if(Math.abs(st.lx||0)>10||Math.abs(st.ly||0)>10){
@@ -1320,9 +1320,9 @@ function initMap() {
 
     var hilo=proj([-155.087,19.730]);
     if(hilo){
-      svg.append('circle').attr('cx',hilo[0]).attr('cy',hilo[1]).attr('r',5).attr('fill','none').attr('stroke','#00ff9d').attr('stroke-width',1.8)
+      svg.append('circle').attr('cx',hilo[0]).attr('cy',hilo[1]).attr('r',5).attr('fill','none').attr('stroke','#00ff9d').attr('stroke-width',1.8).style('pointer-events','all')
         .style('cursor','pointer')
-        .on('mouseover',function(e){showTip('<b style="color:#00ff9d">HILO</b><br>Primary tide gauge target<br>NOAA station 1617760',e);})
+        .on('mouseover',function(e){showTip(_card('Hilo tide gauge','#00ff9d',[['Station','NOAA CO-OPS 1617760'],['Position',_ll(19.730,-155.087)],['Reads','water level every 6 min (1 min in events)'],['Role','step 3: measures waves as they arrive']],'Hilo Bay focuses tsunamis: it saw the largest US waves in 1946, 1960 and 2011.'),e);})
         .on('mouseout',hideTip);
       svg.append('circle').attr('cx',hilo[0]).attr('cy',hilo[1]).attr('r',2).attr('fill','#00ff9d').attr('pointer-events','none');
     }
@@ -1361,6 +1361,9 @@ function renderSeismicOnMap(rs) {
     svg.append('circle').attr('class','seismic-marker')
       .attr('cx',p[0]).attr('cy',p[1]).attr('r',r)
       .attr('fill','none').attr('stroke',color).attr('stroke-width',sw).attr('opacity',op);
+    svg.append('circle').attr('class','seismic-marker').attr('cx',p[0]).attr('cy',p[1]).attr('r',Math.max(r,6))
+      .attr('fill','transparent').style('cursor','pointer')
+      .on('mouseover',function(ev){_tip(_card('M'+(e.mag!=null?e.mag.toFixed(1):'?')+' earthquake','#ffc857',[['Where',e.place||'—'],['When',new Date(e.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+_ago(e.ts)],['Depth',e.depth!=null?Math.round(e.depth)+' km ('+Math.round(e.depth*0.621)+' mi)':'—'],['Position',_ll(e.lat,e.lon)],['Not tracked because',e.reason||'—'],e.delta!=null?['Below the M6.5 line by',Math.abs(e.delta).toFixed(1)]:null],nearMiss?'Near miss: within 0.5 of the tracking threshold.':'Logged for context; too small, too deep or outside the zones to make a tsunami.'),ev);}).on('mouseout',_untip);
     if(nearMiss){
       svg.append('circle').attr('class','seismic-marker')
         .attr('cx',p[0]).attr('cy',p[1]).attr('r',r+3)
@@ -1390,6 +1393,9 @@ function renderActiveEvent(events){
     g.append('line').attr('x1',p[0]).attr('y1',p[1]-arm).attr('x2',p[0]).attr('y2',p[1]+arm)
       .attr('stroke','#ff4a4a').attr('stroke-width',1.5).attr('opacity',0.9);
     g.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',2.5).attr('fill','#ff4a4a');
+    g.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',16).attr('fill','transparent').style('cursor','pointer')
+      .on('mouseover',function(e){_tip(_card('M'+(ev.magnitude!=null?(+ev.magnitude).toFixed(1):'?')+' · being tracked','#ff4a4a',[['Where',ev.place||'—'],['When',ev.quake_utc?new Date(ev.quake_utc).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+_ago(ev.quake_utc):null],['Depth',ev.depth_km!=null?Math.round(ev.depth_km)+' km':null],['Fault type',(ev.focal_mechanism||{}).fault_type||null],['Status',ev.status||'—']],'Click for the full event report.'),e);})
+      .on('mouseout',_untip).on('click',function(){location.href='report.html?id='+encodeURIComponent(ev.usgs_id);});
     var mw='Mw'+(ev.magnitude!=null?(+ev.magnitude).toFixed(1):'?');
     g.append('text').attr('x',p[0]+20).attr('y',p[1]-6)
       .attr('fill','#ff4a4a').attr('font-size',10).attr('font-weight',700)

@@ -53,7 +53,7 @@ async function loadDemo(key){
   const maxH=Math.min(24,Math.max(...places.map(p=>(p.obs_arrival_h||p.arrival_h)))+1.2);
   return {kind:'demo',key,event:R.event,places,buoys:R.buoys,alerts:R.alerts,iso:R.isochrones,
     front:{nx:f.nx,ny:f.ny,lat:f.lat,lon:f.lon,v:u,missing:f.missing},summary:R.summary,
-    obs:(R.coast_obs||[]).map(o=>({lat:o[0],lon:o[1],h:o[2],kind:o[3],arr:o[4],name:o[5]})),
+    obs:(R.coast_obs||[]).map(o=>({lat:o[0],lon:o[1],h:o[2],kind:o[3],arr:o[4],src:o[4]!=null?'ncei':'model',name:o[5]})),
     anchor:HIST?Date.parse(R.event.quake_utc):Date.now()-start*3.6e6,t0:start,maxH,blurb:R.event.blurb};
 }
 async function loadLive(forceId){
@@ -118,9 +118,12 @@ function prepObs(){
     if(o.arr!=null) continue;
     let best=null;
     if(F){
-      const dl=(F.lon[F.nx-1]-F.lon[0])/(F.nx-1), da=(F.lat[F.ny-1]-F.lat[0])/(F.ny-1);
-      const lo=o.lon<F.lon[0]?o.lon+360:o.lon, j0=Math.round((lo-F.lon[0])/dl), i0=Math.round((o.lat-F.lat[0])/da);
-      for(let di=-4;di<=4;di++) for(let dj=-4;dj<=4;dj++){
+      const dl=(F.lon[F.nx-1]-F.lon[0])/(F.nx-1);
+      const lo=o.lon<F.lon[0]?o.lon+360:o.lon, j0=Math.round((lo-F.lon[0])/dl);
+      let i0=0; for(let i=1;i<F.ny;i++) if(Math.abs(F.lat[i]-o.lat)<Math.abs(F.lat[i0]-o.lat)) i0=i;
+      // nearest ring of ocean cells around the point (coast points sit on land cells)
+      for(let rad=0;rad<=4&&best==null;rad++) for(let di=-rad;di<=rad;di++) for(let dj=-rad;dj<=rad;dj++){
+        if(Math.max(Math.abs(di),Math.abs(dj))!==rad) continue;
         const i=i0+di,j=j0+dj; if(i<0||j<0||i>=F.ny||j>=F.nx) continue;
         const m=F.v[i*F.nx+j]; if(m!==F.missing&&(best==null||m<best)) best=m;
       }
@@ -191,12 +194,14 @@ function drawContour(){
   if(lastFrontT!=null&&Math.abs(lastFrontT-t)<1/120) return;
   lastFrontT=t;
   const F=S.front, c=d3.contours().size([F.nx,F.ny]).thresholds([-t*60]).smooth(true)(FV)[0];
-  const dl=(F.lon[F.nx-1]-F.lon[0])/(F.nx-1), da=(F.lat[F.ny-1]-F.lat[0])/(F.ny-1);
+  const dl=(F.lon[F.nx-1]-F.lon[0])/(F.nx-1);
+  // latitude rows are not evenly spaced: interpolate the row coordinate
+  const latAt=y=>{const f=Math.max(0,Math.min(F.ny-1,y-0.5)),i=Math.floor(f),w=f-i;return i>=F.ny-1?F.lat[F.ny-1]:F.lat[i]*(1-w)+F.lat[i+1]*w;};
   // planar path: project each ring point directly (avoids spherical winding flips)
   let d='';
   for(const poly of c.coordinates) for(const ring of poly){
     let first=true;
-    for(const [x,y] of ring){let lo=F.lon[0]+(x-0.5)*dl;if(lo>180)lo-=360;const p=proj([lo,F.lat[0]+(y-0.5)*da]);if(!p)continue;d+=(first?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1);first=false;}
+    for(const [x,y] of ring){let lo=F.lon[0]+(x-0.5)*dl;if(lo>180)lo-=360;const p=proj([lo,latAt(y)]);if(!p)continue;d+=(first?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1);first=false;}
     d+='Z';
   }
   G.front.attr('d',d); G.frontGlow.attr('d',d);
@@ -221,6 +226,7 @@ function buildSvg(){
   G.epi.append('circle').attr('class','rip').attr('stroke','#ff4a4a').attr('stroke-width',1.5);
   G.epi.append('circle').attr('class','rip rip2').attr('stroke','#ff4a4a').attr('stroke-width',1.2);
   G.epi.append('circle').attr('r',5).attr('fill','#ff4a4a').attr('stroke','#fff').attr('stroke-width',1.2);
+  G.epi.append('circle').attr('class','hot').attr('r',11).attr('fill','transparent').on('mousemove',ev=>tip(ev,epiTip)).on('mouseleave',untip);
   G.epi.append('text').attr('x',9).attr('y',-8).attr('fill','#ff8a8a').attr('font-size',FS*1.1).attr('font-family','JetBrains Mono,monospace').text('M'+e.magnitude);
   // buoys
   G.buoys=svg.append('g');
@@ -352,29 +358,81 @@ function spark(series,until,color,ref){
   const rx=ref!=null&&ref>=x0&&ref<=x1?'<line x1="'+X(ref)+'" x2="'+X(ref)+'" y1="0" y2="'+h+'" stroke="#ffa726" stroke-dasharray="2,2" stroke-width="1"/>':'';
   return '<svg width="'+w+'" height="'+h+'"><line x1="0" x2="'+w+'" y1="'+h/2+'" y2="'+h/2+'" stroke="#1e3a5f"/>'+rx+'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="1.3"/></svg>';
 }
+// rich hover cards ──────────────────────────────────────────────
+const KM=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 2*6371*Math.asin(Math.sqrt(h));};
+const dist=o=>{const k=KM(S.event,o);return Math.round(k).toLocaleString()+' km ('+Math.round(k*0.6214).toLocaleString()+' mi)';};
+const LL=(la,lo)=>Math.abs(la).toFixed(2)+'°'+(la>=0?'N':'S')+', '+Math.abs(lo>180?lo-360:lo).toFixed(2)+'°'+((lo>180?lo-360:lo)>=0?'E':'W');
+const row=(k,v)=>v==null||v===''?'':'<div class="tr"><span>'+k+'</span><span>'+v+'</span></div>';
+const at=h=>clock(h)+' · T+'+hm(h);
+const level=m=>m==null?null:m>=1?'warning level (over 3 ft)':m>=0.3?'advisory level (1–3 ft)':'below advisory level';
+const GROUP={hawaii:'Hawaii',west_coast:'US West Coast',alaska:'Alaska',pacific:'Pacific islands'};
+let PLACES_META={};
+fetch(BASE_RAW+'data/forecast_places.json').then(r=>r.json()).then(d=>{for(const p of d.places)PLACES_META[p.name]=p;}).catch(()=>{});
+function firstConf(){return S.buoys.filter(b=>b.status==='confirmed'&&b.known_by_h!=null).sort((a,b)=>a.known_by_h-b.known_by_h)[0];}
+
 function placeTip(p){
-  const s=placeState(p), arr=p.obs_arrival_h??p.arrival_h;
-  let h='<b>'+esc(p.name)+(p.state?', '+esc(p.state):'')+'</b><div class="k">first waves forecast '+clock(p.arrival_h)+' · T+'+hm(p.arrival_h)+'</div>';
-  if(s==='done') h+='<div class="cd done">Waves arrived'+(p.max_m!=null?' · '+ftin(p.max_m):'')+'</div><div class="k">measured '+clock(arr)+(p.obs_arrival_h!=null?' · forecast off by '+Math.round((p.obs_arrival_h-p.arrival_h)*60)+' min':'')+'</div>';
-  else if(s==='due') h+='<div class="cd soon">Due now</div><div class="k">tide gauge watching for the first wave</div>';
-  else h+='<div class="cd'+(s==='soon'?' soon':'')+'">'+hms((p.arrival_h-t)*3600)+'</div><div class="k">until first waves (forecast error ~±20 min)</div>';
-  return h+spark(p.series,t,hcol(p.max_m),p.arrival_h);
+  const s=placeState(p), arr=p.obs_arrival_h??p.arrival_h, meta=PLACES_META[p.name]||{}, fc=firstConf(), km=KM(S.event,p);
+  let h='<b>'+esc(p.name)+(p.state?', '+esc(p.state):'')+'</b> <span class="k">'+esc(GROUP[p.group]||'')+'</span>';
+  if(s==='done') h+='<div class="cd done" style="color:'+hcol(p.max_m)+'">'+(p.max_m!=null?ftin(p.max_m):'Waves arrived')+'</div>';
+  else if(s==='due') h+='<div class="cd soon">Due now</div>';
+  else h+='<div class="cd'+(s==='soon'?' soon':'')+'">'+hms((p.arrival_h-t)*3600)+'</div><div class="k">until the first waves</div>';
+  h+=row('Forecast first waves',at(p.arrival_h)+' <span class="k">±20 min</span>')
+    +row('Distance from quake',dist(p))
+    +row('Average wave speed',Math.round(km/p.arrival_h).toLocaleString()+' km/h ('+Math.round(km/p.arrival_h*0.6214).toLocaleString()+' mph)');
+  if(fc&&fc.known_by_h<p.arrival_h) h+=row('Warning from buoys',hm(p.arrival_h-fc.known_by_h)+' before it');
+  if(s==='done'){
+    h+=row('Measured first wave',p.obs_arrival_h!=null?at(p.obs_arrival_h):'—');
+    if(p.obs_arrival_h!=null) h+=row('Forecast error',(p.obs_arrival_h>=p.arrival_h?'+':'−')+Math.abs(Math.round((p.obs_arrival_h-p.arrival_h)*60))+' min');
+    if(p.max_m!=null) h+=row('Largest wave so far',ftin(p.max_m)+' · '+level(p.max_m));
+  }
+  h+=row('Tide gauge',meta.coops_id?'NOAA '+meta.coops_id:'NOAA CO-OPS')+row('Position',LL(p.lat,p.lon));
+  return h+spark(p.series,t,hcol(p.max_m),p.arrival_h)+(p.series&&p.series.length?'<div class="tf">water level minus tide · dashed line = forecast arrival</div>':'');
 }
 function obsTip(o){
   return '<b>'+esc(o.name||'Coast')+'</b> <span class="k">measured afterwards</span>'
     +'<div class="cd" style="color:'+ocol(o.h)+'">'+ftin(o.h)+'</div>'
-    +'<div class="k">'+(o.kind==='r'?'run-up: how high the water reached on land (field survey or eyewitness)':'tide gauge: largest wave above the tide, in the harbour')+'</div>'
-    +'<div class="k" style="margin-top:4px">reached about T+'+hm(o.arr)+' · NOAA NCEI database. The live system did not watch this coast.</div>';
+    +row('Type',o.kind==='r'?'run-up on land':'tide gauge')
+    +row('Means',o.kind==='r'?'how high the water reached on land':'largest wave above the tide')
+    +row('Metres',o.h.toFixed(2)+' m')
+    +row('Wave reached it',at(o.arr)+' <span class="k">'+(o.src==='ncei'?'':'modelled')+'</span>')
+    +row('Distance from quake',dist(o))
+    +row('Position',LL(o.lat,o.lon))
+    +'<div class="tf">From the NOAA NCEI tsunami database, compiled after the event (field surveys, eyewitnesses, tide-gauge records). The live system did not have these.</div>';
 }
 function buoyTip(b){
   const s=buoyState(b);
-  let h='<b>DART '+esc(b.id)+'</b> <span class="k">'+esc(b.name||'')+'</span>';
-  const txt={confirmed:'<div class="cd" style="color:#ff6b6b">Confirmed · '+(b.amplitude_m*100).toFixed(0)+' cm</div><div class="k">on-board trigger fired, known at T+'+hm(b.known_by_h)+'</div>',
-    watch:'<div class="cd soon">Wave passing now</div><div class="k">watching for the on-board trigger</div>',
-    quiet:'<div class="cd done">Passed quietly</div><div class="k">window closed with no trigger</div>',
+  const head={confirmed:'<div class="cd" style="color:#ff6b6b">Confirmed · '+ftin(b.amplitude_m)+'</div>',
+    watch:'<div class="cd soon">Wave passing now</div>',
+    quiet:'<div class="cd done">Passed quietly</div>',
     nodata:'<div class="cd" style="color:#6a9cc0;font-size:14px">No data</div>',
     idle:'<div class="cd">'+hms((b.predicted_arrival_h-t)*3600)+'</div><div class="k">until the wave reaches this buoy</div>'}[s];
-  return h+txt+spark(b.series,t,s==='confirmed'?'#ff6b6b':'#0abde3',b.predicted_arrival_h);
+  const what={confirmed:'its on-board tsunami trigger fired and the wave stands above the tide',watch:'watching for the on-board trigger',
+    quiet:'its window closed without the trigger firing',nodata:'no usable data from this buoy for this event',idle:'not reached yet'}[s];
+  const fUS=S.places.filter(p=>['hawaii','west_coast','alaska'].includes(p.group)&&b.known_by_h!=null&&p.arrival_h>b.known_by_h).sort((x,y)=>x.arrival_h-y.arrival_h)[0];
+  return '<b>DART '+esc(b.id)+'</b> <span class="k">'+esc(b.name||'')+'</span>'+head
+    +row('Status',what)
+    +row('Wave due',at(b.predicted_arrival_h))
+    +row('Distance from quake',dist(b))
+    +(s==='confirmed'?row('Open-ocean wave',ftin(b.amplitude_m)+' <span class="k">('+(b.amplitude_m*100).toFixed(0)+' cm)</span>')+row('Known at',at(b.known_by_h))+row('Data',esc(b.data_latency||'event mode'))
+      +(fUS?row('Warning before',esc(fUS.name)+', '+hm(fUS.arrival_h-b.known_by_h)):''):'')
+    +(b.threshold_m!=null?row('Trigger line',ftin(b.threshold_m)+' above the tide'):'')
+    +row('Position',LL(b.lat,b.lon))
+    +spark(b.series,t,s==='confirmed'?'#ff6b6b':'#0abde3',b.predicted_arrival_h)
+    +(b.series&&b.series.length?'<div class="tf">sea-floor pressure as water height minus tide · dashed = wave due</div>':'');
+}
+function epiTip(){
+  const e=S.event, fc=firstConf(), fUS=S.places.filter(p=>['hawaii','west_coast','alaska'].includes(p.group)).sort((a,b)=>a.arrival_h-b.arrival_h)[0];
+  const sent=S.alerts.filter(a=>t>=a.t_h).length, conf=S.buoys.filter(b=>buoyState(b)==='confirmed').length;
+  return '<b>M'+e.magnitude+' earthquake</b> <span class="k">epicentre</span>'
+    +'<div class="cd" style="color:#ff6b6b">'+esc(e.place)+'</div>'
+    +row('Struck',new Date(S.anchor).toLocaleString([],{month:'short',day:'numeric',year:HIST?'numeric':undefined,hour:'numeric',minute:'2-digit',timeZoneName:'short'}))
+    +row('Position',LL(e.lat,e.lon))
+    +(e.depth_km!=null?row('Depth',Math.round(e.depth_km)+' km'):'')
+    +row('Texts sent so far',sent+' of '+S.alerts.length)
+    +row('Buoys confirmed',conf+' of '+S.buoys.filter(b=>b.status!=='no_data').length+' reporting')
+    +(fc?row('First confirmation','DART '+esc(fc.id)+' at T+'+hm(fc.known_by_h)):'')
+    +(fUS?row('First US coast',esc(fUS.name)+' at '+at(fUS.arrival_h)):'')
+    +(S.kind==='demo'&&!HIST?'<div class="tf">Demo: a real past event replayed as if tonight.</div>':HIST?'<div class="tf">Replay of the real event with the live system\'s code.</div>':'');
 }
 
 // ── HUD ─────────────────────────────────────────────────────────
