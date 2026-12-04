@@ -74,7 +74,7 @@ async function loadLive(forceId){
   add('dart_confirmed','TSUNAMI CONFIRMED: M'+r.event.magnitude+' '+r.event.place,'urgent');
   add('dart_clear','No significant tsunami: M'+r.event.magnitude+' '+r.event.place,'default');
   const maxH=Math.min(30,Math.max(...places.map(p=>p.arrival_h))+1.2);
-  const sc={kind:'live',key:e.usgs_id,event:{...r.event,place:r.event.place},places,buoys,alerts,iso,front:null,
+  const sc={kind:'live',key:e.usgs_id,event:{...r.event,place:r.event.place,fault_type:r.focal,rake_deg:r.focal_rake_deg,usgs_url:'https://earthquake.usgs.gov/earthquakes/eventpage/'+e.usgs_id},places,buoys,alerts,iso,front:null,
     anchor:q,t0:(now-q)/3.6e6,maxH,stage:T.stage};
   if(forceId){const st=+(Q.get('start')||-0.04);sc.kind='demo';sc.anchor=now-st*3.6e6;sc.t0=st;}
   return sc;
@@ -105,11 +105,13 @@ function setView(tr){
   lastFrontT=null; if(S){layoutLabels(); if(!playing){drawFront();drawContour();updateSvg();}}
 }
 function scaleMarks(){
-  if(!S) return; const sc=' scale('+(1/ZK)+')';
+  const sc=' scale('+(1/ZK)+')';
+  for(const m of RECENT) m.g.attr('transform','translate('+m.xy+')'+sc);
+  if(!S) return;
   for(const p of S.places) if(p._g) p._g.attr('transform','translate('+p._xy+')'+sc);
   for(const b of S.buoys) if(b._g) b._g.attr('transform','translate('+b._xy+')'+sc);
   for(const o of S.obs||[]) if(o._g) o._g.attr('transform','translate('+o._xy+')'+sc);
-  if(G.epi) G.epi.attr('transform','translate('+G.epiXY+')'+sc);
+  if(G.epi) G.epi.attr('transform','translate('+G.epiXY+')'+sc); if(G.epi) G.epi.raise();
 }
 function prepObs(){
   if(!S.obs||!S.obs.length) return;
@@ -222,11 +224,12 @@ function buildSvg(){
       .attr('stroke-width',.6).attr('opacity',.18).attr('data-h',f.properties.hours);
   }
   const e=S.event, ep=proj([e.lon,e.lat]);
-  G.epiXY=ep; G.epi=svg.append('g').attr('transform','translate('+ep+')');
+  G.epiXY=ep; G.epi=svg.append('g').attr('class','epi').attr('transform','translate('+ep+')');
   G.epi.append('circle').attr('class','rip').attr('stroke','#ff4a4a').attr('stroke-width',1.5);
   G.epi.append('circle').attr('class','rip rip2').attr('stroke','#ff4a4a').attr('stroke-width',1.2);
   G.epi.append('circle').attr('r',5).attr('fill','#ff4a4a').attr('stroke','#fff').attr('stroke-width',1.2);
-  G.epi.append('circle').attr('class','hot').attr('r',11).attr('fill','transparent').on('mousemove',ev=>tip(ev,epiTip)).on('mouseleave',untip);
+  G.epi.append('circle').attr('class','hot').attr('r',11).attr('fill','transparent').on('mousemove',ev=>tip(ev,epiTip)).on('mouseleave',untip)
+    .on('click',()=>{const u=S.event.usgs_url||('https://earthquake.usgs.gov/earthquakes/eventpage/'+S.event.usgs_id); if(u) window.open(u,'_blank','noopener');});
   G.epi.append('text').attr('x',9).attr('y',-8).attr('fill','#ff8a8a').attr('font-size',FS*1.1).attr('font-family','JetBrains Mono,monospace').text('M'+e.magnitude);
   // buoys
   G.buoys=svg.append('g');
@@ -252,6 +255,7 @@ function buildSvg(){
     g.append('circle').attr('class','hot').attr('r',Math.max(6,r+2)).attr('fill','transparent')
       .on('mousemove',ev=>tip(ev,()=>obsTip(o))).on('mouseleave',untip);
   });
+  if(G.epi) G.epi.raise();
   // places
   G.places=svg.append('g');
   for(const p of S.places){
@@ -420,19 +424,32 @@ function buoyTip(b){
     +spark(b.series,t,s==='confirmed'?'#ff6b6b':'#0abde3',b.predicted_arrival_h)
     +(b.series&&b.series.length?'<div class="tf">sea-floor pressure as water height minus tide · dashed = wave due</div>':'');
 }
+const PAGER={green:'green: little damage expected',yellow:'yellow: some damage',orange:'orange: significant damage',red:'red: extensive damage'};
+const MECH={thrust:'thrust (one side pushed up over the other; the tsunami type)',normal:'normal (crust pulled apart)','strike-slip':'strike-slip (sideways; rarely makes big tsunamis)'};
 function epiTip(){
   const e=S.event, fc=firstConf(), fUS=S.places.filter(p=>['hawaii','west_coast','alaska'].includes(p.group)).sort((a,b)=>a.arrival_h-b.arrival_h)[0];
   const sent=S.alerts.filter(a=>t>=a.t_h).length, conf=S.buoys.filter(b=>buoyState(b)==='confirmed').length;
-  return '<b>M'+e.magnitude+' earthquake</b> <span class="k">epicentre</span>'
-    +'<div class="cd" style="color:#ff6b6b">'+esc(e.place)+'</div>'
-    +row('Struck',new Date(S.anchor).toLocaleString([],{month:'short',day:'numeric',year:HIST?'numeric':undefined,hour:'numeric',minute:'2-digit',timeZoneName:'short'}))
+  const done=S.places.filter(p=>placeState(p)==='done'&&p.max_m!=null), maxC=done.length?done.reduce((a,b)=>b.max_m>a.max_m?b:a):null;
+  const ob=(S.obs||[]).filter(o=>t>=o.arr), maxO=ob.length?ob.reduce((a,b)=>b.h>a.h?b:a):null;
+  return '<b>M'+e.magnitude+(e.mag_type?' ('+esc(e.mag_type)+')':'')+' earthquake</b> <span class="k">epicentre</span>'
+    +'<div class="cd" style="color:#ff6b6b;font-size:17px">'+esc(e.place)+'</div>'
+    +row('Struck',new Date(S.kind==='demo'&&!HIST?S.anchor:Date.parse(e.quake_utc)).toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}))
     +row('Position',LL(e.lat,e.lon))
-    +(e.depth_km!=null?row('Depth',Math.round(e.depth_km)+' km'):'')
-    +row('Texts sent so far',sent+' of '+S.alerts.length)
+    +(e.depth_km!=null?row('Depth',Math.round(e.depth_km)+' km ('+Math.round(e.depth_km*0.6214)+' mi)'+(e.depth_km<=70?' · shallow':'')):'')
+    +(e.fault_type?row('Fault motion',esc(MECH[e.fault_type]||e.fault_type)):'')
+    +(e.strike_deg!=null?row('Strike / dip / rake',e.strike_deg+'° / '+e.dip_deg+'° / '+e.rake_deg+'°'):e.rake_deg!=null?row('Rake',Math.round(e.rake_deg)+'°'):'')
+    +(e.moment_nm?row('Seismic moment',(+e.moment_nm).toExponential(1)+' N·m'):'')
+    +(e.max_mmi!=null?row('Strongest shaking','intensity '+(+e.max_mmi).toFixed(1)+' (MMI)'):'')
+    +(e.pager_alert?row('USGS PAGER',esc(PAGER[e.pager_alert]||e.pager_alert)):'')
+    +(e.felt_reports?row('Felt reports',(+e.felt_reports).toLocaleString()):'')
+    +'<div class="tr" style="margin-top:4px"><span>— so far —</span><span></span></div>'
+    +row('Texts sent',sent+' of '+S.alerts.length)
     +row('Buoys confirmed',conf+' of '+S.buoys.filter(b=>b.status!=='no_data').length+' reporting')
-    +(fc?row('First confirmation','DART '+esc(fc.id)+' at T+'+hm(fc.known_by_h)):'')
-    +(fUS?row('First US coast',esc(fUS.name)+' at '+at(fUS.arrival_h)):'')
-    +(S.kind==='demo'&&!HIST?'<div class="tf">Demo: a real past event replayed as if tonight.</div>':HIST?'<div class="tf">Replay of the real event with the live system\'s code.</div>':'');
+    +(fc?row('First confirmation','DART '+esc(fc.id)+', T+'+hm(fc.known_by_h)):'')
+    +(fUS?row('First US coast',esc(fUS.name)+', '+at(fUS.arrival_h)):'')
+    +(maxC?row('Largest US/Pacific gauge',esc(maxC.name)+' '+ftin(maxC.max_m)):'')
+    +(maxO?row('Largest measured afterwards',esc(maxO.name)+' '+ftin(maxO.h)):'')
+    +(S.kind==='demo'&&!HIST?'<div class="tf">Demo: a real past event replayed as if tonight. Click for the USGS event page.</div>':'<div class="tf">Click for the USGS event page.</div>');
 }
 
 // ── HUD ─────────────────────────────────────────────────────────
@@ -568,11 +585,59 @@ function calmLadder(){
    +st('3 · Coast gauges','Waves as measured','NOAA tide gauges report the first waves at each coast')
    +st('4 · Ionosphere','Research only','GPS over Hawaii, scored after each event; never texted');
 }
+let RECENT=[];
+async function recentMarkers(rep){
+  const now=Date.now(), DAYS=30;
+  let rows=((rep&&rep.events)||[]).filter(e=>now-Date.parse(e.quake_utc)<DAYS*864e5);
+  const sb=await fetch(BASE_RAW+'reports/scoreboard.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const grade={}; for(const g of (sb&&sb.events)||[]) grade[g.usgs_id]=g;
+  for(const e of rows) if(e.lat==null){ // older index rows: read the position from the report
+    const r=await fetch(BASE_RAW+'reports/'+e.usgs_id+'.json').then(x=>x.ok?x.json():null).catch(()=>null);
+    if(r){Object.assign(e,{lat:r.event.lat,lon:r.event.lon,depth_km:r.event.depth_km,fault_type:r.focal});}
+  }
+  rows=rows.filter(e=>e.lat!=null);
+  const svg=d3.select('#hevt'); svg.selectAll('.recent').remove();
+  const g0=svg.append('g').attr('class','recent');
+  const VERD={no_tsunami:['no significant tsunami','#00ff9d'],confirmed:['TSUNAMI confirmed','#ff4a4a'],arriving:['TSUNAMI confirmed','#ff4a4a'],quake:['no decision (window closed)','#ffa726']};
+  RECENT=rows.map(e=>{
+    const xy=proj([e.lon,e.lat]); if(!xy) return null;
+    const v=VERD[e.stage]||['tracked','#ffa726'], r=4+Math.max(0,(e.magnitude-6.5))*3.2;
+    const g=g0.append('g').attr('transform','translate('+xy+')');
+    g.append('circle').attr('r',r+5).attr('fill','none').attr('stroke',v[1]).attr('stroke-width',1).attr('opacity',.35);
+    g.append('circle').attr('r',r).attr('fill',v[1]).attr('fill-opacity',.18).attr('stroke',v[1]).attr('stroke-width',1.6);
+    g.append('circle').attr('r',2).attr('fill',v[1]);
+    g.append('text').attr('x',r+4).attr('y',3.5).attr('font-size',9.5).attr('font-family','JetBrains Mono,monospace').attr('fill',v[1]).text('M'+e.magnitude);
+    const gr=grade[e.usgs_id]||{};
+    g.append('circle').attr('class','hot').attr('r',r+6).attr('fill','transparent').style('cursor','pointer')
+      .on('mousemove',ev=>tip(ev,()=>{
+        const ago=Math.round((now-Date.parse(e.quake_utc))/864e5);
+        return '<b>M'+e.magnitude+' earthquake</b> <span class="k">tracked '+(ago<1?'today':ago+' day'+(ago>1?'s':'')+' ago')+'</span>'
+          +'<div class="cd" style="color:'+v[1]+';font-size:16px">'+esc(e.place)+'</div>'
+          +row('Struck',new Date(e.quake_utc).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}))
+          +row('Position',LL(e.lat,e.lon))
+          +(e.depth_km!=null?row('Depth',Math.round(e.depth_km)+' km ('+Math.round(e.depth_km*0.6214)+' mi)'):'')
+          +(e.fault_type?row('Fault motion',esc(MECH[e.fault_type]||e.fault_type)):'')
+          +row('Our verdict',v[0])
+          +(e.buoys_confirmed?row('Buoys confirmed',e.buoys_confirmed+(e.buoy_max_m!=null?' · up to '+ftin(e.buoy_max_m):'')):'')
+          +(e.gauge_max_m!=null?row('Largest US/Pacific gauge',ftin(e.gauge_max_m)):'')
+          +(e.first_us_place?row('First US coast (forecast)',esc(e.first_us_place)+', +'+hm(e.first_us_arrival_h)):'')
+          +(gr.official_level?row('Official highest level',esc(gr.official_level)+(gr.official_audience?' · '+esc(gr.official_audience):'')):e.official_level?row('Official highest level',esc(e.official_level)):'')
+          +(gr.official_first_min!=null?row('First official message',gr.official_first_min+' min after'):'')
+          +(gr.truth&&gr.truth.max_m?row('Largest wave reported',ftin(gr.truth.max_m)+(gr.truth.where?' · '+esc(gr.truth.where):'')):'')
+          +(gr.grade?row('Scoreboard grade',esc(gr.grade)):'')
+          +(e.backfilled?'<div class="tf">Added after the event (missed by an earlier quake filter).</div>':'')
+          +'<div class="tf">Click for the full report, or ▶ replay it on the globe from the report.</div>';}))
+      .on('mouseleave',untip).on('click',()=>{location.href='report.html?id='+encodeURIComponent(e.usgs_id);});
+    return {g,xy};
+  }).filter(Boolean);
+  scaleMarks();
+}
 async function calm(){
   heroEl.className='hero calm';
   const idx=await fetch(BASE_RAW+'replays/index.json').then(r=>r.json()).catch(()=>({events:[]}));
   document.getElementById('demo-btns').innerHTML=(idx.events||[]).map(e=>'<a href="?demo='+e.key+'" title="'+esc(e.blurb)+'">▶ M'+e.magnitude+' '+esc(e.place.replace(/^off /,''))+' '+e.quake_utc.slice(0,4)+'</a>').join('');
   const rep=await fetch(BASE_RAW+'reports/index.json').then(r=>r.json()).catch(()=>null);
+  recentMarkers(rep);
   const last=rep&&rep.events&&rep.events.filter(e=>e.stage).sort((a,b)=>b.quake_utc.localeCompare(a.quake_utc))[0];
   const rec=rep&&rep.events?rep.events.filter(e=>e.stage).sort((a,b)=>b.quake_utc.localeCompare(a.quake_utc)).slice(0,5):[];
   document.getElementById('calm-recent').innerHTML=rec.length?'<div class="hn-h"><span>Recently tracked</span><a href="scoreboard.html" style="color:var(--accent);padding:0;display:inline">scoreboard →</a></div>'+rec.map(e=>'<a href="report.html?id='+encodeURIComponent(e.usgs_id)+'"><span>M'+e.magnitude+' '+esc(e.place.replace(/^\d+ km [A-Z]+ of /,''))+'</span><span class="k">'+new Date(e.quake_utc).toLocaleDateString([],{month:'short',day:'numeric'})+' · '+({no_tsunami:'none',confirmed:'TSUNAMI',arriving:'TSUNAMI',quake:'undecided'}[e.stage]||e.stage)+'</span></a>').join(''):'';
