@@ -1,19 +1,7 @@
 {
-  "generated": "2026-12-04T17:31:29Z",
+  "generated": "2026-12-04T17:46:09Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
-  "count": 1,
-  "pings": [
-    {
-      "usgs_id": "us6000ufdw",
-      "mag": 5.0,
-      "place": "7 km WNW of Tonos\u00ed, Panama",
-      "time_ms": 1796319772208,
-      "lat": 7.421,
-      "lon": -80.502,
-      "depth": 10.0,
-      "dyfi_responses": 18,
-      "dyfi_maxmmi": null
-    }
-  ]
+  "count": 0,
+  "pings": []
 }
