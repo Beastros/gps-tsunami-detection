@@ -269,6 +269,17 @@ def quake_alert(ev: dict) -> dict:
     return send(title, body, sms, priority="high", tags=["warning", "ocean"])
 
 
+def ftin(m: float) -> str:
+    """Wave height in feet and inches (US texts); data stay in metres."""
+    inch = abs(m) * 39.3701
+    if inch < 0.5:
+        return "under 1 in"
+    if inch < 11.5:
+        return f"{round(inch)} in"
+    f, r = divmod(round(inch), 12)
+    return f"{f} ft {r} in" if r else f"{f} ft"
+
+
 def confirmed(ev: dict) -> dict:
     d = (ev.get("tracker") or {}).get("dart") or {}
     f = d.get("first_confirmation") or {}
@@ -277,12 +288,12 @@ def confirmed(ev: dict) -> dict:
     arr = _arrivals(ev)
     title = f"TSUNAMI CONFIRMED: M{ev.get('magnitude')} {ev.get('place')}"
     seen = (f"Deep-ocean buoy {f.get('buoy')} ({f.get('name')}) tripped its tsunami trigger; "
-            f"largest wave so far {amp * 100:.0f} cm" if amp is not None else "A deep-ocean buoy measured the wave")
+            f"largest wave so far {ftin(amp)}" if amp is not None else "A deep-ocean buoy measured the wave")
     body = (f"{seen}; {n} buoy(s) confirm so far. (Open-ocean height; waves grow near shore.)\n"
             + ("First waves:\n  " + "\n  ".join(arr) + "\n" if arr else "")
             + f"{_link(ev)}\n{OFFICIAL}")
     sms = (f"TSUNAMI CONFIRMED M{ev.get('magnitude')} {ev.get('place')}: "
-           + (f"{amp * 100:.0f} cm in open ocean (grows near shore). " if amp is not None else "seen by ocean buoy. ")
+           + (f"{ftin(amp)} in open ocean (grows near shore). " if amp is not None else "seen by ocean buoy. ")
            + ("First waves: " + "; ".join(arr) + ". " if arr else "") + OFFICIAL)
     return send(title, body, sms, priority="urgent", tags=["rotating_light", "ocean"])
 
@@ -305,11 +316,11 @@ def arrived(arg) -> dict:
     nxt = [r for r in rows if r.get("arrival_utc") and r.get("group") != p.get("group")
            and _hours_from_now(r["arrival_utc"]) > 0.1]
     nxt_txt = f" Next: {nxt[0]['name']} {_clock(nxt[0]['arrival_utc'])}." if nxt else ""
-    title = f"Waves arriving: {p['name']} {p['max_m']:+.2f} m"
-    body = (f"Tsunami waves measured at the {p['name']} tide gauge: {p['max_m']:.2f} m so far, "
+    title = f"Waves arriving: {p['name']} {ftin(p['max_m'])}"
+    body = (f"Tsunami waves measured at the {p['name']} tide gauge: {ftin(p['max_m'])} so far, "
             f"first at {_clock(p['arrival_utc'])} (forecast {_clock(p['predicted_arrival_utc'])})."
             f"{nxt_txt}\n{_link(ev)}\n{OFFICIAL}")
-    sms = f"Waves at {p['name']}: {p['max_m']:.2f} m at {_clock(p['arrival_utc'])}.{nxt_txt}"
+    sms = f"Waves at {p['name']}: {ftin(p['max_m'])} at {_clock(p['arrival_utc'])}.{nxt_txt}"
     return send(title, body, sms, priority="high", tags=["ocean"])
 
 

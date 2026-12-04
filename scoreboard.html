@@ -40,10 +40,14 @@ tr:last-child td{border-bottom:none}
 .lv-warning{color:var(--danger)} .lv-advisory,.lv-threat{color:var(--warn)} .lv-watch{color:var(--gold)} .lv-information,.lv-cancellation{color:var(--dim)}
 .err{padding:40px;text-align:center;color:var(--dim)}
 @media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.main{padding:16px 14px 40px}header{padding:12px 14px}h1{font-size:17px}}
+
+.pnav{display:flex;gap:4px;align-items:center}.pnav a{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:6px 10px;border-radius:3px;text-decoration:none}.pnav a:hover{color:var(--accent);background:rgba(0,200,255,.07)}.pnav a.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+@media(max-width:640px){.pnav a{padding:5px 6px;font-size:10px}}
 </style>
+<script src="units.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><a href="replay.html" style="font-family:var(--font-m);font-size:11px">▶ REPLAYS</a><span class="small" id="built"></span></header>
+<header><a class="brand" href="./">GPS TSUNAMI DETECTION</a><nav class="pnav"><a href="./">Dashboard</a><a href="scoreboard.html" class="on">Scoreboard</a><a href="replay.html">Replays</a></nav></header>
 <div class="main" id="root"><div class="err">Loading scoreboard…</div></div>
 <script>
 const BASE='https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/';
@@ -60,9 +64,9 @@ async function main(){
 }
 
 function render(s){
-  document.getElementById('built').textContent='built '+s.built_utc.slice(0,16).replace('T',' ')+' UTC';
+  
   const S=s.summary, T=s.thresholds, G=S.grades||{};
-  let h='<h1>SCOREBOARD</h1><div class="sub">Every quake the system tracks is graded automatically once its 30-hour tracking window closes: how fast we texted compared with the official warning centres, whether our buoy verdict matched the waves that were actually measured, and how far off the arrival forecasts were. Grading rules were fixed on '+esc(s.rules_frozen)+', before any event was graded.</div>';
+  let h='<h1>SCOREBOARD</h1><div class="small" style="margin:-2px 0 8px">rebuilt every 15 minutes · last '+esc(s.built_utc.slice(0,16).replace('T',' '))+' UTC</div><div class="sub">Every quake the system tracks is graded automatically once its 30-hour tracking window closes: how fast we texted compared with the official warning centres, whether our buoy verdict matched the waves that were actually measured, and how far off the arrival forecasts were. Grading rules were fixed on '+esc(s.rules_frozen)+', before any event was graded.</div>';
   h+='<div class="cards">';
   h+='<div class="card"><div class="k">Events graded</div><div class="v">'+S.final+'<span class="small"> / '+S.events+'</span></div><div class="s">'+(G['hit']||0)+' hit · '+(G['correct all-clear']||0)+' all-clear · '+((G['miss']||0)+(G['missed (undecided)']||0))+' missed · '+(G['false alarm']||0)+' false</div></div>';
   h+='<div class="card"><div class="k">Our quake text</div><div class="v">'+mins(S.median_quake_alert_min)+'</div><div class="s">median after the quake · '+S.texted+' texted</div></div>';
@@ -75,21 +79,21 @@ function render(s){
     const off=r.official_first_min==null?'<span class="small">no message found</span>':mins(r.official_first_min)+'<br><span class="lv-'+esc(r.official_level)+'">'+esc(r.official_level||'')+'</span> <span class="small">'+esc(r.official_audience||'')+'</span>';
     const us=(r.official_us_alerts||[]).length?'<br><span class="small">US: '+r.official_us_alerts.map(esc).join(', ')+'</span>':'';
     const ours=r.backfilled?'<span class="small">not tracked live (added later)</span>':r.texted?mins(r.quake_alert_min)+(r.head_to_head_min!=null?'<br><span class="small">'+(r.head_to_head_min<=0?mins(-r.head_to_head_min)+' before official':mins(r.head_to_head_min)+' after official')+'</span>':''):'<span class="small">'+(r.magnitude<7?'no text (below M7)':'no text recorded')+'</span>';
-    const buoy=r.verdict==='confirmed'?r.buoys_confirmed+' buoy'+(r.buoys_confirmed>1?'s':'')+' · '+(r.buoy_max_m!=null?(r.buoy_max_m*100).toFixed(0)+' cm':'')+(r.confirmed_after_min!=null?' · '+mins(r.confirmed_after_min):''):r.verdict==='no_tsunami'?r.buoys_quiet+' buoys quiet':'';
+    const buoy=r.verdict==='confirmed'?r.buoys_confirmed+' buoy'+(r.buoys_confirmed>1?'s':'')+' · '+(r.buoy_max_m!=null?ftin(r.buoy_max_m):'')+(r.confirmed_after_min!=null?' · '+mins(r.confirmed_after_min):''):r.verdict==='no_tsunami'?r.buoys_quiet+' buoys quiet':'';
     const t=r.truth||{};
-    const truth=t.max_m==null?'<span class="small">'+esc(t.source||'—')+'</span>':(t.max_m>0?t.max_m.toFixed(2)+' m <span class="small">'+esc(t.where||'')+(t.km_from_quake!=null?', '+t.km_from_quake.toLocaleString()+' km from the quake':'')+'</span>':'none reported')+'<br><span class="small">'+esc(t.source)+'</span>';
+    const truth=t.max_m==null?'<span class="small">'+esc(t.source||'—')+'</span>':(t.max_m>0?ftin(t.max_m)+' <span class="small">'+esc(t.where||'')+(t.km_from_quake!=null?', '+t.km_from_quake.toLocaleString()+' km from the quake':'')+'</span>':'none reported')+'<br><span class="small">'+esc(t.source)+'</span>';
     const fe=(r.forecast_errors||[]);
     const ferr=fe.length?fe.slice(0,4).map(e=>esc(e.where)+' '+(e.min>0?'+':'')+e.min).join('<br>'):'—';
     const lead=r.buoy_lead?'<br><span class="small">buoy warning '+mins(r.buoy_lead.min)+' before '+esc(r.buoy_lead.place)+'</span>':'';
-    h+='<tr><td><a href="report.html?id='+encodeURIComponent(r.usgs_id)+'">M'+r.magnitude+' '+esc(r.place)+'</a><br><span class="small">'+esc(r.quake_utc.slice(0,16).replace('T',' '))+' UTC</span></td>'
+    h+='<tr><td><a href="report.html?id='+encodeURIComponent(r.usgs_id)+'">M'+r.magnitude+' '+esc(r.place)+'</a><br><span class="small">'+esc(r.quake_utc.slice(0,16).replace('T',' '))+' UTC · <a href="./?report='+encodeURIComponent(r.usgs_id)+'">▶ globe</a></span></td>'
       +'<td>'+ours+'</td><td>'+off+us+'</td>'
       +'<td>'+esc(VERD[r.verdict]||r.verdict)+'<br><span class="small">'+buoy+'</span>'+lead+(r.ionosphere&&r.ionosphere.status==='done'?'<br><span class="small">Hawaii ionosphere (research): '+(r.ionosphere.detected?'front seen':'nothing')+', S '+r.ionosphere.S+'</span>':'')+'</td>'
       +'<td>'+truth+'</td><td><span class="pill '+(GCLS[r.grade]||'g-none')+'">'+esc(r.grade)+'</span></td><td>'+ferr+'</td></tr>';
   }
-  h+='</table><div class="explain"><b>Grades.</b> <i>Hit</i>: buoys confirmed and waves of '+T.minor_m*100+' cm or more were measured. <i>False alarm</i>: buoys confirmed but nothing was measured. <i>Correct all-clear</i>: buoys passed quietly and no wave reached '+T.significant_m+' m (the NOAA advisory level). <i>Miss</i>: we stood down (or never decided) and a wave of '+T.significant_m+' m or more was measured. <i>Not graded</i>: no measurement source was available. The rule counts a wave anywhere, including near the quake, where the buoy stand-down (about distant coasts) does not apply; the distance is shown so near-field waves can be told apart, but the grade is not changed after the fact. "Largest wave measured" comes from the observation tables in the warning centres\' own messages; if they report none, from our NOAA tide gauges after a buoy confirmation. Events below M7 are tracked but not texted. Events marked "added later" were missed by an earlier version of the quake filter and backfilled, so they carry no alert times.</div></div>';
+  h+='</table><div class="explain"><b>Grades.</b> <i>Hit</i>: buoys confirmed and waves of 2 in (5 cm) or more were measured. <i>False alarm</i>: buoys confirmed but nothing was measured. <i>Correct all-clear</i>: buoys passed quietly and no wave reached 1 ft (0.3 m, the NOAA advisory level). <i>Miss</i>: we stood down (or never decided) and a wave of 1 ft (0.3 m) or more was measured. <i>Not graded</i>: no measurement source was available. The rule counts a wave anywhere, including near the quake, where the buoy stand-down (about distant coasts) does not apply; the distance is shown so near-field waves can be told apart, but the grade is not changed after the fact. "Largest wave measured" comes from the observation tables in the warning centres\' own messages; if they report none, from our NOAA tide gauges after a buoy confirmation. Events below M7 are tracked but not texted. Events marked "added later" were missed by an earlier version of the quake filter and backfilled, so they carry no alert times.</div></div>';
 
   const WS=S.wave_size_shadow||{};
-  h+='<div class="section">Shadow test · wave size from buoy amplitude</div><div class="panel"><div>'+(WS.events_with_wave_0p3m?WS.events_with_wave_0p3m+' new event(s) with a measured wave of 0.3 m or more; estimate vs measured: median factor '+WS.median_factor+', '+Math.round((WS.within_x2||0)*100)+'% within a factor of 2 ('+WS.pairs+' places).':'No new event with a measured wave of 0.3 m or more yet.')+'</div><div class="explain">The size estimate runs on every confirmed tsunami but is never texted: on 2006–2025 data it did not beat magnitude alone overall. Rule fixed in advance: '+esc(WS.rule||'')+'.</div></div>';
+  h+='<div class="section">Shadow test · wave size from buoy amplitude</div><div class="panel"><div>'+(WS.events_with_wave_0p3m?WS.events_with_wave_0p3m+' new event(s) with a measured wave of 1 ft (0.3 m) or more; estimate vs measured: median factor '+WS.median_factor+', '+Math.round((WS.within_x2||0)*100)+'% within a factor of 2 ('+WS.pairs+' places).':'No new event with a measured wave of 1 ft (0.3 m) or more yet.')+'</div><div class="explain">The size estimate runs on every confirmed tsunami but is never texted: on 2006–2025 data it did not beat magnitude alone overall. Rule fixed in advance: '+esc(WS.rule||'')+'.</div></div>';
   h+='<div class="section">Frozen validation on past tsunamis</div><div class="panel scroll"><table><tr><th>Stage</th><th>Test</th><th>Result</th><th>Code</th></tr>';
   for(const v of (s.validation||[])) h+='<tr><td>'+esc(v.stage)+'</td><td>'+esc(v.test)+'</td><td>'+esc(v.result)+'</td><td><a href="https://github.com/Beastros/gps-tsunami-detection/blob/main/'+esc(v.script)+'" target="_blank" rel="noopener">'+esc(v.script.split('/').pop())+'</a></td></tr>';
   h+='</table><div class="explain">Each rule was frozen before the test it is scored on. Details in <a href="https://github.com/Beastros/gps-tsunami-detection/blob/main/studies/LAB_NOTES.md" target="_blank" rel="noopener">studies/LAB_NOTES.md</a>.</div></div>';

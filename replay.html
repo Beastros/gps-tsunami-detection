@@ -49,10 +49,14 @@ svg text{fill:var(--dim);font-family:var(--font-m);font-size:10px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .note{font-size:12px;color:var(--dim);margin-top:14px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.phone{height:300px}.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.main{padding:14px}}
+
+.pnav{display:flex;gap:4px;align-items:center}.pnav a{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:6px 10px;border-radius:3px;text-decoration:none}.pnav a:hover{color:var(--accent);background:rgba(0,200,255,.07)}.pnav a.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+@media(max-width:640px){.pnav a{padding:5px 6px;font-size:10px}}
 </style>
+<script src="units.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><span style="font-family:var(--font-m);font-size:11px;color:var(--dim)">REPLAY</span></header>
+<header><a class="brand" href="./">GPS TSUNAMI DETECTION</a><nav class="pnav"><a href="./">Dashboard</a><a href="scoreboard.html">Scoreboard</a><a href="replay.html" class="on">Replays</a></nav></header>
 <div class="main">
   <div class="picker" id="picker"></div>
   <h1 id="title">Loading…</h1>
@@ -103,14 +107,14 @@ async function load(key){
   grid={nx:f.nx,ny:f.ny,lat:f.lat,lon:f.lon,v:Float64Array.from(u,x=>x===65535?NaN:x)};
   const e=R.event;
   document.getElementById('title').textContent='M'+e.magnitude+' '+e.place+' · '+new Date(e.quake_utc).toUTCString().slice(5,22)+' UTC';
-  document.getElementById('blurb').textContent=e.blurb||'';
+  document.getElementById('blurb').innerHTML=esc(toFtText(e.blurb||''))+' <a href="./?demo='+encodeURIComponent(key)+'" style="color:var(--accent);white-space:nowrap">▶ Watch it play out on the live globe</a>';
   document.getElementById('note').textContent=R.note+' Buoy records: NOAA NDBC; tide gauges: NOAA CO-OPS (water level minus predicted tide); wave front: travel times through ETOPO1 ocean depth.';
   const bs=document.getElementById('bsel'); const bb=R.buoys.filter(b=>b.series.length);
   bb.sort((a,b)=>(a.status==='confirmed'?0:1)-(b.status==='confirmed'?0:1)||a.predicted_arrival_h-b.predicted_arrival_h);
   bs.innerHTML=bb.map(b=>'<option value="'+b.id+'">'+b.id+' '+esc(b.name||'')+' ('+b.status+')</option>').join('');
   const gs=document.getElementById('gsel'); const gg=R.places.filter(p=>p.series.length);
   gg.sort((a,b)=>(b.max_m||0)-(a.max_m||0));
-  gs.innerHTML=gg.map(p=>'<option value="'+esc(p.name)+'">'+esc(p.name)+(p.max_m!=null?' ('+p.max_m.toFixed(2)+' m)':'')+'</option>').join('');
+  gs.innerHTML=gg.map(p=>'<option value="'+esc(p.name)+'">'+esc(p.name)+(p.max_m!=null?' ('+ftin(p.max_m)+')':'')+'</option>').join('');
   bs.onchange=gs.onchange=()=>draw();
   drawStatic(); setT(0);
 }
@@ -175,7 +179,7 @@ function draw(){
     else if(th>b.predicted_arrival_h+1.5&&b.status!=='no_data'&&b.status!=='confirmed'){col='#00ff9d';}
     else if(b.status!=='no_data'&&th<b.predicted_arrival_h){col='#4f7da6';}
     gPts.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',r).attr('fill',col).attr('stroke','#040e1a')
-      .append('title').text(b.id+' '+(b.name||'')+' · wave due '+hm(b.predicted_arrival_h*60)+(b.amplitude_m!=null?' · '+(b.amplitude_m*100).toFixed(0)+' cm':''));
+      .append('title').text(b.id+' '+(b.name||'')+' · wave due '+hm(b.predicted_arrival_h*60)+(b.amplitude_m!=null?' · '+ftin(b.amplitude_m):''));
   }
   const show=new Set(['Hilo','Honolulu','Crescent City','San Francisco','Los Angeles','Kodiak','Astoria','Midway','Pago Pago','Kahului']);
   const used=[];  // simple label dodging
@@ -185,8 +189,8 @@ function draw(){
     const hit=p.obs_arrival_h!=null&&p.status==='arrived'&&th>=p.obs_arrival_h;
     gPts.append('rect').attr('x',xy[0]-4).attr('y',xy[1]-4).attr('width',8).attr('height',8)
       .attr('fill',hit?'#00c8ff':'none').attr('stroke','#00c8ff').attr('stroke-opacity',th>=(p.arrival_h||99)-0.3||hit?1:.5)
-      .append('title').text(p.name+' · forecast '+(p.arrival_h!=null?hm(p.arrival_h*60):'—')+(p.max_m!=null?' · measured '+p.max_m.toFixed(2)+' m':''));
-    if(hit&&p.max_m!=null&&(show.has(p.name)||p.max_m>=0.3)) gLab.append('text').attr('x',xy[0]+7).attr('y',place(xy[0]+7,xy[1]+3)).text(p.name+' '+p.max_m.toFixed(1)+' m').style('fill','#9fe4ff').style('font-size','11px');
+      .append('title').text(p.name+' · forecast '+(p.arrival_h!=null?hm(p.arrival_h*60):'—')+(p.max_m!=null?' · measured '+ftin(p.max_m):''));
+    if(hit&&p.max_m!=null&&(show.has(p.name)||p.max_m>=0.3)) gLab.append('text').attr('x',xy[0]+7).attr('y',place(xy[0]+7,xy[1]+3)).text(p.name+' '+ftin(p.max_m)).style('fill','#9fe4ff').style('font-size','11px');
     else if(show.has(p.name)&&p.arrival_h!=null&&th<p.arrival_h&&th>p.arrival_h-3) gLab.append('text').attr('x',xy[0]+7).attr('y',place(xy[0]+7,xy[1]+3)).text(p.name+' in '+hm((p.arrival_h-th)*60)).style('fill','#ffcc99');
   }
   // phone
@@ -194,7 +198,7 @@ function draw(){
   const msgs=R.alerts.filter(a=>a.t_h<=th);
   const q=new Date(R.event.quake_utc);
   if(ph.dataset.n!==String(msgs.length)+R.key){ ph.dataset.n=String(msgs.length)+R.key;
-  ph.innerHTML='<div class="ph">YOUR PHONE</div>'+(msgs.length?msgs.map(a=>'<div class="msg '+(a.priority||'')+'"><div class="t">T+'+hm(a.t_h*60)+' · '+new Date(q.getTime()+a.t_h*3.6e6).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'</div>'+esc(a.text||a.title)+'</div>').join(''):'<div class="msg empty">Nothing yet. The quake has just struck; USGS posts it within minutes.</div>');
+  ph.innerHTML='<div class="ph">YOUR PHONE</div>'+(msgs.length?msgs.map(a=>'<div class="msg '+(a.priority||'')+'"><div class="t">T+'+hm(a.t_h*60)+' · '+new Date(q.getTime()+a.t_h*3.6e6).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'</div>'+esc(toFtText(a.text||a.title))+'</div>').join(''):'<div class="msg empty">Nothing yet. The quake has just struck; USGS posts it within minutes.</div>');
   ph.scrollTop=ph.scrollHeight; }
   // stats
   const S=R.summary, fc=S.first_confirmation;
@@ -219,7 +223,7 @@ function chart(sel, obj, kind, th){
   const ext=d3.max(s,d=>Math.abs(d[1]))||0.05;
   const y=d3.scaleLinear().domain([-ext*1.1,ext*1.1]).range([h-m.b,m.t]);
   svg.append('g').attr('transform','translate(0,'+(h-m.b)+')').call(d3.axisBottom(x).ticks(5).tickFormat(v=>(v<0?'−':'+')+hm(Math.abs(v)*60))).selectAll('line,path').attr('stroke','#1e3a5f');
-  svg.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(5).tickFormat(v=>(v*100).toFixed(0)+' cm')).selectAll('line,path').attr('stroke','#1e3a5f');
+  svg.append('g').attr('transform','translate('+m.l+',0)').call(ftAxis('left',y,5)).selectAll('line,path').attr('stroke','#1e3a5f');
   const pred=kind==='buoy'?obj.predicted_arrival_h:obj.arrival_h;
   if(pred!=null){svg.append('line').attr('x1',x(pred)).attr('x2',x(pred)).attr('y1',m.t).attr('y2',h-m.b).attr('stroke','#ffa726').attr('stroke-dasharray','3,3');
     svg.append('text').attr('x',x(pred)+4).attr('y',m.t+10).text('forecast').style('fill','#ffa726');}

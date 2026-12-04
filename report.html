@@ -63,10 +63,15 @@ svg text{font-family:var(--font-m);font-size:10px;fill:var(--dim)}
 .p-confirmed,.p-arrived{color:var(--danger);border-color:var(--danger)} .p-no_signal,.p-none_seen{color:var(--accent2);border-color:rgba(0,255,157,.4)}
 .p-bump{color:var(--dim);border-color:var(--border)} .p-waiting,.p-watching{color:var(--warn);border-color:rgba(255,167,38,.5)} .p-possible{color:var(--gold);border-color:rgba(255,213,79,.4)} .p-no_data{color:var(--dim)}
 @media(max-width:800px){.ladder{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.main{padding:16px 14px 40px}header{padding:12px 14px}.title h1{font-size:17px}}
+
+.pnav{display:flex;gap:4px;align-items:center}.pnav a{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:6px 10px;border-radius:3px;text-decoration:none}.pnav a:hover{color:var(--accent);background:rgba(0,200,255,.07)}.pnav a.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+@media(max-width:640px){.pnav a{padding:5px 6px;font-size:10px}}
+.globe-link{font-family:var(--font-m);font-size:11px;color:var(--accent);border:1px solid rgba(0,200,255,.4);border-radius:3px;padding:4px 10px;text-decoration:none;margin-left:6px;white-space:nowrap}.globe-link:hover{background:rgba(0,200,255,.1)}
 </style>
+<script src="units.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./">← GPS TSUNAMI DETECTION</a><span><a href="scoreboard.html" style="font-family:var(--font-m);font-size:11px;margin-right:14px">SCOREBOARD</a><a href="replay.html" style="font-family:var(--font-m);font-size:11px">▶ REPLAYS</a></span><span class="small" id="built"></span></header>
+<header><a class="brand" href="./">GPS TSUNAMI DETECTION</a><nav class="pnav"><a href="./">Dashboard</a><a href="scoreboard.html">Scoreboard</a><a href="replay.html">Replays</a></nav><span class="small" id="built"></span></header>
 <div class="main" id="root"><div class="err">Loading report…</div></div>
 <script>
 const BASE='https://raw.githubusercontent.com/Beastros/gps-tsunami-detection/main/';
@@ -95,7 +100,7 @@ function verdictBadge(r){
 
 const loc=iso=>{if(!iso)return '—';const d=new Date(iso);return d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});};
 const until=iso=>{if(!iso)return '';const m=Math.round((new Date(iso)-Date.now())/60000);if(m<=0)return '';return 'in '+(m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min');};
-const cm=m=>m==null?'—':(m*100).toFixed(0)+' cm';
+const cm=m=>m==null?'—':ftin(m);
 const STATUS={bump:'small bump, unconfirmed',confirmed:'wave confirmed',possible:'possible (slow data)',no_signal:'nothing seen',waiting:'not due yet',watching:'watching now',no_data:'no data',arrived:'waves arrived',none_seen:'nothing seen'};
 // wording once the 30-hour tracking window has closed: nothing is "now" or "yet" any more
 const STATUS_CLOSED={waiting:'due after 30 h',watching:'no decision',possible:'possible (slow data), not confirmed'};
@@ -116,7 +121,7 @@ function renderTracker(r){
   if(st==='confirmed'||st==='arriving'){
     big=st==='arriving'?'TSUNAMI · WAVES ARRIVING':'TSUNAMI CONFIRMED';
     why='Deep-ocean buoy '+esc(F?F.buoy:'')+' ('+esc(F?F.name:'')+') tripped its own tsunami trigger '+(F?fmtH(F.known_by_h):'')+' after the quake. Largest open-ocean wave'+(live?' so far':'')+': '+cm(D.max_amplitude_m)+' ('+D.confirmed+' buoy'+(D.confirmed>1?'s':'')+'). Waves grow several times larger near shore.';
-    if(arr.length) why+=' Measured at the coast: '+arr.slice(0,3).map(p=>esc(p.name)+' '+p.max_m.toFixed(2)+' m').join(', ')+'.';
+    if(arr.length) why+=' Measured at the coast: '+arr.slice(0,3).map(p=>esc(p.name)+' '+ftin(p.max_m)).join(', ')+'.';
   } else if(st==='no_tsunami'){
     big='NO SIGNIFICANT TSUNAMI'; why=quiet+' deep-ocean buoys in the wave\'s path passed their arrival window without triggering. '+(live?'A damaging distant tsunami is unlikely.':'A damaging distant tsunami was judged unlikely.');
   } else if(!live){
@@ -134,7 +139,7 @@ function renderTracker(r){
     : st==='no_tsunami'?'<div class="step ok"><div class="n">2 · Ocean buoys</div><div class="t">Nothing seen</div><div class="d">'+quiet+' buoys quiet</div></div>'
     : !live?'<div class="step"><div class="n">2 · Ocean buoys</div><div class="t">No decision</div><div class="d">'+reported+' of '+(D.buoys||[]).length+' buoys reported, none triggered</div></div>'
     : '<div class="step wait"><div class="n">2 · Ocean buoys</div><div class="t">Watching</div><div class="d">'+(nextB?'next '+esc(nextB.id)+' '+(until(nextB.predicted_arrival_utc)||'now'):'waiting for data')+'</div></div>';
-  const s3=arr.length?'<div class="step hit"><div class="n">3 · Coast tide gauges</div><div class="t">'+esc(arr[0].name)+' '+fmtH(arr[0].arrival_h)+'</div><div class="d">'+arr.length+' gauge'+(arr.length>1?'s':'')+' · max '+(G.max_m!=null?G.max_m.toFixed(2)+' m':'—')+'</div></div>'
+  const s3=arr.length?'<div class="step hit"><div class="n">3 · Coast tide gauges</div><div class="t">'+esc(arr[0].name)+' '+fmtH(arr[0].arrival_h)+'</div><div class="d">'+arr.length+' gauge'+(arr.length>1?'s':'')+' · max '+(G.max_m!=null?ftin(G.max_m):'—')+'</div></div>'
     : '<div class="step '+(st==='no_tsunami'?'ok':live?'wait':'')+'"><div class="n">3 · Coast tide gauges</div><div class="t">'+(st==='no_tsunami'?'Nothing seen':live?'Not yet':'None counted')+'</div><div class="d">'+((T.forecast||[])[0]?'first forecast: '+esc(T.forecast[0].name)+' '+fmtH(T.forecast[0].arrival_h):'')+'</div></div>';
   const IO=r.ionosphere_live||{};
   const s4=IO.status==='done'?'<div class="step off '+(IO.detected?'hit':'ok')+'"><div class="n">4 · Hawaii ionosphere (research)</div><div class="t">'+(IO.detected?'Front seen':'No front')+'</div><div class="d">score '+IO.S+' vs '+IO.threshold_S+' · '+IO.n_stations+' GPS sites</div></div>'
@@ -153,7 +158,7 @@ function renderTracker(r){
     h+='<tr><td>'+esc(f.name)+(f.state?', '+esc(f.state):'')+'</td><td>'+loc(f.arrival_utc)+' <span class="small">('+fmtH(f.arrival_h)+')</span> <span class="small" style="color:var(--warn)">'+until(f.arrival_utc)+'</span></td>'
       +'<td class="'+cls(warn)+'">'+(warn==null?'—':fmtLead(warn))+'</td>'
       +'<td>'+(p.status?'<span title="'+esc(p.reason||'')+'">'+pill(p.status)+'</span>':'—')+(p.arrival_utc?' '+fmtH(p.arrival_h):'')+'</td>'
-      +'<td>'+(p.max_m!=null?p.max_m.toFixed(2)+' m':p.peak_m!=null?'<span class="na">'+p.peak_m.toFixed(2)+' m</span>':'—')+'</td>'
+      +'<td>'+(p.max_m!=null?ftin(p.max_m):p.peak_m!=null?'<span class="na">'+ftin(p.peak_m)+'</span>':'—')+'</td>'
       +'<td>'+(p.error_min!=null?(p.error_min>0?'+':'')+p.error_min+' min':'—')+'</td></tr>';
   }
   h+='</table><div class="explain">Forecast = first-wave arrival from tsunami travel times through the real ocean depth (validated against 806 observed arrivals: median error ~18 min). "Warning from buoy confirmation" is how long before the forecast arrival a deep-ocean buoy confirmed the tsunami. Measured heights come from NOAA tide gauges (water level minus predicted tide).</div></div>';
@@ -176,7 +181,7 @@ function renderOfficial(r){
   const qa=r.alerts&&r.alerts.quake_alert?Math.round((new Date(r.alerts.quake_alert)-q)/60000):null;
   const of=Math.round(O.first_issued_h*60);
   h+='<div style="margin-bottom:10px">First official message '+fmtH(O.first_issued_h)+' after the quake'+(qa!=null?'; our quake text went out '+fmtH(qa/60)+' after it ('+(qa<=of?(of-qa)+' min earlier':(qa-of)+' min later')+').':'.')+' Highest level issued: <b class="'+(O.highest_level==='warning'?'neg':'')+'">'+esc(LV[O.highest_level]||O.highest_level)+'</b>'+(O.highest_level_audience?' for '+esc(O.highest_level_audience):'')+'.</div>';
-  if((O.observed||[]).length){h+='<div style="margin-bottom:10px">Waves the warning centres reported measuring: '+O.observed.slice(0,8).map(o=>esc(o.place)+' <b>'+o.amplitude_m.toFixed(2)+' m</b>').join(' · ')+(O.observed.length>8?' · +'+(O.observed.length-8)+' more':'')+'</div>';}
+  if((O.observed||[]).length){h+='<div style="margin-bottom:10px">Waves the warning centres reported measuring: '+O.observed.slice(0,8).map(o=>esc(o.place)+' <b>'+ftin(o.amplitude_m)+'</b>').join(' · ')+(O.observed.length>8?' · +'+(O.observed.length-8)+' more':'')+'</div>';}
   h+='<table><tr><th>Issued</th><th>After quake</th><th>Centre</th><th>For</th><th>Level</th><th>Headline</th></tr>';
   for(const m of O.messages){
     h+='<tr><td>'+loc(m.issued_utc)+'</td><td>'+fmtH(m.issued_h)+'</td><td>'+esc(m.centre==='PAAQ'?'NTWC Alaska':'PTWC Hawaii')+' #'+m.number+'</td><td>'+esc(m.audience||m.label)+'</td><td><span class="pill p-'+(m.level==='warning'?'confirmed':m.level==='advisory'||m.level==='threat'||m.level==='watch'?'waiting':'no_data')+'">'+esc(LV[m.level]||m.level)+'</span></td><td><a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.headline||m.label)+'</a></td></tr>';
@@ -192,7 +197,7 @@ function renderWaveSize(r){
   const meas=n=>{const g=G[n]; if(g&&g.status==='arrived'&&g.max_m!=null) return g.max_m; const k=Object.keys(obs).find(x=>x.startsWith(n.toLowerCase().split(/[ ,]/)[0])); return k?obs[k]:null;};
   let h='<div class="section">Research · wave-size estimate from buoy amplitude (shadow test)</div><div class="panel scroll"><div class="small" style="margin-bottom:8px">Untested estimate, never texted. Scaled from the open-ocean wave at the buoy in the same direction; typical error about a factor of 2. In the 2006–2025 test it was no better than magnitude alone overall, better for the largest waves; it is being graded on new events before it can be trusted.</div><table><tr><th>Place</th><th>Estimate</th><th>Range (×½ to ×2)</th><th>Class</th><th>From buoy</th><th>Measured</th></tr>';
   for(const p of W.places.slice(0,12)){const m=meas(p.name);
-    h+='<tr><td>'+esc(p.name)+'</td><td>'+p.estimate_m.toFixed(2)+' m</td><td>'+p.range_m[0].toFixed(2)+'–'+p.range_m[1].toFixed(2)+' m</td><td>'+esc(p.class)+'</td><td>'+esc(p.buoy)+' ('+cm(p.buoy_amplitude_m)+')</td><td>'+(m!=null?m.toFixed(2)+' m':'—')+'</td></tr>';}
+    h+='<tr><td>'+esc(p.name)+'</td><td>'+ftin(p.estimate_m)+'</td><td>'+ftin(p.range_m[0])+' – '+ftin(p.range_m[1])+'</td><td>'+esc(p.class)+'</td><td>'+esc(p.buoy)+' ('+cm(p.buoy_amplitude_m)+')</td><td>'+(m!=null?ftin(m):'—')+'</td></tr>';}
   return h+'</table></div>';
 }
 
@@ -224,7 +229,7 @@ function drawForecastMap(r){
   const gp={}; for(const p of ((T.gauges||{}).places||[])) gp[p.name]=p;
   const label=new Set(['Hilo','Honolulu','Crescent City','San Francisco','Los Angeles','Kodiak','Astoria','Midway','Pago Pago','Guam']);
   for(const f of (T.forecast||[])){const xy=proj([f.lon,f.lat]); if(!xy) continue; const p=gp[f.name]||{};
-    gPts.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',p.status==='arrived'?'#00c8ff':'none').attr('stroke','#00c8ff').append('title').text(f.name+': forecast '+fmtH(f.arrival_h)+(p.max_m!=null?', measured '+p.max_m.toFixed(2)+' m':''));
+    gPts.append('rect').attr('x',xy[0]-3.5).attr('y',xy[1]-3.5).attr('width',7).attr('height',7).attr('fill',p.status==='arrived'?'#00c8ff':'none').attr('stroke','#00c8ff').append('title').text(f.name+': forecast '+fmtH(f.arrival_h)+(p.max_m!=null?', measured '+ftin(p.max_m):''));
     if(label.has(f.name)) gPts.append('text').attr('x',xy[0]+6).attr('y',xy[1]+3).text(f.name+' '+fmtH(f.arrival_h)).style('fill','#9fd8ff');}
   const ep=proj([e.lon,e.lat]); if(ep) gPts.append('circle').attr('cx',ep[0]).attr('cy',ep[1]).attr('r',7).attr('fill','#ff4a4a').attr('stroke','#fff');
 }
@@ -244,7 +249,7 @@ function render(r){
   else what=''+(r.backfilled?'This event was added after the fact and was not run through the live per-link detector (v7). ':'This event was processed before the per-link detector (v7) existed, so it has no v7 result. ')+''+truth;
 
   let h='';
-  h+='<div class="title"><h1>M'+e.magnitude+' · '+esc(e.place)+'</h1>'+verdictBadge(r)+(r.provisional?' <span class="badge b-prov">PROVISIONAL</span>':'')+'</div>';
+  h+='<div class="title"><h1>M'+e.magnitude+' · '+esc(e.place)+'</h1>'+verdictBadge(r)+(r.provisional?' <span class="badge b-prov">PROVISIONAL</span>':'')+(r.tracker?' <a class="globe-link" href="./?report='+encodeURIComponent(r.usgs_id)+'">▶ Replay on the globe</a>':'')+'</div>';
   h+='<div class="sub">'+esc(e.quake_utc.replace('T',' ').slice(0,16))+' UTC · depth '+(e.depth_km??'—')+' km · '+e.lat.toFixed(2)+', '+e.lon.toFixed(2)+(r.focal?' · '+esc(r.focal):'')+' · '+r.stations.length+' GPS stations · USGS '+esc(r.usgs_id)+'</div>';
   h+=renderTracker(r);
   h+=renderOfficial(r);
@@ -274,7 +279,7 @@ function render(r){
   h+='<div class="section">GPS TEC at each station</div><div class="panel"><div id="tec"></div><div class="explain">Band-passed total electron content per station (median over satellites). The orange line marks when a 200 m/s wave would reach the station\'s area. Tsunami ripples are typically 0.05–0.5 TECU.</div></div>';
   h+='<div class="section">Tide gauges</div><div class="panel scroll"><table><tr><th>Gauge</th><th>Distance</th><th>Estimated arrival</th><th>Observed</th><th>Amplitude</th><th>Quake alert</th><th>Signal</th><th>Detector result</th></tr>';
   for(const [k,g] of Object.entries(G)){const p=P[k];
-    h+='<tr><td>'+esc(g.name)+'</td><td>'+g.dist_km.toLocaleString()+' km</td><td>'+fmtH(g.est_arrival_h)+'</td><td>'+(g.observed?'<span class="pos">'+fmtH(g.obs_arrival_h)+'</span>':'<span class="na">no wave seen</span>')+'</td><td>'+(g.obs_amplitude_m!=null?(g.obs_amplitude_m*100).toFixed(1)+' cm':'—')+'</td><td class="'+cls(p.quake_alert_lead_min)+'">'+fmtLead(p.quake_alert_lead_min)+'</td><td class="'+cls(p.signal_lead_min)+'">'+fmtLead(p.signal_lead_min)+'</td><td class="'+cls(p.result_lead_min)+'">'+fmtLead(p.result_lead_min)+'</td></tr>';}
+    h+='<tr><td>'+esc(g.name)+'</td><td>'+g.dist_km.toLocaleString()+' km</td><td>'+fmtH(g.est_arrival_h)+'</td><td>'+(g.observed?'<span class="pos">'+fmtH(g.obs_arrival_h)+'</span>':'<span class="na">no wave seen</span>')+'</td><td>'+(g.obs_amplitude_m!=null?ftin(g.obs_amplitude_m):'—')+'</td><td class="'+cls(p.quake_alert_lead_min)+'">'+fmtLead(p.quake_alert_lead_min)+'</td><td class="'+cls(p.signal_lead_min)+'">'+fmtLead(p.signal_lead_min)+'</td><td class="'+cls(p.result_lead_min)+'">'+fmtLead(p.result_lead_min)+'</td></tr>';}
   h+='</table></div><div id="gaugeplots" class="two" style="margin-top:12px"></div>';
   h+='<div class="section">Detectors</div><div class="panel scroll"><table><tr><th>Detector</th><th>Verdict</th><th>Detail</th></tr>';
   const d=r.detectors;
@@ -380,14 +385,14 @@ function drawGauges(r){
   const box=d3.select('#gaugeplots');
   for(const g of Object.values(r.gauges)){
     if(!g.series||!g.series.t_h.length) continue;
-    const div=box.append('div'); div.append('div').attr('class','small').text(g.name+' · water level minus tide (m)');
+    const div=box.append('div'); div.append('div').attr('class','small').text(g.name+' · water level minus tide');
     const w=Math.max(280,box.node().getBoundingClientRect().width/ (window.innerWidth>800?2:1) -10), h=120, m={l:40,r:8,t:6,b:22};
     const svg=div.append('svg').attr('width','100%').attr('height',h).attr('viewBox','0 0 '+w+' '+h);
     const x=d3.scaleLinear().domain([-2,24]).range([m.l,w-m.r]);
     const ext=Math.max(0.05,d3.max(g.series.residual_m,v=>Math.abs(v)));
     const y=d3.scaleLinear().domain([-ext,ext]).range([h-m.b,m.t]);
     svg.append('g').attr('transform','translate(0,'+(h-m.b)+')').call(d3.axisBottom(x).ticks(6).tickFormat(d=>d+'h')).call(s=>s.selectAll('line,path').attr('stroke','#1e3a5f'));
-    svg.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(3)).call(s=>s.selectAll('line,path').attr('stroke','#1e3a5f'));
+    svg.append('g').attr('transform','translate('+m.l+',0)').call(ftAxis('left',y,3)).call(s=>s.selectAll('line,path').attr('stroke','#1e3a5f'));
     svg.append('line').attr('x1',x(g.est_arrival_h)).attr('x2',x(g.est_arrival_h)).attr('y1',m.t).attr('y2',h-m.b).attr('stroke','#6a9cc0').attr('stroke-dasharray','4,3');
     if(g.observed&&g.obs_arrival_h!=null) svg.append('line').attr('x1',x(g.obs_arrival_h)).attr('x2',x(g.obs_arrival_h)).attr('y1',m.t).attr('y2',h-m.b).attr('stroke','#00ff9d');
     svg.append('path').datum(g.series.t_h.map((t,j)=>[t,g.series.residual_m[j]])).attr('d',d3.line().x(d=>x(d[0])).y(d=>y(d[1]))).attr('fill','none').attr('stroke','#cce4ff').attr('stroke-width',.9);

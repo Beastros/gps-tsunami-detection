@@ -29,7 +29,7 @@ from pathlib import Path
 MODEL_FILE = Path(__file__).resolve().parent / "data" / "wave_size_model.json"
 FAR_KM = 1000.0
 MAX_BUOY_M = 5.0
-CLASSES = ((0.3, "small (under 0.3 m)"), (1.0, "advisory level (0.3-1 m)"), (99, "warning level (over 1 m)"))
+CLASSES = ((0.3, "small (under 1 ft)"), (1.0, "advisory level (1-3 ft)"), (99, "warning level (over 3 ft)"))
 
 
 def _km(a, b, c, d):
