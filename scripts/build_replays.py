@@ -131,6 +131,17 @@ def alert_log(ev):
     return sent, e["tracker"]
 
 
+def _coast_obs(ev):
+    """Coastal heights measured afterwards (NCEI); shown separately on the replay page."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import coast_obs
+        return coast_obs.coast_obs(ev)
+    except Exception as e:  # the replay still builds without them
+        print(f"  coast_obs failed: {e}")
+        return []
+
+
 def build(ev):
     q = datetime.fromisoformat(ev["quake_utc"])
     tt, rows = T.forecast(ev["lat"], ev["lon"], ev["quake_utc"])
@@ -157,6 +168,7 @@ def build(ev):
            "buoys": buoys, "places": places, "alerts": sent,
            "summary": {"first_confirmation": d.get("first_confirmation"), "buoys_confirmed": d.get("confirmed"),
                        "max_buoy_m": d.get("max_amplitude_m"), "max_coast_m": tr["gauges"].get("max_m")},
+           "coast_obs": _coast_obs(ev),
            "built_utc": datetime.now(timezone.utc).isoformat(),
            "note": "Replayed with the live system's code, using only data that existed at each moment."}
     OUT.mkdir(exist_ok=True)
