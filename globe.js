@@ -22,6 +22,7 @@ window.globeBaseMap=function(){
   }).catch(function(){window._mapSvg=svg; window._mapProj=proj;});
 };
 (function(){
+const RULES=window.globeRules;
 const Q=new URLSearchParams(location.search);
 // page config: replay.html sets window.GLOBE_CFG={demo:key,historical:true,speed:300,onFrame,onPick}
 const CFG=window.GLOBE_CFG||{};
@@ -308,13 +309,7 @@ function placeState(p){
   if(p.arrival_h-t<=1) return 'soon';
   return 'wait';
 }
-function buoyState(b){
-  if(b.status==='confirmed'&&b.known_by_h!=null&&t>=b.known_by_h) return 'confirmed';
-  if(b.status==='no_data') return t>b.predicted_arrival_h+1.5?'nodata':'idle';
-  if(t>=b.predicted_arrival_h-0.25&&t<=b.predicted_arrival_h+1.5) return 'watch';
-  if(t>b.predicted_arrival_h+1.5) return 'quiet';
-  return 'idle';
-}
+function buoyState(b){ return RULES.buoyVisual(b, t); }
 function updateSvg(){
   for(const o of S.obs||[]){ if(!o._g) continue; const on=t>=o.arr;
     o._g.style('opacity',on?(t-o.arr<0.15?1:0.85):0);
@@ -325,9 +320,9 @@ function updateSvg(){
     .attr('stroke',function(){return !S.front&&+this.dataset.h===cur?'#9ff3ff':'#ffb36b';})
     .attr('stroke-width',function(){const h=+this.dataset.h;return !S.front&&h===cur?1.8:Math.abs(h-t)<0.5?1.2:0.6;});
   for(const b of S.buoys){ if(!b._g) continue;
-    const s=buoyState(b), col={confirmed:'#ff4a4a',watch:'#ffa726',quiet:'#00ff9d',nodata:'#3d5a72',idle:'#0abde3'}[s];
+    const s=buoyState(b), col={confirmed:'#ff4a4a',watch:'#ffa726',possible:'#ffd54f',quiet:'#00ff9d',nodata:'#3d5a72',idle:'#0abde3'}[s];
     b._g.select('.b-dot').attr('stroke',col).attr('fill',s==='confirmed'?'#ff4a4a':'#040e1a');
-    b._g.select('.b-halo').attr('stroke',col).attr('opacity',s==='watch'||s==='confirmed'?0.9:0).attr('class','b-halo'+(s==='watch'?' blink':''))
+    b._g.select('.b-halo').attr('stroke',col).attr('opacity',s==='watch'||s==='confirmed'||s==='possible'?0.9:0).attr('class','b-halo'+(s==='watch'?' blink':''))
       .attr('r',s==='confirmed'?8+3*Math.sin(Date.now()/180):10);
     b._g.select('.b-lbl').text(s==='confirmed'&&b.amplitude_m!=null&&LBL.has('b'+b.id)?ftin(b.amplitude_m):'');
   }
@@ -407,10 +402,12 @@ function buoyTip(b){
   const s=buoyState(b);
   const head={confirmed:'<div class="cd" style="color:#ff6b6b">Confirmed · '+ftin(b.amplitude_m)+'</div>',
     watch:'<div class="cd soon">Wave passing now</div>',
+    possible:'<div class="cd" style="color:#ffd54f">Possible · slow data</div>',
     quiet:'<div class="cd done">Passed quietly</div>',
     nodata:'<div class="cd" style="color:#6a9cc0;font-size:14px">No data</div>',
     idle:'<div class="cd">'+hms((b.predicted_arrival_h-t)*3600)+'</div><div class="k">until the wave reaches this buoy</div>'}[s];
   const what={confirmed:'its on-board tsunami trigger fired and the wave stands above the tide',watch:'watching for the on-board trigger',
+    possible:'a slow reading crossed the line; that is not the on-board trigger, so it does not confirm a wave',
     quiet:'its window closed without the trigger firing',nodata:'no usable data from this buoy for this event',idle:'not reached yet'}[s];
   const fUS=S.places.filter(p=>['hawaii','west_coast','alaska'].includes(p.group)&&b.known_by_h!=null&&p.arrival_h>b.known_by_h).sort((x,y)=>x.arrival_h-y.arrival_h)[0];
   return '<b>DART '+esc(b.id)+'</b> <span class="k">'+esc(b.name||'')+'</span>'+head
@@ -459,8 +456,8 @@ function stage(){
   const arrived=S.places.filter(p=>placeState(p)==='done');
   if(arrived.length&&conf.length) return ['arriving','TSUNAMI · WAVES ARRIVING'];
   if(conf.length) return ['confirmed','TSUNAMI CONFIRMED'];
-  const pending=S.buoys.filter(b=>b.status!=='no_data'&&b.predicted_arrival_h+1.5>t).length;
-  if(t>2&&!pending&&S.buoys.some(b=>b.status==='no_signal')) return ['calmed','NO SIGNIFICANT TSUNAMI'];
+  // same bar as the phone stand-down: 3 buoys quiet, not one
+  if(RULES.allClear(S.buoys, t)) return ['calmed','NO SIGNIFICANT TSUNAMI'];
   return ['possible','TSUNAMI POSSIBLE · WATCHING'];
 }
 function hudTitle(){
@@ -468,8 +465,10 @@ function hudTitle(){
   const maxB=conf.length?Math.max(...conf.map(b=>b.amplitude_m||0)):null;
   const done=S.places.filter(p=>placeState(p)==='done'&&p.max_m!=null);
   const maxC=done.length?done.reduce((a,b)=>b.max_m>a.max_m?b:a):null;
+  const nQuiet=S.buoys.filter(b=>RULES.quietNow(b,t)).length;
   let line=t<0?'Seismic waves have not yet left the fault.':
     conf.length?conf.length+' ocean buoy'+(conf.length>1?'s':'')+' confirmed · up to '+ftin(maxB)+' in the open ocean'+(maxC?' · coast max '+ftin(maxC.max_m)+' at '+esc(maxC.name):'')+'.':
+    k==='calmed'?nQuiet+' ocean buoys passed their windows without triggering.':
     'Forecast first-wave times sent. Watching '+S.buoys.filter(b=>b.status!=='no_data').length+' deep-ocean buoys in the wave\'s path.';
   document.getElementById('hud-title').innerHTML=
     '<div class="ht-row"><span class="ht-state '+k+'">'+label+'</span>'+(S.kind==='demo'?'<span class="ht-demo">'+(HIST?'REPLAY · '+new Date(e.quake_utc).getUTCFullYear():'DEMO · REPLAY')+'</span>':'')+'</div>'
@@ -506,7 +505,8 @@ function hudNext(){
 function ladder(){
   const conf=S.buoys.filter(b=>b.status==='confirmed'&&b.known_by_h!=null).sort((a,b)=>a.known_by_h-b.known_by_h);
   const fc=conf.find(b=>t>=b.known_by_h);
-  const nextB=S.buoys.filter(b=>b.status!=='no_data'&&b.predicted_arrival_h>t).sort((a,b)=>a.predicted_arrival_h-b.predicted_arrival_h)[0];
+  const nextB=S.buoys.filter(b=>RULES.inPlay(b,t)).sort((a,b)=>a.predicted_arrival_h-b.predicted_arrival_h)[0];
+  const nQuiet=S.buoys.filter(b=>RULES.quietNow(b,t)).length;
   const done=S.places.filter(p=>placeState(p)==='done').sort((a,b)=>(a.obs_arrival_h??a.arrival_h)-(b.obs_arrival_h??b.arrival_h));
   const firstUS=S.places.filter(p=>['hawaii','west_coast','alaska'].includes(p.group)&&p.arrival_h>t).sort((a,b)=>a.arrival_h-b.arrival_h)[0];
   const st=(cls,n,ti,d)=>'<div class="hl-step '+cls+'"><div class="n">'+n+'</div><div class="t">'+ti+'</div><div class="d">'+d+'</div></div>';
@@ -515,8 +515,9 @@ function ladder(){
     :st('done','1 · Earthquake','M'+S.event.magnitude+' at '+clock(0),qa&&t>=qa.t_h?'text sent T+'+hm(qa.t_h):qa?'text going out…':'no text on record');
   h+=t<0?st('off','2 · Ocean buoys','—','')
     :fc?st('hot','2 · Ocean buoys','Confirmed T+'+hm(fc.known_by_h),'DART '+fc.id+' · '+ftin(fc.amplitude_m)+(firstUS?' · '+hm(firstUS.arrival_h-fc.known_by_h)+' before '+esc(firstUS.name):''))
-    :nextB?st('wait','2 · Ocean buoys','Watching','next: DART '+nextB.id+' in '+hms((nextB.predicted_arrival_h-t)*3600))
-    :st('done','2 · Ocean buoys','Nothing seen','all windows closed');
+    :RULES.allClear(S.buoys,t)?st('done','2 · Ocean buoys','Nothing seen',nQuiet+' buoys passed their windows without triggering')
+    :nextB?st('wait','2 · Ocean buoys','Watching',nextB.predicted_arrival_h>t?'next: DART '+nextB.id+' in '+hms((nextB.predicted_arrival_h-t)*3600):'DART '+nextB.id+' still in its arrival window')
+    :st('wait','2 · Ocean buoys','No decision',nQuiet+' of '+RULES.NO_TSUNAMI_MIN+' buoys quiet — not enough to stand down');
   h+=done.length?st('hot','3 · Coast gauges','Waves at '+esc(done[0].name),done.length+' coast'+(done.length>1?'s':'')+' measured')
     :firstUS&&t>=0?st('wait','3 · Coast gauges','First US wave in '+hms((firstUS.arrival_h-t)*3600),esc(firstUS.name)+' · '+clock(firstUS.arrival_h))
     :st('off','3 · Coast gauges','—','');
