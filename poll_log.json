@@ -56856,21 +56856,18 @@
       "total_queued": 9,
       "pending": 0,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-05T01:16:28.832918+00:00",
+      "new_candidates": 0,
+      "total_queued": 9,
+      "pending": 0,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-05T01:01:16.089962+00:00",
-  "total_polls": 8429,
+  "last_updated": "2026-12-05T01:16:28.832918+00:00",
+  "total_polls": 8430,
   "recent_seismicity": [
-    {
-      "ts": "2026-06-26T13:29:01.877000+00:00",
-      "mag": 5.7,
-      "place": "7 km N of Oshino, Japan",
-      "lat": 35.52,
-      "lon": 138.86,
-      "depth": 50.9,
-      "reason": "below threshold",
-      "delta": -0.8
-    },
     {
       "ts": "2026-06-27T20:21:50.769000+00:00",
       "mag": 5.8,
@@ -57860,7 +57857,17 @@
       "depth": 18.0,
       "reason": "below threshold",
       "delta": -0.8
+    },
+    {
+      "ts": "2026-12-04T22:15:57.478000+00:00",
+      "mag": 6.4,
+      "place": "Fiji region",
+      "lat": -21.93,
+      "lon": -179.59,
+      "depth": 575.3,
+      "reason": "below threshold",
+      "delta": -0.1
     }
   ],
-  "expected_poll_interval_sec": 900
+  "expected_poll_interval_sec": 120
 }
