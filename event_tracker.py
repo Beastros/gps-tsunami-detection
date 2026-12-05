@@ -66,13 +66,15 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
             log.warning(f"isochrones not written: {e}")
         tr["_tt"] = tt          # not serialised (popped before saving)
     tt = tr.get("_tt")
+    # Snapshot before either refresh. Copies, not the live dicts: the refresh
+    # replaces those lists, and b.clear() below would wipe a shared object.
+    prev_d = {b["id"]: dict(b) for b in (tr.get("dart") or {}).get("buoys", [])}
+    prev_g = {p["name"]: dict(p) for p in (tr.get("gauges") or {}).get("places", [])}
     try:
         kw = {"fetch": dart_fetch} if dart_fetch else {}
         tr["dart"] = dart_live.assess(ev["quake_utc"], ev["lat"], ev["lon"], now=now, tt=tt, **kw)
     except Exception as e:
         log.warning(f"DART stage failed for {ev['usgs_id']}: {e}")
-    prev_d = {b["id"]: b for b in (tr.get("dart") or {}).get("buoys", [])}
-    prev_g = {p["name"]: p for p in (tr.get("gauges") or {}).get("places", [])}
     try:
         kw = {"fetch_fn": gauge_fetch} if gauge_fetch else {}
         tr["gauges"] = gauge_live.assess(ev["quake_utc"], tr["forecast"], now=now, **kw)
@@ -102,7 +104,20 @@ def update(ev, now=None, dart_fetch=None, gauge_fetch=None):
     if d.get("buoys"):
         conf = [b for b in d["buoys"] if b["status"] == "confirmed"]
         d["confirmed"] = len(conf)
-        d["max_amplitude_m"] = max((b["amplitude_m"] for b in conf), default=None)
+        amps = [b["amplitude_m"] for b in conf if b.get("amplitude_m") is not None]
+        d["max_amplitude_m"] = max(amps) if amps else None
+        # A restored buoy is not in this cycle's fresh assessment, so rebuild the
+        # summary the CONFIRMED text and the report name the buoy from.
+        if conf:
+            first = min(conf, key=lambda r: r["known_by_h"] if r.get("known_by_h") is not None else 1e9)
+            d["first_confirmation"] = {
+                "buoy": first["id"], "name": first.get("name"),
+                "known_by_utc": first.get("known_by_utc"),
+                "known_by_h": first.get("known_by_h"),
+                "amplitude_m": first.get("amplitude_m"),
+            }
+        else:
+            d["first_confirmation"] = None
     g = tr.get("gauges") or {}
     if g.get("places"):
         arr = [p for p in g["places"] if p["status"] == "arrived"]
