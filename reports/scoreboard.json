@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-10T06:31:19.924277+00:00",
+ "built_utc": "2026-12-10T06:31:54.676323+00:00",
  "rules_frozen": "2026-12-03",
  "thresholds": {
   "significant_m": 0.3,
@@ -255,7 +255,7 @@
    "place": "136 km E of Petropavlovsk-Kamchatsky, Russia",
    "magnitude": 6.6,
    "quake_utc": "2026-06-19T06:52:34.507000+00:00",
-   "age_h": 4175.6,
+   "age_h": 4175.7,
    "final": true,
    "backfilled": false,
    "texted": false,
