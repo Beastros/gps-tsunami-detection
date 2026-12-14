@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T00:31:30Z",
+  "generated": "2026-12-14T00:46:05Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
   "count": 1,
@@ -7,10 +7,10 @@
     {
       "usgs_id": "us7000u61z",
       "mag": 5.2,
-      "place": "2 km WSW of San Crist\u00f3bal Amatl\u00e1n, Mexico",
-      "time_ms": 1797199791190,
-      "lat": 16.307,
-      "lon": -96.432,
+      "place": "5 km ESE of Santa Catarina Roatina, Mexico",
+      "time_ms": 1797199790202,
+      "lat": 16.254,
+      "lon": -96.471,
       "depth": 10.0,
       "dyfi_responses": 20,
       "dyfi_maxmmi": null
