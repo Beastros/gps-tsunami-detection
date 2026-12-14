@@ -2,8 +2,8 @@
  "last_delivery": {
   "detail": "discord=ok",
   "ok": true,
-  "title": "Pipeline problem: Space weather (NOAA SWPC)",
-  "when": "2026-12-04T03:01:36.201631+00:00"
+  "title": "Pipeline problem: NASA GPS archive (CDDIS)",
+  "when": "2026-12-14T21:02:55.616773+00:00"
  },
  "sent": {}
 }
