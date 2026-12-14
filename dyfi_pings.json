@@ -1,19 +1,7 @@
 {
-  "generated": "2026-12-14T22:01:36Z",
+  "generated": "2026-12-14T22:16:07Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
-  "count": 1,
-  "pings": [
-    {
-      "usgs_id": "us7000u61z",
-      "mag": 5.2,
-      "place": "5 km ESE of Santa Catarina Roatina, Mexico",
-      "time_ms": 1797199790202,
-      "lat": 16.254,
-      "lon": -96.471,
-      "depth": 10.0,
-      "dyfi_responses": 22,
-      "dyfi_maxmmi": null
-    }
-  ]
+  "count": 0,
+  "pings": []
 }
