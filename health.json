@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-15T01:31:25.589760+00:00",
+ "generated_utc": "2026-12-15T01:32:06.824071+00:00",
  "overall": "ok",
  "checks": {
   "usgs": {
    "status": "ok",
    "detail": "feed reachable, 104 M4.5+ quakes this week",
-   "checked_utc": "2026-12-15T01:31:22.221792+00:00",
+   "checked_utc": "2026-12-15T01:32:02.215288+00:00",
    "label": "USGS earthquake feed",
    "since_utc": "2026-12-01T17:45:59.696075+00:00",
    "fail_streak": 0,
@@ -14,7 +14,7 @@
   "gps_archive": {
    "status": "ok",
    "detail": "13 corridor stations posting hourly data",
-   "checked_utc": "2026-12-15T01:31:23.993734+00:00",
+   "checked_utc": "2026-12-15T01:32:05.070922+00:00",
    "stations": [
     "aira",
     "areq",
@@ -38,7 +38,7 @@
   "last_event": {
    "status": "ok",
    "detail": "last event us6000uee5: 8 stations, 3 constellations",
-   "checked_utc": "2026-12-15T01:31:23.995751+00:00",
+   "checked_utc": "2026-12-15T01:32:05.073500+00:00",
    "event": "us6000uee5",
    "n_stations": 8,
    "n_constellations": 3,
@@ -50,7 +50,7 @@
   "dart": {
    "status": "ok",
    "detail": "3/4 probe buoys reporting in the last 12 h",
-   "checked_utc": "2026-12-15T01:31:24.651453+00:00",
+   "checked_utc": "2026-12-15T01:32:05.523912+00:00",
    "label": "DART buoys (NOAA NDBC)",
    "since_utc": "2026-12-01T17:46:02.929124+00:00",
    "fail_streak": 0,
@@ -59,7 +59,7 @@
   "space_weather": {
    "status": "ok",
    "detail": "NOAA SWPC Kp feed reachable (56 rows)",
-   "checked_utc": "2026-12-15T01:31:24.860807+00:00",
+   "checked_utc": "2026-12-15T01:32:05.651402+00:00",
    "label": "Space weather (NOAA SWPC)",
    "since_utc": "2026-12-06T15:16:36.871906+00:00",
    "fail_streak": 0,
@@ -68,7 +68,7 @@
   "tide_gauges": {
    "status": "ok",
    "detail": "4/4 key gauges reporting in the last 2 h",
-   "checked_utc": "2026-12-15T01:31:25.589655+00:00",
+   "checked_utc": "2026-12-15T01:32:06.823920+00:00",
    "label": "NOAA tide gauges",
    "since_utc": "2026-12-07T12:01:29.008232+00:00",
    "fail_streak": 0,
@@ -77,7 +77,7 @@
   "alerts": {
    "status": "ok",
    "detail": "channels: discord; last delivered 2026-12-14 21:46 UTC",
-   "checked_utc": "2026-12-15T01:31:25.589752+00:00",
+   "checked_utc": "2026-12-15T01:32:06.824061+00:00",
    "channels": [
     "discord"
    ],
