@@ -64647,21 +64647,18 @@
       "total_queued": 9,
       "pending": 0,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-16T04:01:23.769154+00:00",
+      "new_candidates": 0,
+      "total_queued": 9,
+      "pending": 0,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-16T03:46:02.536587+00:00",
-  "total_polls": 9542,
+  "last_updated": "2026-12-16T04:01:23.769154+00:00",
+  "total_polls": 9543,
   "recent_seismicity": [
-    {
-      "ts": "2026-06-29T11:35:33.629000+00:00",
-      "mag": 5.5,
-      "place": "218 km W of Bandon, Oregon",
-      "lat": 43.38,
-      "lon": -127.08,
-      "depth": 10,
-      "reason": "below threshold",
-      "delta": -1.0
-    },
     {
       "ts": "2026-07-01T10:42:43.103000+00:00",
       "mag": 5.6,
@@ -65651,6 +65648,16 @@
       "depth": 10,
       "reason": "below threshold",
       "delta": -0.9
+    },
+    {
+      "ts": "2026-12-16T01:00:48.563000+00:00",
+      "mag": 5.7,
+      "place": "Bonin Islands, Japan region",
+      "lat": 27.42,
+      "lon": 138.92,
+      "depth": 567.1,
+      "reason": "below threshold",
+      "delta": -0.8
     }
   ],
   "expected_poll_interval_sec": 900
