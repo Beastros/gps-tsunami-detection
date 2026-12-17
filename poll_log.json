@@ -65242,21 +65242,18 @@
       "total_queued": 9,
       "pending": 0,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-17T00:16:23.215608+00:00",
+      "new_candidates": 0,
+      "total_queued": 9,
+      "pending": 0,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-17T00:01:03.287502+00:00",
-  "total_polls": 9627,
+  "last_updated": "2026-12-17T00:16:23.215608+00:00",
+  "total_polls": 9628,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-01T10:42:43.103000+00:00",
-      "mag": 5.6,
-      "place": "224 km S of Suva, Fiji",
-      "lat": -20.15,
-      "lon": 178.69,
-      "depth": 536.7,
-      "reason": "below threshold",
-      "delta": -0.9
-    },
     {
       "ts": "2026-07-01T12:08:29.986000+00:00",
       "mag": 6,
@@ -66244,6 +66241,16 @@
       "lat": 27.42,
       "lon": 138.92,
       "depth": 567.1,
+      "reason": "below threshold",
+      "delta": -0.8
+    },
+    {
+      "ts": "2026-12-16T21:13:03.171000+00:00",
+      "mag": 5.7,
+      "place": "Rat Islands, Aleutian Islands, Alaska",
+      "lat": 52.3,
+      "lon": 178.18,
+      "depth": 158.6,
       "reason": "below threshold",
       "delta": -0.8
     }
