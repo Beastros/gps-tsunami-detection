@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-17T16:47:05.535266+00:00",
+ "built_utc": "2026-12-17T16:48:47.762371+00:00",
  "rules_frozen": "2026-12-03",
  "thresholds": {
   "significant_m": 0.3,
@@ -110,7 +110,7 @@
    "place": "10 km WSW of Pitaloza Arriba, Panama",
    "magnitude": 7.7,
    "quake_utc": "2026-10-09T17:56:05.537000+00:00",
-   "age_h": 1654.8,
+   "age_h": 1654.9,
    "final": true,
    "backfilled": true,
    "texted": false,
