@@ -23833,6 +23833,934 @@
         ],
         "final_check": true
       }
+    },
+    {
+      "usgs_id": "attq8rv9",
+      "detected_utc": "2026-12-18T13:07:59.730305+00:00",
+      "quake_utc": "2026-12-18T12:54:45+00:00",
+      "magnitude": 7.2,
+      "depth_km": 65,
+      "lat": 43.8,
+      "lon": 147.7,
+      "place": "78 km E of Shikotan, Russia",
+      "zones": [
+        "Japan/Kuril"
+      ],
+      "primary_anchor": "guam",
+      "anchor_note": "Japan/Kuril \u2192 Japan IGS + Marianas + Hawaii RINEX (guam anchor)",
+      "detection_window": {
+        "anchor": "guam",
+        "anchor_dist_km": 3381,
+        "hawaii_dist_km": 5895,
+        "tec_onset_anchor_h": 4.7,
+        "tec_onset_window": [
+          4.2,
+          6.2
+        ],
+        "wave_arrival_hawaii_h": 8.2,
+        "expected_lead_time_min": 210,
+        "rinex_download_after_h": 5.2
+      },
+      "status": "queued",
+      "rinex_downloaded": false,
+      "detector_run": false,
+      "scored": false,
+      "result": null,
+      "focal_mechanism": {
+        "available": false,
+        "fault_type": "unknown",
+        "rake_deg": null,
+        "rake_score": 0.5,
+        "product_type": null
+      },
+      "tsunamigenic_index": null,
+      "low_tsunami_potential": false,
+      "tracker": {
+        "forecast": [
+          {
+            "name": "Adak",
+            "state": "AK",
+            "group": "alaska",
+            "lat": 51.861,
+            "lon": -176.632,
+            "coops_id": "9461380",
+            "arrival_h": 3.78,
+            "arrival_utc": "2026-12-18T16:41:50.650674+00:00"
+          },
+          {
+            "name": "Wake Island",
+            "state": "US",
+            "group": "pacific_islands",
+            "lat": 19.29,
+            "lon": 166.618,
+            "coops_id": "1890000",
+            "arrival_h": 3.94,
+            "arrival_utc": "2026-12-18T16:51:00.559681+00:00"
+          },
+          {
+            "name": "Guam",
+            "state": "GU",
+            "group": "pacific_islands",
+            "lat": 13.439,
+            "lon": 144.653,
+            "coops_id": "1630000",
+            "arrival_h": 4.28,
+            "arrival_utc": "2026-12-18T17:11:38.248237+00:00"
+          },
+          {
+            "name": "Midway",
+            "state": "US",
+            "group": "pacific_islands",
+            "lat": 28.212,
+            "lon": -177.36,
+            "coops_id": "1619910",
+            "arrival_h": 4.57,
+            "arrival_utc": "2026-12-18T17:28:47.086412+00:00"
+          },
+          {
+            "name": "Unalaska",
+            "state": "AK",
+            "group": "alaska",
+            "lat": 53.88,
+            "lon": -166.537,
+            "coops_id": "9462620",
+            "arrival_h": 4.97,
+            "arrival_utc": "2026-12-18T17:52:45.271714+00:00"
+          },
+          {
+            "name": "Kwajalein",
+            "state": "MH",
+            "group": "pacific_islands",
+            "lat": 8.732,
+            "lon": 167.736,
+            "coops_id": "1820000",
+            "arrival_h": 5.48,
+            "arrival_utc": "2026-12-18T18:23:15.902323+00:00"
+          },
+          {
+            "name": "Sand Point",
+            "state": "AK",
+            "group": "alaska",
+            "lat": 55.337,
+            "lon": -160.502,
+            "coops_id": "9459450",
+            "arrival_h": 5.64,
+            "arrival_utc": "2026-12-18T18:32:59.304583+00:00"
+          },
+          {
+            "name": "Kodiak",
+            "state": "AK",
+            "group": "alaska",
+            "lat": 57.731,
+            "lon": -152.514,
+            "coops_id": "9457292",
+            "arrival_h": 6.59,
+            "arrival_utc": "2026-12-18T19:30:17.983533+00:00"
+          },
+          {
+            "name": "Nawiliwili, Kauai",
+            "state": "HI",
+            "group": "hawaii",
+            "lat": 21.954,
+            "lon": -159.356,
+            "coops_id": "1611400",
+            "arrival_h": 6.8,
+            "arrival_utc": "2026-12-18T19:42:43.670448+00:00"
+          },
+          {
+            "name": "Sitka",
+            "state": "AK",
+            "group": "alaska",
+            "lat": 57.052,
+            "lon": -135.342,
+            "coops_id": "9451600",
+            "arrival_h": 7.04,
+            "arrival_utc": "2026-12-18T19:57:05.577918+00:00"
+          },
+          {
+            "name": "Seward",
+            "state": "AK",
+            "group": "alaska",
+            "lat": 60.12,
+            "lon": -149.427,
+            "coops_id": "9455090",
+            "arrival_h": 7.07,
+            "arrival_utc": "2026-12-18T19:59:04.371133+00:00"
+          },
+          {
+            "name": "Honolulu",
+            "state": "HI",
+            "group": "hawaii",
+            "lat": 21.307,
+            "lon": -157.867,
+            "coops_id": "1612340",
+            "arrival_h": 7.1,
+            "arrival_utc": "2026-12-18T20:00:44.017852+00:00"
+          },
+          {
+            "name": "Kahului",
+            "state": "HI",
+            "group": "hawaii",
+            "lat": 20.895,
+            "lon": -156.477,
+            "coops_id": "1615680",
+            "arrival_h": 7.23,
+            "arrival_utc": "2026-12-18T20:08:43.692476+00:00"
+          },
+          {
+            "name": "Hilo",
+            "state": "HI",
+            "group": "hawaii",
+            "lat": 19.73,
+            "lon": -155.06,
+            "coops_id": "1617760",
+            "arrival_h": 7.43,
+            "arrival_utc": "2026-12-18T20:20:25.435957+00:00"
+          },
+          {
+            "name": "La Push",
+            "state": "WA",
+            "group": "west_coast",
+            "lat": 47.913,
+            "lon": -124.637,
+            "coops_id": "9442396",
+            "arrival_h": 8.82,
+            "arrival_utc": "2026-12-18T21:43:45.579068+00:00"
+          },
+          {
+            "name": "Port Orford",
+            "state": "OR",
+            "group": "west_coast",
+            "lat": 42.739,
+            "lon": -124.498,
+            "coops_id": "9431647",
+            "arrival_h": 8.91,
+            "arrival_utc": "2026-12-18T21:49:26.211952+00:00"
+          },
+          {
+            "name": "Neah Bay",
+            "state": "WA",
+            "group": "west_coast",
+            "lat": 48.368,
+            "lon": -124.612,
+            "coops_id": "9443090",
+            "arrival_h": 8.98,
+            "arrival_utc": "2026-12-18T21:53:41.276957+00:00"
+          },
+          {
+            "name": "Westport",
+            "state": "WA",
+            "group": "west_coast",
+            "lat": 46.904,
+            "lon": -124.105,
+            "coops_id": "9441102",
+            "arrival_h": 9.0,
+            "arrival_utc": "2026-12-18T21:54:43.973278+00:00"
+          },
+          {
+            "name": "Newport",
+            "state": "OR",
+            "group": "west_coast",
+            "lat": 44.625,
+            "lon": -124.043,
+            "coops_id": "9435380",
+            "arrival_h": 9.1,
+            "arrival_utc": "2026-12-18T22:00:57.706576+00:00"
+          },
+          {
+            "name": "Astoria",
+            "state": "OR",
+            "group": "west_coast",
+            "lat": 46.207,
+            "lon": -123.768,
+            "coops_id": "9439040",
+            "arrival_h": 9.12,
+            "arrival_utc": "2026-12-18T22:01:40.901281+00:00"
+          },
+          {
+            "name": "Crescent City",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 41.745,
+            "lon": -124.184,
+            "coops_id": "9419750",
+            "arrival_h": 9.13,
+            "arrival_utc": "2026-12-18T22:02:43.138710+00:00"
+          },
+          {
+            "name": "Monterey",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 36.605,
+            "lon": -121.889,
+            "coops_id": "9413450",
+            "arrival_h": 9.39,
+            "arrival_utc": "2026-12-18T22:18:25.620166+00:00"
+          },
+          {
+            "name": "Pago Pago",
+            "state": "AS",
+            "group": "pacific_islands",
+            "lat": -14.28,
+            "lon": -170.69,
+            "coops_id": "1770000",
+            "arrival_h": 9.59,
+            "arrival_utc": "2026-12-18T22:30:25.226550+00:00"
+          },
+          {
+            "name": "San Francisco",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 37.807,
+            "lon": -122.465,
+            "coops_id": "9414290",
+            "arrival_h": 9.67,
+            "arrival_utc": "2026-12-18T22:34:48.502456+00:00"
+          },
+          {
+            "name": "Port Angeles",
+            "state": "WA",
+            "group": "west_coast",
+            "lat": 48.125,
+            "lon": -123.44,
+            "coops_id": "9444090",
+            "arrival_h": 9.7,
+            "arrival_utc": "2026-12-18T22:37:00.493138+00:00"
+          },
+          {
+            "name": "Port San Luis",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 35.169,
+            "lon": -120.754,
+            "coops_id": "9412110",
+            "arrival_h": 9.75,
+            "arrival_utc": "2026-12-18T22:39:29.017954+00:00"
+          },
+          {
+            "name": "Santa Monica",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 34.008,
+            "lon": -118.5,
+            "coops_id": "9410840",
+            "arrival_h": 10.33,
+            "arrival_utc": "2026-12-18T23:14:18.485599+00:00"
+          },
+          {
+            "name": "Los Angeles",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 33.72,
+            "lon": -118.272,
+            "coops_id": "9410660",
+            "arrival_h": 10.42,
+            "arrival_utc": "2026-12-18T23:20:10.209612+00:00"
+          },
+          {
+            "name": "San Diego",
+            "state": "CA",
+            "group": "west_coast",
+            "lat": 32.714,
+            "lon": -117.174,
+            "coops_id": "9410170",
+            "arrival_h": 10.49,
+            "arrival_utc": "2026-12-18T23:23:51.425668+00:00"
+          }
+        ],
+        "forecast_error_min": 20,
+        "dart": {
+          "version": "dart-live-1",
+          "frozen": "2026-12-02",
+          "as_of_utc": "2026-12-18T13:07:59.785049+00:00",
+          "buoys": [
+            {
+              "id": "21418",
+              "name": "NE of Tokyo, Japan",
+              "lat": 38.72833,
+              "lon": 148.64999,
+              "distance_km": 569,
+              "predicted_arrival_h": 0.61,
+              "predicted_arrival_utc": "2026-12-18T13:31:14.257808+00:00",
+              "window_utc": [
+                "2026-12-18T13:11:14.257808+00:00",
+                "2026-12-18T15:01:14.257808+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 23
+            },
+            {
+              "id": "21419",
+              "name": "SE of Kuril Islands",
+              "lat": 44.435,
+              "lon": 155.71666,
+              "distance_km": 644,
+              "predicted_arrival_h": 0.68,
+              "predicted_arrival_utc": "2026-12-18T13:35:43.925784+00:00",
+              "window_utc": [
+                "2026-12-18T13:15:43.925784+00:00",
+                "2026-12-18T15:05:43.925784+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 28
+            },
+            {
+              "id": "21416",
+              "name": "SE of Kamchatka",
+              "lat": 48.12167,
+              "lon": 163.32834,
+              "distance_km": 1297,
+              "predicted_arrival_h": 1.47,
+              "predicted_arrival_utc": "2026-12-18T14:23:04.518502+00:00",
+              "window_utc": [
+                "2026-12-18T14:03:04.518502+00:00",
+                "2026-12-18T15:53:04.518502+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 75
+            },
+            {
+              "id": "21413",
+              "name": "SE of Tokyo, Japan",
+              "lat": 30.53333,
+              "lon": 152.13167,
+              "distance_km": 1526,
+              "predicted_arrival_h": 1.74,
+              "predicted_arrival_utc": "2026-12-18T14:39:23.968481+00:00",
+              "window_utc": [
+                "2026-12-18T14:19:23.968481+00:00",
+                "2026-12-18T16:09:23.968481+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 91
+            },
+            {
+              "id": "21415",
+              "name": "S of Attu, Alaska",
+              "lat": 50.15,
+              "lon": 171.93333,
+              "distance_km": 1959,
+              "predicted_arrival_h": 2.3,
+              "predicted_arrival_utc": "2026-12-18T15:12:34.687064+00:00",
+              "window_utc": [
+                "2026-12-18T14:52:34.687064+00:00",
+                "2026-12-18T16:42:34.687064+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 125
+            },
+            {
+              "id": "21420",
+              "name": "SE of Miyazaki, Japan",
+              "lat": 28.8906,
+              "lon": 135.0228,
+              "distance_km": 2004,
+              "predicted_arrival_h": 2.73,
+              "predicted_arrival_utc": "2026-12-18T15:38:40.703240+00:00",
+              "window_utc": [
+                "2026-12-18T15:18:40.703240+00:00",
+                "2026-12-18T17:08:40.703240+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 151
+            },
+            {
+              "id": "21414",
+              "name": "SW of Adak, AK",
+              "lat": 48.96732,
+              "lon": 178.21223,
+              "distance_km": 2392,
+              "predicted_arrival_h": 2.84,
+              "predicted_arrival_utc": "2026-12-18T15:45:02.473948+00:00",
+              "window_utc": [
+                "2026-12-18T15:25:02.473948+00:00",
+                "2026-12-18T17:15:02.473948+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 157
+            },
+            {
+              "id": "52401",
+              "name": "NE of Saipan",
+              "lat": 19.23953,
+              "lon": 155.72929,
+              "distance_km": 2832,
+              "predicted_arrival_h": 3.34,
+              "predicted_arrival_utc": "2026-12-18T16:15:17.184819+00:00",
+              "window_utc": [
+                "2026-12-18T15:55:17.184819+00:00",
+                "2026-12-18T17:45:17.184819+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 187
+            },
+            {
+              "id": "46413",
+              "name": "SSE of Adak Island, AK",
+              "lat": 48.00167,
+              "lon": -174.20166,
+              "distance_km": 2954,
+              "predicted_arrival_h": 3.51,
+              "predicted_arrival_utc": "2026-12-18T16:25:03.573312+00:00",
+              "window_utc": [
+                "2026-12-18T16:05:03.573312+00:00",
+                "2026-12-18T17:55:03.573312+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 197
+            },
+            {
+              "id": "52404",
+              "name": "NE of Manila, Philippines",
+              "lat": 20.62727,
+              "lon": 132.14372,
+              "distance_km": 2952,
+              "predicted_arrival_h": 3.73,
+              "predicted_arrival_utc": "2026-12-18T16:38:45.412324+00:00",
+              "window_utc": [
+                "2026-12-18T16:18:45.412324+00:00",
+                "2026-12-18T18:08:45.412324+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 211
+            },
+            {
+              "id": "46408",
+              "name": "NW Pacific south of AK",
+              "lat": 49.64833,
+              "lon": -169.88834,
+              "distance_km": 3252,
+              "predicted_arrival_h": 3.83,
+              "predicted_arrival_utc": "2026-12-18T16:44:50.433338+00:00",
+              "window_utc": [
+                "2026-12-18T16:24:50.433338+00:00",
+                "2026-12-18T18:14:50.433338+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 217
+            },
+            {
+              "id": "52402",
+              "name": "NW of Kwajalein",
+              "lat": 11.92593,
+              "lon": 153.90614,
+              "distance_km": 3594,
+              "predicted_arrival_h": 4.23,
+              "predicted_arrival_utc": "2026-12-18T17:08:49.095950+00:00",
+              "window_utc": [
+                "2026-12-18T16:48:49.095950+00:00",
+                "2026-12-18T18:38:49.095950+00:00"
+              ],
+              "status": "waiting",
+              "eta_min": 241
+            }
+          ],
+          "confirmed": 0,
+          "first_confirmation": null,
+          "max_amplitude_m": null,
+          "next_due": {
+            "buoy": "21418",
+            "name": "NE of Tokyo, Japan",
+            "eta_min": 23
+          }
+        },
+        "gauges": {
+          "version": "gauge-live-1",
+          "frozen": "2026-12-02",
+          "as_of_utc": "2026-12-18T13:07:59.785049+00:00",
+          "places": [
+            {
+              "name": "Adak",
+              "state": "AK",
+              "group": "alaska",
+              "coops_id": "9461380",
+              "predicted_arrival_h": 3.78,
+              "predicted_arrival_utc": "2026-12-18T16:41:33+00:00",
+              "status": "waiting",
+              "eta_min": 214
+            },
+            {
+              "name": "Wake Island",
+              "state": "US",
+              "group": "pacific_islands",
+              "coops_id": "1890000",
+              "predicted_arrival_h": 3.94,
+              "predicted_arrival_utc": "2026-12-18T16:51:09+00:00",
+              "status": "waiting",
+              "eta_min": 223
+            },
+            {
+              "name": "Guam",
+              "state": "GU",
+              "group": "pacific_islands",
+              "coops_id": "1630000",
+              "predicted_arrival_h": 4.28,
+              "predicted_arrival_utc": "2026-12-18T17:11:33+00:00",
+              "status": "waiting",
+              "eta_min": 244
+            },
+            {
+              "name": "Midway",
+              "state": "US",
+              "group": "pacific_islands",
+              "coops_id": "1619910",
+              "predicted_arrival_h": 4.57,
+              "predicted_arrival_utc": "2026-12-18T17:28:57+00:00",
+              "status": "waiting",
+              "eta_min": 261
+            },
+            {
+              "name": "Unalaska",
+              "state": "AK",
+              "group": "alaska",
+              "coops_id": "9462620",
+              "predicted_arrival_h": 4.97,
+              "predicted_arrival_utc": "2026-12-18T17:52:57+00:00",
+              "status": "waiting",
+              "eta_min": 285
+            },
+            {
+              "name": "Kwajalein",
+              "state": "MH",
+              "group": "pacific_islands",
+              "coops_id": "1820000",
+              "predicted_arrival_h": 5.48,
+              "predicted_arrival_utc": "2026-12-18T18:23:33+00:00",
+              "status": "waiting",
+              "eta_min": 316
+            },
+            {
+              "name": "Sand Point",
+              "state": "AK",
+              "group": "alaska",
+              "coops_id": "9459450",
+              "predicted_arrival_h": 5.64,
+              "predicted_arrival_utc": "2026-12-18T18:33:09+00:00",
+              "status": "waiting",
+              "eta_min": 325
+            },
+            {
+              "name": "Kodiak",
+              "state": "AK",
+              "group": "alaska",
+              "coops_id": "9457292",
+              "predicted_arrival_h": 6.59,
+              "predicted_arrival_utc": "2026-12-18T19:30:09+00:00",
+              "status": "waiting",
+              "eta_min": 382
+            },
+            {
+              "name": "Nawiliwili, Kauai",
+              "state": "HI",
+              "group": "hawaii",
+              "coops_id": "1611400",
+              "predicted_arrival_h": 6.8,
+              "predicted_arrival_utc": "2026-12-18T19:42:45+00:00",
+              "status": "waiting",
+              "eta_min": 395
+            },
+            {
+              "name": "Sitka",
+              "state": "AK",
+              "group": "alaska",
+              "coops_id": "9451600",
+              "predicted_arrival_h": 7.04,
+              "predicted_arrival_utc": "2026-12-18T19:57:09+00:00",
+              "status": "waiting",
+              "eta_min": 409
+            },
+            {
+              "name": "Seward",
+              "state": "AK",
+              "group": "alaska",
+              "coops_id": "9455090",
+              "predicted_arrival_h": 7.07,
+              "predicted_arrival_utc": "2026-12-18T19:58:57+00:00",
+              "status": "waiting",
+              "eta_min": 411
+            },
+            {
+              "name": "Honolulu",
+              "state": "HI",
+              "group": "hawaii",
+              "coops_id": "1612340",
+              "predicted_arrival_h": 7.1,
+              "predicted_arrival_utc": "2026-12-18T20:00:45+00:00",
+              "status": "waiting",
+              "eta_min": 413
+            },
+            {
+              "name": "Kahului",
+              "state": "HI",
+              "group": "hawaii",
+              "coops_id": "1615680",
+              "predicted_arrival_h": 7.23,
+              "predicted_arrival_utc": "2026-12-18T20:08:33+00:00",
+              "status": "waiting",
+              "eta_min": 421
+            },
+            {
+              "name": "Hilo",
+              "state": "HI",
+              "group": "hawaii",
+              "coops_id": "1617760",
+              "predicted_arrival_h": 7.43,
+              "predicted_arrival_utc": "2026-12-18T20:20:33+00:00",
+              "status": "waiting",
+              "eta_min": 433
+            },
+            {
+              "name": "La Push",
+              "state": "WA",
+              "group": "west_coast",
+              "coops_id": "9442396",
+              "predicted_arrival_h": 8.82,
+              "predicted_arrival_utc": "2026-12-18T21:43:57+00:00",
+              "status": "waiting",
+              "eta_min": 516
+            },
+            {
+              "name": "Port Orford",
+              "state": "OR",
+              "group": "west_coast",
+              "coops_id": "9431647",
+              "predicted_arrival_h": 8.91,
+              "predicted_arrival_utc": "2026-12-18T21:49:21+00:00",
+              "status": "waiting",
+              "eta_min": 521
+            },
+            {
+              "name": "Neah Bay",
+              "state": "WA",
+              "group": "west_coast",
+              "coops_id": "9443090",
+              "predicted_arrival_h": 8.98,
+              "predicted_arrival_utc": "2026-12-18T21:53:33+00:00",
+              "status": "waiting",
+              "eta_min": 526
+            },
+            {
+              "name": "Westport",
+              "state": "WA",
+              "group": "west_coast",
+              "coops_id": "9441102",
+              "predicted_arrival_h": 9.0,
+              "predicted_arrival_utc": "2026-12-18T21:54:45+00:00",
+              "status": "waiting",
+              "eta_min": 527
+            },
+            {
+              "name": "Newport",
+              "state": "OR",
+              "group": "west_coast",
+              "coops_id": "9435380",
+              "predicted_arrival_h": 9.1,
+              "predicted_arrival_utc": "2026-12-18T22:00:45+00:00",
+              "status": "waiting",
+              "eta_min": 533
+            },
+            {
+              "name": "Astoria",
+              "state": "OR",
+              "group": "west_coast",
+              "coops_id": "9439040",
+              "predicted_arrival_h": 9.12,
+              "predicted_arrival_utc": "2026-12-18T22:01:57+00:00",
+              "status": "waiting",
+              "eta_min": 534
+            },
+            {
+              "name": "Crescent City",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9419750",
+              "predicted_arrival_h": 9.13,
+              "predicted_arrival_utc": "2026-12-18T22:02:33+00:00",
+              "status": "waiting",
+              "eta_min": 535
+            },
+            {
+              "name": "Monterey",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9413450",
+              "predicted_arrival_h": 9.39,
+              "predicted_arrival_utc": "2026-12-18T22:18:09+00:00",
+              "status": "waiting",
+              "eta_min": 550
+            },
+            {
+              "name": "Pago Pago",
+              "state": "AS",
+              "group": "pacific_islands",
+              "coops_id": "1770000",
+              "predicted_arrival_h": 9.59,
+              "predicted_arrival_utc": "2026-12-18T22:30:09+00:00",
+              "status": "waiting",
+              "eta_min": 562
+            },
+            {
+              "name": "San Francisco",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9414290",
+              "predicted_arrival_h": 9.67,
+              "predicted_arrival_utc": "2026-12-18T22:34:57+00:00",
+              "status": "waiting",
+              "eta_min": 567
+            },
+            {
+              "name": "Port Angeles",
+              "state": "WA",
+              "group": "west_coast",
+              "coops_id": "9444090",
+              "predicted_arrival_h": 9.7,
+              "predicted_arrival_utc": "2026-12-18T22:36:45+00:00",
+              "status": "waiting",
+              "eta_min": 569
+            },
+            {
+              "name": "Port San Luis",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9412110",
+              "predicted_arrival_h": 9.75,
+              "predicted_arrival_utc": "2026-12-18T22:39:45+00:00",
+              "status": "waiting",
+              "eta_min": 572
+            },
+            {
+              "name": "Santa Monica",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9410840",
+              "predicted_arrival_h": 10.33,
+              "predicted_arrival_utc": "2026-12-18T23:14:33+00:00",
+              "status": "waiting",
+              "eta_min": 607
+            },
+            {
+              "name": "Los Angeles",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9410660",
+              "predicted_arrival_h": 10.42,
+              "predicted_arrival_utc": "2026-12-18T23:19:57+00:00",
+              "status": "waiting",
+              "eta_min": 612
+            },
+            {
+              "name": "San Diego",
+              "state": "CA",
+              "group": "west_coast",
+              "coops_id": "9410170",
+              "predicted_arrival_h": 10.49,
+              "predicted_arrival_utc": "2026-12-18T23:24:09+00:00",
+              "status": "waiting",
+              "eta_min": 616
+            }
+          ],
+          "arrived": 0,
+          "first_arrival": null,
+          "max_m": null
+        },
+        "updated_utc": "2026-12-18T13:07:59.785049+00:00",
+        "version": 4,
+        "stage": "quake"
+      },
+      "ionosphere_live": {
+        "status": "waiting",
+        "ready_utc": "2026-12-20T04:00:00+00:00",
+        "arrival_h_est": 7.92
+      },
+      "official": {
+        "checked_utc": "2026-12-18T13:08:11.287007+00:00",
+        "n_messages": 5,
+        "first_issued_utc": "2026-12-18T13:04:06+00:00",
+        "first_issued_h": 0.156,
+        "highest_level": "threat",
+        "highest_level_audience": "Pacific (non-US)",
+        "us_alerts": [],
+        "observed": [],
+        "messages": [
+          {
+            "centre": "PHEB",
+            "number": 1,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #1",
+            "level": "threat",
+            "headline": "Ptwc tsunami threat message",
+            "issued_utc": "2026-12-18T13:04:06+00:00",
+            "issued_h": 0.156,
+            "final": false,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 1,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #1",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:05:22+00:00",
+            "issued_h": 0.177,
+            "final": false,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PAAQ",
+            "number": 1,
+            "wmo": "WEAK53",
+            "audience": "Alaska, BC, US West Coast",
+            "label": "AK/BC/US West Coast Informational #1",
+            "level": "information",
+            "headline": "This is a tsunami information statement for alaska, british",
+            "issued_utc": "2026-12-18T13:05:56+00:00",
+            "issued_h": 0.186,
+            "final": false,
+            "url": "https://www.tsunami.gov/events/PAAQ/2026/12/18/tq8rv9/1/WEAK53/WEAK53.txt",
+            "page": "https://www.tsunami.gov/?p=PAAQ/2026/12/18/tq8rv9/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 1,
+            "wmo": "WEZS42",
+            "audience": "American Samoa",
+            "label": "American Samoa Informational #1",
+            "level": "information",
+            "headline": "No tsunami threat from a distant earthquake",
+            "issued_utc": "2026-12-18T13:05:59+00:00",
+            "issued_h": 0.187,
+            "final": false,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEZS42/WEZS42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 1,
+            "wmo": "WEGM42",
+            "audience": "Guam / CNMI",
+            "label": "Guam/CNMI Informational #1",
+            "level": "information",
+            "headline": "No tsunami threat to guam/cnmi from a distant earthquake",
+            "issued_utc": "2026-12-18T13:06:33+00:00",
+            "issued_h": 0.197,
+            "final": false,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          }
+        ],
+        "final_check": false
+      }
     }
   ],
   "seen_ids": [
@@ -27998,6 +28926,7 @@
     "us7000u6ye",
     "us7000u6yw",
     "us7000u6yx",
-    "us7000u71l"
+    "us7000u71l",
+    "attq8rv9"
   ]
 }

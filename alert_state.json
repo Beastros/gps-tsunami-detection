@@ -2,8 +2,10 @@
  "last_delivery": {
   "detail": "discord=ok",
   "ok": true,
-  "title": "Recovered: NASA GPS archive (CDDIS)",
-  "when": "2026-12-14T21:46:23.984285+00:00"
+  "title": "M7.2 78 km E of Shikotan, Russia: tsunami possible",
+  "when": "2026-12-18T13:08:02.304020+00:00"
  },
- "sent": {}
+ "sent": {
+  "queued:attq8rv9": "2026-12-18T13:08:02.304360+00:00"
+ }
 }
