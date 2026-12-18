@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-18T21:46:58.533616+00:00",
+ "built_utc": "2026-12-18T22:01:55.819982+00:00",
  "events": [
   {
    "usgs_id": "us7000u727",
@@ -30,8 +30,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.8,
-   "next_place": "Port Orford",
-   "next_arrival_utc": "2026-12-18T21:50:17.047729+00:00"
+   "next_place": "Astoria",
+   "next_arrival_utc": "2026-12-18T22:02:31.737058+00:00"
   },
   {
    "usgs_id": "attq8rv9",
@@ -62,8 +62,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.78,
-   "next_place": "Port Orford",
-   "next_arrival_utc": "2026-12-18T21:49:26.211952+00:00"
+   "next_place": "Crescent City",
+   "next_arrival_utc": "2026-12-18T22:02:43.138710+00:00"
   },
   {
    "usgs_id": "us6000uee5",
