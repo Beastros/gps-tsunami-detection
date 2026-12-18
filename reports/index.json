@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-18T22:17:00.572483+00:00",
+ "built_utc": "2026-12-18T22:32:05.639109+00:00",
  "events": [
   {
    "usgs_id": "us7000u727",
@@ -30,8 +30,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.8,
-   "next_place": "Monterey",
-   "next_arrival_utc": "2026-12-18T22:19:16.753006+00:00"
+   "next_place": "Pago Pago",
+   "next_arrival_utc": "2026-12-18T22:32:26.711598+00:00"
   },
   {
    "usgs_id": "attq8rv9",
@@ -62,8 +62,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.78,
-   "next_place": "Monterey",
-   "next_arrival_utc": "2026-12-18T22:18:25.620166+00:00"
+   "next_place": "San Francisco",
+   "next_arrival_utc": "2026-12-18T22:34:48.502456+00:00"
   },
   {
    "usgs_id": "us6000uee5",
