@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T23:31:14.532834+00:00",
+          "as_of_utc": "2026-12-18T23:46:30.585893+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T23:31:14.532834+00:00",
+          "as_of_utc": "2026-12-18T23:46:30.585893+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29391,7 +29391,7 @@
               "predicted_arrival_utc": "2026-12-18T19:42:45+00:00",
               "threshold_m": 0.1,
               "peak_m": 0.057,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "Sitka",
@@ -29423,7 +29423,7 @@
               "predicted_arrival_h": 7.1,
               "predicted_arrival_utc": "2026-12-18T20:00:45+00:00",
               "threshold_m": 0.104,
-              "peak_m": 0.064,
+              "peak_m": 0.067,
               "status": "watching"
             },
             {
@@ -29511,7 +29511,7 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57+00:00",
               "threshold_m": 0.105,
-              "peak_m": 0.033,
+              "peak_m": 0.041,
               "status": "watching"
             },
             {
@@ -29555,7 +29555,7 @@
               "predicted_arrival_h": 9.67,
               "predicted_arrival_utc": "2026-12-18T22:34:57+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.032,
+              "peak_m": 0.036,
               "status": "watching"
             },
             {
@@ -29588,7 +29588,7 @@
               "predicted_arrival_h": 10.33,
               "predicted_arrival_utc": "2026-12-18T23:14:33+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.021,
+              "peak_m": 0.03,
               "status": "watching"
             },
             {
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T23:31:14.532834+00:00",
+        "updated_utc": "2026-12-18T23:46:30.585893+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-18T23:32:22.699843+00:00",
+        "checked_utc": "2026-12-18T23:47:33.048928+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -33067,7 +33067,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T23:31:14.532834+00:00",
+          "as_of_utc": "2026-12-18T23:46:30.585893+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -33276,7 +33276,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T23:31:14.532834+00:00",
+          "as_of_utc": "2026-12-18T23:46:30.585893+00:00",
           "places": [
             {
               "name": "Adak",
@@ -33364,7 +33364,7 @@
               "predicted_arrival_utc": "2026-12-18T19:31:21.853000+00:00",
               "threshold_m": 0.122,
               "peak_m": 0.09,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "Nawiliwili, Kauai",
@@ -33374,8 +33374,8 @@
               "predicted_arrival_h": 6.82,
               "predicted_arrival_utc": "2026-12-18T19:43:57.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.057,
-              "status": "watching"
+              "peak_m": 0.058,
+              "status": "none_seen"
             },
             {
               "name": "Sitka",
@@ -33407,7 +33407,7 @@
               "predicted_arrival_h": 7.12,
               "predicted_arrival_utc": "2026-12-18T20:01:57.853000+00:00",
               "threshold_m": 0.104,
-              "peak_m": 0.064,
+              "peak_m": 0.067,
               "status": "watching"
             },
             {
@@ -33495,7 +33495,7 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33.853000+00:00",
               "threshold_m": 0.105,
-              "peak_m": 0.033,
+              "peak_m": 0.045,
               "status": "watching"
             },
             {
@@ -33539,7 +33539,7 @@
               "predicted_arrival_h": 9.68,
               "predicted_arrival_utc": "2026-12-18T22:35:33.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.032,
+              "peak_m": 0.036,
               "status": "watching"
             },
             {
@@ -33572,7 +33572,7 @@
               "predicted_arrival_h": 10.34,
               "predicted_arrival_utc": "2026-12-18T23:15:09.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.021,
+              "peak_m": 0.03,
               "status": "watching"
             },
             {
@@ -33602,7 +33602,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T23:31:14.532834+00:00",
+        "updated_utc": "2026-12-18T23:46:30.585893+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -33612,7 +33612,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-18T23:32:22.701070+00:00",
+        "checked_utc": "2026-12-18T23:47:33.050170+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
