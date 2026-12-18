@@ -1,13 +1,13 @@
 {
- "built_utc": "2026-12-18T18:01:55.445978+00:00",
+ "built_utc": "2026-12-18T18:31:59.605187+00:00",
  "events": [
   {
    "usgs_id": "us7000u727",
    "place": "75 km ENE of Shikotan, Russia",
    "magnitude": 7.1,
    "quake_utc": "2026-12-18T12:54:45.853000+00:00",
-   "verdict": "pending",
-   "provisional": false,
+   "verdict": "no_signal",
+   "provisional": true,
    "lat": 44.026,
    "lon": 147.608,
    "depth_km": 79.7,
@@ -21,7 +21,7 @@
    "first_arrival_basis": "estimated",
    "quake_alert_lead_min": 219,
    "signal_lead_min": null,
-   "result_lead_min": null,
+   "result_lead_min": -99,
    "stage": "quake",
    "buoys_confirmed": 0,
    "buoy_max_m": null,
@@ -30,16 +30,16 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.8,
-   "next_place": "Kwajalein",
-   "next_arrival_utc": "2026-12-18T18:25:22.678302+00:00"
+   "next_place": "Sand Point",
+   "next_arrival_utc": "2026-12-18T18:33:50.140360+00:00"
   },
   {
    "usgs_id": "attq8rv9",
    "place": "78 km E of Shikotan, Russia",
    "magnitude": 7.2,
    "quake_utc": "2026-12-18T12:54:45+00:00",
-   "verdict": "pending",
-   "provisional": false,
+   "verdict": "no_signal",
+   "provisional": true,
    "lat": 43.8,
    "lon": 147.7,
    "depth_km": 65,
@@ -53,7 +53,7 @@
    "first_arrival_basis": "estimated",
    "quake_alert_lead_min": 223,
    "signal_lead_min": null,
-   "result_lead_min": null,
+   "result_lead_min": -95,
    "stage": "quake",
    "buoys_confirmed": 0,
    "buoy_max_m": null,
@@ -62,8 +62,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.78,
-   "next_place": "Kwajalein",
-   "next_arrival_utc": "2026-12-18T18:23:15.902323+00:00"
+   "next_place": "Sand Point",
+   "next_arrival_utc": "2026-12-18T18:32:59.304583+00:00"
   },
   {
    "usgs_id": "us6000uee5",
