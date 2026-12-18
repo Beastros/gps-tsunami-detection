@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-18T16:46:17.465971+00:00",
+ "built_utc": "2026-12-18T17:01:46.716180+00:00",
  "events": [
   {
    "usgs_id": "us7000u727",
@@ -30,8 +30,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.8,
-   "next_place": "Wake Island",
-   "next_arrival_utc": "2026-12-18T16:53:05.256685+00:00"
+   "next_place": "Guam",
+   "next_arrival_utc": "2026-12-18T17:13:52.296858+00:00"
   },
   {
    "usgs_id": "attq8rv9",
@@ -62,8 +62,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.78,
-   "next_place": "Wake Island",
-   "next_arrival_utc": "2026-12-18T16:51:00.559681+00:00"
+   "next_place": "Guam",
+   "next_arrival_utc": "2026-12-18T17:11:38.248237+00:00"
   },
   {
    "usgs_id": "us6000uee5",
