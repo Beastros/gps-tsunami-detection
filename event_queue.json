@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T16:16:16.779883+00:00"
+        "probed_utc": "2026-12-18T22:47:11.828377+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T16:16:16.779901+00:00",
+      "retro_last_probe_utc": "2026-12-18T22:47:11.828396+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T22:31:08.490863+00:00",
+          "as_of_utc": "2026-12-18T22:46:13.729972+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T22:31:08.490863+00:00",
+          "as_of_utc": "2026-12-18T22:46:13.729972+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29368,8 +29368,8 @@
               "predicted_arrival_h": 5.64,
               "predicted_arrival_utc": "2026-12-18T18:33:09+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.043,
-              "status": "watching"
+              "peak_m": 0.053,
+              "status": "none_seen"
             },
             {
               "name": "Kodiak",
@@ -29390,7 +29390,7 @@
               "predicted_arrival_h": 6.8,
               "predicted_arrival_utc": "2026-12-18T19:42:45+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.035,
+              "peak_m": 0.036,
               "status": "watching"
             },
             {
@@ -29401,7 +29401,7 @@
               "predicted_arrival_h": 7.04,
               "predicted_arrival_utc": "2026-12-18T19:57:09+00:00",
               "threshold_m": 0.101,
-              "peak_m": 0.027,
+              "peak_m": 0.029,
               "status": "watching"
             },
             {
@@ -29412,7 +29412,7 @@
               "predicted_arrival_h": 7.07,
               "predicted_arrival_utc": "2026-12-18T19:58:57+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.05,
+              "peak_m": 0.056,
               "status": "watching"
             },
             {
@@ -29544,7 +29544,7 @@
               "predicted_arrival_h": 9.59,
               "predicted_arrival_utc": "2026-12-18T22:30:09+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.017,
+              "peak_m": 0.018,
               "status": "watching"
             },
             {
@@ -29566,7 +29566,7 @@
               "predicted_arrival_h": 9.7,
               "predicted_arrival_utc": "2026-12-18T22:36:45+00:00",
               "threshold_m": 0.141,
-              "peak_m": 0.078,
+              "peak_m": 0.079,
               "status": "watching"
             },
             {
@@ -29586,8 +29586,8 @@
               "coops_id": "9410840",
               "predicted_arrival_h": 10.33,
               "predicted_arrival_utc": "2026-12-18T23:14:33+00:00",
-              "status": "waiting",
-              "eta_min": 43
+              "threshold_m": 0.1,
+              "status": "watching"
             },
             {
               "name": "Los Angeles",
@@ -29597,7 +29597,7 @@
               "predicted_arrival_h": 10.42,
               "predicted_arrival_utc": "2026-12-18T23:19:57+00:00",
               "status": "waiting",
-              "eta_min": 49
+              "eta_min": 34
             },
             {
               "name": "San Diego",
@@ -29607,14 +29607,14 @@
               "predicted_arrival_h": 10.49,
               "predicted_arrival_utc": "2026-12-18T23:24:09+00:00",
               "status": "waiting",
-              "eta_min": 53
+              "eta_min": 38
             }
           ],
           "arrived": 0,
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T22:31:08.490863+00:00",
+        "updated_utc": "2026-12-18T22:46:13.729972+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29624,8 +29624,8 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-18T22:32:05.586983+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-18T22:54:35.279090+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -29707,6 +29707,36 @@
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
             "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
           }
         ],
         "final_check": false
@@ -29723,7 +29753,7 @@
           "usud"
         ],
         "n_stations": 8,
-        "total_files": 32,
+        "total_files": 9,
         "days": [
           {
             "year": 2026,
@@ -29763,12 +29793,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-18T20:32:52.567339+00:00"
+        "updated_utc": "2026-12-18T22:48:13.632844+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-18T20:32:52.568265+00:00",
+      "rinex_download_utc": "2026-12-18T22:48:13.633843+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-18T20:39:16.150668+00:00",
+      "detector_run_utc": "2026-12-18T22:54:34.434706+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29820,13 +29850,13 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T20:47:00.609553+00:00"
+        "probed_utc": "2026-12-18T22:47:10.646486+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T20:47:00.609576+00:00",
+      "retro_last_probe_utc": "2026-12-18T22:47:10.646510+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 1,
+      "nrt_reruns": 2,
       "prediction": {
-        "run_utc": "2026-12-18T20:39:10.234145+00:00",
+        "run_utc": "2026-12-18T22:54:30.336854+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -33033,7 +33063,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T22:31:08.490863+00:00",
+          "as_of_utc": "2026-12-18T22:46:13.729972+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -33242,7 +33272,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T22:31:08.490863+00:00",
+          "as_of_utc": "2026-12-18T22:46:13.729972+00:00",
           "places": [
             {
               "name": "Adak",
@@ -33307,7 +33337,7 @@
               "predicted_arrival_h": 5.51,
               "predicted_arrival_utc": "2026-12-18T18:25:21.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.058,
+              "peak_m": 0.067,
               "status": "none_seen"
             },
             {
@@ -33318,8 +33348,8 @@
               "predicted_arrival_h": 5.65,
               "predicted_arrival_utc": "2026-12-18T18:33:45.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.043,
-              "status": "watching"
+              "peak_m": 0.053,
+              "status": "none_seen"
             },
             {
               "name": "Kodiak",
@@ -33340,7 +33370,7 @@
               "predicted_arrival_h": 6.82,
               "predicted_arrival_utc": "2026-12-18T19:43:57.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.035,
+              "peak_m": 0.036,
               "status": "watching"
             },
             {
@@ -33351,7 +33381,7 @@
               "predicted_arrival_h": 7.05,
               "predicted_arrival_utc": "2026-12-18T19:57:45.853000+00:00",
               "threshold_m": 0.101,
-              "peak_m": 0.027,
+              "peak_m": 0.029,
               "status": "watching"
             },
             {
@@ -33362,7 +33392,7 @@
               "predicted_arrival_h": 7.09,
               "predicted_arrival_utc": "2026-12-18T20:00:09.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.05,
+              "peak_m": 0.056,
               "status": "watching"
             },
             {
@@ -33439,7 +33469,7 @@
               "predicted_arrival_h": 9.01,
               "predicted_arrival_utc": "2026-12-18T21:55:21.853000+00:00",
               "threshold_m": 0.243,
-              "peak_m": 0.063,
+              "peak_m": 0.068,
               "status": "watching"
             },
             {
@@ -33494,7 +33524,7 @@
               "predicted_arrival_h": 9.63,
               "predicted_arrival_utc": "2026-12-18T22:32:33.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.017,
+              "peak_m": 0.018,
               "status": "watching"
             },
             {
@@ -33516,7 +33546,7 @@
               "predicted_arrival_h": 9.72,
               "predicted_arrival_utc": "2026-12-18T22:37:57.853000+00:00",
               "threshold_m": 0.141,
-              "peak_m": 0.078,
+              "peak_m": 0.079,
               "status": "watching"
             },
             {
@@ -33536,8 +33566,8 @@
               "coops_id": "9410840",
               "predicted_arrival_h": 10.34,
               "predicted_arrival_utc": "2026-12-18T23:15:09.853000+00:00",
-              "status": "waiting",
-              "eta_min": 44
+              "threshold_m": 0.1,
+              "status": "watching"
             },
             {
               "name": "Los Angeles",
@@ -33547,7 +33577,7 @@
               "predicted_arrival_h": 10.44,
               "predicted_arrival_utc": "2026-12-18T23:21:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 50
+              "eta_min": 35
             },
             {
               "name": "San Diego",
@@ -33557,14 +33587,14 @@
               "predicted_arrival_h": 10.5,
               "predicted_arrival_utc": "2026-12-18T23:24:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 54
+              "eta_min": 39
             }
           ],
           "arrived": 0,
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T22:31:08.490863+00:00",
+        "updated_utc": "2026-12-18T22:46:13.729972+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -33574,8 +33604,8 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-18T22:32:05.587937+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-18T22:54:35.280366+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -33656,6 +33686,36 @@
             "final": false,
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
             "magnitude": 7.2
           }
         ],
@@ -33770,9 +33830,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T20:47:00.611580+00:00"
+        "probed_utc": "2026-12-18T22:47:10.648395+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T20:47:00.611592+00:00",
+      "retro_last_probe_utc": "2026-12-18T22:47:10.648406+00:00",
       "reprocess_requested": true,
       "nrt_reruns": 1,
       "prediction": {
@@ -40800,6 +40860,7 @@
     "us7000u72g",
     "us7000u72q",
     "us7000u72r",
-    "us7000u74t"
+    "us7000u74t",
+    "us7000u75e"
   ]
 }
