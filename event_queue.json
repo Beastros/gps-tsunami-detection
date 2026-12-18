@@ -24172,7 +24172,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T15:01:02.677654+00:00",
+          "as_of_utc": "2026-12-18T15:16:28.387672+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -24258,7 +24258,7 @@
                 "2026-12-18T17:08:40.703240+00:00"
               ],
               "status": "waiting",
-              "eta_min": 38
+              "eta_min": 22
             },
             {
               "id": "21414",
@@ -24273,7 +24273,7 @@
                 "2026-12-18T17:15:02.473948+00:00"
               ],
               "status": "waiting",
-              "eta_min": 44
+              "eta_min": 29
             },
             {
               "id": "52401",
@@ -24288,7 +24288,7 @@
                 "2026-12-18T17:45:17.184819+00:00"
               ],
               "status": "waiting",
-              "eta_min": 74
+              "eta_min": 59
             },
             {
               "id": "46413",
@@ -24303,7 +24303,7 @@
                 "2026-12-18T17:55:03.573312+00:00"
               ],
               "status": "waiting",
-              "eta_min": 84
+              "eta_min": 69
             },
             {
               "id": "52404",
@@ -24318,7 +24318,7 @@
                 "2026-12-18T18:08:45.412324+00:00"
               ],
               "status": "waiting",
-              "eta_min": 98
+              "eta_min": 82
             },
             {
               "id": "46408",
@@ -24333,7 +24333,7 @@
                 "2026-12-18T18:14:50.433338+00:00"
               ],
               "status": "waiting",
-              "eta_min": 104
+              "eta_min": 88
             },
             {
               "id": "52402",
@@ -24348,7 +24348,7 @@
                 "2026-12-18T18:38:49.095950+00:00"
               ],
               "status": "waiting",
-              "eta_min": 128
+              "eta_min": 112
             }
           ],
           "confirmed": 0,
@@ -24357,13 +24357,13 @@
           "next_due": {
             "buoy": "21420",
             "name": "SE of Miyazaki, Japan",
-            "eta_min": 38
+            "eta_min": 22
           }
         },
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T15:01:02.677654+00:00",
+          "as_of_utc": "2026-12-18T15:16:28.387672+00:00",
           "places": [
             {
               "name": "Adak",
@@ -24373,7 +24373,7 @@
               "predicted_arrival_h": 3.78,
               "predicted_arrival_utc": "2026-12-18T16:41:33+00:00",
               "status": "waiting",
-              "eta_min": 101
+              "eta_min": 85
             },
             {
               "name": "Wake Island",
@@ -24383,7 +24383,7 @@
               "predicted_arrival_h": 3.94,
               "predicted_arrival_utc": "2026-12-18T16:51:09+00:00",
               "status": "waiting",
-              "eta_min": 110
+              "eta_min": 95
             },
             {
               "name": "Guam",
@@ -24393,7 +24393,7 @@
               "predicted_arrival_h": 4.28,
               "predicted_arrival_utc": "2026-12-18T17:11:33+00:00",
               "status": "waiting",
-              "eta_min": 131
+              "eta_min": 115
             },
             {
               "name": "Midway",
@@ -24403,7 +24403,7 @@
               "predicted_arrival_h": 4.57,
               "predicted_arrival_utc": "2026-12-18T17:28:57+00:00",
               "status": "waiting",
-              "eta_min": 148
+              "eta_min": 132
             },
             {
               "name": "Unalaska",
@@ -24413,7 +24413,7 @@
               "predicted_arrival_h": 4.97,
               "predicted_arrival_utc": "2026-12-18T17:52:57+00:00",
               "status": "waiting",
-              "eta_min": 172
+              "eta_min": 156
             },
             {
               "name": "Kwajalein",
@@ -24423,7 +24423,7 @@
               "predicted_arrival_h": 5.48,
               "predicted_arrival_utc": "2026-12-18T18:23:33+00:00",
               "status": "waiting",
-              "eta_min": 203
+              "eta_min": 187
             },
             {
               "name": "Sand Point",
@@ -24433,7 +24433,7 @@
               "predicted_arrival_h": 5.64,
               "predicted_arrival_utc": "2026-12-18T18:33:09+00:00",
               "status": "waiting",
-              "eta_min": 212
+              "eta_min": 197
             },
             {
               "name": "Kodiak",
@@ -24443,7 +24443,7 @@
               "predicted_arrival_h": 6.59,
               "predicted_arrival_utc": "2026-12-18T19:30:09+00:00",
               "status": "waiting",
-              "eta_min": 269
+              "eta_min": 254
             },
             {
               "name": "Nawiliwili, Kauai",
@@ -24453,7 +24453,7 @@
               "predicted_arrival_h": 6.8,
               "predicted_arrival_utc": "2026-12-18T19:42:45+00:00",
               "status": "waiting",
-              "eta_min": 282
+              "eta_min": 266
             },
             {
               "name": "Sitka",
@@ -24463,7 +24463,7 @@
               "predicted_arrival_h": 7.04,
               "predicted_arrival_utc": "2026-12-18T19:57:09+00:00",
               "status": "waiting",
-              "eta_min": 296
+              "eta_min": 281
             },
             {
               "name": "Seward",
@@ -24473,7 +24473,7 @@
               "predicted_arrival_h": 7.07,
               "predicted_arrival_utc": "2026-12-18T19:58:57+00:00",
               "status": "waiting",
-              "eta_min": 298
+              "eta_min": 282
             },
             {
               "name": "Honolulu",
@@ -24483,7 +24483,7 @@
               "predicted_arrival_h": 7.1,
               "predicted_arrival_utc": "2026-12-18T20:00:45+00:00",
               "status": "waiting",
-              "eta_min": 300
+              "eta_min": 284
             },
             {
               "name": "Kahului",
@@ -24493,7 +24493,7 @@
               "predicted_arrival_h": 7.23,
               "predicted_arrival_utc": "2026-12-18T20:08:33+00:00",
               "status": "waiting",
-              "eta_min": 308
+              "eta_min": 292
             },
             {
               "name": "Hilo",
@@ -24503,7 +24503,7 @@
               "predicted_arrival_h": 7.43,
               "predicted_arrival_utc": "2026-12-18T20:20:33+00:00",
               "status": "waiting",
-              "eta_min": 320
+              "eta_min": 304
             },
             {
               "name": "La Push",
@@ -24513,7 +24513,7 @@
               "predicted_arrival_h": 8.82,
               "predicted_arrival_utc": "2026-12-18T21:43:57+00:00",
               "status": "waiting",
-              "eta_min": 403
+              "eta_min": 387
             },
             {
               "name": "Port Orford",
@@ -24523,7 +24523,7 @@
               "predicted_arrival_h": 8.91,
               "predicted_arrival_utc": "2026-12-18T21:49:21+00:00",
               "status": "waiting",
-              "eta_min": 408
+              "eta_min": 393
             },
             {
               "name": "Neah Bay",
@@ -24533,7 +24533,7 @@
               "predicted_arrival_h": 8.98,
               "predicted_arrival_utc": "2026-12-18T21:53:33+00:00",
               "status": "waiting",
-              "eta_min": 413
+              "eta_min": 397
             },
             {
               "name": "Westport",
@@ -24543,7 +24543,7 @@
               "predicted_arrival_h": 9.0,
               "predicted_arrival_utc": "2026-12-18T21:54:45+00:00",
               "status": "waiting",
-              "eta_min": 414
+              "eta_min": 398
             },
             {
               "name": "Newport",
@@ -24553,7 +24553,7 @@
               "predicted_arrival_h": 9.1,
               "predicted_arrival_utc": "2026-12-18T22:00:45+00:00",
               "status": "waiting",
-              "eta_min": 420
+              "eta_min": 404
             },
             {
               "name": "Astoria",
@@ -24563,7 +24563,7 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57+00:00",
               "status": "waiting",
-              "eta_min": 421
+              "eta_min": 405
             },
             {
               "name": "Crescent City",
@@ -24573,7 +24573,7 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33+00:00",
               "status": "waiting",
-              "eta_min": 422
+              "eta_min": 406
             },
             {
               "name": "Monterey",
@@ -24583,7 +24583,7 @@
               "predicted_arrival_h": 9.39,
               "predicted_arrival_utc": "2026-12-18T22:18:09+00:00",
               "status": "waiting",
-              "eta_min": 437
+              "eta_min": 422
             },
             {
               "name": "Pago Pago",
@@ -24593,7 +24593,7 @@
               "predicted_arrival_h": 9.59,
               "predicted_arrival_utc": "2026-12-18T22:30:09+00:00",
               "status": "waiting",
-              "eta_min": 449
+              "eta_min": 434
             },
             {
               "name": "San Francisco",
@@ -24603,7 +24603,7 @@
               "predicted_arrival_h": 9.67,
               "predicted_arrival_utc": "2026-12-18T22:34:57+00:00",
               "status": "waiting",
-              "eta_min": 454
+              "eta_min": 438
             },
             {
               "name": "Port Angeles",
@@ -24613,7 +24613,7 @@
               "predicted_arrival_h": 9.7,
               "predicted_arrival_utc": "2026-12-18T22:36:45+00:00",
               "status": "waiting",
-              "eta_min": 456
+              "eta_min": 440
             },
             {
               "name": "Port San Luis",
@@ -24623,7 +24623,7 @@
               "predicted_arrival_h": 9.75,
               "predicted_arrival_utc": "2026-12-18T22:39:45+00:00",
               "status": "waiting",
-              "eta_min": 459
+              "eta_min": 443
             },
             {
               "name": "Santa Monica",
@@ -24633,7 +24633,7 @@
               "predicted_arrival_h": 10.33,
               "predicted_arrival_utc": "2026-12-18T23:14:33+00:00",
               "status": "waiting",
-              "eta_min": 494
+              "eta_min": 478
             },
             {
               "name": "Los Angeles",
@@ -24643,7 +24643,7 @@
               "predicted_arrival_h": 10.42,
               "predicted_arrival_utc": "2026-12-18T23:19:57+00:00",
               "status": "waiting",
-              "eta_min": 499
+              "eta_min": 483
             },
             {
               "name": "San Diego",
@@ -24653,14 +24653,14 @@
               "predicted_arrival_h": 10.49,
               "predicted_arrival_utc": "2026-12-18T23:24:09+00:00",
               "status": "waiting",
-              "eta_min": 503
+              "eta_min": 488
             }
           ],
           "arrived": 0,
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T15:01:02.677654+00:00",
+        "updated_utc": "2026-12-18T15:16:28.387672+00:00",
         "version": 4,
         "stage": "quake"
       },
@@ -24670,7 +24670,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-18T15:01:16.844194+00:00",
+        "checked_utc": "2026-12-18T15:16:43.413283+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -25127,7 +25127,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T15:01:02.677654+00:00",
+          "as_of_utc": "2026-12-18T15:16:28.387672+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -25213,7 +25213,7 @@
                 "2026-12-18T17:10:54.751861+00:00"
               ],
               "status": "waiting",
-              "eta_min": 40
+              "eta_min": 24
             },
             {
               "id": "21414",
@@ -25228,7 +25228,7 @@
                 "2026-12-18T17:15:53.375626+00:00"
               ],
               "status": "waiting",
-              "eta_min": 45
+              "eta_min": 29
             },
             {
               "id": "52401",
@@ -25243,7 +25243,7 @@
                 "2026-12-18T17:47:27.415359+00:00"
               ],
               "status": "waiting",
-              "eta_min": 76
+              "eta_min": 61
             },
             {
               "id": "46413",
@@ -25258,7 +25258,7 @@
                 "2026-12-18T17:55:54.577266+00:00"
               ],
               "status": "waiting",
-              "eta_min": 85
+              "eta_min": 69
             },
             {
               "id": "52404",
@@ -25273,7 +25273,7 @@
                 "2026-12-18T18:10:59.460945+00:00"
               ],
               "status": "waiting",
-              "eta_min": 100
+              "eta_min": 85
             },
             {
               "id": "46408",
@@ -25288,7 +25288,7 @@
                 "2026-12-18T18:15:41.269115+00:00"
               ],
               "status": "waiting",
-              "eta_min": 105
+              "eta_min": 89
             },
             {
               "id": "52402",
@@ -25303,7 +25303,7 @@
                 "2026-12-18T18:41:01.227517+00:00"
               ],
               "status": "waiting",
-              "eta_min": 130
+              "eta_min": 115
             }
           ],
           "confirmed": 0,
@@ -25312,13 +25312,13 @@
           "next_due": {
             "buoy": "21420",
             "name": "SE of Miyazaki, Japan",
-            "eta_min": 40
+            "eta_min": 24
           }
         },
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T15:01:02.677654+00:00",
+          "as_of_utc": "2026-12-18T15:16:28.387672+00:00",
           "places": [
             {
               "name": "Adak",
@@ -25328,7 +25328,7 @@
               "predicted_arrival_h": 3.8,
               "predicted_arrival_utc": "2026-12-18T16:42:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 102
+              "eta_min": 86
             },
             {
               "name": "Wake Island",
@@ -25338,7 +25338,7 @@
               "predicted_arrival_h": 3.97,
               "predicted_arrival_utc": "2026-12-18T16:52:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 112
+              "eta_min": 96
             },
             {
               "name": "Guam",
@@ -25348,7 +25348,7 @@
               "predicted_arrival_h": 4.32,
               "predicted_arrival_utc": "2026-12-18T17:13:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 133
+              "eta_min": 117
             },
             {
               "name": "Midway",
@@ -25358,7 +25358,7 @@
               "predicted_arrival_h": 4.59,
               "predicted_arrival_utc": "2026-12-18T17:30:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 149
+              "eta_min": 134
             },
             {
               "name": "Unalaska",
@@ -25368,7 +25368,7 @@
               "predicted_arrival_h": 4.98,
               "predicted_arrival_utc": "2026-12-18T17:53:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 173
+              "eta_min": 157
             },
             {
               "name": "Kwajalein",
@@ -25378,7 +25378,7 @@
               "predicted_arrival_h": 5.51,
               "predicted_arrival_utc": "2026-12-18T18:25:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 204
+              "eta_min": 189
             },
             {
               "name": "Sand Point",
@@ -25388,7 +25388,7 @@
               "predicted_arrival_h": 5.65,
               "predicted_arrival_utc": "2026-12-18T18:33:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 213
+              "eta_min": 197
             },
             {
               "name": "Kodiak",
@@ -25398,7 +25398,7 @@
               "predicted_arrival_h": 6.61,
               "predicted_arrival_utc": "2026-12-18T19:31:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 270
+              "eta_min": 255
             },
             {
               "name": "Nawiliwili, Kauai",
@@ -25408,7 +25408,7 @@
               "predicted_arrival_h": 6.82,
               "predicted_arrival_utc": "2026-12-18T19:43:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 283
+              "eta_min": 267
             },
             {
               "name": "Sitka",
@@ -25418,7 +25418,7 @@
               "predicted_arrival_h": 7.05,
               "predicted_arrival_utc": "2026-12-18T19:57:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 297
+              "eta_min": 281
             },
             {
               "name": "Seward",
@@ -25428,7 +25428,7 @@
               "predicted_arrival_h": 7.09,
               "predicted_arrival_utc": "2026-12-18T20:00:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 299
+              "eta_min": 284
             },
             {
               "name": "Honolulu",
@@ -25438,7 +25438,7 @@
               "predicted_arrival_h": 7.12,
               "predicted_arrival_utc": "2026-12-18T20:01:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 301
+              "eta_min": 285
             },
             {
               "name": "Kahului",
@@ -25448,7 +25448,7 @@
               "predicted_arrival_h": 7.25,
               "predicted_arrival_utc": "2026-12-18T20:09:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 309
+              "eta_min": 293
             },
             {
               "name": "Hilo",
@@ -25458,7 +25458,7 @@
               "predicted_arrival_h": 7.44,
               "predicted_arrival_utc": "2026-12-18T20:21:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 320
+              "eta_min": 305
             },
             {
               "name": "La Push",
@@ -25468,7 +25468,7 @@
               "predicted_arrival_h": 8.83,
               "predicted_arrival_utc": "2026-12-18T21:44:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 404
+              "eta_min": 388
             },
             {
               "name": "Port Orford",
@@ -25478,7 +25478,7 @@
               "predicted_arrival_h": 8.93,
               "predicted_arrival_utc": "2026-12-18T21:50:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 410
+              "eta_min": 394
             },
             {
               "name": "Neah Bay",
@@ -25488,7 +25488,7 @@
               "predicted_arrival_h": 9.0,
               "predicted_arrival_utc": "2026-12-18T21:54:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 414
+              "eta_min": 398
             },
             {
               "name": "Westport",
@@ -25498,7 +25498,7 @@
               "predicted_arrival_h": 9.01,
               "predicted_arrival_utc": "2026-12-18T21:55:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 414
+              "eta_min": 399
             },
             {
               "name": "Newport",
@@ -25508,7 +25508,7 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 421
+              "eta_min": 405
             },
             {
               "name": "Astoria",
@@ -25518,7 +25518,7 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 422
+              "eta_min": 406
             },
             {
               "name": "Crescent City",
@@ -25528,7 +25528,7 @@
               "predicted_arrival_h": 9.15,
               "predicted_arrival_utc": "2026-12-18T22:03:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 423
+              "eta_min": 407
             },
             {
               "name": "Monterey",
@@ -25538,7 +25538,7 @@
               "predicted_arrival_h": 9.41,
               "predicted_arrival_utc": "2026-12-18T22:19:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 438
+              "eta_min": 423
             },
             {
               "name": "Pago Pago",
@@ -25548,7 +25548,7 @@
               "predicted_arrival_h": 9.63,
               "predicted_arrival_utc": "2026-12-18T22:32:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 452
+              "eta_min": 436
             },
             {
               "name": "San Francisco",
@@ -25558,7 +25558,7 @@
               "predicted_arrival_h": 9.68,
               "predicted_arrival_utc": "2026-12-18T22:35:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 455
+              "eta_min": 439
             },
             {
               "name": "Port Angeles",
@@ -25568,7 +25568,7 @@
               "predicted_arrival_h": 9.72,
               "predicted_arrival_utc": "2026-12-18T22:37:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 457
+              "eta_min": 441
             },
             {
               "name": "Port San Luis",
@@ -25578,7 +25578,7 @@
               "predicted_arrival_h": 9.76,
               "predicted_arrival_utc": "2026-12-18T22:40:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 459
+              "eta_min": 444
             },
             {
               "name": "Santa Monica",
@@ -25588,7 +25588,7 @@
               "predicted_arrival_h": 10.34,
               "predicted_arrival_utc": "2026-12-18T23:15:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 494
+              "eta_min": 479
             },
             {
               "name": "Los Angeles",
@@ -25598,7 +25598,7 @@
               "predicted_arrival_h": 10.44,
               "predicted_arrival_utc": "2026-12-18T23:21:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 500
+              "eta_min": 485
             },
             {
               "name": "San Diego",
@@ -25608,14 +25608,14 @@
               "predicted_arrival_h": 10.5,
               "predicted_arrival_utc": "2026-12-18T23:24:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 504
+              "eta_min": 488
             }
           ],
           "arrived": 0,
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T15:01:02.677654+00:00",
+        "updated_utc": "2026-12-18T15:16:28.387672+00:00",
         "version": 4,
         "stage": "quake"
       },
@@ -25625,7 +25625,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-18T15:01:16.845456+00:00",
+        "checked_utc": "2026-12-18T15:16:43.414503+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
