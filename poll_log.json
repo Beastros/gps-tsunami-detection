@@ -66299,10 +66299,17 @@
       "total_queued": 9,
       "pending": 0,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-18T12:31:29.806832+00:00",
+      "new_candidates": 0,
+      "total_queued": 9,
+      "pending": 0,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-18T12:16:19.399999+00:00",
-  "total_polls": 9778,
+  "last_updated": "2026-12-18T12:31:29.806832+00:00",
+  "total_polls": 9779,
   "recent_seismicity": [
     {
       "ts": "2026-07-01T12:08:29.986000+00:00",
