@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T20:31:02.927563+00:00",
+          "as_of_utc": "2026-12-18T20:46:23.228797+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T20:31:02.927563+00:00",
+          "as_of_utc": "2026-12-18T20:46:23.228797+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29302,8 +29302,8 @@
               "predicted_arrival_h": 3.78,
               "predicted_arrival_utc": "2026-12-18T16:41:33+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.052,
-              "status": "watching"
+              "peak_m": 0.058,
+              "status": "none_seen"
             },
             {
               "name": "Wake Island",
@@ -29324,7 +29324,7 @@
               "predicted_arrival_h": 4.28,
               "predicted_arrival_utc": "2026-12-18T17:11:33+00:00",
               "threshold_m": 0.111,
-              "peak_m": 0.079,
+              "peak_m": 0.081,
               "status": "watching"
             },
             {
@@ -29379,7 +29379,7 @@
               "predicted_arrival_h": 6.59,
               "predicted_arrival_utc": "2026-12-18T19:30:09+00:00",
               "threshold_m": 0.122,
-              "peak_m": 0.052,
+              "peak_m": 0.09,
               "status": "watching"
             },
             {
@@ -29423,7 +29423,7 @@
               "predicted_arrival_h": 7.1,
               "predicted_arrival_utc": "2026-12-18T20:00:45+00:00",
               "threshold_m": 0.104,
-              "peak_m": 0.053,
+              "peak_m": 0.054,
               "status": "watching"
             },
             {
@@ -29445,7 +29445,7 @@
               "predicted_arrival_h": 7.43,
               "predicted_arrival_utc": "2026-12-18T20:20:33+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.015,
+              "peak_m": 0.024,
               "status": "watching"
             },
             {
@@ -29456,7 +29456,7 @@
               "predicted_arrival_h": 8.82,
               "predicted_arrival_utc": "2026-12-18T21:43:57+00:00",
               "status": "waiting",
-              "eta_min": 73
+              "eta_min": 58
             },
             {
               "name": "Port Orford",
@@ -29466,7 +29466,7 @@
               "predicted_arrival_h": 8.91,
               "predicted_arrival_utc": "2026-12-18T21:49:21+00:00",
               "status": "waiting",
-              "eta_min": 78
+              "eta_min": 63
             },
             {
               "name": "Neah Bay",
@@ -29476,7 +29476,7 @@
               "predicted_arrival_h": 8.98,
               "predicted_arrival_utc": "2026-12-18T21:53:33+00:00",
               "status": "waiting",
-              "eta_min": 83
+              "eta_min": 67
             },
             {
               "name": "Westport",
@@ -29486,7 +29486,7 @@
               "predicted_arrival_h": 9.0,
               "predicted_arrival_utc": "2026-12-18T21:54:45+00:00",
               "status": "waiting",
-              "eta_min": 84
+              "eta_min": 68
             },
             {
               "name": "Newport",
@@ -29496,7 +29496,7 @@
               "predicted_arrival_h": 9.1,
               "predicted_arrival_utc": "2026-12-18T22:00:45+00:00",
               "status": "waiting",
-              "eta_min": 90
+              "eta_min": 74
             },
             {
               "name": "Astoria",
@@ -29506,7 +29506,7 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57+00:00",
               "status": "waiting",
-              "eta_min": 91
+              "eta_min": 76
             },
             {
               "name": "Crescent City",
@@ -29516,7 +29516,7 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33+00:00",
               "status": "waiting",
-              "eta_min": 92
+              "eta_min": 76
             },
             {
               "name": "Monterey",
@@ -29526,7 +29526,7 @@
               "predicted_arrival_h": 9.39,
               "predicted_arrival_utc": "2026-12-18T22:18:09+00:00",
               "status": "waiting",
-              "eta_min": 107
+              "eta_min": 92
             },
             {
               "name": "Pago Pago",
@@ -29536,7 +29536,7 @@
               "predicted_arrival_h": 9.59,
               "predicted_arrival_utc": "2026-12-18T22:30:09+00:00",
               "status": "waiting",
-              "eta_min": 119
+              "eta_min": 104
             },
             {
               "name": "San Francisco",
@@ -29546,7 +29546,7 @@
               "predicted_arrival_h": 9.67,
               "predicted_arrival_utc": "2026-12-18T22:34:57+00:00",
               "status": "waiting",
-              "eta_min": 124
+              "eta_min": 109
             },
             {
               "name": "Port Angeles",
@@ -29556,7 +29556,7 @@
               "predicted_arrival_h": 9.7,
               "predicted_arrival_utc": "2026-12-18T22:36:45+00:00",
               "status": "waiting",
-              "eta_min": 126
+              "eta_min": 110
             },
             {
               "name": "Port San Luis",
@@ -29566,7 +29566,7 @@
               "predicted_arrival_h": 9.75,
               "predicted_arrival_utc": "2026-12-18T22:39:45+00:00",
               "status": "waiting",
-              "eta_min": 129
+              "eta_min": 113
             },
             {
               "name": "Santa Monica",
@@ -29576,7 +29576,7 @@
               "predicted_arrival_h": 10.33,
               "predicted_arrival_utc": "2026-12-18T23:14:33+00:00",
               "status": "waiting",
-              "eta_min": 164
+              "eta_min": 148
             },
             {
               "name": "Los Angeles",
@@ -29586,7 +29586,7 @@
               "predicted_arrival_h": 10.42,
               "predicted_arrival_utc": "2026-12-18T23:19:57+00:00",
               "status": "waiting",
-              "eta_min": 169
+              "eta_min": 154
             },
             {
               "name": "San Diego",
@@ -29596,14 +29596,14 @@
               "predicted_arrival_h": 10.49,
               "predicted_arrival_utc": "2026-12-18T23:24:09+00:00",
               "status": "waiting",
-              "eta_min": 173
+              "eta_min": 158
             }
           ],
           "arrived": 0,
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T20:31:02.927563+00:00",
+        "updated_utc": "2026-12-18T20:46:23.228797+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29613,7 +29613,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-18T20:39:17.111220+00:00",
+        "checked_utc": "2026-12-18T20:54:50.558149+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29839,9 +29839,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T20:31:36.429923+00:00"
+        "probed_utc": "2026-12-18T20:47:00.609553+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T20:31:36.429944+00:00",
+      "retro_last_probe_utc": "2026-12-18T20:47:00.609576+00:00",
       "reprocess_requested": true,
       "nrt_reruns": 1,
       "prediction": {
@@ -33052,7 +33052,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T20:31:02.927563+00:00",
+          "as_of_utc": "2026-12-18T20:46:23.228797+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -33261,7 +33261,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-18T20:31:02.927563+00:00",
+          "as_of_utc": "2026-12-18T20:46:23.228797+00:00",
           "places": [
             {
               "name": "Adak",
@@ -33271,8 +33271,8 @@
               "predicted_arrival_h": 3.8,
               "predicted_arrival_utc": "2026-12-18T16:42:45.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.052,
-              "status": "watching"
+              "peak_m": 0.057,
+              "status": "none_seen"
             },
             {
               "name": "Wake Island",
@@ -33293,7 +33293,7 @@
               "predicted_arrival_h": 4.32,
               "predicted_arrival_utc": "2026-12-18T17:13:57.853000+00:00",
               "threshold_m": 0.111,
-              "peak_m": 0.079,
+              "peak_m": 0.081,
               "status": "watching"
             },
             {
@@ -33348,7 +33348,7 @@
               "predicted_arrival_h": 6.61,
               "predicted_arrival_utc": "2026-12-18T19:31:21.853000+00:00",
               "threshold_m": 0.122,
-              "peak_m": 0.052,
+              "peak_m": 0.09,
               "status": "watching"
             },
             {
@@ -33392,7 +33392,7 @@
               "predicted_arrival_h": 7.12,
               "predicted_arrival_utc": "2026-12-18T20:01:57.853000+00:00",
               "threshold_m": 0.104,
-              "peak_m": 0.053,
+              "peak_m": 0.054,
               "status": "watching"
             },
             {
@@ -33414,7 +33414,7 @@
               "predicted_arrival_h": 7.44,
               "predicted_arrival_utc": "2026-12-18T20:21:09.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.015,
+              "peak_m": 0.024,
               "status": "watching"
             },
             {
@@ -33425,7 +33425,7 @@
               "predicted_arrival_h": 8.83,
               "predicted_arrival_utc": "2026-12-18T21:44:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 74
+              "eta_min": 58
             },
             {
               "name": "Port Orford",
@@ -33435,7 +33435,7 @@
               "predicted_arrival_h": 8.93,
               "predicted_arrival_utc": "2026-12-18T21:50:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 80
+              "eta_min": 64
             },
             {
               "name": "Neah Bay",
@@ -33445,7 +33445,7 @@
               "predicted_arrival_h": 9.0,
               "predicted_arrival_utc": "2026-12-18T21:54:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 84
+              "eta_min": 68
             },
             {
               "name": "Westport",
@@ -33455,7 +33455,7 @@
               "predicted_arrival_h": 9.01,
               "predicted_arrival_utc": "2026-12-18T21:55:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 84
+              "eta_min": 69
             },
             {
               "name": "Newport",
@@ -33465,7 +33465,7 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 91
+              "eta_min": 76
             },
             {
               "name": "Astoria",
@@ -33475,7 +33475,7 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 92
+              "eta_min": 76
             },
             {
               "name": "Crescent City",
@@ -33485,7 +33485,7 @@
               "predicted_arrival_h": 9.15,
               "predicted_arrival_utc": "2026-12-18T22:03:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 93
+              "eta_min": 77
             },
             {
               "name": "Monterey",
@@ -33495,7 +33495,7 @@
               "predicted_arrival_h": 9.41,
               "predicted_arrival_utc": "2026-12-18T22:19:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 108
+              "eta_min": 93
             },
             {
               "name": "Pago Pago",
@@ -33505,7 +33505,7 @@
               "predicted_arrival_h": 9.63,
               "predicted_arrival_utc": "2026-12-18T22:32:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 122
+              "eta_min": 106
             },
             {
               "name": "San Francisco",
@@ -33515,7 +33515,7 @@
               "predicted_arrival_h": 9.68,
               "predicted_arrival_utc": "2026-12-18T22:35:33.853000+00:00",
               "status": "waiting",
-              "eta_min": 125
+              "eta_min": 109
             },
             {
               "name": "Port Angeles",
@@ -33525,7 +33525,7 @@
               "predicted_arrival_h": 9.72,
               "predicted_arrival_utc": "2026-12-18T22:37:57.853000+00:00",
               "status": "waiting",
-              "eta_min": 127
+              "eta_min": 112
             },
             {
               "name": "Port San Luis",
@@ -33535,7 +33535,7 @@
               "predicted_arrival_h": 9.76,
               "predicted_arrival_utc": "2026-12-18T22:40:21.853000+00:00",
               "status": "waiting",
-              "eta_min": 129
+              "eta_min": 114
             },
             {
               "name": "Santa Monica",
@@ -33545,7 +33545,7 @@
               "predicted_arrival_h": 10.34,
               "predicted_arrival_utc": "2026-12-18T23:15:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 164
+              "eta_min": 149
             },
             {
               "name": "Los Angeles",
@@ -33555,7 +33555,7 @@
               "predicted_arrival_h": 10.44,
               "predicted_arrival_utc": "2026-12-18T23:21:09.853000+00:00",
               "status": "waiting",
-              "eta_min": 170
+              "eta_min": 155
             },
             {
               "name": "San Diego",
@@ -33565,14 +33565,14 @@
               "predicted_arrival_h": 10.5,
               "predicted_arrival_utc": "2026-12-18T23:24:45.853000+00:00",
               "status": "waiting",
-              "eta_min": 174
+              "eta_min": 158
             }
           ],
           "arrived": 0,
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-18T20:31:02.927563+00:00",
+        "updated_utc": "2026-12-18T20:46:23.228797+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -33582,7 +33582,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-18T20:39:17.112467+00:00",
+        "checked_utc": "2026-12-18T20:54:50.559400+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -33751,12 +33751,70 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-18T18:20:50.378015+00:00"
+        "updated_utc": "2026-12-18T20:48:19.514961+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-18T18:20:50.379002+00:00",
+      "rinex_download_utc": "2026-12-18T20:48:19.515918+00:00",
+      "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
+      "detector_run_utc": "2026-12-18T20:54:49.446766+00:00",
+      "rinex_coverage_last_probe": {
+        "stations": [
+          "aira",
+          "guam",
+          "holb",
+          "mizu",
+          "mkea",
+          "pimo",
+          "tskb",
+          "usud"
+        ],
+        "n_stations": 8,
+        "days": [
+          {
+            "year": 2026,
+            "doy": 351,
+            "stations": [
+              "aira",
+              "guam",
+              "holb",
+              "mizu",
+              "mkea",
+              "pimo",
+              "tskb",
+              "usud"
+            ],
+            "n": 8
+          },
+          {
+            "year": 2026,
+            "doy": 352,
+            "stations": [
+              "aira",
+              "guam",
+              "holb",
+              "mizu",
+              "mkea",
+              "pimo",
+              "tskb",
+              "usud"
+            ],
+            "n": 8
+          },
+          {
+            "year": 2026,
+            "doy": 353,
+            "stations": [],
+            "n": 0
+          }
+        ],
+        "source": "probe",
+        "probed_utc": "2026-12-18T20:47:00.611580+00:00"
+      },
+      "retro_last_probe_utc": "2026-12-18T20:47:00.611592+00:00",
+      "reprocess_requested": true,
+      "nrt_reruns": 1,
       "prediction": {
-        "run_utc": "2026-12-18T18:31:51.295685+00:00",
+        "run_utc": "2026-12-18T20:54:43.772945+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -33764,7 +33822,7 @@
             "guam",
             "mkea"
           ],
-          "n_onsets": 0,
+          "n_onsets": 1,
           "tol_min": 20,
           "min_stations": 3,
           "top_k": 3,
@@ -33776,80 +33834,80 @@
           "version": "v7-links",
           "design_frozen": "2026-12-01",
           "detected": false,
-          "n_links": 236,
+          "n_links": 264,
           "n_stations": 8,
           "coverage": {
             "mkea": {
-              "links": 29,
-              "samples": 706,
+              "links": 31,
+              "samples": 1041,
               "d_min_km": 5350,
               "d_max_km": 6322,
               "t_min_h": 0.2,
-              "t_max_h": 4.6
+              "t_max_h": 6.6
             },
             "guam": {
-              "links": 28,
-              "samples": 634,
+              "links": 31,
+              "samples": 1172,
               "d_min_km": 2975,
               "d_max_km": 3845,
               "t_min_h": 0.2,
-              "t_max_h": 3.6
+              "t_max_h": 6.6
             },
             "holb": {
-              "links": 32,
-              "samples": 611,
+              "links": 37,
+              "samples": 944,
               "d_min_km": 5518,
               "d_max_km": 6513,
               "t_min_h": 0.2,
-              "t_max_h": 4.6
+              "t_max_h": 6.6
             },
             "mizu": {
-              "links": 30,
-              "samples": 749,
+              "links": 33,
+              "samples": 1061,
               "d_min_km": 301,
               "d_max_km": 1184,
               "t_min_h": 0.2,
-              "t_max_h": 4.6
+              "t_max_h": 6.6
             },
             "usud": {
-              "links": 29,
-              "samples": 706,
+              "links": 32,
+              "samples": 1012,
               "d_min_km": 692,
               "d_max_km": 1591,
               "t_min_h": 0.2,
-              "t_max_h": 4.6
+              "t_max_h": 6.6
             },
             "aira": {
-              "links": 29,
-              "samples": 553,
+              "links": 34,
+              "samples": 1080,
               "d_min_km": 1516,
-              "d_max_km": 2436,
+              "d_max_km": 2455,
               "t_min_h": 0.2,
-              "t_max_h": 3.6
+              "t_max_h": 6.6
             },
             "tskb": {
-              "links": 31,
-              "samples": 569,
-              "d_min_km": 660,
+              "links": 35,
+              "samples": 1076,
+              "d_min_km": 639,
               "d_max_km": 1504,
               "t_min_h": 0.2,
-              "t_max_h": 3.6
+              "t_max_h": 6.6
             },
             "pimo": {
-              "links": 28,
-              "samples": 871,
+              "links": 31,
+              "samples": 1207,
               "d_min_km": 4133,
               "d_max_km": 5192,
               "t_min_h": 0.2,
-              "t_max_h": 4.6
+              "t_max_h": 6.6
             }
           },
-          "z_rms_all": 1.09,
-          "links_in_window": 89,
-          "S": 1.544,
-          "speed_ms": 250.0,
-          "tau_min": 0.0,
-          "links_on_front": 25,
+          "z_rms_all": 1.135,
+          "links_in_window": 117,
+          "S": 1.96,
+          "speed_ms": 180.0,
+          "tau_min": 20.0,
+          "links_on_front": 26,
           "stations_on_front": [
             "aira",
             "guam",
@@ -33857,2076 +33915,2168 @@
             "tskb",
             "usud"
           ],
-          "front_samples": 234,
-          "first_front_h": 0.454,
+          "front_samples": 241,
+          "first_front_h": 0.887,
           "front_points": [
             [
-              14.42,
-              145.09,
-              3.521,
-              3301,
-              -1.48,
+              16.35,
+              144.98,
+              4.954,
+              3088,
+              -0.52,
               "guam"
             ],
             [
-              14.37,
-              145.11,
-              3.554,
-              3306,
-              0.94,
+              16.3,
+              145.03,
+              4.987,
+              3093,
+              -0.11,
               "guam"
             ],
             [
-              16.78,
-              144.2,
-              3.221,
-              3046,
-              -1.7,
+              16.25,
+              145.08,
+              5.021,
+              3098,
+              0.53,
               "guam"
             ],
             [
-              16.79,
-              144.26,
-              3.254,
-              3045,
-              0.59,
+              16.2,
+              145.13,
+              5.054,
+              3103,
+              1.21,
               "guam"
             ],
             [
-              16.79,
-              144.33,
-              3.287,
-              3044,
-              2.44,
+              16.15,
+              145.17,
+              5.087,
+              3108,
+              1.43,
               "guam"
             ],
             [
-              16.79,
-              144.39,
-              3.321,
-              3044,
-              2.9,
-              "guam"
-            ],
-            [
-              16.79,
-              144.46,
-              3.354,
-              3043,
-              2.02,
-              "guam"
-            ],
-            [
-              16.79,
-              144.52,
-              3.387,
-              3043,
-              0.45,
-              "guam"
-            ],
-            [
-              16.78,
-              144.59,
-              3.421,
-              3042,
-              -1.0,
-              "guam"
-            ],
-            [
-              16.78,
-              144.65,
-              3.454,
-              3042,
-              -1.63,
-              "guam"
-            ],
-            [
-              16.77,
-              144.72,
-              3.487,
-              3043,
-              -1.33,
-              "guam"
-            ],
-            [
-              16.77,
-              144.78,
-              3.521,
-              3043,
-              -0.62,
-              "guam"
-            ],
-            [
-              13.93,
-              147.35,
-              3.554,
-              3347,
-              -0.14,
-              "guam"
-            ],
-            [
-              39.78,
-              144.6,
-              0.454,
-              534,
-              -0.16,
-              "mizu"
-            ],
-            [
-              39.84,
-              144.6,
-              0.487,
-              528,
-              0.35,
-              "mizu"
-            ],
-            [
-              39.9,
-              144.6,
-              0.521,
-              522,
-              0.5,
-              "mizu"
-            ],
-            [
-              39.96,
-              144.6,
-              0.554,
-              515,
-              0.4,
-              "mizu"
-            ],
-            [
-              40.02,
-              144.61,
-              0.587,
-              509,
-              0.22,
-              "mizu"
-            ],
-            [
-              40.09,
-              144.61,
-              0.621,
-              503,
-              0.05,
-              "mizu"
-            ],
-            [
-              40.15,
-              144.62,
-              0.654,
-              497,
-              -0.08,
-              "mizu"
-            ],
-            [
-              40.21,
-              144.62,
-              0.687,
-              490,
-              -0.15,
-              "mizu"
-            ],
-            [
-              40.31,
-              140.21,
-              0.687,
-              736,
-              0.95,
-              "mizu"
-            ],
-            [
-              40.3,
-              140.27,
-              0.721,
-              733,
-              -0.08,
-              "mizu"
-            ],
-            [
-              40.28,
-              140.33,
-              0.754,
-              730,
-              -1.02,
-              "mizu"
-            ],
-            [
-              40.27,
-              140.39,
-              0.787,
-              727,
-              -1.51,
-              "mizu"
-            ],
-            [
-              40.25,
-              140.45,
-              0.821,
-              724,
-              -1.45,
-              "mizu"
-            ],
-            [
-              40.24,
-              140.51,
-              0.854,
-              721,
-              -1.08,
-              "mizu"
-            ],
-            [
-              40.22,
-              140.57,
-              0.887,
-              718,
-              -0.78,
-              "mizu"
-            ],
-            [
-              40.2,
-              140.62,
-              0.921,
-              715,
-              -0.5,
-              "mizu"
-            ],
-            [
-              40.19,
-              140.68,
-              0.954,
-              713,
-              0.18,
-              "mizu"
-            ],
-            [
-              38.24,
-              143.13,
-              0.687,
-              744,
-              1.1,
-              "mizu"
-            ],
-            [
-              38.3,
-              143.13,
-              0.721,
-              739,
-              1.2,
-              "mizu"
-            ],
-            [
-              38.36,
-              143.12,
-              0.754,
-              733,
-              0.99,
-              "mizu"
-            ],
-            [
-              38.41,
-              143.11,
-              0.787,
-              728,
-              0.54,
-              "mizu"
-            ],
-            [
-              38.47,
-              143.11,
-              0.821,
-              723,
-              -0.03,
-              "mizu"
-            ],
-            [
-              38.52,
-              143.1,
-              0.854,
-              718,
-              -0.49,
-              "mizu"
-            ],
-            [
-              38.58,
-              143.1,
-              0.887,
-              713,
-              -0.72,
-              "mizu"
-            ],
-            [
-              38.63,
-              143.1,
-              0.921,
-              708,
-              -0.74,
-              "mizu"
-            ],
-            [
-              40.87,
-              137.36,
-              0.887,
-              910,
+              16.1,
+              145.22,
+              5.121,
+              3113,
               0.78,
-              "mizu"
+              "guam"
             ],
             [
-              40.86,
-              137.47,
-              0.921,
-              902,
-              0.42,
-              "mizu"
+              16.05,
+              145.26,
+              5.154,
+              3119,
+              -0.55,
+              "guam"
             ],
             [
-              40.85,
-              137.58,
-              0.954,
-              894,
-              0.02,
-              "mizu"
+              16.0,
+              145.3,
+              5.187,
+              3124,
+              -1.68,
+              "guam"
             ],
             [
-              40.84,
-              137.69,
-              0.987,
-              887,
-              -0.09,
-              "mizu"
+              15.95,
+              145.35,
+              5.221,
+              3129,
+              -1.8,
+              "guam"
             ],
             [
-              40.83,
-              137.8,
-              1.021,
-              879,
+              15.9,
+              145.39,
+              5.254,
+              3135,
+              -0.74,
+              "guam"
+            ],
+            [
+              15.85,
+              145.42,
+              5.287,
+              3140,
+              0.82,
+              "guam"
+            ],
+            [
+              15.79,
+              145.46,
+              5.321,
+              3146,
+              1.93,
+              "guam"
+            ],
+            [
+              15.74,
+              145.5,
+              5.354,
+              3151,
+              2.01,
+              "guam"
+            ],
+            [
+              15.4,
+              141.53,
+              5.187,
+              3235,
+              1.44,
+              "guam"
+            ],
+            [
+              15.45,
+              141.59,
+              5.221,
+              3228,
+              2.15,
+              "guam"
+            ],
+            [
+              15.51,
+              141.64,
+              5.254,
+              3221,
+              2.28,
+              "guam"
+            ],
+            [
+              15.56,
+              141.69,
+              5.287,
+              3214,
+              1.36,
+              "guam"
+            ],
+            [
+              15.61,
+              141.74,
+              5.321,
+              3208,
+              -0.26,
+              "guam"
+            ],
+            [
+              15.66,
+              141.8,
+              5.354,
+              3201,
+              -1.61,
+              "guam"
+            ],
+            [
+              15.71,
+              141.85,
+              5.387,
+              3195,
+              -1.96,
+              "guam"
+            ],
+            [
+              15.75,
+              143.93,
+              5.054,
+              3164,
+              0.95,
+              "guam"
+            ],
+            [
+              15.79,
+              143.97,
+              5.087,
+              3158,
+              1.11,
+              "guam"
+            ],
+            [
+              15.84,
+              144.01,
+              5.121,
+              3153,
+              0.43,
+              "guam"
+            ],
+            [
+              15.88,
+              144.05,
+              5.154,
+              3147,
+              -0.53,
+              "guam"
+            ],
+            [
+              15.93,
+              144.09,
+              5.187,
+              3142,
+              -1.27,
+              "guam"
+            ],
+            [
+              15.97,
+              144.13,
+              5.221,
+              3137,
+              -1.58,
+              "guam"
+            ],
+            [
+              16.01,
+              144.18,
+              5.254,
+              3132,
+              -1.41,
+              "guam"
+            ],
+            [
+              16.06,
+              144.22,
+              5.287,
+              3126,
+              -0.72,
+              "guam"
+            ],
+            [
+              15.03,
+              147.2,
+              5.154,
+              3225,
+              -0.8,
+              "guam"
+            ],
+            [
+              14.97,
+              147.23,
+              5.187,
+              3231,
+              -1.34,
+              "guam"
+            ],
+            [
+              14.92,
+              147.26,
+              5.221,
+              3237,
+              -1.13,
+              "guam"
+            ],
+            [
+              14.87,
+              147.29,
+              5.254,
+              3243,
               0.06,
+              "guam"
+            ],
+            [
+              14.81,
+              147.33,
+              5.287,
+              3249,
+              1.45,
+              "guam"
+            ],
+            [
+              14.76,
+              147.35,
+              5.321,
+              3255,
+              1.91,
+              "guam"
+            ],
+            [
+              14.7,
+              147.38,
+              5.354,
+              3261,
+              1.07,
+              "guam"
+            ],
+            [
+              14.64,
+              147.41,
+              5.387,
+              3267,
+              -0.27,
+              "guam"
+            ],
+            [
+              14.59,
+              147.44,
+              5.421,
+              3273,
+              -1.08,
+              "guam"
+            ],
+            [
+              14.53,
+              147.47,
+              5.454,
+              3280,
+              -1.05,
+              "guam"
+            ],
+            [
+              14.47,
+              147.5,
+              5.487,
+              3286,
+              -0.56,
+              "guam"
+            ],
+            [
+              14.42,
+              147.52,
+              5.521,
+              3293,
+              -0.0,
+              "guam"
+            ],
+            [
+              14.36,
+              147.55,
+              5.554,
+              3299,
+              0.57,
+              "guam"
+            ],
+            [
+              14.3,
+              147.58,
+              5.587,
+              3305,
+              1.1,
+              "guam"
+            ],
+            [
+              11.94,
+              143.25,
+              5.721,
+              3592,
+              0.68,
+              "guam"
+            ],
+            [
+              12.01,
+              143.27,
+              5.754,
+              3584,
+              0.86,
+              "guam"
+            ],
+            [
+              12.07,
+              143.29,
+              5.787,
+              3577,
+              0.2,
+              "guam"
+            ],
+            [
+              12.14,
+              143.3,
+              5.821,
+              3570,
+              -0.97,
+              "guam"
+            ],
+            [
+              12.2,
+              143.32,
+              5.854,
+              3562,
+              -1.95,
+              "guam"
+            ],
+            [
+              12.27,
+              143.33,
+              5.887,
+              3555,
+              -2.0,
+              "guam"
+            ],
+            [
+              12.33,
+              143.35,
+              5.921,
+              3548,
+              -0.9,
+              "guam"
+            ],
+            [
+              12.39,
+              143.37,
+              5.954,
+              3541,
+              0.74,
+              "guam"
+            ],
+            [
+              40.61,
+              144.71,
+              0.887,
+              448,
+              -0.26,
               "mizu"
             ],
             [
-              40.82,
-              137.9,
-              1.054,
-              872,
-              0.09,
-              "mizu"
-            ],
-            [
-              40.8,
-              138.01,
-              1.087,
-              865,
-              -0.22,
-              "mizu"
-            ],
-            [
-              40.79,
-              138.11,
-              1.121,
-              859,
+              40.68,
+              144.73,
+              0.921,
+              441,
               -0.61,
               "mizu"
             ],
             [
-              36.54,
-              141.88,
-              0.921,
-              963,
-              -4.53,
+              40.75,
+              144.75,
+              0.954,
+              433,
+              -0.75,
               "mizu"
             ],
             [
-              36.45,
-              141.89,
-              0.954,
-              971,
-              -7.24,
+              40.82,
+              144.78,
+              0.987,
+              425,
+              -0.7,
+              "mizu"
+            ],
+            [
+              40.89,
+              144.81,
+              1.021,
+              417,
+              -0.5,
+              "mizu"
+            ],
+            [
+              40.97,
+              144.84,
+              1.054,
+              409,
+              -0.25,
+              "mizu"
+            ],
+            [
+              41.04,
+              144.87,
+              1.087,
+              401,
+              -0.01,
+              "mizu"
+            ],
+            [
+              39.99,
+              141.16,
+              1.254,
+              696,
+              -1.05,
+              "mizu"
+            ],
+            [
+              39.97,
+              141.21,
+              1.287,
+              695,
+              0.58,
+              "mizu"
+            ],
+            [
+              39.95,
+              141.26,
+              1.321,
+              693,
+              1.38,
+              "mizu"
+            ],
+            [
+              39.92,
+              141.31,
+              1.354,
+              692,
+              1.23,
+              "mizu"
+            ],
+            [
+              39.89,
+              141.36,
+              1.387,
+              691,
+              0.67,
+              "mizu"
+            ],
+            [
+              39.87,
+              141.4,
+              1.421,
+              690,
+              0.4,
+              "mizu"
+            ],
+            [
+              39.84,
+              141.45,
+              1.454,
+              690,
+              0.76,
+              "mizu"
+            ],
+            [
+              39.81,
+              141.49,
+              1.487,
+              689,
+              1.34,
+              "mizu"
+            ],
+            [
+              39.78,
+              141.54,
+              1.521,
+              689,
+              1.35,
+              "mizu"
+            ],
+            [
+              39.76,
+              141.59,
+              1.554,
+              688,
+              0.46,
+              "mizu"
+            ],
+            [
+              39.11,
+              143.11,
+              1.221,
+              662,
+              0.33,
+              "mizu"
+            ],
+            [
+              39.16,
+              143.12,
+              1.254,
+              657,
+              0.25,
+              "mizu"
+            ],
+            [
+              39.21,
+              143.13,
+              1.287,
+              652,
+              0.02,
+              "mizu"
+            ],
+            [
+              39.26,
+              143.14,
+              1.321,
+              647,
+              -0.4,
+              "mizu"
+            ],
+            [
+              39.31,
+              143.14,
+              1.354,
+              642,
+              -0.82,
+              "mizu"
+            ],
+            [
+              39.36,
+              143.15,
+              1.387,
+              637,
+              -0.88,
+              "mizu"
+            ],
+            [
+              39.41,
+              143.17,
+              1.421,
+              632,
+              -0.46,
+              "mizu"
+            ],
+            [
+              39.46,
+              143.18,
+              1.454,
+              626,
+              0.2,
+              "mizu"
+            ],
+            [
+              40.62,
+              138.91,
+              1.421,
+              809,
+              0.56,
+              "mizu"
+            ],
+            [
+              40.6,
+              138.99,
+              1.454,
+              804,
+              1.42,
+              "mizu"
+            ],
+            [
+              40.58,
+              139.06,
+              1.487,
+              800,
+              1.87,
+              "mizu"
+            ],
+            [
+              40.56,
+              139.14,
+              1.521,
+              796,
+              1.45,
+              "mizu"
+            ],
+            [
+              40.54,
+              139.21,
+              1.554,
+              792,
+              0.24,
+              "mizu"
+            ],
+            [
+              40.51,
+              139.29,
+              1.587,
+              788,
+              -1.04,
+              "mizu"
+            ],
+            [
+              40.49,
+              139.36,
+              1.621,
+              784,
+              -1.55,
+              "mizu"
+            ],
+            [
+              40.47,
+              139.43,
+              1.654,
+              781,
+              -1.11,
+              "mizu"
+            ],
+            [
+              40.44,
+              139.49,
+              1.687,
+              777,
+              -0.37,
               "mizu"
             ],
             [
               36.36,
-              141.91,
-              0.987,
-              979,
-              -6.51,
+              141.01,
+              1.754,
+              1019,
+              0.0,
               "mizu"
             ],
             [
               36.27,
-              141.93,
-              1.021,
-              987,
-              -3.34,
+              141.02,
+              1.787,
+              1028,
+              -0.86,
               "mizu"
             ],
             [
-              36.18,
-              141.95,
-              1.054,
-              996,
-              0.3,
+              36.17,
+              141.02,
+              1.821,
+              1037,
+              -1.06,
               "mizu"
             ],
             [
-              36.08,
-              141.96,
-              1.087,
-              1005,
-              3.04,
+              36.07,
+              141.03,
+              1.854,
+              1046,
+              -0.74,
               "mizu"
             ],
             [
-              35.98,
-              141.98,
-              1.121,
-              1014,
-              4.15,
-              "mizu"
-            ],
-            [
-              35.88,
-              142.0,
-              1.154,
-              1024,
-              3.65,
-              "mizu"
-            ],
-            [
-              35.77,
-              142.02,
-              1.187,
-              1034,
-              2.27,
-              "mizu"
-            ],
-            [
-              35.66,
-              142.05,
-              1.221,
-              1044,
-              0.93,
-              "mizu"
-            ],
-            [
-              35.54,
-              142.07,
-              1.254,
+              35.97,
+              141.04,
+              1.887,
               1055,
-              0.17,
+              -0.25,
               "mizu"
             ],
             [
-              38.31,
-              140.76,
-              0.787,
-              855,
-              -0.71,
+              35.86,
+              141.05,
+              1.921,
+              1065,
+              0.09,
               "mizu"
             ],
             [
-              38.26,
-              140.77,
-              0.821,
-              859,
-              -0.35,
+              35.75,
+              141.06,
+              1.954,
+              1076,
+              0.25,
               "mizu"
             ],
             [
-              38.21,
-              140.78,
-              0.854,
-              863,
-              0.2,
+              35.64,
+              141.07,
+              1.987,
+              1086,
+              0.46,
               "mizu"
             ],
             [
-              38.15,
-              140.8,
-              0.887,
-              867,
-              0.87,
+              35.52,
+              141.08,
+              2.021,
+              1097,
+              0.82,
               "mizu"
             ],
             [
-              38.1,
-              140.81,
-              0.921,
-              871,
-              1.51,
+              38.93,
+              137.97,
+              1.687,
+              981,
+              1.08,
               "mizu"
             ],
             [
-              38.04,
-              140.82,
-              0.954,
-              875,
-              1.78,
-              "mizu"
-            ],
-            [
-              37.99,
-              140.83,
-              0.987,
-              879,
+              38.98,
+              138.04,
+              1.721,
+              974,
               1.5,
               "mizu"
             ],
             [
-              37.93,
-              140.84,
-              1.021,
-              884,
-              0.79,
+              39.03,
+              138.1,
+              1.754,
+              966,
+              1.18,
               "mizu"
             ],
             [
-              37.88,
-              140.85,
-              1.054,
-              888,
-              -0.1,
+              39.07,
+              138.16,
+              1.787,
+              959,
+              0.29,
               "mizu"
             ],
             [
-              37.82,
-              140.86,
-              1.087,
-              893,
-              -1.0,
+              39.12,
+              138.22,
+              1.821,
+              952,
+              -0.54,
               "mizu"
             ],
             [
-              37.76,
-              140.86,
-              1.121,
-              898,
-              -1.72,
+              39.16,
+              138.29,
+              1.854,
+              944,
+              -0.9,
               "mizu"
             ],
             [
-              37.7,
-              140.87,
-              1.154,
-              902,
-              -1.98,
+              39.2,
+              138.35,
+              1.887,
+              937,
+              -0.95,
               "mizu"
             ],
             [
-              37.88,
-              136.76,
-              1.121,
-              1137,
-              -0.78,
+              39.24,
+              138.41,
+              1.921,
+              930,
+              -0.97,
               "mizu"
             ],
             [
-              37.95,
-              136.84,
-              1.154,
-              1126,
-              -0.78,
-              "mizu"
-            ],
-            [
-              38.03,
-              136.92,
-              1.187,
-              1116,
-              -0.39,
-              "mizu"
-            ],
-            [
-              38.1,
-              137.0,
-              1.221,
-              1105,
-              0.2,
-              "mizu"
-            ],
-            [
-              38.17,
-              137.08,
-              1.254,
-              1095,
-              0.69,
-              "mizu"
-            ],
-            [
-              38.24,
-              137.15,
-              1.287,
-              1085,
-              0.83,
-              "mizu"
-            ],
-            [
-              38.31,
-              137.22,
-              1.321,
-              1075,
-              0.61,
-              "mizu"
-            ],
-            [
-              37.77,
-              142.1,
-              0.787,
-              836,
-              0.67,
+              36.75,
+              133.87,
+              2.654,
+              1414,
+              -0.04,
               "usud"
             ],
             [
-              37.84,
-              142.11,
-              0.821,
-              828,
-              0.1,
-              "usud"
-            ],
-            [
-              37.91,
-              142.13,
-              0.854,
-              820,
-              -0.22,
-              "usud"
-            ],
-            [
-              37.99,
-              142.16,
-              0.887,
-              812,
-              -0.12,
-              "usud"
-            ],
-            [
-              38.07,
-              142.18,
-              0.921,
-              803,
-              0.2,
-              "usud"
-            ],
-            [
-              38.15,
-              142.21,
-              0.954,
-              795,
-              0.24,
-              "usud"
-            ],
-            [
-              38.23,
-              142.24,
-              0.987,
-              786,
-              -0.34,
-              "usud"
-            ],
-            [
-              38.31,
-              142.27,
-              1.021,
-              777,
-              -1.27,
-              "usud"
-            ],
-            [
-              37.31,
-              138.21,
-              1.054,
-              1087,
-              1.11,
-              "usud"
-            ],
-            [
-              37.29,
-              138.26,
-              1.087,
-              1086,
-              2.11,
-              "usud"
-            ],
-            [
-              37.27,
-              138.31,
-              1.121,
-              1084,
-              2.22,
-              "usud"
-            ],
-            [
-              37.25,
-              138.37,
-              1.154,
-              1083,
-              1.42,
-              "usud"
-            ],
-            [
-              37.23,
-              138.42,
-              1.187,
-              1081,
-              0.17,
-              "usud"
-            ],
-            [
-              37.21,
-              138.47,
-              1.221,
-              1080,
-              -0.88,
-              "usud"
-            ],
-            [
-              37.19,
-              138.52,
-              1.254,
-              1079,
-              -1.36,
-              "usud"
-            ],
-            [
-              37.16,
-              138.57,
-              1.287,
-              1078,
-              -1.35,
-              "usud"
-            ],
-            [
-              37.14,
-              138.62,
-              1.321,
+              36.67,
+              139.32,
+              1.854,
               1077,
-              -1.11,
+              0.47,
               "usud"
             ],
             [
-              37.11,
-              138.66,
-              1.354,
-              1076,
-              -0.86,
+              36.64,
+              139.36,
+              1.887,
+              1077,
+              0.47,
               "usud"
             ],
             [
-              36.07,
-              140.45,
-              1.054,
-              1073,
-              0.02,
+              36.61,
+              139.4,
+              1.921,
+              1078,
+              -0.23,
               "usud"
             ],
             [
-              36.12,
-              140.46,
-              1.087,
-              1068,
-              0.01,
+              36.57,
+              139.44,
+              1.954,
+              1079,
+              -0.6,
               "usud"
             ],
             [
-              36.18,
-              140.46,
-              1.121,
-              1063,
-              -0.05,
+              36.53,
+              139.48,
+              1.987,
+              1080,
+              -0.08,
               "usud"
             ],
             [
-              36.23,
-              140.46,
-              1.154,
-              1058,
-              0.02,
-              "usud"
-            ],
-            [
-              36.28,
-              140.47,
-              1.187,
-              1053,
-              0.19,
-              "usud"
-            ],
-            [
-              36.33,
-              140.47,
-              1.221,
-              1048,
-              0.12,
-              "usud"
-            ],
-            [
-              36.39,
-              140.48,
-              1.254,
-              1042,
-              -0.32,
-              "usud"
-            ],
-            [
-              36.44,
-              140.48,
-              1.287,
-              1037,
-              -0.77,
-              "usud"
-            ],
-            [
-              37.88,
-              135.75,
-              1.187,
-              1205,
-              -0.17,
-              "usud"
-            ],
-            [
-              37.87,
-              135.84,
-              1.221,
-              1200,
-              0.53,
-              "usud"
-            ],
-            [
-              37.85,
-              135.93,
-              1.254,
-              1195,
-              1.11,
-              "usud"
-            ],
-            [
-              37.84,
-              136.01,
-              1.287,
-              1191,
-              1.02,
-              "usud"
-            ],
-            [
-              37.82,
-              136.09,
-              1.321,
-              1186,
-              0.28,
-              "usud"
-            ],
-            [
-              37.8,
-              136.17,
-              1.354,
-              1182,
-              -0.56,
-              "usud"
-            ],
-            [
-              37.78,
-              136.25,
-              1.387,
-              1178,
-              -0.94,
-              "usud"
-            ],
-            [
-              37.77,
-              136.33,
-              1.421,
-              1174,
-              -0.66,
-              "usud"
-            ],
-            [
-              37.75,
-              136.41,
-              1.454,
-              1170,
-              0.05,
-              "usud"
-            ],
-            [
-              34.68,
-              138.37,
-              1.287,
-              1306,
-              -0.12,
-              "usud"
-            ],
-            [
-              34.62,
-              138.38,
-              1.321,
-              1311,
-              0.05,
-              "usud"
-            ],
-            [
-              34.56,
-              138.38,
-              1.354,
-              1317,
-              0.33,
-              "usud"
-            ],
-            [
-              34.49,
-              138.39,
-              1.387,
-              1322,
-              0.66,
-              "usud"
-            ],
-            [
-              34.43,
-              138.4,
-              1.421,
-              1328,
+              36.5,
+              139.51,
+              2.021,
+              1082,
               0.82,
               "usud"
             ],
             [
-              34.36,
-              138.41,
-              1.454,
-              1333,
-              0.58,
+              36.46,
+              139.55,
+              2.054,
+              1083,
+              1.1,
               "usud"
             ],
             [
-              34.29,
-              138.42,
-              1.487,
-              1339,
-              -0.06,
+              36.42,
+              139.59,
+              2.087,
+              1084,
+              0.56,
               "usud"
             ],
             [
-              34.23,
-              138.43,
-              1.521,
-              1345,
-              -0.71,
+              36.39,
+              139.63,
+              2.121,
+              1086,
+              -0.12,
               "usud"
             ],
             [
-              34.15,
-              138.44,
-              1.554,
-              1351,
-              -0.83,
+              36.35,
+              139.66,
+              2.154,
+              1087,
+              -0.26,
               "usud"
             ],
             [
-              34.08,
-              138.45,
-              1.587,
-              1358,
-              -0.21,
-              "usud"
-            ],
-            [
-              34.01,
-              138.46,
-              1.621,
-              1364,
-              0.62,
-              "usud"
-            ],
-            [
-              33.93,
-              138.47,
-              1.654,
-              1371,
-              0.84,
-              "usud"
-            ],
-            [
-              33.85,
-              138.48,
+              37.09,
+              140.66,
               1.687,
-              1378,
-              0.19,
+              969,
+              -0.42,
               "usud"
             ],
             [
-              35.65,
-              135.17,
-              1.421,
-              1410,
-              -0.49,
+              37.14,
+              140.68,
+              1.721,
+              962,
+              -1.27,
               "usud"
             ],
             [
-              35.7,
-              135.22,
-              1.454,
-              1402,
-              0.14,
+              37.2,
+              140.71,
+              1.754,
+              956,
+              -1.66,
               "usud"
             ],
             [
-              35.76,
-              135.28,
-              1.487,
-              1394,
-              0.72,
+              37.26,
+              140.73,
+              1.787,
+              949,
+              -1.5,
               "usud"
             ],
             [
-              35.81,
-              135.33,
-              1.521,
-              1387,
-              0.84,
+              37.32,
+              140.76,
+              1.821,
+              943,
+              -0.94,
               "usud"
             ],
             [
-              35.86,
-              135.39,
-              1.554,
-              1379,
-              0.4,
+              37.38,
+              140.79,
+              1.854,
+              936,
+              -0.31,
               "usud"
             ],
             [
-              35.91,
-              135.44,
-              1.587,
-              1371,
-              -0.21,
+              37.44,
+              140.82,
+              1.887,
+              929,
+              0.09,
               "usud"
             ],
             [
-              35.96,
-              135.5,
-              1.621,
-              1364,
-              -0.49,
+              37.5,
+              140.85,
+              1.921,
+              922,
+              0.22,
               "usud"
             ],
             [
-              36.01,
-              135.55,
-              1.654,
-              1357,
-              -0.28,
+              37.42,
+              137.32,
+              1.921,
+              1135,
+              -0.16,
               "usud"
             ],
             [
-              32.02,
-              126.62,
-              2.387,
-              2261,
+              37.39,
+              137.37,
+              1.954,
+              1133,
+              1.36,
+              "usud"
+            ],
+            [
+              37.36,
+              137.43,
+              1.987,
+              1132,
+              2.21,
+              "usud"
+            ],
+            [
+              37.34,
+              137.48,
+              2.021,
+              1131,
+              1.47,
+              "usud"
+            ],
+            [
+              37.31,
+              137.54,
+              2.054,
+              1130,
+              -0.32,
+              "usud"
+            ],
+            [
+              37.28,
+              137.59,
+              2.087,
+              1129,
+              -1.61,
+              "usud"
+            ],
+            [
+              37.25,
+              137.64,
+              2.121,
+              1128,
+              -1.45,
+              "usud"
+            ],
+            [
+              37.22,
+              137.69,
+              2.154,
+              1127,
+              -0.44,
+              "usud"
+            ],
+            [
+              37.19,
+              137.73,
+              2.187,
+              1126,
+              0.22,
+              "usud"
+            ],
+            [
+              37.16,
+              137.78,
+              2.221,
+              1126,
+              0.18,
+              "usud"
+            ],
+            [
+              36.59,
+              136.29,
+              2.121,
+              1265,
+              -0.57,
+              "usud"
+            ],
+            [
+              36.63,
+              136.34,
+              2.154,
+              1259,
+              -1.28,
+              "usud"
+            ],
+            [
+              36.66,
+              136.39,
+              2.187,
+              1253,
+              -1.24,
+              "usud"
+            ],
+            [
+              36.69,
+              136.44,
+              2.221,
+              1247,
+              -0.52,
+              "usud"
+            ],
+            [
+              36.73,
+              136.5,
+              2.254,
+              1241,
+              0.54,
+              "usud"
+            ],
+            [
+              36.76,
+              136.55,
+              2.287,
+              1235,
+              1.57,
+              "usud"
+            ],
+            [
+              36.79,
+              136.6,
+              2.321,
+              1230,
+              2.14,
+              "usud"
+            ],
+            [
+              36.82,
+              136.65,
+              2.354,
+              1224,
+              1.72,
+              "usud"
+            ],
+            [
+              33.16,
+              128.53,
+              3.354,
+              2043,
               0.01,
               "aira"
             ],
             [
-              32.08,
-              126.69,
-              2.421,
-              2252,
-              0.29,
+              33.19,
+              128.6,
+              3.387,
+              2037,
+              0.48,
               "aira"
             ],
             [
-              32.13,
-              126.76,
-              2.454,
-              2243,
-              0.64,
+              33.21,
+              128.66,
+              3.421,
+              2031,
+              0.75,
               "aira"
             ],
             [
-              32.19,
-              126.83,
-              2.487,
-              2234,
-              0.52,
-              "aira"
-            ],
-            [
-              32.24,
-              126.9,
-              2.521,
-              2225,
-              -0.0,
-              "aira"
-            ],
-            [
-              32.29,
-              126.97,
-              2.554,
-              2217,
-              -0.36,
-              "aira"
-            ],
-            [
-              32.34,
-              127.04,
-              2.587,
-              2208,
-              -0.3,
-              "aira"
-            ],
-            [
-              32.71,
-              132.02,
-              1.887,
-              1846,
-              0.7,
-              "aira"
-            ],
-            [
-              32.67,
-              132.07,
-              1.921,
-              1846,
-              0.56,
-              "aira"
-            ],
-            [
-              32.64,
-              132.11,
-              1.954,
-              1846,
-              0.21,
-              "aira"
-            ],
-            [
-              32.6,
-              132.15,
-              1.987,
-              1847,
-              -0.0,
-              "aira"
-            ],
-            [
-              32.57,
-              132.2,
-              2.021,
-              1847,
-              0.09,
-              "aira"
-            ],
-            [
-              32.53,
-              132.24,
-              2.054,
-              1847,
-              0.24,
-              "aira"
-            ],
-            [
-              32.49,
-              132.28,
-              2.087,
-              1848,
-              0.02,
-              "aira"
-            ],
-            [
-              32.45,
-              132.32,
-              2.121,
-              1848,
-              -0.81,
-              "aira"
-            ],
-            [
-              32.42,
-              132.36,
-              2.154,
-              1849,
-              -1.98,
-              "aira"
-            ],
-            [
-              32.38,
-              132.4,
-              2.187,
-              1850,
-              -2.67,
-              "aira"
-            ],
-            [
-              32.34,
-              132.44,
-              2.221,
-              1851,
-              -2.12,
-              "aira"
-            ],
-            [
-              33.42,
-              133.5,
-              1.721,
-              1695,
-              -0.78,
-              "aira"
-            ],
-            [
-              33.49,
-              133.52,
-              1.754,
-              1688,
-              -0.77,
-              "aira"
-            ],
-            [
-              33.56,
-              133.55,
-              1.787,
-              1680,
-              -0.51,
-              "aira"
-            ],
-            [
-              33.63,
-              133.59,
-              1.821,
-              1672,
-              -0.02,
-              "aira"
-            ],
-            [
-              33.71,
-              133.62,
-              1.854,
-              1664,
-              0.61,
-              "aira"
-            ],
-            [
-              33.78,
-              133.66,
-              1.887,
-              1655,
-              1.2,
-              "aira"
-            ],
-            [
-              33.86,
-              133.7,
-              1.921,
-              1647,
-              1.33,
-              "aira"
-            ],
-            [
-              33.94,
-              133.74,
-              1.954,
-              1638,
-              0.65,
-              "aira"
-            ],
-            [
-              33.29,
-              130.04,
-              1.987,
-              1930,
-              0.42,
-              "aira"
-            ],
-            [
-              33.27,
-              130.09,
-              2.021,
-              1928,
-              -0.4,
+              33.23,
+              128.72,
+              3.454,
+              2025,
+              0.69,
               "aira"
             ],
             [
               33.25,
-              130.15,
-              2.054,
-              1926,
-              -0.59,
+              128.79,
+              3.487,
+              2019,
+              0.37,
               "aira"
             ],
             [
-              33.22,
-              130.2,
-              2.087,
-              1925,
-              0.58,
-              "aira"
-            ],
-            [
-              33.2,
-              130.25,
-              2.121,
-              1923,
-              2.3,
-              "aira"
-            ],
-            [
-              33.17,
-              130.3,
-              2.154,
-              1922,
-              2.9,
-              "aira"
-            ],
-            [
-              33.14,
-              130.35,
-              2.187,
-              1921,
-              1.68,
-              "aira"
-            ],
-            [
-              33.11,
-              130.39,
-              2.221,
-              1920,
-              -0.48,
-              "aira"
-            ],
-            [
-              33.09,
-              130.44,
-              2.254,
-              1919,
-              -2.08,
-              "aira"
-            ],
-            [
-              33.06,
-              130.49,
-              2.287,
-              1918,
-              -2.32,
-              "aira"
-            ],
-            [
-              28.52,
+              33.27,
               128.85,
-              2.721,
-              2397,
-              -0.84,
+              3.521,
+              2013,
+              0.12,
               "aira"
             ],
             [
-              28.63,
-              128.88,
-              2.754,
-              2386,
-              -0.69,
-              "aira"
-            ],
-            [
-              28.74,
+              33.29,
               128.91,
-              2.787,
-              2374,
-              -0.01,
+              3.554,
+              2007,
+              0.27,
               "aira"
             ],
             [
-              32.46,
-              129.15,
-              2.154,
-              2054,
-              0.63,
+              33.3,
+              128.98,
+              3.587,
+              2002,
+              0.76,
               "aira"
             ],
             [
-              32.49,
-              129.19,
-              2.187,
-              2049,
-              -0.5,
+              30.95,
+              133.5,
+              3.121,
+              1909,
+              -1.46,
               "aira"
             ],
             [
-              32.53,
-              129.23,
-              2.221,
-              2043,
-              -1.35,
+              30.89,
+              133.54,
+              3.154,
+              1912,
+              -1.03,
               "aira"
             ],
             [
-              32.56,
-              129.27,
-              2.254,
-              2038,
+              30.82,
+              133.58,
+              3.187,
+              1916,
+              0.35,
+              "aira"
+            ],
+            [
+              30.75,
+              133.62,
+              3.221,
+              1920,
+              1.88,
+              "aira"
+            ],
+            [
+              30.68,
+              133.66,
+              3.254,
+              1924,
+              2.46,
+              "aira"
+            ],
+            [
+              30.61,
+              133.7,
+              3.287,
+              1928,
+              1.69,
+              "aira"
+            ],
+            [
+              30.54,
+              133.75,
+              3.321,
+              1932,
+              0.2,
+              "aira"
+            ],
+            [
+              30.46,
+              133.79,
+              3.354,
+              1936,
+              -0.9,
+              "aira"
+            ],
+            [
+              30.39,
+              133.84,
+              3.387,
+              1941,
+              -1.08,
+              "aira"
+            ],
+            [
+              30.31,
+              133.88,
+              3.421,
+              1945,
+              -0.67,
+              "aira"
+            ],
+            [
+              30.23,
+              133.93,
+              3.454,
+              1950,
+              -0.37,
+              "aira"
+            ],
+            [
+              30.14,
+              133.98,
+              3.487,
+              1955,
+              -0.42,
+              "aira"
+            ],
+            [
+              30.06,
+              134.02,
+              3.521,
+              1960,
+              -0.54,
+              "aira"
+            ],
+            [
+              32.17,
+              131.45,
+              3.154,
+              1927,
+              1.05,
+              "aira"
+            ],
+            [
+              32.13,
+              131.48,
+              3.187,
+              1928,
+              0.14,
+              "aira"
+            ],
+            [
+              32.09,
+              131.51,
+              3.221,
+              1930,
+              -0.71,
+              "aira"
+            ],
+            [
+              32.05,
+              131.54,
+              3.254,
+              1931,
               -1.43,
               "aira"
             ],
             [
-              32.6,
-              129.31,
-              2.287,
-              2032,
-              -0.96,
+              32.01,
+              131.56,
+              3.287,
+              1933,
+              -2.01,
               "aira"
             ],
             [
-              32.63,
-              129.36,
-              2.321,
-              2027,
-              -0.19,
+              31.96,
+              131.59,
+              3.321,
+              1935,
+              -2.09,
               "aira"
             ],
             [
-              32.66,
-              129.4,
-              2.354,
-              2021,
-              0.79,
+              31.92,
+              131.62,
+              3.354,
+              1937,
+              -1.14,
               "aira"
             ],
             [
-              32.7,
-              129.44,
-              2.387,
-              2016,
-              1.69,
+              31.88,
+              131.65,
+              3.387,
+              1938,
+              0.69,
               "aira"
             ],
             [
-              37.52,
-              143.64,
-              0.721,
-              796,
-              0.93,
-              "tskb"
+              31.84,
+              131.67,
+              3.421,
+              1940,
+              2.31,
+              "aira"
             ],
             [
-              37.59,
-              143.65,
-              0.754,
-              789,
-              1.16,
-              "tskb"
+              31.79,
+              131.7,
+              3.454,
+              1942,
+              2.58,
+              "aira"
             ],
             [
-              37.66,
-              143.67,
-              0.787,
-              781,
-              0.75,
-              "tskb"
+              31.75,
+              131.73,
+              3.487,
+              1944,
+              1.36,
+              "aira"
             ],
             [
-              37.73,
-              143.69,
-              0.821,
-              773,
-              -0.18,
-              "tskb"
+              29.65,
+              126.86,
+              3.954,
+              2430,
+              -0.09,
+              "aira"
             ],
             [
-              37.81,
-              143.71,
-              0.854,
-              765,
-              -1.06,
-              "tskb"
+              29.74,
+              126.92,
+              3.987,
+              2418,
+              0.12,
+              "aira"
             ],
             [
-              37.88,
-              143.73,
-              0.887,
-              757,
-              -1.4,
-              "tskb"
+              29.83,
+              126.98,
+              4.021,
+              2407,
+              0.26,
+              "aira"
             ],
             [
-              37.96,
-              143.76,
-              0.921,
-              748,
+              29.92,
+              127.04,
+              4.054,
+              2396,
+              0.35,
+              "aira"
+            ],
+            [
+              30.01,
+              127.09,
+              4.087,
+              2385,
+              0.41,
+              "aira"
+            ],
+            [
+              30.1,
+              127.15,
+              4.121,
+              2374,
+              0.37,
+              "aira"
+            ],
+            [
+              30.54,
+              129.43,
+              3.554,
+              2190,
+              0.63,
+              "aira"
+            ],
+            [
+              30.6,
+              129.45,
+              3.587,
+              2184,
+              0.15,
+              "aira"
+            ],
+            [
+              30.66,
+              129.46,
+              3.621,
+              2178,
+              -0.28,
+              "aira"
+            ],
+            [
+              30.72,
+              129.48,
+              3.654,
+              2172,
+              -0.59,
+              "aira"
+            ],
+            [
+              30.77,
+              129.5,
+              3.687,
+              2166,
+              -0.81,
+              "aira"
+            ],
+            [
+              30.83,
+              129.52,
+              3.721,
+              2160,
+              -1.02,
+              "aira"
+            ],
+            [
+              30.88,
+              129.54,
+              3.754,
+              2154,
               -1.21,
+              "aira"
+            ],
+            [
+              30.94,
+              129.55,
+              3.787,
+              2149,
+              -1.2,
+              "aira"
+            ],
+            [
+              33.24,
+              130.5,
+              3.121,
+              1903,
+              1.2,
+              "aira"
+            ],
+            [
+              33.25,
+              130.55,
+              3.154,
+              1899,
+              0.55,
+              "aira"
+            ],
+            [
+              33.27,
+              130.61,
+              3.187,
+              1894,
+              -0.43,
+              "aira"
+            ],
+            [
+              33.28,
+              130.66,
+              3.221,
+              1889,
+              -0.94,
+              "aira"
+            ],
+            [
+              33.3,
+              130.71,
+              3.254,
+              1884,
+              -0.68,
+              "aira"
+            ],
+            [
+              33.31,
+              130.77,
+              3.287,
+              1880,
+              -0.17,
+              "aira"
+            ],
+            [
+              33.32,
+              130.82,
+              3.321,
+              1875,
+              -0.09,
+              "aira"
+            ],
+            [
+              33.33,
+              130.88,
+              3.354,
+              1870,
+              -0.38,
+              "aira"
+            ],
+            [
+              34.13,
+              126.07,
+              3.687,
+              2151,
+              7.23,
+              "aira"
+            ],
+            [
+              34.04,
+              126.09,
+              3.721,
+              2155,
+              6.07,
+              "aira"
+            ],
+            [
+              33.96,
+              126.11,
+              3.754,
+              2159,
+              4.77,
+              "aira"
+            ],
+            [
+              33.87,
+              126.13,
+              3.787,
+              2164,
+              3.13,
+              "aira"
+            ],
+            [
+              33.78,
+              126.15,
+              3.821,
+              2168,
+              1.09,
+              "aira"
+            ],
+            [
+              30.48,
+              135.78,
+              3.221,
+              1830,
+              -0.02,
+              "aira"
+            ],
+            [
+              30.58,
+              135.73,
+              3.254,
+              1824,
+              0.28,
+              "aira"
+            ],
+            [
+              30.66,
+              135.68,
+              3.287,
+              1817,
+              0.31,
+              "aira"
+            ],
+            [
+              38.71,
+              144.1,
+              1.221,
+              660,
+              1.08,
               "tskb"
             ],
             [
-              38.03,
-              143.78,
-              0.954,
-              739,
-              -0.74,
+              36.49,
+              134.66,
+              2.454,
+              1379,
+              1.25,
               "tskb"
             ],
             [
-              37.36,
-              139.69,
-              0.954,
-              997,
-              -0.14,
+              36.55,
+              134.78,
+              2.487,
+              1367,
+              0.48,
               "tskb"
             ],
             [
-              37.34,
-              139.75,
-              0.987,
-              995,
-              0.6,
+              36.6,
+              134.89,
+              2.521,
+              1355,
+              -1.02,
               "tskb"
             ],
             [
-              37.32,
-              139.8,
-              1.021,
-              994,
-              1.31,
+              36.66,
+              135.0,
+              2.554,
+              1344,
+              -2.16,
               "tskb"
             ],
             [
-              37.3,
-              139.85,
-              1.054,
-              993,
-              1.69,
+              36.77,
+              140.79,
+              1.721,
+              991,
+              -1.39,
               "tskb"
             ],
             [
-              37.28,
-              139.91,
-              1.087,
+              36.74,
+              140.83,
+              1.754,
               992,
+              -1.02,
+              "tskb"
+            ],
+            [
+              36.7,
+              140.87,
+              1.787,
+              994,
+              -0.63,
+              "tskb"
+            ],
+            [
+              36.67,
+              140.91,
+              1.821,
+              995,
+              -0.42,
+              "tskb"
+            ],
+            [
+              36.64,
+              140.95,
+              1.854,
+              996,
+              -0.29,
+              "tskb"
+            ],
+            [
+              36.6,
+              140.99,
+              1.887,
+              997,
+              0.06,
+              "tskb"
+            ],
+            [
+              36.57,
+              141.03,
+              1.921,
+              999,
+              0.73,
+              "tskb"
+            ],
+            [
+              36.53,
+              141.07,
+              1.954,
+              1001,
               1.46,
               "tskb"
             ],
             [
-              37.26,
-              139.96,
-              1.121,
-              991,
-              0.55,
+              36.49,
+              141.1,
+              1.987,
+              1002,
+              1.79,
               "tskb"
             ],
             [
-              37.23,
-              140.01,
-              1.154,
-              990,
-              -0.65,
+              36.46,
+              141.14,
+              2.021,
+              1004,
+              1.44,
               "tskb"
             ],
             [
-              37.21,
-              140.06,
-              1.187,
-              989,
-              -1.44,
+              36.86,
+              142.21,
+              1.587,
+              918,
+              1.71,
+              "tskb"
+            ],
+            [
+              36.91,
+              142.23,
+              1.621,
+              912,
+              1.19,
+              "tskb"
+            ],
+            [
+              36.97,
+              142.25,
+              1.654,
+              906,
+              0.58,
+              "tskb"
+            ],
+            [
+              37.02,
+              142.27,
+              1.687,
+              899,
+              0.08,
+              "tskb"
+            ],
+            [
+              37.08,
+              142.3,
+              1.721,
+              893,
+              -0.48,
+              "tskb"
+            ],
+            [
+              37.13,
+              142.32,
+              1.754,
+              887,
+              -1.31,
               "tskb"
             ],
             [
               37.19,
-              140.11,
-              1.221,
-              988,
-              -1.37,
+              142.35,
+              1.787,
+              880,
+              -2.12,
               "tskb"
             ],
             [
-              37.16,
-              140.16,
-              1.254,
-              988,
-              -0.66,
+              37.25,
+              142.37,
+              1.821,
+              873,
+              -2.23,
               "tskb"
             ],
             [
-              35.91,
-              142.05,
-              0.987,
-              1018,
-              -1.83,
+              37.53,
+              138.72,
+              1.787,
+              1039,
+              -0.11,
               "tskb"
             ],
             [
-              35.96,
-              142.05,
-              1.021,
-              1013,
-              -2.07,
+              37.51,
+              138.78,
+              1.821,
+              1037,
+              -0.62,
               "tskb"
             ],
             [
-              36.02,
-              142.05,
-              1.054,
-              1008,
-              -0.87,
+              37.48,
+              138.84,
+              1.854,
+              1036,
+              -0.58,
               "tskb"
             ],
             [
-              36.07,
-              142.06,
-              1.087,
-              1002,
-              1.22,
+              37.45,
+              138.9,
+              1.887,
+              1035,
+              0.15,
               "tskb"
             ],
             [
-              36.12,
-              142.06,
-              1.121,
-              997,
-              2.8,
+              37.42,
+              138.95,
+              1.921,
+              1034,
+              1.04,
               "tskb"
             ],
             [
-              36.17,
-              142.06,
-              1.154,
-              992,
-              2.76,
+              37.4,
+              139.01,
+              1.954,
+              1033,
+              1.36,
               "tskb"
             ],
             [
-              36.23,
-              142.07,
-              1.187,
-              986,
-              1.28,
-              "tskb"
-            ],
-            [
-              36.28,
-              142.07,
-              1.221,
-              981,
-              -0.44,
-              "tskb"
-            ],
-            [
-              37.98,
-              137.06,
-              1.087,
-              1110,
-              0.77,
-              "tskb"
-            ],
-            [
-              37.97,
-              137.16,
-              1.121,
-              1105,
-              0.46,
-              "tskb"
-            ],
-            [
-              37.95,
-              137.25,
-              1.154,
-              1099,
-              0.16,
-              "tskb"
-            ],
-            [
-              37.93,
-              137.35,
-              1.187,
-              1094,
-              0.16,
-              "tskb"
-            ],
-            [
-              37.92,
-              137.44,
-              1.221,
-              1090,
-              0.37,
-              "tskb"
-            ],
-            [
-              37.9,
-              137.53,
-              1.254,
-              1085,
-              0.36,
-              "tskb"
-            ],
-            [
-              37.88,
-              137.61,
-              1.287,
-              1081,
-              -0.15,
-              "tskb"
-            ],
-            [
-              37.86,
-              137.7,
-              1.321,
-              1077,
-              -0.92,
-              "tskb"
-            ],
-            [
-              37.84,
-              137.78,
-              1.354,
-              1073,
-              -1.36,
-              "tskb"
-            ],
-            [
-              34.83,
-              139.93,
-              1.187,
-              1216,
-              -0.84,
-              "tskb"
-            ],
-            [
-              34.77,
-              139.94,
-              1.221,
-              1221,
-              -0.8,
-              "tskb"
-            ],
-            [
-              34.71,
-              139.95,
-              1.254,
-              1226,
-              -0.01,
-              "tskb"
-            ],
-            [
-              34.65,
-              139.96,
-              1.287,
-              1232,
-              0.97,
-              "tskb"
-            ],
-            [
-              34.59,
-              139.96,
-              1.321,
-              1237,
-              1.27,
-              "tskb"
-            ],
-            [
-              34.53,
-              139.97,
-              1.354,
-              1243,
-              0.57,
-              "tskb"
-            ],
-            [
-              34.46,
-              139.98,
-              1.387,
-              1249,
-              -0.52,
-              "tskb"
-            ],
-            [
-              34.4,
-              139.99,
-              1.421,
-              1255,
-              -1.13,
-              "tskb"
-            ],
-            [
-              34.33,
-              140.0,
-              1.454,
-              1261,
-              -0.9,
-              "tskb"
-            ],
-            [
-              34.26,
-              140.0,
-              1.487,
-              1267,
-              -0.14,
-              "tskb"
-            ],
-            [
-              34.19,
-              140.01,
-              1.521,
-              1274,
-              0.54,
-              "tskb"
-            ],
-            [
-              34.12,
-              140.02,
-              1.554,
-              1280,
-              0.81,
-              "tskb"
-            ],
-            [
-              34.05,
-              140.03,
-              1.587,
-              1287,
-              0.76,
-              "tskb"
-            ],
-            [
-              35.53,
-              136.56,
-              1.354,
-              1333,
-              -0.24,
-              "tskb"
-            ],
-            [
-              35.59,
-              136.62,
-              1.387,
-              1325,
-              -0.14,
-              "tskb"
-            ],
-            [
-              35.65,
-              136.68,
-              1.421,
-              1316,
-              0.26,
-              "tskb"
-            ],
-            [
-              35.71,
-              136.74,
-              1.454,
-              1308,
-              0.72,
-              "tskb"
-            ],
-            [
-              35.76,
-              136.8,
-              1.487,
-              1299,
+              37.37,
+              139.07,
+              1.987,
+              1032,
               0.83,
               "tskb"
             ],
             [
-              35.82,
-              136.86,
-              1.521,
-              1291,
-              0.41,
+              37.34,
+              139.12,
+              2.021,
+              1031,
+              -0.13,
               "tskb"
             ],
             [
-              35.87,
-              136.92,
-              1.554,
-              1283,
-              -0.23,
+              37.31,
+              139.17,
+              2.054,
+              1031,
+              -0.87,
+              "tskb"
+            ],
+            [
+              37.28,
+              139.22,
+              2.087,
+              1030,
+              -0.95,
+              "tskb"
+            ],
+            [
+              36.5,
+              137.71,
+              2.021,
+              1184,
+              0.81,
+              "tskb"
+            ],
+            [
+              36.53,
+              137.76,
+              2.054,
+              1178,
+              0.87,
+              "tskb"
+            ],
+            [
+              36.57,
+              137.82,
+              2.087,
+              1172,
+              0.28,
+              "tskb"
+            ],
+            [
+              36.61,
+              137.87,
+              2.121,
+              1165,
+              -0.26,
+              "tskb"
+            ],
+            [
+              36.64,
+              137.93,
+              2.154,
+              1159,
+              -0.15,
+              "tskb"
+            ],
+            [
+              36.67,
+              137.98,
+              2.187,
+              1153,
+              0.46,
+              "tskb"
+            ],
+            [
+              36.71,
+              138.04,
+              2.221,
+              1147,
+              0.88,
+              "tskb"
+            ],
+            [
+              36.74,
+              138.09,
+              2.254,
+              1142,
+              0.69,
               "tskb"
             ]
           ],
-          "p_value": 0.8209,
-          "reason": "not significant (p=0.821)"
+          "p_value": 0.607,
+          "reason": "not significant (p=0.607)"
         },
         "onsets_post_h": {
           "mkea": [
             [
-              -12.821,
-              2.33
+              -12.771,
+              2.06
+            ],
+            [
+              -9.663,
+              2.09
+            ],
+            [
+              -9.004,
+              3.17
             ],
             [
               -8.688,
-              3.41
-            ],
-            [
-              -8.313,
-              2.33
-            ],
-            [
-              -8.171,
-              4.49
+              2.9
             ],
             [
               -7.454,
               2.21
             ],
             [
-              -7.146,
-              3.32
+              -7.154,
+              3.5
             ],
             [
               -6.979,
-              3.28
+              3.57
             ],
             [
-              -2.988,
-              2.3
+              -2.996,
+              2.48
+            ],
+            [
+              3.554,
+              2.12
             ]
           ],
           "guam": [
             [
-              -11.438,
-              2.83
+              -11.454,
+              3.87
             ],
             [
-              -8.604,
-              2.44
-            ],
-            [
-              -8.363,
-              2.89
-            ],
-            [
-              -7.929,
-              2.57
-            ],
-            [
-              -7.588,
-              2.57
-            ],
-            [
-              -4.579,
-              2.13
+              -8.221,
+              2.27
             ]
           ],
           "holb": [
             [
-              -11.596,
-              2.4
+              -11.588,
+              2.34
             ],
             [
-              -10.513,
-              2.35
+              -8.929,
+              2.27
             ],
             [
-              -8.946,
-              2.77
-            ],
-            [
-              -8.679,
-              2.11
-            ],
-            [
-              -8.313,
-              2.84
-            ],
-            [
-              -7.629,
-              2.38
-            ],
-            [
-              -6.204,
-              2.63
-            ],
-            [
-              -5.663,
-              2.67
-            ],
-            [
-              -5.013,
-              3.64
-            ],
-            [
-              -4.654,
-              3.09
-            ],
-            [
-              -4.271,
-              4.33
-            ],
-            [
-              -4.054,
+              -8.804,
               2.81
             ],
             [
-              -3.446,
-              6.04
+              -8.529,
+              2.38
             ],
             [
-              -2.821,
-              4.32
+              -8.188,
+              8.33
             ],
             [
-              -2.438,
-              4.48
+              -7.671,
+              7.02
             ],
             [
-              -2.079,
-              3.62
+              -7.013,
+              3.54
+            ],
+            [
+              -6.471,
+              5.92
+            ],
+            [
+              -5.829,
+              6.81
+            ],
+            [
+              -5.196,
+              3.81
+            ],
+            [
+              -4.563,
+              2.81
+            ],
+            [
+              -4.196,
+              3.03
+            ],
+            [
+              -4.004,
+              5.76
+            ],
+            [
+              -3.554,
+              11.13
+            ],
+            [
+              -3.188,
+              3.12
+            ],
+            [
+              -2.896,
+              2.86
+            ],
+            [
+              -2.396,
+              3.78
+            ],
+            [
+              -2.046,
+              3.78
             ],
             [
               0.054,
-              3.47
+              3.52
             ],
             [
               0.329,
-              4.66
+              4.96
             ],
             [
-              1.071,
-              2.75
+              1.504,
+              2.62
             ],
             [
-              1.729,
-              4.35
+              1.737,
+              3.49
             ],
             [
-              2.121,
-              4.1
+              2.104,
+              5.91
             ],
             [
-              2.604,
-              2.4
+              2.412,
+              3.81
             ],
             [
-              4.071,
-              2.78
+              2.596,
+              2.35
             ],
             [
-              4.237,
-              3.57
+              2.837,
+              2.59
+            ],
+            [
+              3.104,
+              3.31
+            ],
+            [
+              3.721,
+              4.86
+            ],
+            [
+              4.037,
+              9.51
+            ],
+            [
+              4.262,
+              4.81
+            ],
+            [
+              5.121,
+              7.04
+            ],
+            [
+              5.421,
+              5.72
+            ],
+            [
+              5.954,
+              3.08
+            ],
+            [
+              6.254,
+              5.18
+            ],
+            [
+              6.996,
+              2.13
             ]
           ],
           "mizu": [
             [
-              -12.071,
-              2.37
+              -9.988,
+              2.61
             ],
             [
-              -8.638,
-              2.74
+              -8.646,
+              2.83
             ],
             [
-              -7.388,
-              4.77
+              -7.979,
+              2.27
             ],
             [
-              -6.104,
-              2.71
+              -7.371,
+              3.9
             ],
             [
-              -5.171,
-              2.8
+              -6.088,
+              2.34
             ],
             [
-              -5.054,
-              2.91
+              -5.046,
+              2.47
             ],
             [
-              -4.829,
-              3.06
+              -4.813,
+              2.57
             ],
             [
-              -4.513,
-              7.54
+              -4.504,
+              6.34
+            ],
+            [
+              4.887,
+              2.55
             ]
           ],
           "usud": [
@@ -35952,7 +36102,7 @@
             ],
             [
               -7.154,
-              3.43
+              3.44
             ],
             [
               -6.454,
@@ -35960,75 +36110,83 @@
             ],
             [
               -6.113,
-              5.54
+              5.55
             ]
           ],
           "aira": [],
           "tskb": [],
           "pimo": [
             [
-              -10.963,
-              3.01
+              -10.913,
+              2.34
             ],
             [
-              -9.729,
-              2.4
+              -9.754,
+              3.22
             ],
             [
-              -9.504,
-              2.2
+              -9.554,
+              2.87
             ],
             [
-              -8.963,
-              2.96
+              -8.971,
+              3.79
             ],
             [
-              -7.588,
-              3.16
+              -7.604,
+              3.98
             ],
             [
-              -7.071,
-              2.25
+              -7.096,
+              2.83
             ],
             [
-              -6.779,
-              3.6
+              -6.796,
+              4.53
             ],
             [
-              -6.588,
-              2.47
+              -6.154,
+              2.61
             ],
             [
-              -4.988,
+              -5.229,
+              2.18
+            ],
+            [
+              -5.021,
+              3.13
+            ],
+            [
+              -4.604,
+              2.65
+            ],
+            [
+              -4.404,
+              2.57
+            ],
+            [
+              -3.763,
+              2.78
+            ],
+            [
+              -2.879,
+              3.45
+            ],
+            [
+              -2.463,
               2.49
             ],
             [
-              -4.579,
-              2.11
+              -2.246,
+              2.86
             ],
             [
-              -3.738,
-              2.21
+              -1.871,
+              2.4
             ],
             [
-              -2.846,
-              2.75
-            ],
-            [
-              -2.663,
-              2.33
-            ],
-            [
-              -2.138,
-              2.28
-            ],
-            [
-              -1.571,
-              2.3
-            ],
-            [
-              -1.446,
-              2.51
+              -1.588,
+              3.15
             ]
           ]
         },
@@ -36044,126 +36202,111 @@
         ],
         "onset_summary": {
           "mkea": {
-            "n_triggers": 8,
-            "noise_tecu": 0.1875,
+            "n_triggers": 9,
+            "noise_tecu": 0.1736,
             "triggers": [
               {
-                "time": "2026-12-18T00:05:30+00:00",
-                "dur_min": 9.5,
-                "snr": 2.330289150204852
+                "time": "2026-12-18T00:08:30+00:00",
+                "dur_min": 6.5,
+                "snr": 2.0620007042383977
+              },
+              {
+                "time": "2026-12-18T03:15:00+00:00",
+                "dur_min": 3.0,
+                "snr": 2.0942764705848864
+              },
+              {
+                "time": "2026-12-18T03:54:30+00:00",
+                "dur_min": 10.0,
+                "snr": 3.1655906790497057
               },
               {
                 "time": "2026-12-18T04:13:30+00:00",
-                "dur_min": 12.5,
-                "snr": 3.4122365319404375
-              },
-              {
-                "time": "2026-12-18T04:36:00+00:00",
-                "dur_min": 4.0,
-                "snr": 2.3341616046843856
-              },
-              {
-                "time": "2026-12-18T04:44:30+00:00",
-                "dur_min": 10.0,
-                "snr": 4.490951866263733
+                "dur_min": 12.0,
+                "snr": 2.896703950085208
               },
               {
                 "time": "2026-12-18T05:27:30+00:00",
                 "dur_min": 4.0,
-                "snr": 2.2135700928347872
+                "snr": 2.208971497823026
               }
             ]
           },
           "guam": {
-            "n_triggers": 6,
-            "noise_tecu": 0.2356,
+            "n_triggers": 2,
+            "noise_tecu": 0.295,
             "triggers": [
               {
-                "time": "2026-12-18T01:28:30+00:00",
-                "dur_min": 6.0,
-                "snr": 2.831156938458213
+                "time": "2026-12-18T01:27:30+00:00",
+                "dur_min": 7.5,
+                "snr": 3.8688952604021365
               },
               {
-                "time": "2026-12-18T04:18:30+00:00",
-                "dur_min": 8.0,
-                "snr": 2.4358814105179825
-              },
-              {
-                "time": "2026-12-18T04:33:00+00:00",
-                "dur_min": 17.0,
-                "snr": 2.889946869087366
-              },
-              {
-                "time": "2026-12-18T04:59:00+00:00",
-                "dur_min": 6.0,
-                "snr": 2.5694317947086303
-              },
-              {
-                "time": "2026-12-18T05:19:30+00:00",
-                "dur_min": 4.0,
-                "snr": 2.5651095016950567
+                "time": "2026-12-18T04:41:30+00:00",
+                "dur_min": 6.5,
+                "snr": 2.265252995858887
               }
             ]
           },
           "holb": {
-            "n_triggers": 24,
-            "noise_tecu": 0.0672,
+            "n_triggers": 35,
+            "noise_tecu": 0.0646,
             "triggers": [
               {
-                "time": "2026-12-18T01:19:00+00:00",
+                "time": "2026-12-18T01:19:30+00:00",
+                "dur_min": 4.5,
+                "snr": 2.343749681531334
+              },
+              {
+                "time": "2026-12-18T03:59:00+00:00",
                 "dur_min": 5.5,
-                "snr": 2.400151625834931
+                "snr": 2.2670764280465767
               },
               {
-                "time": "2026-12-18T02:24:00+00:00",
-                "dur_min": 3.5,
-                "snr": 2.349155835349571
+                "time": "2026-12-18T04:06:30+00:00",
+                "dur_min": 11.5,
+                "snr": 2.808287390953181
               },
               {
-                "time": "2026-12-18T03:58:00+00:00",
-                "dur_min": 7.5,
-                "snr": 2.770251589419167
-              },
-              {
-                "time": "2026-12-18T04:14:00+00:00",
+                "time": "2026-12-18T04:23:00+00:00",
                 "dur_min": 3.0,
-                "snr": 2.1090536046690547
+                "snr": 2.3800470548203836
               },
               {
-                "time": "2026-12-18T04:36:00+00:00",
-                "dur_min": 12.5,
-                "snr": 2.838270253543993
+                "time": "2026-12-18T04:43:30+00:00",
+                "dur_min": 29.0,
+                "snr": 8.328249042962371
               }
             ]
           },
           "mizu": {
-            "n_triggers": 8,
-            "noise_tecu": 0.108,
+            "n_triggers": 9,
+            "noise_tecu": 0.1289,
             "triggers": [
               {
-                "time": "2026-12-18T00:50:30+00:00",
-                "dur_min": 4.5,
-                "snr": 2.3717732432360066
+                "time": "2026-12-18T02:55:30+00:00",
+                "dur_min": 7.0,
+                "snr": 2.609221489804353
               },
               {
-                "time": "2026-12-18T04:16:30+00:00",
+                "time": "2026-12-18T04:16:00+00:00",
                 "dur_min": 5.5,
-                "snr": 2.7430981772958014
+                "snr": 2.829772563229298
               },
               {
-                "time": "2026-12-18T05:31:30+00:00",
-                "dur_min": 10.5,
-                "snr": 4.773670390515989
+                "time": "2026-12-18T04:56:00+00:00",
+                "dur_min": 4.0,
+                "snr": 2.2730575489584544
               },
               {
-                "time": "2026-12-18T06:48:30+00:00",
-                "dur_min": 7.5,
-                "snr": 2.709881987246183
+                "time": "2026-12-18T05:32:30+00:00",
+                "dur_min": 10.0,
+                "snr": 3.9000795492641367
               },
               {
-                "time": "2026-12-18T07:44:30+00:00",
-                "dur_min": 3.5,
-                "snr": 2.804551683704397
+                "time": "2026-12-18T06:49:30+00:00",
+                "dur_min": 6.0,
+                "snr": 2.3388924457396603
               }
             ]
           },
@@ -36174,27 +36317,27 @@
               {
                 "time": "2026-12-18T02:24:00+00:00",
                 "dur_min": 6.0,
-                "snr": 2.69637624624937
+                "snr": 2.696393449481455
               },
               {
                 "time": "2026-12-18T03:32:00+00:00",
                 "dur_min": 4.5,
-                "snr": 2.273170018468984
+                "snr": 2.2731771155390237
               },
               {
                 "time": "2026-12-18T03:59:30+00:00",
                 "dur_min": 13.5,
-                "snr": 3.1617365358068907
+                "snr": 3.162165532396811
               },
               {
                 "time": "2026-12-18T04:51:30+00:00",
                 "dur_min": 15.0,
-                "snr": 3.258108569350848
+                "snr": 3.259101280277183
               },
               {
                 "time": "2026-12-18T05:21:30+00:00",
                 "dur_min": 6.0,
-                "snr": 2.356512495072603
+                "snr": 2.3576936064528207
               }
             ]
           },
@@ -36209,38 +36352,38 @@
             "triggers": []
           },
           "pimo": {
-            "n_triggers": 16,
-            "noise_tecu": 0.188,
+            "n_triggers": 18,
+            "noise_tecu": 0.1497,
             "triggers": [
               {
-                "time": "2026-12-18T01:57:00+00:00",
+                "time": "2026-12-18T02:00:00+00:00",
+                "dur_min": 6.0,
+                "snr": 2.34404693377411
+              },
+              {
+                "time": "2026-12-18T03:09:30+00:00",
+                "dur_min": 10.0,
+                "snr": 3.218084072824592
+              },
+              {
+                "time": "2026-12-18T03:21:30+00:00",
                 "dur_min": 8.0,
-                "snr": 3.011146674459931
+                "snr": 2.873200689271573
               },
               {
-                "time": "2026-12-18T03:11:00+00:00",
-                "dur_min": 5.5,
-                "snr": 2.4038774869090522
+                "time": "2026-12-18T03:56:30+00:00",
+                "dur_min": 20.0,
+                "snr": 3.793132861469742
               },
               {
-                "time": "2026-12-18T03:24:30+00:00",
-                "dur_min": 4.0,
-                "snr": 2.2017879971144843
-              },
-              {
-                "time": "2026-12-18T03:57:00+00:00",
-                "dur_min": 16.5,
-                "snr": 2.9644750026182463
-              },
-              {
-                "time": "2026-12-18T05:19:30+00:00",
-                "dur_min": 14.0,
-                "snr": 3.155485216827383
+                "time": "2026-12-18T05:18:30+00:00",
+                "dur_min": 16.0,
+                "snr": 3.976836318877079
               }
             ]
           }
         },
-        "lb_pairs_total": 0,
+        "lb_pairs_total": 1,
         "lb_pairs_in_window": 0,
         "kp": null,
         "kp_disturbed": false,
@@ -36254,64 +36397,80 @@
           "guam": [],
           "holb": [
             {
-              "time": "2026-12-18T14:35:30+00:00",
-              "post_h": 1.68,
-              "dtec_max_tecu_min": 0.0767,
-              "noise_std": 0.012,
-              "snr_dtec": 6.4
-            },
-            {
-              "time": "2026-12-18T14:43:00+00:00",
-              "post_h": 1.8,
-              "dtec_max_tecu_min": 0.0779,
-              "noise_std": 0.012,
-              "snr_dtec": 6.5
-            },
-            {
-              "time": "2026-12-18T14:59:00+00:00",
-              "post_h": 2.07,
-              "dtec_max_tecu_min": 0.0692,
-              "noise_std": 0.012,
-              "snr_dtec": 5.8
-            },
-            {
-              "time": "2026-12-18T15:17:30+00:00",
-              "post_h": 2.38,
-              "dtec_max_tecu_min": 0.046,
-              "noise_std": 0.012,
-              "snr_dtec": 3.8
-            },
-            {
-              "time": "2026-12-18T15:37:30+00:00",
-              "post_h": 2.71,
-              "dtec_max_tecu_min": 0.0399,
-              "noise_std": 0.012,
+              "time": "2026-12-18T14:37:30+00:00",
+              "post_h": 1.71,
+              "dtec_max_tecu_min": 0.0664,
+              "noise_std": 0.0203,
               "snr_dtec": 3.3
             },
             {
-              "time": "2026-12-18T15:52:00+00:00",
-              "post_h": 2.95,
-              "dtec_max_tecu_min": 0.0386,
-              "noise_std": 0.012,
-              "snr_dtec": 3.2
+              "time": "2026-12-18T15:00:00+00:00",
+              "post_h": 2.09,
+              "dtec_max_tecu_min": 0.0762,
+              "noise_std": 0.0203,
+              "snr_dtec": 3.8
+            },
+            {
+              "time": "2026-12-18T15:17:00+00:00",
+              "post_h": 2.37,
+              "dtec_max_tecu_min": 0.076,
+              "noise_std": 0.0203,
+              "snr_dtec": 3.7
+            },
+            {
+              "time": "2026-12-18T16:37:00+00:00",
+              "post_h": 3.7,
+              "dtec_max_tecu_min": 0.0634,
+              "noise_std": 0.0203,
+              "snr_dtec": 3.1
+            },
+            {
+              "time": "2026-12-18T16:50:30+00:00",
+              "post_h": 3.93,
+              "dtec_max_tecu_min": 0.0706,
+              "noise_std": 0.0203,
+              "snr_dtec": 3.5
+            },
+            {
+              "time": "2026-12-18T16:56:00+00:00",
+              "post_h": 4.02,
+              "dtec_max_tecu_min": 0.1324,
+              "noise_std": 0.0203,
+              "snr_dtec": 6.5
             },
             {
               "time": "2026-12-18T17:03:30+00:00",
               "post_h": 4.15,
-              "dtec_max_tecu_min": 0.0563,
-              "noise_std": 0.012,
-              "snr_dtec": 4.7
+              "dtec_max_tecu_min": 0.1111,
+              "noise_std": 0.0203,
+              "snr_dtec": 5.5
             },
             {
-              "time": "2026-12-18T17:20:00+00:00",
-              "post_h": 4.42,
-              "dtec_max_tecu_min": 0.0375,
-              "noise_std": 0.012,
+              "time": "2026-12-18T18:14:30+00:00",
+              "post_h": 5.33,
+              "dtec_max_tecu_min": 0.0988,
+              "noise_std": 0.0203,
+              "snr_dtec": 4.9
+            }
+          ],
+          "mizu": [
+            {
+              "time": "2026-12-18T15:59:30+00:00",
+              "post_h": 3.08,
+              "dtec_max_tecu_min": 0.067,
+              "noise_std": 0.02189,
               "snr_dtec": 3.1
             }
           ],
-          "mizu": [],
-          "usud": [],
+          "usud": [
+            {
+              "time": "2026-12-18T17:44:00+00:00",
+              "post_h": 4.82,
+              "dtec_max_tecu_min": 0.069,
+              "noise_std": 0.01518,
+              "snr_dtec": 4.5
+            }
+          ],
           "aira": [],
           "tskb": [],
           "pimo": []
@@ -36505,63 +36664,7 @@
         "combined_confidence": 0.0,
         "provisional": true,
         "provisional_note": "built from CDDIS hourly files (9 file(s)); re-run as more data arrives"
-      },
-      "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-18T18:31:58.798781+00:00",
-      "rinex_coverage_last_probe": {
-        "stations": [
-          "aira",
-          "guam",
-          "holb",
-          "mizu",
-          "mkea",
-          "pimo",
-          "tskb",
-          "usud"
-        ],
-        "n_stations": 8,
-        "days": [
-          {
-            "year": 2026,
-            "doy": 351,
-            "stations": [
-              "aira",
-              "guam",
-              "holb",
-              "mizu",
-              "mkea",
-              "pimo",
-              "tskb",
-              "usud"
-            ],
-            "n": 8
-          },
-          {
-            "year": 2026,
-            "doy": 352,
-            "stations": [
-              "aira",
-              "guam",
-              "holb",
-              "mizu",
-              "mkea",
-              "pimo",
-              "tskb",
-              "usud"
-            ],
-            "n": 8
-          },
-          {
-            "year": 2026,
-            "doy": 353,
-            "stations": [],
-            "n": 0
-          }
-        ],
-        "source": "probe",
-        "probed_utc": "2026-12-18T20:31:36.431989+00:00"
-      },
-      "retro_last_probe_utc": "2026-12-18T20:31:36.431999+00:00"
+      }
     }
   ],
   "seen_ids": [
@@ -40732,6 +40835,7 @@
     "us7000u727",
     "us7000u71r",
     "us7000u71v",
-    "us7000u72g"
+    "us7000u72g",
+    "us7000u72q"
   ]
 }
