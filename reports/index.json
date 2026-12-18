@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-18T19:31:36.339116+00:00",
+ "built_utc": "2026-12-18T19:46:37.866749+00:00",
  "events": [
   {
    "usgs_id": "us7000u727",
@@ -30,8 +30,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.8,
-   "next_place": "Nawiliwili, Kauai",
-   "next_arrival_utc": "2026-12-18T19:43:50.360408+00:00"
+   "next_place": "Sitka",
+   "next_arrival_utc": "2026-12-18T19:57:56.413695+00:00"
   },
   {
    "usgs_id": "attq8rv9",
@@ -62,8 +62,8 @@
    "gauges_arrived": 0,
    "first_us_place": "Adak",
    "first_us_arrival_h": 3.78,
-   "next_place": "Nawiliwili, Kauai",
-   "next_arrival_utc": "2026-12-18T19:42:43.670448+00:00"
+   "next_place": "Sitka",
+   "next_arrival_utc": "2026-12-18T19:57:05.577918+00:00"
   },
   {
    "usgs_id": "us6000uee5",
