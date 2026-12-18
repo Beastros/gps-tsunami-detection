@@ -2073,7 +2073,7 @@
       "ionosonde_confirmed": false,
       "lb_pairs_in_window": 6,
       "dyfi_contribution": 0.0,
-      "dyfi_responses": 24,
+      "dyfi_responses": 29,
       "dyfi_maxmmi": 3.8,
       "dyfi_confirmed": false,
       "dart_detected": false,
@@ -2302,6 +2302,6 @@
         "hit_rate": 1.0
       }
     },
-    "last_updated": "2026-12-03T05:23:54.343090+00:00"
+    "last_updated": "2026-12-18T16:31:45.359881+00:00"
   }
 }
