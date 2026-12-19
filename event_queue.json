@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T23:02:04.700978+00:00"
+        "probed_utc": "2026-12-19T01:02:32.614392+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T23:02:04.701003+00:00",
+      "retro_last_probe_utc": "2026-12-19T01:02:32.614416+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T00:46:14.173427+00:00",
+          "as_of_utc": "2026-12-19T01:01:27.577349+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T00:46:14.173427+00:00",
+          "as_of_utc": "2026-12-19T01:01:27.577349+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29478,7 +29478,7 @@
               "predicted_arrival_h": 8.98,
               "predicted_arrival_utc": "2026-12-18T21:53:33+00:00",
               "threshold_m": 0.104,
-              "peak_m": 0.053,
+              "peak_m": 0.078,
               "status": "watching"
             },
             {
@@ -29511,7 +29511,7 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57+00:00",
               "threshold_m": 0.105,
-              "peak_m": 0.051,
+              "peak_m": 0.061,
               "status": "watching"
             },
             {
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T00:46:14.173427+00:00",
+        "updated_utc": "2026-12-19T01:01:27.577349+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T00:47:19.490156+00:00",
+        "checked_utc": "2026-12-19T01:09:27.813465+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29757,7 +29757,7 @@
           "usud"
         ],
         "n_stations": 8,
-        "total_files": 9,
+        "total_files": 8,
         "days": [
           {
             "year": 2026,
@@ -29797,12 +29797,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-18T22:48:13.632844+00:00"
+        "updated_utc": "2026-12-19T01:03:06.889750+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-18T22:48:13.633843+00:00",
+      "rinex_download_utc": "2026-12-19T01:03:06.890768+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-18T22:54:34.434706+00:00",
+      "detector_run_utc": "2026-12-19T01:09:27.110703+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29854,13 +29854,13 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T23:02:03.592103+00:00"
+        "probed_utc": "2026-12-19T01:02:31.610328+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T23:02:03.592128+00:00",
+      "retro_last_probe_utc": "2026-12-19T01:02:31.610348+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 2,
+      "nrt_reruns": 3,
       "prediction": {
-        "run_utc": "2026-12-18T22:54:30.336854+00:00",
+        "run_utc": "2026-12-19T01:09:23.120758+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -32627,8 +32627,8 @@
         "ionosonde_confirmed": false,
         "dart_result": {
           "quake_utc": "2026-12-18T12:54:45+00:00",
-          "buoys_checked": 0,
-          "buoys_with_data": 0,
+          "buoys_checked": 5,
+          "buoys_with_data": 5,
           "buoys_considered": 10,
           "confirming_buoys": 0,
           "tsunami_detected": false,
@@ -32668,19 +32668,33 @@
             },
             "21415": {
               "has_data": true,
+              "evaluated": true,
               "detected": false,
               "detection": null,
-              "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+              "peak_m": 0.1278,
+              "noise_m": 0.015,
+              "background_max_m": 0.1213,
+              "threshold_m": 0.1819,
+              "samples_above": 0,
+              "samples_in_window": 13,
               "expected_arrival_utc": "2026-12-18T15:37:58.549487+00:00",
+              "reason": "no signal above threshold (12.8 cm peak vs 18.2 cm)",
               "name": "S of Attu, Alaska",
               "distance_km": 1959
             },
             "21420": {
               "has_data": true,
+              "evaluated": true,
               "detected": false,
               "detection": null,
-              "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+              "peak_m": 0.0931,
+              "noise_m": 0.0113,
+              "background_max_m": 0.0664,
+              "threshold_m": 0.0996,
+              "samples_above": 0,
+              "samples_in_window": 14,
               "expected_arrival_utc": "2026-12-18T15:41:45.721789+00:00",
+              "reason": "no signal above threshold (9.3 cm peak vs 10.0 cm)",
               "name": "SE of Miyazaki, Japan",
               "distance_km": 2004
             },
@@ -32694,38 +32708,59 @@
             },
             "52401": {
               "has_data": true,
+              "evaluated": true,
               "detected": false,
               "detection": null,
-              "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+              "peak_m": 0.0464,
+              "noise_m": 0.0071,
+              "background_max_m": 0.0436,
+              "threshold_m": 0.0655,
+              "samples_above": 0,
+              "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T16:50:43.293572+00:00",
+              "reason": "no signal above threshold (4.6 cm peak vs 6.5 cm)",
               "name": "NE of Saipan",
               "distance_km": 2832
             },
             "52404": {
               "has_data": true,
+              "evaluated": true,
               "detected": false,
               "detection": null,
-              "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+              "peak_m": 0.0729,
+              "noise_m": 0.0073,
+              "background_max_m": 0.0655,
+              "threshold_m": 0.0982,
+              "samples_above": 0,
+              "samples_in_window": 16,
               "expected_arrival_utc": "2026-12-18T17:00:43.759449+00:00",
+              "reason": "no signal above threshold (7.3 cm peak vs 9.8 cm)",
               "name": "NE of Manila, Philippines",
               "distance_km": 2952
             },
             "46413": {
               "has_data": true,
+              "evaluated": true,
               "detected": false,
               "detection": null,
-              "reason": "not enough data after the arrival window yet (tide cannot be interpolated)",
+              "peak_m": 0.1561,
+              "noise_m": 0.014,
+              "background_max_m": 0.1523,
+              "threshold_m": 0.2285,
+              "samples_above": 0,
+              "samples_in_window": 16,
               "expected_arrival_utc": "2026-12-18T17:00:54.709112+00:00",
+              "reason": "no signal above threshold (15.6 cm peak vs 22.9 cm)",
               "name": "SSE of Adak Island, AK",
               "distance_km": 2954
             }
           }
         },
         "dart_score": 0.0,
-        "dart_status": "no_buoys",
+        "dart_status": "negative",
         "combined_confidence": 0.0,
         "provisional": true,
-        "provisional_note": "built from CDDIS hourly files (9 file(s)); re-run as more data arrives"
+        "provisional_note": "built from CDDIS hourly files (2 file(s)); re-run as more data arrives"
       }
     },
     {
@@ -33067,7 +33102,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T00:46:14.173427+00:00",
+          "as_of_utc": "2026-12-19T01:01:27.577349+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -33247,9 +33282,9 @@
                 "2026-12-18T18:15:41.269115+00:00"
               ],
               "threshold_m": 0.0477,
-              "samples_in_window": 7,
+              "samples_in_window": 8,
               "event_mode_in_window": false,
-              "peak_m": 0.0166,
+              "peak_m": 0.0196,
               "status": "no_signal"
             },
             {
@@ -33276,7 +33311,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T00:46:14.173427+00:00",
+          "as_of_utc": "2026-12-19T01:01:27.577349+00:00",
           "places": [
             {
               "name": "Adak",
@@ -33462,7 +33497,7 @@
               "predicted_arrival_h": 9.0,
               "predicted_arrival_utc": "2026-12-18T21:54:45.853000+00:00",
               "threshold_m": 0.104,
-              "peak_m": 0.052,
+              "peak_m": 0.076,
               "status": "watching"
             },
             {
@@ -33495,7 +33530,7 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33.853000+00:00",
               "threshold_m": 0.105,
-              "peak_m": 0.051,
+              "peak_m": 0.061,
               "status": "watching"
             },
             {
@@ -33602,7 +33637,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T00:46:14.173427+00:00",
+        "updated_utc": "2026-12-19T01:01:27.577349+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -33612,7 +33647,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T00:47:19.491428+00:00",
+        "checked_utc": "2026-12-19T01:09:27.814703+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -33838,9 +33873,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-18T23:02:03.593804+00:00"
+        "probed_utc": "2026-12-19T01:02:31.612155+00:00"
       },
-      "retro_last_probe_utc": "2026-12-18T23:02:03.593815+00:00",
+      "retro_last_probe_utc": "2026-12-19T01:02:31.612167+00:00",
       "reprocess_requested": true,
       "nrt_reruns": 2,
       "prediction": {
