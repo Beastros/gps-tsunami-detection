@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T15:47:12.864789+00:00"
+        "probed_utc": "2026-12-19T16:17:05.302912+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T15:47:12.864811+00:00",
+      "retro_last_probe_utc": "2026-12-19T16:17:05.302938+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T15:46:10.781267+00:00",
+          "as_of_utc": "2026-12-19T16:16:03.208332+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T15:46:10.781267+00:00",
+          "as_of_utc": "2026-12-19T16:16:03.208332+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T15:46:10.781267+00:00",
+        "updated_utc": "2026-12-19T16:16:03.208332+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,8 +29628,8 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T16:11:43.767428+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-19T16:40:58.996782+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -29711,6 +29711,36 @@
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
             "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
           }
         ],
         "final_check": false
@@ -29776,12 +29806,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T15:48:04.948741+00:00"
+        "updated_utc": "2026-12-19T16:17:59.155195+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-19T15:48:04.949735+00:00",
+      "rinex_download_utc": "2026-12-19T16:17:59.156205+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-19T16:00:13.655583+00:00",
+      "detector_run_utc": "2026-12-19T16:29:55.409669+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29842,11 +29872,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T15:47:11.991410+00:00"
+        "probed_utc": "2026-12-19T16:17:04.149270+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T15:47:11.991433+00:00",
+      "retro_last_probe_utc": "2026-12-19T16:17:04.149297+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 25,
+      "nrt_reruns": 26,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32817,7 +32847,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T16:00:09.532977+00:00",
+        "run_utc": "2026-12-19T16:29:51.721282+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -38389,7 +38419,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T15:46:10.781267+00:00",
+          "as_of_utc": "2026-12-19T16:16:03.208332+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -38598,7 +38628,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T15:46:10.781267+00:00",
+          "as_of_utc": "2026-12-19T16:16:03.208332+00:00",
           "places": [
             {
               "name": "Adak",
@@ -38924,7 +38954,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T15:46:10.781267+00:00",
+        "updated_utc": "2026-12-19T16:16:03.208332+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -38934,8 +38964,8 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T16:11:43.768404+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-19T16:40:58.997985+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -39017,6 +39047,36 @@
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
             "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
           }
         ],
         "final_check": false
@@ -39082,12 +39142,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T15:48:53.946462+00:00"
+        "updated_utc": "2026-12-19T16:18:49.608666+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-19T15:48:53.947460+00:00",
+      "rinex_download_utc": "2026-12-19T16:18:49.609668+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-19T16:11:42.752225+00:00",
+      "detector_run_utc": "2026-12-19T16:40:57.912238+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -39148,11 +39208,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T15:47:11.993127+00:00"
+        "probed_utc": "2026-12-19T16:17:04.151306+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T15:47:11.993140+00:00",
+      "retro_last_probe_utc": "2026-12-19T16:17:04.151320+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 24,
+      "nrt_reruns": 25,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -42072,7 +42132,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T16:11:38.724353+00:00",
+        "run_utc": "2026-12-19T16:40:52.482707+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -51289,6 +51349,7 @@
     "us7000u78h",
     "us7000u78j",
     "us7000u79f",
-    "us7000u79d"
+    "us7000u79d",
+    "us7000u75j"
   ]
 }
