@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T12:17:42.824159+00:00"
+        "probed_utc": "2026-12-19T12:47:42.849752+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T12:17:42.824178+00:00",
+      "retro_last_probe_utc": "2026-12-19T12:47:42.849781+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
+          "as_of_utc": "2026-12-19T12:46:03.311825+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
+          "as_of_utc": "2026-12-19T12:46:03.311825+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T12:16:02.709016+00:00",
+        "updated_utc": "2026-12-19T12:46:03.311825+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T12:39:55.005765+00:00",
+        "checked_utc": "2026-12-19T13:10:01.525362+00:00",
         "n_messages": 5,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29776,12 +29776,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T12:20:11.449485+00:00"
+        "updated_utc": "2026-12-19T12:50:14.247689+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-19T12:20:11.450309+00:00",
+      "rinex_download_utc": "2026-12-19T12:50:14.248671+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-19T12:31:03.464022+00:00",
+      "detector_run_utc": "2026-12-19T13:01:09.592888+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29842,11 +29842,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T12:17:36.185687+00:00"
+        "probed_utc": "2026-12-19T12:47:36.169676+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T12:17:36.185706+00:00",
+      "retro_last_probe_utc": "2026-12-19T12:47:36.169694+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 19,
+      "nrt_reruns": 20,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32817,7 +32817,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T12:30:55.723993+00:00",
+        "run_utc": "2026-12-19T13:01:00.504098+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -37643,8 +37643,8 @@
           "buoys_checked": 5,
           "buoys_with_data": 5,
           "buoys_considered": 10,
-          "confirming_buoys": 1,
-          "tsunami_detected": true,
+          "confirming_buoys": 0,
+          "tsunami_detected": false,
           "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
           "results": {
             "21418": {
@@ -37698,22 +37698,16 @@
             "21420": {
               "has_data": true,
               "evaluated": true,
-              "detected": true,
-              "detection": {
-                "onset_utc": "2026-12-18T16:30:00+00:00",
-                "peak_utc": "2026-12-18T16:45:00+00:00",
-                "amplitude_m": 0.0884,
-                "sigma_score": 7.19,
-                "noise_m": 0.0123
-              },
-              "peak_m": 0.0884,
-              "noise_m": 0.0123,
-              "background_max_m": 0.0576,
-              "threshold_m": 0.0864,
-              "samples_above": 2,
+              "detected": false,
+              "detection": null,
+              "peak_m": 0.0826,
+              "noise_m": 0.0137,
+              "background_max_m": 0.0551,
+              "threshold_m": 0.0826,
+              "samples_above": 0,
               "samples_in_window": 14,
               "expected_arrival_utc": "2026-12-18T15:41:45.721789+00:00",
-              "reason": "signal above threshold",
+              "reason": "no signal above threshold (8.3 cm peak vs 8.3 cm)",
               "name": "SE of Miyazaki, Japan",
               "distance_km": 2004
             },
@@ -37775,9 +37769,9 @@
             }
           }
         },
-        "dart_score": 0.55,
-        "dart_status": "confirmed",
-        "combined_confidence": 0.248,
+        "dart_score": 0.0,
+        "dart_status": "negative",
+        "combined_confidence": 0.0,
         "provisional": true,
         "provisional_note": "built from CDDIS hourly files (9 file(s)); re-run as more data arrives"
       }
@@ -38121,7 +38115,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
+          "as_of_utc": "2026-12-19T12:46:03.311825+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -38330,7 +38324,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
+          "as_of_utc": "2026-12-19T12:46:03.311825+00:00",
           "places": [
             {
               "name": "Adak",
@@ -38656,7 +38650,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T12:16:02.709016+00:00",
+        "updated_utc": "2026-12-19T12:46:03.311825+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -38666,7 +38660,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T12:39:55.006529+00:00",
+        "checked_utc": "2026-12-19T13:10:01.526129+00:00",
         "n_messages": 5,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -38814,12 +38808,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T12:22:14.559622+00:00"
+        "updated_utc": "2026-12-19T12:52:19.153694+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-19T12:22:14.560587+00:00",
+      "rinex_download_utc": "2026-12-19T12:52:19.154532+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-19T12:39:54.199238+00:00",
+      "detector_run_utc": "2026-12-19T13:10:00.149573+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -38880,11 +38874,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T12:17:36.186948+00:00"
+        "probed_utc": "2026-12-19T12:47:36.170826+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T12:17:36.186958+00:00",
+      "retro_last_probe_utc": "2026-12-19T12:47:36.170835+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 18,
+      "nrt_reruns": 19,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -41804,7 +41798,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T12:39:47.540011+00:00",
+        "run_utc": "2026-12-19T13:09:53.263384+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
