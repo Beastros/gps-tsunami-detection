@@ -66810,21 +66810,18 @@
       "total_queued": 11,
       "pending": 2,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-19T09:16:10.764586+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 2,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-19T08:46:30.507887+00:00",
-  "total_polls": 9851,
+  "last_updated": "2026-12-19T09:16:10.764586+00:00",
+  "total_polls": 9852,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-03T08:22:53.615000+00:00",
-      "mag": 5.9,
-      "place": "296 km SSW of Severo-Kuril\u2019sk, Russia",
-      "lat": 48.3,
-      "lon": 154.26,
-      "depth": 75.8,
-      "reason": "below threshold",
-      "delta": -0.6
-    },
     {
       "ts": "2026-07-05T14:22:26.034000+00:00",
       "mag": 5.8,
@@ -67814,6 +67811,16 @@
       "depth": 35,
       "reason": "below threshold",
       "delta": -1.0
+    },
+    {
+      "ts": "2026-12-19T06:03:01.622000+00:00",
+      "mag": 5.7,
+      "place": "252 km SE of Masohi, Indonesia",
+      "lat": -5.06,
+      "lon": 130.42,
+      "depth": 10,
+      "reason": "below threshold",
+      "delta": -0.8
     }
   ],
   "expected_poll_interval_sec": 900

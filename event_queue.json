@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T08:48:10.741978+00:00"
+        "probed_utc": "2026-12-19T09:17:48.974469+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T08:48:10.741994+00:00",
+      "retro_last_probe_utc": "2026-12-19T09:17:48.974496+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T08:46:30.542817+00:00",
+          "as_of_utc": "2026-12-19T09:16:10.798659+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T08:46:30.542817+00:00",
+          "as_of_utc": "2026-12-19T09:16:10.798659+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T08:46:30.542817+00:00",
+        "updated_utc": "2026-12-19T09:16:10.798659+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T09:10:01.989020+00:00",
+        "checked_utc": "2026-12-19T09:39:25.320391+00:00",
         "n_messages": 5,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29776,12 +29776,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T08:50:12.553678+00:00"
+        "updated_utc": "2026-12-19T09:19:54.798719+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-19T08:50:12.554371+00:00",
+      "rinex_download_utc": "2026-12-19T09:19:54.799696+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-19T09:00:43.008540+00:00",
+      "detector_run_utc": "2026-12-19T09:30:29.715213+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29842,11 +29842,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T08:48:04.067549+00:00"
+        "probed_utc": "2026-12-19T09:17:42.528195+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T08:48:04.067566+00:00",
+      "retro_last_probe_utc": "2026-12-19T09:17:42.528215+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 12,
+      "nrt_reruns": 13,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32817,7 +32817,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T09:00:35.346513+00:00",
+        "run_utc": "2026-12-19T09:30:23.295245+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -38121,7 +38121,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T08:46:30.542817+00:00",
+          "as_of_utc": "2026-12-19T09:16:10.798659+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -38330,7 +38330,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T08:46:30.542817+00:00",
+          "as_of_utc": "2026-12-19T09:16:10.798659+00:00",
           "places": [
             {
               "name": "Adak",
@@ -38656,7 +38656,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T08:46:30.542817+00:00",
+        "updated_utc": "2026-12-19T09:16:10.798659+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -38666,7 +38666,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T09:10:01.989782+00:00",
+        "checked_utc": "2026-12-19T09:39:25.321155+00:00",
         "n_messages": 5,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -38814,12 +38814,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T08:51:51.537956+00:00"
+        "updated_utc": "2026-12-19T09:21:38.235979+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-19T08:51:51.538614+00:00",
+      "rinex_download_utc": "2026-12-19T09:21:38.236866+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-19T09:10:00.981317+00:00",
+      "detector_run_utc": "2026-12-19T09:39:24.365559+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -38880,11 +38880,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T08:48:04.068963+00:00"
+        "probed_utc": "2026-12-19T09:17:42.529286+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T08:48:04.068975+00:00",
+      "retro_last_probe_utc": "2026-12-19T09:17:42.529294+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 11,
+      "nrt_reruns": 12,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -41804,7 +41804,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T09:09:29.552163+00:00",
+        "run_utc": "2026-12-19T09:39:17.006459+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -50768,6 +50768,7 @@
     "us7000u789",
     "us7000u78b",
     "us7000u78e",
-    "us7000u78h"
+    "us7000u78h",
+    "us7000u78j"
   ]
 }
