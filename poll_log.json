@@ -66796,21 +66796,18 @@
       "total_queued": 11,
       "pending": 2,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-19T08:16:17.172315+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 2,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-19T07:43:38.172638+00:00",
-  "total_polls": 9849,
+  "last_updated": "2026-12-19T08:16:17.172315+00:00",
+  "total_polls": 9850,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-01T21:13:41.188000+00:00",
-      "mag": 5.7,
-      "place": "153 km SW of Hihifo, Tonga",
-      "lat": -16.9,
-      "lon": -174.85,
-      "depth": 265.9,
-      "reason": "below threshold",
-      "delta": -0.8
-    },
     {
       "ts": "2026-07-03T08:22:53.615000+00:00",
       "mag": 5.9,
@@ -67800,6 +67797,16 @@
       "depth": 112.6,
       "reason": "below threshold",
       "delta": -0.9
+    },
+    {
+      "ts": "2026-12-19T04:56:46.701000+00:00",
+      "mag": 5.5,
+      "place": "56 km S of Champerico, Guatemala",
+      "lat": 13.78,
+      "lon": -91.91,
+      "depth": 35,
+      "reason": "below threshold",
+      "delta": -1.0
     }
   ],
   "expected_poll_interval_sec": 900
