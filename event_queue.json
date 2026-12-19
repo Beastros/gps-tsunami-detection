@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
+          "as_of_utc": "2026-12-19T02:31:02.524013+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
+          "as_of_utc": "2026-12-19T02:31:02.524013+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29534,7 +29534,7 @@
               "predicted_arrival_utc": "2026-12-18T22:18:09+00:00",
               "threshold_m": 0.1,
               "peak_m": 0.056,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "Pago Pago",
@@ -29545,7 +29545,7 @@
               "predicted_arrival_utc": "2026-12-18T22:30:09+00:00",
               "threshold_m": 0.1,
               "peak_m": 0.035,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "San Francisco",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T02:16:03.614287+00:00",
+        "updated_utc": "2026-12-19T02:31:02.524013+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T02:17:32.729547+00:00",
+        "checked_utc": "2026-12-19T02:32:31.333684+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -36083,7 +36083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
+          "as_of_utc": "2026-12-19T02:31:02.524013+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -36292,7 +36292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
+          "as_of_utc": "2026-12-19T02:31:02.524013+00:00",
           "places": [
             {
               "name": "Adak",
@@ -36534,7 +36534,7 @@
               "predicted_arrival_utc": "2026-12-18T22:19:21.853000+00:00",
               "threshold_m": 0.1,
               "peak_m": 0.056,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "Pago Pago",
@@ -36618,7 +36618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T02:16:03.614287+00:00",
+        "updated_utc": "2026-12-19T02:31:02.524013+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -36628,7 +36628,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T02:17:32.730951+00:00",
+        "checked_utc": "2026-12-19T02:32:31.335159+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -46855,6 +46855,7 @@
     "us7000u76a",
     "us7000u76t",
     "us7000u76p",
-    "us7000u775"
+    "us7000u775",
+    "us7000u77a"
   ]
 }
