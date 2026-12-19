@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T11:47:41.420492+00:00"
+        "probed_utc": "2026-12-19T12:17:42.824159+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T11:47:41.420508+00:00",
+      "retro_last_probe_utc": "2026-12-19T12:17:42.824178+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T11:46:01.952239+00:00",
+          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T11:46:01.952239+00:00",
+          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T11:46:01.952239+00:00",
+        "updated_utc": "2026-12-19T12:16:02.709016+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T12:09:43.800732+00:00",
+        "checked_utc": "2026-12-19T12:39:55.005765+00:00",
         "n_messages": 5,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29776,12 +29776,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T11:50:03.359621+00:00"
+        "updated_utc": "2026-12-19T12:20:11.449485+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-19T11:50:03.360458+00:00",
+      "rinex_download_utc": "2026-12-19T12:20:11.450309+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-19T12:00:50.953880+00:00",
+      "detector_run_utc": "2026-12-19T12:31:03.464022+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29842,11 +29842,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T11:47:34.876113+00:00"
+        "probed_utc": "2026-12-19T12:17:36.185687+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T11:47:34.876138+00:00",
+      "retro_last_probe_utc": "2026-12-19T12:17:36.185706+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 18,
+      "nrt_reruns": 19,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32817,7 +32817,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T12:00:42.823670+00:00",
+        "run_utc": "2026-12-19T12:30:55.723993+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -37684,14 +37684,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.1229,
-              "noise_m": 0.0136,
-              "background_max_m": 0.1171,
-              "threshold_m": 0.1757,
+              "peak_m": 0.1232,
+              "noise_m": 0.0131,
+              "background_max_m": 0.1153,
+              "threshold_m": 0.173,
               "samples_above": 0,
               "samples_in_window": 13,
               "expected_arrival_utc": "2026-12-18T15:37:58.549487+00:00",
-              "reason": "no signal above threshold (12.3 cm peak vs 17.6 cm)",
+              "reason": "no signal above threshold (12.3 cm peak vs 17.3 cm)",
               "name": "S of Attu, Alaska",
               "distance_km": 1959
             },
@@ -37730,14 +37730,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0471,
-              "noise_m": 0.0067,
-              "background_max_m": 0.0392,
-              "threshold_m": 0.0587,
+              "peak_m": 0.0433,
+              "noise_m": 0.0072,
+              "background_max_m": 0.0357,
+              "threshold_m": 0.0536,
               "samples_above": 0,
               "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T16:50:43.293572+00:00",
-              "reason": "no signal above threshold (4.7 cm peak vs 5.9 cm)",
+              "reason": "no signal above threshold (4.3 cm peak vs 5.4 cm)",
               "name": "NE of Saipan",
               "distance_km": 2832
             },
@@ -37746,14 +37746,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0709,
-              "noise_m": 0.0089,
-              "background_max_m": 0.0597,
-              "threshold_m": 0.0895,
+              "peak_m": 0.0647,
+              "noise_m": 0.0146,
+              "background_max_m": 0.0544,
+              "threshold_m": 0.0817,
               "samples_above": 0,
               "samples_in_window": 16,
               "expected_arrival_utc": "2026-12-18T17:00:43.759449+00:00",
-              "reason": "no signal above threshold (7.1 cm peak vs 9.0 cm)",
+              "reason": "no signal above threshold (6.5 cm peak vs 8.2 cm)",
               "name": "NE of Manila, Philippines",
               "distance_km": 2952
             },
@@ -37762,14 +37762,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.1321,
-              "noise_m": 0.0175,
-              "background_max_m": 0.1313,
-              "threshold_m": 0.1969,
+              "peak_m": 0.1503,
+              "noise_m": 0.0216,
+              "background_max_m": 0.1497,
+              "threshold_m": 0.2245,
               "samples_above": 0,
               "samples_in_window": 16,
               "expected_arrival_utc": "2026-12-18T17:00:54.709112+00:00",
-              "reason": "no signal above threshold (13.2 cm peak vs 19.7 cm)",
+              "reason": "no signal above threshold (15.0 cm peak vs 22.4 cm)",
               "name": "SSE of Adak Island, AK",
               "distance_km": 2954
             }
@@ -38121,7 +38121,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T11:46:01.952239+00:00",
+          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -38330,7 +38330,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T11:46:01.952239+00:00",
+          "as_of_utc": "2026-12-19T12:16:02.709016+00:00",
           "places": [
             {
               "name": "Adak",
@@ -38656,7 +38656,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T11:46:01.952239+00:00",
+        "updated_utc": "2026-12-19T12:16:02.709016+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -38666,7 +38666,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T12:09:43.801496+00:00",
+        "checked_utc": "2026-12-19T12:39:55.006529+00:00",
         "n_messages": 5,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -38814,12 +38814,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T11:52:00.787168+00:00"
+        "updated_utc": "2026-12-19T12:22:14.559622+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-19T11:52:00.787843+00:00",
+      "rinex_download_utc": "2026-12-19T12:22:14.560587+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-19T12:09:42.681019+00:00",
+      "detector_run_utc": "2026-12-19T12:39:54.199238+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -38880,11 +38880,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T11:47:34.877331+00:00"
+        "probed_utc": "2026-12-19T12:17:36.186948+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T11:47:34.877342+00:00",
+      "retro_last_probe_utc": "2026-12-19T12:17:36.186958+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 17,
+      "nrt_reruns": 18,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -41804,7 +41804,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T12:09:35.218992+00:00",
+        "run_utc": "2026-12-19T12:39:47.540011+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -46446,8 +46446,8 @@
           "buoys_checked": 5,
           "buoys_with_data": 5,
           "buoys_considered": 10,
-          "confirming_buoys": 1,
-          "tsunami_detected": true,
+          "confirming_buoys": 0,
+          "tsunami_detected": false,
           "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
           "results": {
             "21418": {
@@ -46487,36 +46487,30 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.1229,
-              "noise_m": 0.0136,
-              "background_max_m": 0.1171,
-              "threshold_m": 0.1757,
+              "peak_m": 0.1232,
+              "noise_m": 0.0131,
+              "background_max_m": 0.1153,
+              "threshold_m": 0.173,
               "samples_above": 0,
               "samples_in_window": 13,
               "expected_arrival_utc": "2026-12-18T15:37:30.011897+00:00",
-              "reason": "no signal above threshold (12.3 cm peak vs 17.6 cm)",
+              "reason": "no signal above threshold (12.3 cm peak vs 17.3 cm)",
               "name": "S of Attu, Alaska",
               "distance_km": 1953
             },
             "21420": {
               "has_data": true,
               "evaluated": true,
-              "detected": true,
-              "detection": {
-                "onset_utc": "2026-12-18T16:30:00+00:00",
-                "peak_utc": "2026-12-18T16:45:00+00:00",
-                "amplitude_m": 0.0884,
-                "sigma_score": 7.19,
-                "noise_m": 0.0123
-              },
-              "peak_m": 0.0884,
-              "noise_m": 0.0123,
-              "background_max_m": 0.0576,
-              "threshold_m": 0.0864,
-              "samples_above": 2,
+              "detected": false,
+              "detection": null,
+              "peak_m": 0.0826,
+              "noise_m": 0.0137,
+              "background_max_m": 0.0551,
+              "threshold_m": 0.0826,
+              "samples_above": 0,
               "samples_in_window": 14,
               "expected_arrival_utc": "2026-12-18T15:43:02.783992+00:00",
-              "reason": "signal above threshold",
+              "reason": "no signal above threshold (8.3 cm peak vs 8.3 cm)",
               "name": "SE of Miyazaki, Japan",
               "distance_km": 2019
             },
@@ -46533,14 +46527,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0471,
-              "noise_m": 0.0067,
-              "background_max_m": 0.0392,
-              "threshold_m": 0.0587,
+              "peak_m": 0.0433,
+              "noise_m": 0.0072,
+              "background_max_m": 0.0357,
+              "threshold_m": 0.0536,
               "samples_above": 0,
               "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T16:52:55.040913+00:00",
-              "reason": "no signal above threshold (4.7 cm peak vs 5.9 cm)",
+              "reason": "no signal above threshold (4.3 cm peak vs 5.4 cm)",
               "name": "NE of Saipan",
               "distance_km": 2858
             },
@@ -46549,14 +46543,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.1321,
-              "noise_m": 0.0175,
-              "background_max_m": 0.1313,
-              "threshold_m": 0.1969,
+              "peak_m": 0.1503,
+              "noise_m": 0.0216,
+              "background_max_m": 0.1497,
+              "threshold_m": 0.2245,
               "samples_above": 0,
               "samples_in_window": 16,
               "expected_arrival_utc": "2026-12-18T17:00:41.731716+00:00",
-              "reason": "no signal above threshold (13.2 cm peak vs 19.7 cm)",
+              "reason": "no signal above threshold (15.0 cm peak vs 22.4 cm)",
               "name": "SSE of Adak Island, AK",
               "distance_km": 2951
             },
@@ -46565,22 +46559,22 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0714,
-              "noise_m": 0.009,
-              "background_max_m": 0.0594,
-              "threshold_m": 0.0892,
+              "peak_m": 0.0653,
+              "noise_m": 0.0133,
+              "background_max_m": 0.0543,
+              "threshold_m": 0.0814,
               "samples_above": 0,
               "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T17:02:08.256100+00:00",
-              "reason": "no signal above threshold (7.1 cm peak vs 8.9 cm)",
+              "reason": "no signal above threshold (6.5 cm peak vs 8.1 cm)",
               "name": "NE of Manila, Philippines",
               "distance_km": 2968
             }
           }
         },
-        "dart_score": 0.55,
-        "dart_status": "confirmed",
-        "combined_confidence": 0.248,
+        "dart_score": 0.0,
+        "dart_status": "negative",
+        "combined_confidence": 0.0,
         "provisional": true,
         "provisional_note": "built from CDDIS hourly files (9 file(s)); re-run as more data arrives"
       }
