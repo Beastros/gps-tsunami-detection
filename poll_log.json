@@ -66663,21 +66663,18 @@
       "total_queued": 11,
       "pending": 2,
       "scored": 9
+    },
+    {
+      "ts": "2026-12-19T01:46:22.621972+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 2,
+      "scored": 9
     }
   ],
-  "last_updated": "2026-12-19T01:16:02.633045+00:00",
-  "total_polls": 9830,
+  "last_updated": "2026-12-19T01:46:22.621972+00:00",
+  "total_polls": 9831,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-01T12:08:29.986000+00:00",
-      "mag": 6,
-      "place": "49 km E of Noda, Japan",
-      "lat": 40.16,
-      "lon": 142.39,
-      "depth": 43.6,
-      "reason": "below threshold",
-      "delta": -0.5
-    },
     {
       "ts": "2026-07-01T21:13:41.188000+00:00",
       "mag": 5.7,
@@ -67667,6 +67664,16 @@
       "depth": 158.6,
       "reason": "below threshold",
       "delta": -0.8
+    },
+    {
+      "ts": "2026-12-18T22:28:12.078000+00:00",
+      "mag": 5.6,
+      "place": "244 km N of Saipan, Northern Mariana Islands",
+      "lat": 17.41,
+      "lon": 145.96,
+      "depth": 112.6,
+      "reason": "below threshold",
+      "delta": -0.9
     }
   ],
   "expected_poll_interval_sec": 900
