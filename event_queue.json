@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-19T03:32:31.483721+00:00"
+        "probed_utc": "2026-12-19T05:02:31.321876+00:00"
       },
-      "retro_last_probe_utc": "2026-12-19T03:32:31.483753+00:00",
+      "retro_last_probe_utc": "2026-12-19T05:02:31.321898+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
+          "as_of_utc": "2026-12-19T05:01:02.673125+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
+          "as_of_utc": "2026-12-19T05:01:02.673125+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T04:46:02.913532+00:00",
+        "updated_utc": "2026-12-19T05:01:02.673125+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T04:47:30.104962+00:00",
+        "checked_utc": "2026-12-19T05:26:59.145213+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29757,7 +29757,7 @@
           "usud"
         ],
         "n_stations": 8,
-        "total_files": 47,
+        "total_files": 9,
         "days": [
           {
             "year": 2026,
@@ -29806,12 +29806,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T03:34:53.500088+00:00"
+        "updated_utc": "2026-12-19T05:03:54.819167+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-19T03:34:53.501278+00:00",
+      "rinex_download_utc": "2026-12-19T05:03:54.820323+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-19T03:48:19.761667+00:00",
+      "detector_run_utc": "2026-12-19T05:15:59.770531+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29873,7 +29873,7 @@
       },
       "retro_last_probe_utc": "2026-12-19T01:17:04.420377+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 4,
+      "nrt_reruns": 5,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32844,7 +32844,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T03:48:09.093877+00:00",
+        "run_utc": "2026-12-19T05:15:51.065974+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -37500,7 +37500,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
+          "as_of_utc": "2026-12-19T05:01:02.673125+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -37709,7 +37709,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
+          "as_of_utc": "2026-12-19T05:01:02.673125+00:00",
           "places": [
             {
               "name": "Adak",
@@ -38035,7 +38035,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T04:46:02.913532+00:00",
+        "updated_utc": "2026-12-19T05:01:02.673125+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -38045,7 +38045,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T04:47:30.106341+00:00",
+        "checked_utc": "2026-12-19T05:26:59.146617+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -38174,7 +38174,7 @@
           "usud"
         ],
         "n_stations": 8,
-        "total_files": 47,
+        "total_files": 9,
         "days": [
           {
             "year": 2026,
@@ -38223,12 +38223,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-19T03:36:56.087667+00:00"
+        "updated_utc": "2026-12-19T05:04:56.125585+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-19T03:36:56.088735+00:00",
+      "rinex_download_utc": "2026-12-19T05:04:56.126714+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-19T03:59:47.487762+00:00",
+      "detector_run_utc": "2026-12-19T05:26:57.525352+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -38290,7 +38290,7 @@
       },
       "retro_last_probe_utc": "2026-12-19T01:17:04.423373+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 3,
+      "nrt_reruns": 4,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -41210,7 +41210,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-19T03:59:39.294099+00:00",
+        "run_utc": "2026-12-19T05:26:49.036695+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
