@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:31:02.639432+00:00",
+          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:31:02.639432+00:00",
+          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T04:31:02.639432+00:00",
+        "updated_utc": "2026-12-19T04:46:02.913532+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T04:32:38.039177+00:00",
+        "checked_utc": "2026-12-19T04:47:30.104962+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -37500,7 +37500,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:31:02.639432+00:00",
+          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -37709,7 +37709,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T04:31:02.639432+00:00",
+          "as_of_utc": "2026-12-19T04:46:02.913532+00:00",
           "places": [
             {
               "name": "Adak",
@@ -38035,7 +38035,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T04:31:02.639432+00:00",
+        "updated_utc": "2026-12-19T04:46:02.913532+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -38045,7 +38045,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T04:32:38.040569+00:00",
+        "checked_utc": "2026-12-19T04:47:30.106341+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
