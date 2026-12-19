@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:01:03.265876+00:00",
+          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:01:03.265876+00:00",
+          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29500,7 +29500,7 @@
               "predicted_arrival_h": 9.1,
               "predicted_arrival_utc": "2026-12-18T22:00:45+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.044,
+              "peak_m": 0.047,
               "status": "none_seen"
             },
             {
@@ -29511,8 +29511,8 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57+00:00",
               "threshold_m": 0.105,
-              "peak_m": 0.098,
-              "status": "watching"
+              "peak_m": 0.1,
+              "status": "none_seen"
             },
             {
               "name": "Crescent City",
@@ -29523,7 +29523,7 @@
               "predicted_arrival_utc": "2026-12-18T22:02:33+00:00",
               "threshold_m": 0.215,
               "peak_m": 0.264,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "Monterey",
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T02:01:03.265876+00:00",
+        "updated_utc": "2026-12-19T02:16:03.614287+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T02:02:33.615985+00:00",
+        "checked_utc": "2026-12-19T02:17:32.729547+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -36083,7 +36083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:01:03.265876+00:00",
+          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -36292,7 +36292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:01:03.265876+00:00",
+          "as_of_utc": "2026-12-19T02:16:03.614287+00:00",
           "places": [
             {
               "name": "Adak",
@@ -36500,8 +36500,8 @@
               "predicted_arrival_h": 9.12,
               "predicted_arrival_utc": "2026-12-18T22:01:57.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.044,
-              "status": "watching"
+              "peak_m": 0.047,
+              "status": "none_seen"
             },
             {
               "name": "Astoria",
@@ -36511,8 +36511,8 @@
               "predicted_arrival_h": 9.13,
               "predicted_arrival_utc": "2026-12-18T22:02:33.853000+00:00",
               "threshold_m": 0.105,
-              "peak_m": 0.098,
-              "status": "watching"
+              "peak_m": 0.1,
+              "status": "none_seen"
             },
             {
               "name": "Crescent City",
@@ -36523,7 +36523,7 @@
               "predicted_arrival_utc": "2026-12-18T22:03:45.853000+00:00",
               "threshold_m": 0.215,
               "peak_m": 0.264,
-              "status": "watching"
+              "status": "none_seen"
             },
             {
               "name": "Monterey",
@@ -36618,7 +36618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T02:01:03.265876+00:00",
+        "updated_utc": "2026-12-19T02:16:03.614287+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -36628,7 +36628,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T02:02:33.617401+00:00",
+        "checked_utc": "2026-12-19T02:17:32.730951+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
