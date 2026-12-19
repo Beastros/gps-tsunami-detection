@@ -29083,7 +29083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:46:03.894233+00:00",
+          "as_of_utc": "2026-12-19T03:01:02.781331+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -29292,7 +29292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:46:03.894233+00:00",
+          "as_of_utc": "2026-12-19T03:01:02.781331+00:00",
           "places": [
             {
               "name": "Adak",
@@ -29588,7 +29588,7 @@
               "predicted_arrival_h": 10.33,
               "predicted_arrival_utc": "2026-12-18T23:14:33+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.056,
+              "peak_m": 0.068,
               "status": "watching"
             },
             {
@@ -29618,7 +29618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T02:46:03.894233+00:00",
+        "updated_utc": "2026-12-19T03:01:02.781331+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -29628,7 +29628,7 @@
         "arrival_h_est": 7.92
       },
       "official": {
-        "checked_utc": "2026-12-19T02:47:34.048771+00:00",
+        "checked_utc": "2026-12-19T03:02:30.197496+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -36083,7 +36083,7 @@
         "dart": {
           "version": "dart-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:46:03.894233+00:00",
+          "as_of_utc": "2026-12-19T03:01:02.781331+00:00",
           "buoys": [
             {
               "id": "21418",
@@ -36292,7 +36292,7 @@
         "gauges": {
           "version": "gauge-live-1",
           "frozen": "2026-12-02",
-          "as_of_utc": "2026-12-19T02:46:03.894233+00:00",
+          "as_of_utc": "2026-12-19T03:01:02.781331+00:00",
           "places": [
             {
               "name": "Adak",
@@ -36588,7 +36588,7 @@
               "predicted_arrival_h": 10.34,
               "predicted_arrival_utc": "2026-12-18T23:15:09.853000+00:00",
               "threshold_m": 0.1,
-              "peak_m": 0.056,
+              "peak_m": 0.068,
               "status": "watching"
             },
             {
@@ -36618,7 +36618,7 @@
           "first_arrival": null,
           "max_m": null
         },
-        "updated_utc": "2026-12-19T02:46:03.894233+00:00",
+        "updated_utc": "2026-12-19T03:01:02.781331+00:00",
         "version": 4,
         "stage": "no_tsunami"
       },
@@ -36628,7 +36628,7 @@
         "arrival_h_est": 7.93
       },
       "official": {
-        "checked_utc": "2026-12-19T02:47:34.050249+00:00",
+        "checked_utc": "2026-12-19T03:02:30.199191+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
