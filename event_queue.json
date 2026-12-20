@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T05:31:16.902926+00:00"
+        "probed_utc": "2026-12-20T06:16:17.412313+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T05:31:16.902947+00:00",
+      "retro_last_probe_utc": "2026-12-20T06:16:17.412348+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29640,7 +29640,7 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-20T06:13:30.565012+00:00",
+        "checked_utc": "2026-12-20T06:58:38.671630+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29818,12 +29818,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-20T05:32:10.735212+00:00"
+        "updated_utc": "2026-12-20T06:17:10.885769+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-20T05:32:10.736296+00:00",
+      "rinex_download_utc": "2026-12-20T06:17:10.886825+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-20T05:53:07.904971+00:00",
+      "detector_run_utc": "2026-12-20T06:38:12.921041+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29884,11 +29884,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T05:31:11.566527+00:00"
+        "probed_utc": "2026-12-20T06:16:12.035595+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T05:31:11.566550+00:00",
+      "retro_last_probe_utc": "2026-12-20T06:16:12.035620+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 45,
+      "nrt_reruns": 46,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32859,7 +32859,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-20T05:53:00.003563+00:00",
+        "run_utc": "2026-12-20T06:38:05.858178+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -37732,7 +37732,7 @@
             "snr_dtec": 4.1
           }
         ],
-        "space_weather_note": "not evaluated: event is 41 h old, feeds are real-time only",
+        "space_weather_note": "not evaluated: event is 42 h old, feeds are real-time only",
         "constellation_agreement": {
           "constellations": {
             "G": {
@@ -37862,14 +37862,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0568,
-              "noise_m": 0.0248,
+              "peak_m": 0.0566,
+              "noise_m": 0.0243,
               "background_max_m": 0.0563,
-              "threshold_m": 0.1242,
+              "threshold_m": 0.1216,
               "samples_above": 0,
               "samples_in_window": 13,
               "expected_arrival_utc": "2026-12-18T15:37:58.549487+00:00",
-              "reason": "no signal above threshold (5.7 cm peak vs 12.4 cm)",
+              "reason": "no signal above threshold (5.7 cm peak vs 12.2 cm)",
               "name": "S of Attu, Alaska",
               "distance_km": 1959
             },
@@ -37902,10 +37902,10 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0398,
-              "noise_m": 0.0079,
+              "peak_m": 0.0396,
+              "noise_m": 0.008,
               "background_max_m": 0.0397,
-              "threshold_m": 0.0596,
+              "threshold_m": 0.0595,
               "samples_above": 0,
               "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T16:50:43.293572+00:00",
@@ -37918,10 +37918,10 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0497,
-              "noise_m": 0.0123,
-              "background_max_m": 0.0447,
-              "threshold_m": 0.067,
+              "peak_m": 0.0499,
+              "noise_m": 0.0125,
+              "background_max_m": 0.0448,
+              "threshold_m": 0.0672,
               "samples_above": 0,
               "samples_in_window": 16,
               "expected_arrival_utc": "2026-12-18T17:00:43.759449+00:00",
@@ -38850,7 +38850,7 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-20T06:13:30.566699+00:00",
+        "checked_utc": "2026-12-20T06:58:38.673336+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -39028,12 +39028,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-20T05:32:51.084016+00:00"
+        "updated_utc": "2026-12-20T06:17:51.753111+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-20T05:32:51.085136+00:00",
+      "rinex_download_utc": "2026-12-20T06:17:51.760211+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-20T06:13:29.542304+00:00",
+      "detector_run_utc": "2026-12-20T06:58:37.411722+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -39094,11 +39094,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T05:31:11.569027+00:00"
+        "probed_utc": "2026-12-20T06:16:12.038429+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T05:31:11.569041+00:00",
+      "retro_last_probe_utc": "2026-12-20T06:16:12.038445+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 44,
+      "nrt_reruns": 45,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -42018,7 +42018,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-20T06:13:22.294200+00:00",
+        "run_utc": "2026-12-20T06:58:30.191623+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -46875,7 +46875,7 @@
             "snr_dtec": 4.1
           }
         ],
-        "space_weather_note": "not evaluated: event is 41 h old, feeds are real-time only",
+        "space_weather_note": "not evaluated: event is 42 h old, feeds are real-time only",
         "constellation_agreement": {
           "constellations": {
             "G": {
@@ -47005,14 +47005,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0568,
-              "noise_m": 0.0248,
+              "peak_m": 0.0566,
+              "noise_m": 0.0243,
               "background_max_m": 0.0563,
-              "threshold_m": 0.1242,
+              "threshold_m": 0.1216,
               "samples_above": 0,
               "samples_in_window": 13,
               "expected_arrival_utc": "2026-12-18T15:37:30.011897+00:00",
-              "reason": "no signal above threshold (5.7 cm peak vs 12.4 cm)",
+              "reason": "no signal above threshold (5.7 cm peak vs 12.2 cm)",
               "name": "S of Attu, Alaska",
               "distance_km": 1953
             },
@@ -47021,14 +47021,14 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0568,
-              "noise_m": 0.0172,
+              "peak_m": 0.0575,
+              "noise_m": 0.017,
               "background_max_m": 0.038,
-              "threshold_m": 0.0858,
+              "threshold_m": 0.0849,
               "samples_above": 0,
               "samples_in_window": 14,
               "expected_arrival_utc": "2026-12-18T15:43:02.783992+00:00",
-              "reason": "no signal above threshold (5.7 cm peak vs 8.6 cm)",
+              "reason": "no signal above threshold (5.7 cm peak vs 8.5 cm)",
               "name": "SE of Miyazaki, Japan",
               "distance_km": 2019
             },
@@ -47045,10 +47045,10 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0398,
-              "noise_m": 0.0079,
+              "peak_m": 0.0396,
+              "noise_m": 0.008,
               "background_max_m": 0.0397,
-              "threshold_m": 0.0596,
+              "threshold_m": 0.0595,
               "samples_above": 0,
               "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T16:52:55.040913+00:00",
@@ -47077,10 +47077,10 @@
               "evaluated": true,
               "detected": false,
               "detection": null,
-              "peak_m": 0.0498,
-              "noise_m": 0.0124,
-              "background_max_m": 0.0447,
-              "threshold_m": 0.067,
+              "peak_m": 0.05,
+              "noise_m": 0.0123,
+              "background_max_m": 0.0448,
+              "threshold_m": 0.0671,
               "samples_above": 0,
               "samples_in_window": 17,
               "expected_arrival_utc": "2026-12-18T17:02:08.256100+00:00",
