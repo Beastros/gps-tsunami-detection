@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T10:01:11.776628+00:00"
+        "probed_utc": "2026-12-20T10:31:12.725748+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T10:01:11.776652+00:00",
+      "retro_last_probe_utc": "2026-12-20T10:31:12.725773+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29640,7 +29640,7 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-20T10:27:36.344981+00:00",
+        "checked_utc": "2026-12-20T10:57:10.235821+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29818,12 +29818,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-20T10:01:46.088887+00:00"
+        "updated_utc": "2026-12-20T10:31:47.603090+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-20T10:01:46.089888+00:00",
+      "rinex_download_utc": "2026-12-20T10:31:47.604179+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-20T10:14:52.099916+00:00",
+      "detector_run_utc": "2026-12-20T10:44:40.742332+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29884,11 +29884,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T10:01:08.123127+00:00"
+        "probed_utc": "2026-12-20T10:31:09.352372+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T10:01:08.123151+00:00",
+      "retro_last_probe_utc": "2026-12-20T10:31:09.352399+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 52,
+      "nrt_reruns": 53,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32859,7 +32859,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-20T10:14:46.105630+00:00",
+        "run_utc": "2026-12-20T10:44:35.258844+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -37732,7 +37732,7 @@
             "snr_dtec": 4.1
           }
         ],
-        "space_weather_note": "not evaluated: event is 45 h old, feeds are real-time only",
+        "space_weather_note": "not evaluated: event is 46 h old, feeds are real-time only",
         "constellation_agreement": {
           "constellations": {
             "G": {
@@ -38850,7 +38850,7 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-20T10:27:36.346241+00:00",
+        "checked_utc": "2026-12-20T10:57:10.237035+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -39028,12 +39028,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-20T10:02:13.544305+00:00"
+        "updated_utc": "2026-12-20T10:32:14.744494+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-20T10:02:13.545301+00:00",
+      "rinex_download_utc": "2026-12-20T10:32:14.745487+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-20T10:27:35.299854+00:00",
+      "detector_run_utc": "2026-12-20T10:57:06.831154+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -39094,11 +39094,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T10:01:08.124805+00:00"
+        "probed_utc": "2026-12-20T10:31:09.354198+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T10:01:08.124816+00:00",
+      "retro_last_probe_utc": "2026-12-20T10:31:09.354210+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 51,
+      "nrt_reruns": 52,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -42018,7 +42018,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-20T10:27:28.432518+00:00",
+        "run_utc": "2026-12-20T10:56:56.726343+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
