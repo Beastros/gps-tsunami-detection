@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T18:31:40.828169+00:00"
+        "probed_utc": "2026-12-20T19:16:16.896194+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T18:31:40.828194+00:00",
+      "retro_last_probe_utc": "2026-12-20T19:16:16.896236+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29640,8 +29640,8 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-20T18:58:09.484891+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-20T19:44:16.769991+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -29723,6 +29723,36 @@
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
             "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
           }
         ],
         "final_check": false
@@ -29739,7 +29769,7 @@
           "usud"
         ],
         "n_stations": 8,
-        "total_files": 1,
+        "total_files": 46,
         "days": [
           {
             "year": 2026,
@@ -29788,12 +29818,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-20T18:32:46.455629+00:00"
+        "updated_utc": "2026-12-20T19:17:47.263677+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
-      "rinex_download_utc": "2026-12-20T18:32:46.456523+00:00",
+      "rinex_download_utc": "2026-12-20T19:17:47.264678+00:00",
       "first_result_utc": "2026-12-18T18:26:16.946119+00:00",
-      "detector_run_utc": "2026-12-20T18:45:49.566771+00:00",
+      "detector_run_utc": "2026-12-20T19:31:44.422649+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -29854,11 +29884,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T18:31:33.993833+00:00"
+        "probed_utc": "2026-12-20T19:16:13.946881+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T18:31:33.993862+00:00",
+      "retro_last_probe_utc": "2026-12-20T19:16:13.946906+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 68,
+      "nrt_reruns": 69,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.421686+00:00",
@@ -32829,7 +32859,7 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-20T18:45:42.159105+00:00",
+        "run_utc": "2026-12-20T19:31:38.893704+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -37702,7 +37732,7 @@
             "snr_dtec": 4.1
           }
         ],
-        "space_weather_note": "not evaluated: event is 54 h old, feeds are real-time only",
+        "space_weather_note": "not evaluated: event is 55 h old, feeds are real-time only",
         "constellation_agreement": {
           "constellations": {
             "G": {
@@ -38820,8 +38850,8 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-20T18:58:09.485669+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-20T19:44:16.771339+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -38903,6 +38933,36 @@
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
             "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
           }
         ],
         "final_check": false
@@ -38919,7 +38979,7 @@
           "usud"
         ],
         "n_stations": 8,
-        "total_files": 1,
+        "total_files": 46,
         "days": [
           {
             "year": 2026,
@@ -38968,12 +39028,12 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-20T18:33:33.421753+00:00"
+        "updated_utc": "2026-12-20T19:19:13.391944+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
-      "rinex_download_utc": "2026-12-20T18:33:33.422741+00:00",
+      "rinex_download_utc": "2026-12-20T19:19:13.392938+00:00",
       "first_result_utc": "2026-12-18T18:31:51.295685+00:00",
-      "detector_run_utc": "2026-12-20T18:58:08.375070+00:00",
+      "detector_run_utc": "2026-12-20T19:44:14.511798+00:00",
       "rinex_coverage_last_probe": {
         "stations": [
           "aira",
@@ -39034,11 +39094,11 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-20T18:31:33.995263+00:00"
+        "probed_utc": "2026-12-20T19:16:13.948806+00:00"
       },
-      "retro_last_probe_utc": "2026-12-20T18:31:33.995274+00:00",
+      "retro_last_probe_utc": "2026-12-20T19:16:13.948819+00:00",
       "reprocess_requested": true,
-      "nrt_reruns": 67,
+      "nrt_reruns": 68,
       "retroactive_trigger": true,
       "retro_trigger_reason": "DOY 353 gained HOLB, MIZU, MKEA, PIMO, USUD",
       "retro_triggered_utc": "2026-12-19T01:17:04.424544+00:00",
@@ -41958,7 +42018,7 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "prediction": {
-        "run_utc": "2026-12-20T18:58:02.076685+00:00",
+        "run_utc": "2026-12-20T19:44:10.374414+00:00",
         "param_freeze_date": "2025-04-22",
         "v6": {
           "version": "v6-moveout",
@@ -46815,7 +46875,7 @@
             "snr_dtec": 4.1
           }
         ],
-        "space_weather_note": "not evaluated: event is 54 h old, feeds are real-time only",
+        "space_weather_note": "not evaluated: event is 55 h old, feeds are real-time only",
         "constellation_agreement": {
           "constellations": {
             "G": {
