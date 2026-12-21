@@ -1,46 +1,30 @@
 {
- "generated_utc": "2026-12-21T16:01:25.779976+00:00",
- "overall": "ok",
+ "generated_utc": "2026-12-21T16:16:09.747312+00:00",
+ "overall": "fail",
  "checks": {
   "usgs": {
    "status": "ok",
    "detail": "feed reachable, 104 M4.5+ quakes this week",
-   "checked_utc": "2026-12-21T16:01:23.921792+00:00",
+   "checked_utc": "2026-12-21T16:16:06.797289+00:00",
    "label": "USGS earthquake feed",
    "since_utc": "2026-12-01T17:45:59.696075+00:00",
    "fail_streak": 0,
    "paged": false
   },
   "gps_archive": {
-   "status": "ok",
-   "detail": "15 corridor stations posting hourly data",
-   "checked_utc": "2026-12-21T16:01:24.808042+00:00",
-   "stations": [
-    "abmf",
-    "aira",
-    "areq",
-    "cztg",
-    "dgar",
-    "guam",
-    "holb",
-    "mizu",
-    "mkea",
-    "pimo",
-    "sant",
-    "thtg",
-    "thti",
-    "tskb",
-    "usud"
-   ],
+   "status": "fail",
+   "detail": "0 corridor stations posting hourly data",
+   "checked_utc": "2026-12-21T16:16:08.797858+00:00",
+   "stations": [],
    "label": "NASA GPS archive (CDDIS)",
-   "since_utc": "2026-12-18T03:48:41.946451+00:00",
-   "fail_streak": 0,
+   "since_utc": "2026-12-21T16:16:08.797858+00:00",
+   "fail_streak": 1,
    "paged": false
   },
   "last_event": {
    "status": "ok",
    "detail": "last event us7000u727: 7 stations, 3 constellations",
-   "checked_utc": "2026-12-21T16:01:24.815076+00:00",
+   "checked_utc": "2026-12-21T16:16:08.804620+00:00",
    "event": "us7000u727",
    "n_stations": 7,
    "n_constellations": 3,
@@ -52,7 +36,7 @@
   "dart": {
    "status": "ok",
    "detail": "3/4 probe buoys reporting in the last 12 h",
-   "checked_utc": "2026-12-21T16:01:25.136617+00:00",
+   "checked_utc": "2026-12-21T16:16:09.141685+00:00",
    "label": "DART buoys (NOAA NDBC)",
    "since_utc": "2026-12-01T17:46:02.929124+00:00",
    "fail_streak": 0,
@@ -61,7 +45,7 @@
   "space_weather": {
    "status": "ok",
    "detail": "NOAA SWPC Kp feed reachable (61 rows)",
-   "checked_utc": "2026-12-21T16:01:25.345521+00:00",
+   "checked_utc": "2026-12-21T16:16:09.288565+00:00",
    "label": "Space weather (NOAA SWPC)",
    "since_utc": "2026-12-21T09:16:17.918042+00:00",
    "fail_streak": 0,
@@ -70,7 +54,7 @@
   "tide_gauges": {
    "status": "ok",
    "detail": "4/4 key gauges reporting in the last 2 h",
-   "checked_utc": "2026-12-21T16:01:25.779810+00:00",
+   "checked_utc": "2026-12-21T16:16:09.747167+00:00",
    "label": "NOAA tide gauges",
    "since_utc": "2026-12-16T10:16:16.144877+00:00",
    "fail_streak": 0,
@@ -79,7 +63,7 @@
   "alerts": {
    "status": "ok",
    "detail": "channels: discord; last delivered 2026-12-18 18:46 UTC",
-   "checked_utc": "2026-12-21T16:01:25.779960+00:00",
+   "checked_utc": "2026-12-21T16:16:09.747297+00:00",
    "channels": [
     "discord"
    ],
