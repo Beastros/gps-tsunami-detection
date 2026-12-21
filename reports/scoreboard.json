@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-21T06:46:31.138678+00:00",
+ "built_utc": "2026-12-21T06:47:45.630726+00:00",
  "rules_frozen": "2026-12-03",
  "thresholds": {
   "significant_m": 0.3,
@@ -107,7 +107,7 @@
    "place": "295 km ESE of Attu Station, Alaska",
    "magnitude": 7.4,
    "quake_utc": "2026-11-30T03:07:41.480000+00:00",
-   "age_h": 507.6,
+   "age_h": 507.7,
    "final": true,
    "backfilled": true,
    "texted": false,
@@ -182,7 +182,7 @@
    "place": "10 km WSW of Pitaloza Arriba, Panama",
    "magnitude": 7.7,
    "quake_utc": "2026-10-09T17:56:05.537000+00:00",
-   "age_h": 1740.8,
+   "age_h": 1740.9,
    "final": true,
    "backfilled": true,
    "texted": false,
@@ -363,7 +363,7 @@
    "place": "25 km SW of Kablalan, Philippines",
    "magnitude": 7.8,
    "quake_utc": "2026-06-07T23:37:41.970000+00:00",
-   "age_h": 4711.1,
+   "age_h": 4711.2,
    "final": true,
    "backfilled": true,
    "texted": false,
