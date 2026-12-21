@@ -2261,11 +2261,511 @@
         "amplitude_m": 0.058,
         "detection_method": "variance_threshold"
       }
+    },
+    {
+      "usgs_id": "attq8rv9",
+      "quake_utc": "2026-12-18T12:54:45+00:00",
+      "magnitude": 7.2,
+      "place": "78 km E of Shikotan, Russia",
+      "anchor": "guam",
+      "kp": null,
+      "algo_detected": true,
+      "gauge_tsunami": false,
+      "any_gauge_tsunami": true,
+      "corroborated_by": [
+        "midway"
+      ],
+      "combined_confidence": 0.345,
+      "confidence_detected": false,
+      "confidence_threshold": 0.35,
+      "dart_score_prediction": 0.0,
+      "dart_status_prediction": "negative",
+      "space_weather_score": null,
+      "space_weather_gated": false,
+      "space_weather_flags": [],
+      "dart_reconciliation": {
+        "reconciled": true,
+        "agreement": "both_negative",
+        "pred_status": "negative",
+        "scoring_confirmed": false
+      },
+      "stations_processed": [
+        "mkea",
+        "guam",
+        "holb",
+        "usud",
+        "aira",
+        "tskb",
+        "pimo"
+      ],
+      "detection_reason": null,
+      "constellation_agreement": {
+        "constellations": {
+          "G": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 7
+          },
+          "R": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 7
+          },
+          "E": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 5
+          }
+        },
+        "n_available": 3,
+        "n_detecting": 3,
+        "detecting": [
+          "G",
+          "R",
+          "E"
+        ],
+        "agreement_score": 1.0,
+        "agreement_label": "agreement"
+      },
+      "dtec_corroborates": true,
+      "ionosonde_confirmed": false,
+      "lb_pairs_in_window": 11,
+      "dyfi_contribution": 0.02,
+      "dyfi_responses": 42,
+      "dyfi_maxmmi": 6.7,
+      "dyfi_confirmed": true,
+      "dart_detected": false,
+      "dart_confirming_buoys": 0,
+      "dart_buoys_checked": 5,
+      "dart_network": {
+        "quake_utc": "2026-12-18T12:54:45+00:00",
+        "buoys_checked": 5,
+        "buoys_with_data": 5,
+        "buoys_considered": 10,
+        "confirming_buoys": 0,
+        "tsunami_detected": false,
+        "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
+        "results": {
+          "21418": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "NE of Tokyo, Japan",
+            "distance_km": 569
+          },
+          "21419": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Kuril Islands",
+            "distance_km": 644
+          },
+          "21416": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Kamchatka",
+            "distance_km": 1297
+          },
+          "21413": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Tokyo, Japan",
+            "distance_km": 1526
+          },
+          "21415": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0566,
+            "noise_m": 0.0243,
+            "background_max_m": 0.0563,
+            "threshold_m": 0.1216,
+            "samples_above": 0,
+            "samples_in_window": 13,
+            "expected_arrival_utc": "2026-12-18T15:37:58.549487+00:00",
+            "reason": "no signal above threshold (5.7 cm peak vs 12.2 cm)",
+            "name": "S of Attu, Alaska",
+            "distance_km": 1959
+          },
+          "21420": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0575,
+            "noise_m": 0.017,
+            "background_max_m": 0.038,
+            "threshold_m": 0.0849,
+            "samples_above": 0,
+            "samples_in_window": 14,
+            "expected_arrival_utc": "2026-12-18T15:41:45.721789+00:00",
+            "reason": "no signal above threshold (5.7 cm peak vs 8.5 cm)",
+            "name": "SE of Miyazaki, Japan",
+            "distance_km": 2004
+          },
+          "21414": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SW of Adak, AK",
+            "distance_km": 2392
+          },
+          "52401": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0396,
+            "noise_m": 0.008,
+            "background_max_m": 0.0397,
+            "threshold_m": 0.0595,
+            "samples_above": 0,
+            "samples_in_window": 17,
+            "expected_arrival_utc": "2026-12-18T16:50:43.293572+00:00",
+            "reason": "no signal above threshold (4.0 cm peak vs 6.0 cm)",
+            "name": "NE of Saipan",
+            "distance_km": 2832
+          },
+          "52404": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0499,
+            "noise_m": 0.0125,
+            "background_max_m": 0.0448,
+            "threshold_m": 0.0672,
+            "samples_above": 0,
+            "samples_in_window": 16,
+            "expected_arrival_utc": "2026-12-18T17:00:43.759449+00:00",
+            "reason": "no signal above threshold (5.0 cm peak vs 6.7 cm)",
+            "name": "NE of Manila, Philippines",
+            "distance_km": 2952
+          },
+          "46413": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.1503,
+            "noise_m": 0.0216,
+            "background_max_m": 0.1497,
+            "threshold_m": 0.2245,
+            "samples_above": 0,
+            "samples_in_window": 16,
+            "expected_arrival_utc": "2026-12-18T17:00:54.709112+00:00",
+            "reason": "no signal above threshold (15.0 cm peak vs 22.4 cm)",
+            "name": "SSE of Adak Island, AK",
+            "distance_km": 2954
+          }
+        }
+      },
+      "gauge_network": {
+        "hilo": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "midway": {
+          "signal": true,
+          "arrival_h": 15.59,
+          "amplitude_m": 0.053,
+          "method": "variance_threshold"
+        },
+        "wake": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "pago": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        }
+      },
+      "outcome": "TRUE_POSITIVE",
+      "outcome_confidence": "FALSE_NEGATIVE",
+      "lead_time_min": 110,
+      "amplitude_predicted_m": 0.042,
+      "amplitude_actual_m": 0.053,
+      "amplitude_error_pct": -20.8,
+      "timing_error_min": null,
+      "notes": [
+        "Hilo no signal; confirmed by: ['midway']",
+        "Layer disagreement: binary=TRUE_POSITIVE confidence=FALSE_NEGATIVE (conf=0.345 threshold=0.35)"
+      ],
+      "tide_gauge_truth": {
+        "onset_utc": "2026-12-19T04:30:00+00:00",
+        "arrival_h_post_quake": 15.59,
+        "amplitude_m": 0.053,
+        "detection_method": "variance_threshold"
+      }
+    },
+    {
+      "usgs_id": "us7000u727",
+      "quake_utc": "2026-12-18T12:54:45.853000+00:00",
+      "magnitude": 7.1,
+      "place": "75 km ENE of Shikotan, Russia",
+      "anchor": "guam",
+      "kp": null,
+      "algo_detected": true,
+      "gauge_tsunami": false,
+      "any_gauge_tsunami": true,
+      "corroborated_by": [
+        "midway"
+      ],
+      "combined_confidence": 0.142,
+      "confidence_detected": false,
+      "confidence_threshold": 0.35,
+      "dart_score_prediction": 0.0,
+      "dart_status_prediction": "negative",
+      "space_weather_score": null,
+      "space_weather_gated": false,
+      "space_weather_flags": [],
+      "dart_reconciliation": {
+        "reconciled": true,
+        "agreement": "both_negative",
+        "pred_status": "negative",
+        "scoring_confirmed": false
+      },
+      "stations_processed": [
+        "mkea",
+        "guam",
+        "holb",
+        "usud",
+        "aira",
+        "tskb",
+        "pimo"
+      ],
+      "detection_reason": null,
+      "constellation_agreement": {
+        "constellations": {
+          "G": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 7
+          },
+          "R": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 7
+          },
+          "E": {
+            "available": true,
+            "anomaly": true,
+            "n_stations": 5
+          }
+        },
+        "n_available": 3,
+        "n_detecting": 3,
+        "detecting": [
+          "G",
+          "R",
+          "E"
+        ],
+        "agreement_score": 1.0,
+        "agreement_label": "agreement"
+      },
+      "dtec_corroborates": true,
+      "ionosonde_confirmed": false,
+      "lb_pairs_in_window": 11,
+      "dyfi_contribution": 0.02,
+      "dyfi_responses": 42,
+      "dyfi_maxmmi": 6.7,
+      "dyfi_confirmed": true,
+      "dart_detected": false,
+      "dart_confirming_buoys": 0,
+      "dart_buoys_checked": 5,
+      "dart_network": {
+        "quake_utc": "2026-12-18T12:54:45.853000+00:00",
+        "buoys_checked": 5,
+        "buoys_with_data": 5,
+        "buoys_considered": 10,
+        "confirming_buoys": 0,
+        "tsunami_detected": false,
+        "method": "harmonic detide (M2,S2,N2,K1,O1) interpolated across the window; >= 2 samples above max(5 sigma, 1.5x background max, 1.5 cm)",
+        "results": {
+          "21418": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "NE of Tokyo, Japan",
+            "distance_km": 595
+          },
+          "21419": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Kuril Islands",
+            "distance_km": 647
+          },
+          "21416": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Kamchatka",
+            "distance_km": 1292
+          },
+          "21413": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SE of Tokyo, Japan",
+            "distance_km": 1552
+          },
+          "21415": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0566,
+            "noise_m": 0.0243,
+            "background_max_m": 0.0563,
+            "threshold_m": 0.1216,
+            "samples_above": 0,
+            "samples_in_window": 13,
+            "expected_arrival_utc": "2026-12-18T15:37:30.011897+00:00",
+            "reason": "no signal above threshold (5.7 cm peak vs 12.2 cm)",
+            "name": "S of Attu, Alaska",
+            "distance_km": 1953
+          },
+          "21420": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0575,
+            "noise_m": 0.017,
+            "background_max_m": 0.038,
+            "threshold_m": 0.0849,
+            "samples_above": 0,
+            "samples_in_window": 14,
+            "expected_arrival_utc": "2026-12-18T15:43:02.783992+00:00",
+            "reason": "no signal above threshold (5.7 cm peak vs 8.5 cm)",
+            "name": "SE of Miyazaki, Japan",
+            "distance_km": 2019
+          },
+          "21414": {
+            "has_data": false,
+            "detected": false,
+            "detection": null,
+            "reason": "too little data (0 samples)",
+            "name": "SW of Adak, AK",
+            "distance_km": 2389
+          },
+          "52401": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.0396,
+            "noise_m": 0.008,
+            "background_max_m": 0.0397,
+            "threshold_m": 0.0595,
+            "samples_above": 0,
+            "samples_in_window": 17,
+            "expected_arrival_utc": "2026-12-18T16:52:55.040913+00:00",
+            "reason": "no signal above threshold (4.0 cm peak vs 6.0 cm)",
+            "name": "NE of Saipan",
+            "distance_km": 2858
+          },
+          "46413": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.1503,
+            "noise_m": 0.0216,
+            "background_max_m": 0.1497,
+            "threshold_m": 0.2245,
+            "samples_above": 0,
+            "samples_in_window": 16,
+            "expected_arrival_utc": "2026-12-18T17:00:41.731716+00:00",
+            "reason": "no signal above threshold (15.0 cm peak vs 22.4 cm)",
+            "name": "SSE of Adak Island, AK",
+            "distance_km": 2951
+          },
+          "52404": {
+            "has_data": true,
+            "evaluated": true,
+            "detected": false,
+            "detection": null,
+            "peak_m": 0.05,
+            "noise_m": 0.0123,
+            "background_max_m": 0.0448,
+            "threshold_m": 0.0671,
+            "samples_above": 0,
+            "samples_in_window": 17,
+            "expected_arrival_utc": "2026-12-18T17:02:08.256100+00:00",
+            "reason": "no signal above threshold (5.0 cm peak vs 6.7 cm)",
+            "name": "NE of Manila, Philippines",
+            "distance_km": 2968
+          }
+        }
+      },
+      "gauge_network": {
+        "hilo": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "midway": {
+          "signal": true,
+          "arrival_h": 15.59,
+          "amplitude_m": 0.053,
+          "method": "variance_threshold"
+        },
+        "wake": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        },
+        "pago": {
+          "signal": false,
+          "arrival_h": null,
+          "amplitude_m": null,
+          "method": null
+        }
+      },
+      "outcome": "TRUE_POSITIVE",
+      "outcome_confidence": "FALSE_NEGATIVE",
+      "lead_time_min": 110,
+      "amplitude_predicted_m": 0.035,
+      "amplitude_actual_m": 0.053,
+      "amplitude_error_pct": -34.0,
+      "timing_error_min": null,
+      "notes": [
+        "Hilo no signal; confirmed by: ['midway']",
+        "Layer disagreement: binary=TRUE_POSITIVE confidence=FALSE_NEGATIVE (conf=0.142 threshold=0.35)"
+      ],
+      "tide_gauge_truth": {
+        "onset_utc": "2026-12-19T04:30:00+00:00",
+        "arrival_h_post_quake": 15.59,
+        "amplitude_m": 0.053,
+        "detection_method": "variance_threshold"
+      }
     }
   ],
   "summary": {
-    "total_scored": 9,
-    "true_positives": 4,
+    "total_scored": 11,
+    "true_positives": 6,
     "true_negatives": 4,
     "false_positives": 1,
     "false_negatives": 0,
@@ -2274,23 +2774,23 @@
     "confidence_tp": 2,
     "confidence_tn": 3,
     "confidence_fp": 1,
-    "confidence_fn": 2,
-    "confidence_tpr": 0.5,
+    "confidence_fn": 4,
+    "confidence_tpr": 0.333,
     "confidence_fpr": 0.25,
     "confidence_threshold": 0.35,
-    "mean_lead_time_min": -33.8,
-    "median_lead_time_min": 61.5,
-    "mean_amplitude_error_pct": 150.4,
-    "mean_confidence": 0.292,
+    "mean_lead_time_min": 14.2,
+    "median_lead_time_min": 110.0,
+    "mean_amplitude_error_pct": 109.4,
+    "mean_confidence": 0.283,
     "dart_confirmed_events": 2,
     "dart_pending_at_detection": 0,
     "confidence_calibration": {
       "0.0-0.2": {
-        "n": 4,
-        "hit_rate": 0.25
+        "n": 5,
+        "hit_rate": 0.4
       },
       "0.2-0.4": {
-        "n": 1,
+        "n": 2,
         "hit_rate": 1.0
       },
       "0.4-0.6": {
@@ -2302,6 +2802,6 @@
         "hit_rate": 1.0
       }
     },
-    "last_updated": "2026-12-18T16:31:45.359881+00:00"
+    "last_updated": "2026-12-21T01:29:40.304531+00:00"
   }
 }
