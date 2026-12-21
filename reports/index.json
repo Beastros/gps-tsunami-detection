@@ -1,13 +1,13 @@
 {
- "built_utc": "2026-12-21T00:12:10.897104+00:00",
+ "built_utc": "2026-12-21T00:16:57.436240+00:00",
  "events": [
   {
    "usgs_id": "us7000u727",
    "place": "75 km ENE of Shikotan, Russia",
    "magnitude": 7.1,
    "quake_utc": "2026-12-18T12:54:45.853000+00:00",
-   "verdict": "no_signal",
-   "provisional": true,
+   "verdict": "pending",
+   "provisional": false,
    "lat": 44.026,
    "lon": 147.608,
    "depth_km": 79.7,
@@ -38,8 +38,8 @@
    "place": "78 km E of Shikotan, Russia",
    "magnitude": 7.2,
    "quake_utc": "2026-12-18T12:54:45+00:00",
-   "verdict": "no_signal",
-   "provisional": true,
+   "verdict": "pending",
+   "provisional": false,
    "lat": 43.8,
    "lon": 147.7,
    "depth_km": 65,
