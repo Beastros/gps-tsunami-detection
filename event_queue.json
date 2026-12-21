@@ -29640,8 +29640,8 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-21T01:29:42.665073+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-21T01:31:19.491333+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -29722,6 +29722,36 @@
             "final": false,
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
             "magnitude": 7.2
           }
         ],
@@ -39043,8 +39073,8 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-21T01:29:42.666162+00:00",
-        "n_messages": 5,
+        "checked_utc": "2026-12-21T01:31:19.492513+00:00",
+        "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
         "highest_level": "threat",
@@ -39125,6 +39155,36 @@
             "final": false,
             "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/1/WEGM42/WEGM42.txt",
             "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/1",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEHW42",
+            "audience": "Hawaii",
+            "label": "Hawaii Informational #2",
+            "level": "information",
+            "headline": "Tsunami information statement",
+            "issued_utc": "2026-12-18T13:33:17+00:00",
+            "issued_h": 0.642,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEHW42/WEHW42.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
+            "magnitude": 7.2
+          },
+          {
+            "centre": "PHEB",
+            "number": 2,
+            "wmo": "WEPA40",
+            "audience": "Pacific (non-US)",
+            "label": "Non-US/Canada Pacific Threat #2",
+            "level": "cancellation",
+            "headline": "Ptwc final tsunami threat message",
+            "issued_utc": "2026-12-18T13:36:03+00:00",
+            "issued_h": 0.688,
+            "final": true,
+            "url": "https://www.tsunami.gov/events/PHEB/2026/12/18/26352001/2/WEPA40/WEPA40.txt",
+            "page": "https://www.tsunami.gov/?p=PHEB/2026/12/18/26352001/2",
             "magnitude": 7.2
           }
         ],
