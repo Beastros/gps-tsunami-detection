@@ -18887,9 +18887,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-21T00:46:14.974336+00:00"
+        "probed_utc": "2026-12-21T01:01:12.896197+00:00"
       },
-      "retro_last_probe_utc": "2026-12-21T00:46:14.974362+00:00",
+      "retro_last_probe_utc": "2026-12-21T01:01:12.896236+00:00",
       "reprocess_requested": true,
       "retroactive_trigger": true,
       "retro_trigger_reason": "new stations on CDDIS: CNMR",
@@ -29640,7 +29640,7 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-21T00:46:47.533291+00:00",
+        "checked_utc": "2026-12-21T01:01:44.947490+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -29818,7 +29818,7 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-21T00:46:30.768067+00:00"
+        "updated_utc": "2026-12-21T01:01:28.941314+00:00"
       },
       "rinex_dir": "rinex_live/attq8rv9",
       "rinex_download_utc": "2026-12-20T23:46:46.894794+00:00",
@@ -29884,9 +29884,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-21T00:46:10.427053+00:00"
+        "probed_utc": "2026-12-21T01:01:09.737289+00:00"
       },
-      "retro_last_probe_utc": "2026-12-21T00:46:10.427088+00:00",
+      "retro_last_probe_utc": "2026-12-21T01:01:09.737311+00:00",
       "reprocess_requested": true,
       "nrt_reruns": 79,
       "retroactive_trigger": true,
@@ -32859,8 +32859,8 @@
         "probed_utc": "2026-12-19T01:17:04.420353+00:00"
       },
       "nrt_prev_detected": true,
-      "rinex_retries": 3,
-      "rinex_last_fail_utc": "2026-12-21T00:46:30.769095+00:00"
+      "rinex_retries": 4,
+      "rinex_last_fail_utc": "2026-12-21T01:01:28.942351+00:00"
     },
     {
       "usgs_id": "us7000u727",
@@ -33758,7 +33758,7 @@
         "attempts": 1
       },
       "official": {
-        "checked_utc": "2026-12-21T00:46:47.534537+00:00",
+        "checked_utc": "2026-12-21T01:01:44.948798+00:00",
         "n_messages": 7,
         "first_issued_utc": "2026-12-18T13:04:06+00:00",
         "first_issued_h": 0.156,
@@ -33936,7 +33936,7 @@
           }
         ],
         "source": "manifest",
-        "updated_utc": "2026-12-21T00:46:46.245731+00:00"
+        "updated_utc": "2026-12-21T01:01:44.182839+00:00"
       },
       "rinex_dir": "rinex_live/us7000u727",
       "rinex_download_utc": "2026-12-20T23:47:11.861490+00:00",
@@ -34002,9 +34002,9 @@
           }
         ],
         "source": "probe",
-        "probed_utc": "2026-12-21T00:46:10.429006+00:00"
+        "probed_utc": "2026-12-21T01:01:09.738973+00:00"
       },
-      "retro_last_probe_utc": "2026-12-21T00:46:10.429019+00:00",
+      "retro_last_probe_utc": "2026-12-21T01:01:09.738985+00:00",
       "reprocess_requested": true,
       "nrt_reruns": 78,
       "retroactive_trigger": true,
@@ -36926,8 +36926,8 @@
         "probed_utc": "2026-12-19T01:17:04.423364+00:00"
       },
       "nrt_prev_detected": true,
-      "rinex_retries": 3,
-      "rinex_last_fail_utc": "2026-12-21T00:46:46.246796+00:00"
+      "rinex_retries": 4,
+      "rinex_last_fail_utc": "2026-12-21T01:01:44.183940+00:00"
     }
   ],
   "seen_ids": [
