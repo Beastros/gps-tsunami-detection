@@ -67958,21 +67958,18 @@
       "total_queued": 11,
       "pending": 0,
       "scored": 11
+    },
+    {
+      "ts": "2026-12-22T00:01:22.373578+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 0,
+      "scored": 11
     }
   ],
-  "last_updated": "2026-12-21T23:46:02.747736+00:00",
-  "total_polls": 10015,
+  "last_updated": "2026-12-22T00:01:22.373578+00:00",
+  "total_polls": 10016,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-05T14:22:26.034000+00:00",
-      "mag": 5.8,
-      "place": "274 km SE of Levuka, Fiji",
-      "lat": -19.98,
-      "lon": -179.03,
-      "depth": 685.7,
-      "reason": "below threshold",
-      "delta": -0.7
-    },
     {
       "ts": "2026-07-08T09:50:23.421000+00:00",
       "mag": 5.8,
@@ -68962,6 +68959,16 @@
       "depth": 10,
       "reason": "below threshold",
       "delta": -0.8
+    },
+    {
+      "ts": "2026-12-21T20:47:04.311000+00:00",
+      "mag": 5.5,
+      "place": "54 km W of Atka, Alaska",
+      "lat": 52.22,
+      "lon": -175.0,
+      "depth": 118.5,
+      "reason": "below threshold",
+      "delta": -1.0
     }
   ],
   "expected_poll_interval_sec": 900
