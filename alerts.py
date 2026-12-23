@@ -340,14 +340,82 @@ def quake_min_mag() -> float:
         return 7.0
 
 
+def _track_hours() -> float:
+    try:
+        import event_tracker
+        return float(event_tracker.TRACK_HOURS)
+    except Exception:
+        return 30.0
+
+
+def _event_age_h(ev: dict) -> float | None:
+    from datetime import datetime, timezone
+    raw = ev.get("quake_utc")
+    if not raw:
+        return None
+    try:
+        quake = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (datetime.now(timezone.utc) - quake).total_seconds() / 3600
+
+
+def quake_alert_pending(ev: dict) -> bool:
+    """True when an M7+ live event still needs its first phone text."""
+    uid = ev.get("usgs_id")
+    if not uid or ev.get("backfilled"):
+        return False
+    try:
+        if float(ev.get("magnitude") or 0) < quake_min_mag():
+            return False
+    except (TypeError, ValueError):
+        return False
+    if f"queued:{uid}" in _load_state().get("sent", {}):
+        return False
+    age = _event_age_h(ev)
+    return age is not None and age <= _track_hours()
+
+
+def send_quake_alerts(queue: dict, new_ids: list | None = None) -> bool:
+    """Send the quake text for new M7+ events, and retry a failed first send
+    while the event is still inside the 30 h watch. Returns True if any send
+    succeeded on this call."""
+    new_id_set = set(new_ids or [])
+    sent_any = False
+    for ev in queue.get("events", []):
+        uid = ev.get("usgs_id")
+        if not uid:
+            continue
+        try:
+            mag_ok = float(ev.get("magnitude") or 0) >= quake_min_mag()
+        except (TypeError, ValueError):
+            mag_ok = False
+        if not mag_ok:
+            continue
+        is_new = uid in new_id_set
+        if not is_new and not quake_alert_pending(ev):
+            continue
+        res = once(f"queued:{uid}", quake_alert, ev)
+        if res and any(res.values()):
+            sent_any = True
+    return sent_any
+
+
+def retry_missing_quake_alerts(queue: dict) -> bool:
+    """Fast-path retry: do not re-run the buoy/gauge tracker every minute."""
+    return send_quake_alerts(queue, [])
+
+
 def after_poll(queue: dict, new_ids: list, near_misses: list | None = None) -> None:
     """Shared by pipeline.py (every 15 min) and fast_quake.py (every minute):
     update trackers, send the quake alert for new events, then any due ladder steps."""
     import event_tracker
-    due = event_tracker.run(queue)
-    for ev in queue.get("events", []):
-        if ev.get("usgs_id") in new_ids and float(ev.get("magnitude") or 0) >= quake_min_mag():
-            once(f"queued:{ev['usgs_id']}", quake_alert, ev)
+    due = []
+    try:
+        due = event_tracker.run(queue)
+    except Exception as e:
+        log.warning("Event tracker failed: %s", e)
+    send_quake_alerts(queue, new_ids)
     dispatch(due)
     for nm in near_misses or []:
         try:
