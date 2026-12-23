@@ -22,6 +22,11 @@ def main() -> int:
     big_nm = [nm for nm in near_misses if float(nm.get("mag") or 0) >= alerts.near_miss_min_mag()]
     decided = [nm for nm in near_misses if float(nm.get("mag") or 0) >= usgs_listener.MW_THRESHOLD]
     if new == 0 and not big_nm:
+        # A failed first quake text must be retried: the event is already in
+        # seen_ids, so later polls would otherwise never call after_poll for it.
+        if alerts.retry_missing_quake_alerts(queue):
+            usgs_listener.save_queue(queue)
+            return 10
         if decided:                     # M6.5+ judged not tsunami-type: commit so it is not re-fetched
             usgs_listener.save_queue(queue)
             return 10
