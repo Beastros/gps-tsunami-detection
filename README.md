@@ -167,6 +167,9 @@ scripts/              data builders (bathymetry, arrivals, replays), backfill, o
 
 ## Changes
 
+**2026-12-24**
+- Sulawesi/Flores/Banda zone (`usgs_listener.py`): shallow Pacific-rim quakes south of the equator and west of 125E are tracked. The live pipeline had marked the 2026-08-14 M7.8 Ende tsunami earthquake seen and never queued it.
+
 **2026-12-03**
 - Scoreboard (`scoreboard.py`, `scoreboard.html`) and official tsunami.gov messages in every report (`bulletins.py`).
 - Hawaii ionosphere rule now runs live as research step 4 (`iono_live.py`); it reproduces the study (Kamchatka 2025: S 11.85 against the 6.09 threshold; a quiet day 1.47).
