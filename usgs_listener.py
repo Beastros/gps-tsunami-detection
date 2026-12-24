@@ -121,6 +121,15 @@ PACIFIC_ZONES = [
         "note": "New Guinea, New Britain, Molucca Sea"
     },
     {
+        "name": "Sulawesi/Flores/Banda",
+        # West of New Guinea/Molucca (lon 125) and south of the equator, where
+        # Philippines/Taiwan/Ryukyu stops. The 2026-08-14 M7.8 Flores tsunami
+        # (us6000tkt2) and the 2018 Palu M7.5 both fell in this hole.
+        "lat": (-12, 0), "lon": (116, 125),
+        "anchor": None,
+        "note": "Lombok, Flores, Banda, Timor west of 125E, south Sulawesi"
+    },
+    {
         "name": "New Zealand",
         "lat": (-50, -35), "lon": (165, -172),
         "anchor": None,
