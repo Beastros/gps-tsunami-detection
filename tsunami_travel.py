@@ -8,8 +8,10 @@ where the map scale is the same in both directions, so the isotropic solver
 is exact up to grid resolution.
 
 Bathymetry: ETOPO1 sub-sampled to 0.1 degree (data/bathy_pacific_0p1.npz,
-built by scripts/build_bathy.py). Validated against NCEI observed arrival
-times by studies/lab/travel_validation.py.
+built by scripts/build_bathy.py). The grid runs from 90E to 295E so Sunda
+sources west of 110E, including the Java Trench, have ocean within the
+400 km source snap. Validated against NCEI observed arrival times by
+studies/lab/travel_validation.py.
 
     tt = TravelTimes.from_quake(lat, lon)
     tt.arrival_h(lat, lon)            # hours after the quake, or None

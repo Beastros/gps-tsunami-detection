@@ -121,6 +121,15 @@ PACIFIC_ZONES = [
         "note": "New Guinea, New Britain, Molucca Sea"
     },
     {
+        "name": "Java/Sunda",
+        # Sumatra/Andaman stops at lat -5 and lon 110. The Java Trench,
+        # Sunda Strait, and Bali west of 116E sit in that hole. The 1994
+        # M7.8 and 2006 M7.7 Java tsunamis matched no zone and were dropped.
+        "lat": (-12, 0), "lon": (100, 116),
+        "anchor": None,
+        "note": "Java Trench, Sunda Strait, south Java, Bali west of 116E"
+    },
+    {
         "name": "New Zealand",
         "lat": (-50, -35), "lon": (165, -172),
         "anchor": None,

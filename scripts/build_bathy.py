@@ -1,7 +1,10 @@
 """Download the Pacific bathymetry grid used by tsunami_travel.py.
 
 Source: ETOPO1 (NOAA NCEI) through NOAA CoastWatch ERDDAP, sub-sampled to
-0.1 degree (every 6th 1-arc-minute cell). Pacific basin, 65S-65N, 110E-295E.
+0.1 degree (every 6th 1-arc-minute cell). Pacific basin plus the Sunda
+source region, 65S-65N, 90E-295E. Java Trench epicentres west of 110E
+cannot snap onto a grid that starts at 110E, so the travel-time forecast
+raises and the buoy/gauge tracker never runs.
 Writes data/bathy_pacific_0p1.npz (lat, lon, z in metres; ocean negative).
 """
 import io
@@ -12,9 +15,10 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "bathy_pacific_0p1.npz"
+# 90E covers Sumatra/Andaman and the Java Trench west of the old 110E edge.
 URLS = [
-    "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.nc?altitude%5B(-65):6:(65)%5D%5B(110):6:(295)%5D",
-    "https://upwell.pfeg.noaa.gov/erddap/griddap/etopo360.nc?altitude%5B(-65):6:(65)%5D%5B(110):6:(295)%5D",
+    "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.nc?altitude%5B(-65):6:(65)%5D%5B(90):6:(295)%5D",
+    "https://upwell.pfeg.noaa.gov/erddap/griddap/etopo360.nc?altitude%5B(-65):6:(65)%5D%5B(90):6:(295)%5D",
 ]
 
 
