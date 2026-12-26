@@ -70793,21 +70793,18 @@
       "total_queued": 11,
       "pending": 0,
       "scored": 11
+    },
+    {
+      "ts": "2026-12-26T01:01:18.567626+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 0,
+      "scored": 11
     }
   ],
-  "last_updated": "2026-12-26T00:46:02.410179+00:00",
-  "total_polls": 10420,
+  "last_updated": "2026-12-26T01:01:18.567626+00:00",
+  "total_polls": 10421,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-08T09:50:23.421000+00:00",
-      "mag": 5.8,
-      "place": "91 km SSW of Isangel, Vanuatu",
-      "lat": -20.26,
-      "lon": 168.84,
-      "depth": 10,
-      "reason": "below threshold",
-      "delta": -0.7
-    },
     {
       "ts": "2026-07-13T14:45:49.203000+00:00",
       "mag": 6.3,
@@ -71795,6 +71792,16 @@
       "lat": 52.22,
       "lon": -175.0,
       "depth": 118.5,
+      "reason": "below threshold",
+      "delta": -1.0
+    },
+    {
+      "ts": "2026-12-25T21:52:23.612000+00:00",
+      "mag": 5.5,
+      "place": "199 km N of Palu, Indonesia",
+      "lat": 0.89,
+      "lon": 119.93,
+      "depth": 35,
       "reason": "below threshold",
       "delta": -1.0
     }
