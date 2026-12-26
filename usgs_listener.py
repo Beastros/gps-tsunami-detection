@@ -167,8 +167,66 @@ def save_queue(q):
     )
 
 def event_id(feature):
-    """Stable ID from USGS event ID."""
+    """Preferred USGS event ID."""
     return feature["id"]
+
+
+def feature_alias_ids(feature):
+    """All USGS IDs for this quake, including the preferred ID.
+
+    USGS often publishes a contributor ID first (for example ``attq8rv9``)
+    and later switches the feed feature to the preferred ID (``us7000u727``).
+    ``properties.ids`` is a comma-wrapped list of every ID for the event.
+    """
+    ids = []
+    preferred = feature.get("id")
+    if preferred:
+        ids.append(preferred)
+    raw = (feature.get("properties") or {}).get("ids") or ""
+    for part in str(raw).split(","):
+        part = part.strip()
+        if part and part not in ids:
+            ids.append(part)
+    return ids
+
+
+def _event_alias_ids(event):
+    ids = []
+    eid = event.get("usgs_id")
+    if eid:
+        ids.append(eid)
+    for part in event.get("usgs_aliases") or []:
+        if part and part not in ids:
+            ids.append(part)
+    return ids
+
+
+def queued_event_for_aliases(queue, aliases):
+    """Return the already-queued event that shares any USGS ID, else None."""
+    alias_set = set(aliases)
+    for event in queue.get("events", []):
+        if alias_set.intersection(_event_alias_ids(event)):
+            return event
+    return None
+
+
+def remember_seen_ids(queue, ids):
+    """Append USGS IDs to seen_ids without duplicates, preserving order."""
+    seen = queue.setdefault("seen_ids", [])
+    have = set(seen)
+    for eid in ids:
+        if eid and eid not in have:
+            seen.append(eid)
+            have.add(eid)
+
+
+def merge_event_aliases(event, aliases):
+    """Keep every known USGS ID on a queued event."""
+    merged = _event_alias_ids(event)
+    for eid in aliases:
+        if eid and eid not in merged:
+            merged.append(eid)
+    event["usgs_aliases"] = merged
 
 def in_pacific_zone(lat, lon):
     """Return matching zone(s) for a lat/lon, or empty list."""
@@ -294,6 +352,7 @@ def assess_event(feature):
 
     event = {
         "usgs_id": feature["id"],
+        "usgs_aliases": feature_alias_ids(feature),
         "detected_utc": datetime.now(timezone.utc).isoformat(),
         "quake_utc": quake_utc.isoformat(),
         "magnitude": mag,
@@ -463,6 +522,7 @@ def check_feed(queue):
 
     for feat in features:
         eid = event_id(feat)
+        aliases = feature_alias_ids(feat)
         props = feat.get("properties", {})
         geom  = feat.get("geometry", {})
         mag   = props.get("mag")
@@ -471,8 +531,18 @@ def check_feed(queue):
         time_ms = props.get("time", 0)
         coords  = geom.get("coordinates", [None, None, None])
 
+        # Same quake, new preferred ID: keep the original queued event and do
+        # not treat the new ID as a second earthquake.
+        queued = queued_event_for_aliases(queue, aliases)
+        if queued is not None:
+            merge_event_aliases(queued, aliases)
+            remember_seen_ids(queue, aliases)
+            continue
+
         if eid in queue["seen_ids"]:
             continue
+
+        alias_already_seen = any(a in queue["seen_ids"] for a in aliases)
 
         if time_ms:
             event_time = datetime.fromtimestamp(time_ms/1000, tz=timezone.utc)
@@ -484,7 +554,7 @@ def check_feed(queue):
         young = (datetime.now(timezone.utc) - event_time) < timedelta(hours=REASSESS_HOURS)
         if young and (mag is None or mag < MW_THRESHOLD):
             continue
-        queue["seen_ids"].append(eid)
+        remember_seen_ids(queue, aliases or [eid])
         if event_time < cutoff:
             continue
 
@@ -531,7 +601,7 @@ def check_feed(queue):
             else:
                 reason = "filtered"
 
-            if reason is not None:
+            if reason is not None and not alias_already_seen:
                 near_misses.append({
                     "ts":     event_time.isoformat(),
                     "mag":    mag,
