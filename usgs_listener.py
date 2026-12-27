@@ -122,9 +122,11 @@ PACIFIC_ZONES = [
     },
     {
         "name": "New Zealand",
-        "lat": (-50, -35), "lon": (165, -172),
+        # 155E / 60S: Puysegur west of 165E, Auckland Islands, and Macquarie Ridge.
+        # The old 165E / 50S box dropped the 2004 M8.1 and 2007 M7.4 tsunamis.
+        "lat": (-60, -35), "lon": (155, -172),
         "anchor": None,
-        "note": "Hikurangi and Puysegur"
+        "note": "Hikurangi, Puysegur, Auckland Islands, Macquarie Ridge"
     },
     {
         "name": "Mexico",
