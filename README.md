@@ -167,6 +167,9 @@ scripts/              data builders (bathymetry, arrivals, replays), backfill, o
 
 ## Changes
 
+**2026-12-26**
+- Java/Sunda zone (`usgs_listener.py`): shallow quakes on the Java Trench, Sunda Strait, and Bali west of 116E are tracked. The 1994 M7.8 and 2006 M7.7 Java tsunamis sat south of the Sumatra box and were dropped. The travel-time grid now starts at 90E so those western epicentres still get a forecast.
+
 **2026-12-03**
 - Scoreboard (`scoreboard.py`, `scoreboard.html`) and official tsunami.gov messages in every report (`bulletins.py`).
 - Hawaii ionosphere rule now runs live as research step 4 (`iono_live.py`); it reproduces the study (Kamchatka 2025: S 11.85 against the 6.09 threshold; a quiet day 1.47).
