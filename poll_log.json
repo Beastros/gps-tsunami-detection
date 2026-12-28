@@ -72193,21 +72193,18 @@
       "total_queued": 11,
       "pending": 0,
       "scored": 11
+    },
+    {
+      "ts": "2026-12-28T00:46:14.898104+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 0,
+      "scored": 11
     }
   ],
-  "last_updated": "2026-12-28T00:31:03.524865+00:00",
-  "total_polls": 10620,
+  "last_updated": "2026-12-28T00:46:14.898104+00:00",
+  "total_polls": 10621,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-14T08:21:06.499000+00:00",
-      "mag": 5.6,
-      "place": "11 km N of Pichigua, Peru",
-      "lat": -14.58,
-      "lon": -71.44,
-      "depth": 140.1,
-      "reason": "below threshold",
-      "delta": -0.9
-    },
     {
       "ts": "2026-07-14T22:50:12.020000+00:00",
       "mag": 5.5,
@@ -73194,6 +73191,16 @@
       "place": "211 km SE of Lorengau, Papua New Guinea",
       "lat": -3.32,
       "lon": 148.68,
+      "depth": 10,
+      "reason": "below threshold",
+      "delta": -0.7
+    },
+    {
+      "ts": "2026-12-27T21:43:33.640000+00:00",
+      "mag": 5.8,
+      "place": "234 km WSW of Kavieng, Papua New Guinea",
+      "lat": -3.5,
+      "lon": 148.9,
       "depth": 10,
       "reason": "below threshold",
       "delta": -0.7
