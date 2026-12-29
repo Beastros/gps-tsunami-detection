@@ -75,9 +75,12 @@ PACIFIC_ZONES = [
     },
     {
         "name": "Tonga/Kermadec",
-        "lat": (-35, -15), "lon": (-180, -172),
+        # lat -10 and lon -168 cover Samoa, Wallis/Futuna and American Samoa.
+        # The old -15 / -172 edges dropped the 1981 M7.7 Samoa tsunami and
+        # leave Pago Pago, a forecast place, outside the tracking box.
+        "lat": (-35, -10), "lon": (-180, -168),
         "anchor": "thti",
-        "note": "Tonga corridor → THTI (Tahiti) upstream"
+        "note": "Tonga/Samoa corridor → THTI (Tahiti) upstream"
     },
     {
         "name": "Vanuatu/Solomon",
