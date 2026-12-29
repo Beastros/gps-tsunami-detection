@@ -55,9 +55,11 @@ PACIFIC_ZONES = [
     },
     {
         "name": "Alaska/Aleutian",
-        # 165E..-145 wraps the antimeridian to include the western Aleutians
-        # (Near Islands / Attu), which neither this zone nor Japan/Kuril covered.
-        "lat": (48, 62), "lon": (165, -145),
+        # 165E..-130 wraps the antimeridian to include the western Aleutians
+        # (Near Islands / Attu) and the eastern Gulf of Alaska / Yakutat /
+        # SE Alaska coast. The old -145 edge dropped the 1987 M7.9 Yakutat
+        # tsunami and every later source east of 145W.
+        "lat": (48, 62), "lon": (165, -130),
         "anchor": "guam",
         "note": "Alaska corridor → GUAM or no anchor depending on geometry"
     },
