@@ -132,6 +132,16 @@ PACIFIC_ZONES = [
         "anchor": None,
         "note": "Pacific Mexico north of 20N, Gulf of California"
     },
+    {
+        "name": "Hawaii",
+        # Main Hawaiian Islands. Without this box a repeat of the 1975 M7.7
+        # Kalapana earthquake is marked seen and dropped: no queue, no M7+
+        # text, no tracker. Hilo, Honolulu, Kahului and Nawiliwili are
+        # forecast places and sit inside the same box.
+        "lat": (18.5, 22.5), "lon": (-160.8, -154.5),
+        "anchor": "mkea",
+        "note": "Hawaiian Islands local sources → MKEA"
+    },
 ]
 
 # Known false-positive source types (usually not tsunamigenic)
