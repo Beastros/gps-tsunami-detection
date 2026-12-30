@@ -74048,21 +74048,18 @@
       "total_queued": 11,
       "pending": 0,
       "scored": 11
+    },
+    {
+      "ts": "2026-12-30T16:16:13.223984+00:00",
+      "new_candidates": 0,
+      "total_queued": 11,
+      "pending": 0,
+      "scored": 11
     }
   ],
-  "last_updated": "2026-12-30T16:01:02.464459+00:00",
-  "total_polls": 10885,
+  "last_updated": "2026-12-30T16:16:13.223984+00:00",
+  "total_polls": 10886,
   "recent_seismicity": [
-    {
-      "ts": "2026-07-15T22:57:11.162000+00:00",
-      "mag": 5.8,
-      "place": "south of the Fiji Islands",
-      "lat": -26.37,
-      "lon": -178.69,
-      "depth": 340.3,
-      "reason": "below threshold",
-      "delta": -0.7
-    },
     {
       "ts": "2026-07-17T15:20:06.868000+00:00",
       "mag": 6,
@@ -75052,7 +75049,17 @@
       "depth": 618.7,
       "reason": "below threshold",
       "delta": -0.9
+    },
+    {
+      "ts": "2026-12-30T13:08:41.538000+00:00",
+      "mag": 6,
+      "place": "50 km WNW of San Antonio de los Cobres, Argentina",
+      "lat": -23.98,
+      "lon": -66.74,
+      "depth": 186.9,
+      "reason": "below threshold",
+      "delta": -0.5
     }
   ],
-  "expected_poll_interval_sec": 900
+  "expected_poll_interval_sec": 120
 }
