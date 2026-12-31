@@ -132,6 +132,16 @@ PACIFIC_ZONES = [
         "anchor": None,
         "note": "Pacific Mexico north of 20N, Gulf of California"
     },
+    {
+        "name": "Southern California",
+        # Offshore Point Arguello / Santa Barbara Channel. Mexico ends at
+        # lat 32 and Cascadia starts at lat 40, so the 1927 Lompoc source
+        # matches no zone: a live M6.5+ here is marked seen and dropped.
+        # lon max -119.4 keeps inland Kern / Northridge / Los Angeles out.
+        "lat": (33.4, 35.4), "lon": (-121.5, -119.4),
+        "anchor": None,
+        "note": "Point Arguello, Santa Barbara Channel, Port San Luis"
+    },
 ]
 
 # Known false-positive source types (usually not tsunamigenic)
