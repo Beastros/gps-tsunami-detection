@@ -1,7 +1,19 @@
 {
-  "generated": "2026-12-31T02:46:07Z",
+  "generated": "2026-12-31T03:01:23Z",
   "lookback_hrs": 24,
   "max_ping_age_hrs": 24,
-  "count": 0,
-  "pings": []
+  "count": 1,
+  "pings": [
+    {
+      "usgs_id": "us7000u9hv",
+      "mag": 6.1,
+      "place": "145 km S of Boyolangu, Indonesia",
+      "time_ms": 1798683420582,
+      "lat": -9.437,
+      "lon": 111.874,
+      "depth": 72.1,
+      "dyfi_responses": 23,
+      "dyfi_maxmmi": 0.0
+    }
+  ]
 }
