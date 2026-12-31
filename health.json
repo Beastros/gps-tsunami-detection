@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-31T02:35:51.200232+00:00",
- "overall": "fail",
+ "generated_utc": "2026-12-31T02:46:10.129463+00:00",
+ "overall": "warn",
  "checks": {
   "usgs": {
    "status": "ok",
    "detail": "feed reachable, 88 M4.5+ quakes this week",
-   "checked_utc": "2026-12-31T02:35:22.325795+00:00",
+   "checked_utc": "2026-12-31T02:46:07.467376+00:00",
    "label": "USGS earthquake feed",
    "since_utc": "2026-12-01T17:45:59.696075+00:00",
    "fail_streak": 0,
@@ -14,7 +14,7 @@
   "gps_archive": {
    "status": "ok",
    "detail": "13 corridor stations posting hourly data",
-   "checked_utc": "2026-12-31T02:35:23.546912+00:00",
+   "checked_utc": "2026-12-31T02:46:08.620414+00:00",
    "stations": [
     "abmf",
     "areq",
@@ -38,7 +38,7 @@
   "last_event": {
    "status": "ok",
    "detail": "last event us7000u727: 7 stations, 3 constellations",
-   "checked_utc": "2026-12-31T02:35:23.553355+00:00",
+   "checked_utc": "2026-12-31T02:46:08.627143+00:00",
    "event": "us7000u727",
    "n_stations": 7,
    "n_constellations": 3,
@@ -50,7 +50,7 @@
   "dart": {
    "status": "ok",
    "detail": "2/4 probe buoys reporting in the last 12 h",
-   "checked_utc": "2026-12-31T02:35:24.004883+00:00",
+   "checked_utc": "2026-12-31T02:46:09.088355+00:00",
    "label": "DART buoys (NOAA NDBC)",
    "since_utc": "2026-12-28T18:46:25.937140+00:00",
    "fail_streak": 0,
@@ -59,25 +59,25 @@
   "space_weather": {
    "status": "ok",
    "detail": "NOAA SWPC Kp feed reachable (56 rows)",
-   "checked_utc": "2026-12-31T02:35:24.222335+00:00",
+   "checked_utc": "2026-12-31T02:46:09.295537+00:00",
    "label": "Space weather (NOAA SWPC)",
    "since_utc": "2026-12-21T09:16:17.918042+00:00",
    "fail_streak": 0,
    "paged": false
   },
   "tide_gauges": {
-   "status": "fail",
-   "detail": "0/4 key gauges reporting in the last 2 h",
-   "checked_utc": "2026-12-31T02:35:51.200010+00:00",
+   "status": "warn",
+   "detail": "2/4 key gauges reporting in the last 2 h (Hilo, Seward)",
+   "checked_utc": "2026-12-31T02:46:10.129269+00:00",
    "label": "NOAA tide gauges",
-   "since_utc": "2026-12-31T02:34:34.391754+00:00",
-   "fail_streak": 2,
-   "paged": true
+   "since_utc": "2026-12-31T02:46:10.129269+00:00",
+   "fail_streak": 0,
+   "paged": false
   },
   "alerts": {
    "status": "ok",
-   "detail": "channels: discord; last delivered 2026-12-21 22:02 UTC",
-   "checked_utc": "2026-12-31T02:35:51.200216+00:00",
+   "detail": "channels: discord; last delivered 2026-12-31 02:35 UTC",
+   "checked_utc": "2026-12-31T02:46:10.129448+00:00",
    "channels": [
     "discord"
    ],
