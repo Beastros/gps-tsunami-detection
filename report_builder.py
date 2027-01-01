@@ -10,8 +10,11 @@ Times in a report are hours after the earthquake.
                     (if a phone alert was recorded) - the earliest possible warning
   signal_h          when the ionospheric signal was in the data (v7 front, else v5)
   result_h          when the pipeline produced its first result for the event
-  gauges            observed wave arrival at each NOAA tide gauge (scorer), plus an
-                    estimated arrival from great-circle distance at 200 m/s
+  gauges            observed wave arrival at each NOAA tide gauge, plus an
+                    estimated arrival from ocean-depth travel time. When the
+                    live tracker has run, "observed" means that gauge reached
+                    status arrived. The research scorer is used only if the
+                    tracker has no gauge list.
   preparedness      for each gauge: arrival minus each of the times above
                     (positive = warning before the wave arrived)
 
@@ -89,6 +92,36 @@ def _gauge_series(gid: str, q: datetime) -> dict | None:
 
 
 TRACKER_PLACE = {"hilo": "Hilo", "midway": "Midway", "wake": "Wake Island", "pago": "Pago Pago"}
+
+
+def tracker_gauge_places(tracker: dict | None) -> list[dict]:
+    """Live coastal gauge rows, or an empty list if the tracker has not run."""
+    return list(((tracker or {}).get("gauges") or {}).get("places") or [])
+
+
+def apply_tracker_gauge_truth(gauges: dict, tracker: dict | None) -> bool | None:
+    """Overwrite report gauge observations with the live tracker.
+
+    The research scorer flags a gauge from raw water level, so ordinary tide
+    can look like a 5 cm wave hours after the forecast arrival. The tracker
+    detides the series, watches the arrival window, and requires two
+    consecutive samples over threshold. A coastal arrival also has to survive
+    the buoy-confirmation rule: an unconfirmed bump is not an observed tsunami.
+
+    Returns True/False when tracker gauges exist, else None so the caller can
+    keep the scorer result.
+    """
+    places = tracker_gauge_places(tracker)
+    if not places:
+        return None
+    by_name = {p.get("name"): p for p in places}
+    for key, g in gauges.items():
+        place = by_name.get(TRACKER_PLACE[key]) or {}
+        arrived = place.get("status") == "arrived"
+        g["observed"] = arrived
+        g["obs_arrival_h"] = place.get("arrival_h") if arrived else None
+        g["obs_amplitude_m"] = place.get("max_m") if arrived else None
+    return any(p.get("status") == "arrived" for p in places)
 
 
 def _tracker(ev: dict, prev: dict, compute: bool) -> dict | None:
@@ -213,6 +246,7 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
             "obs_amplitude_m": obs.get("amplitude_m"),
             "series": series,
         }
+    live_observed = apply_tracker_gauge_truth(gauges, tracker)
 
     def lead(arr_h, t_h):
         return None if arr_h is None or t_h is None else round((arr_h - t_h) * 60)
@@ -258,7 +292,10 @@ def build(ev: dict, fetch_gauges: bool = True) -> dict:
         "focal_rake_deg": (ev.get("focal_mechanism") or {}).get("rake_deg"),
         "provisional": bool(p.get("provisional")),
         "verdict": verdict,
-        "tsunami_observed": bool(s.get("gauge_tsunami") or s.get("any_gauge_tsunami")) if s else None,
+        "tsunami_observed": (
+            live_observed if live_observed is not None
+            else (bool(s.get("gauge_tsunami") or s.get("any_gauge_tsunami")) if s else None)
+        ),
         "detectors": {
             "v7": {k: v7.get(k) for k in ("detected", "p_value", "S", "speed_ms", "tau_min", "links_on_front",
                                          "n_links", "stations_on_front", "reason", "first_front_h")},
