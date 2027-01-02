@@ -64,14 +64,14 @@ def run_pipeline():
     # Step 1: Check USGS feed
     log.info("\n[1/4] Checking USGS feed...")
     queue = usgs_listener.load_queue()
-    new, near_misses = usgs_listener.check_feed(queue)
+    new, near_misses, alert_ids = usgs_listener.check_feed(queue)
     usgs_listener.save_queue(queue)
     usgs_listener.write_poll_log(new, queue, near_misses)
     log.info(f"  {new} new candidates")
 
     # Event tracker + alert ladder (shared with fast_quake.py, which polls every minute)
     try:
-        new_ids = [e["usgs_id"] for e in queue["events"]][-new:] if new > 0 else []
+        new_ids = list(alert_ids)
         alerts.after_poll(queue, new_ids, near_misses)
         usgs_listener.save_queue(queue)
     except Exception as t_err:

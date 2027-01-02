@@ -454,12 +454,55 @@ def _activate_fast_poll(usgs_id, mag, place, fp_path):
     log.info(f"FAST POLL ACTIVATED: Mw{mag} {place} -- 2-min cycles for {FAST_POLL_DURATION_MIN} min")
 
 
+def _refresh_queued_event(ev, feat):
+    """Copy the latest USGS magnitude and hypocentre onto a queued event."""
+    props = feat.get("properties") or {}
+    geom = feat.get("geometry") or {}
+    coords = geom.get("coordinates") or [None, None, None]
+    changed = False
+    mag = props.get("mag")
+    if mag is not None and mag != ev.get("magnitude"):
+        ev["magnitude"] = mag
+        changed = True
+    if coords and coords[0] is not None and coords[1] is not None:
+        lon, lat = round(coords[0], 3), round(coords[1], 3)
+        if ev.get("lon") != lon or ev.get("lat") != lat:
+            ev["lon"], ev["lat"] = lon, lat
+            changed = True
+        if coords[2] is not None:
+            depth = round(coords[2], 1)
+            if ev.get("depth_km") != depth:
+                ev["depth_km"] = depth
+                changed = True
+    place = props.get("place")
+    if place and ev.get("place") != place:
+        ev["place"] = place
+        changed = True
+    time_ms = props.get("time")
+    if time_ms:
+        quake_utc = datetime.fromtimestamp(time_ms / 1000, tz=timezone.utc).isoformat()
+        if ev.get("quake_utc") != quake_utc:
+            ev["quake_utc"] = quake_utc
+            changed = True
+    return changed
+
+
 def check_feed(queue):
-    """Check feed for new qualifying events. Returns (new_count, near_misses)."""
+    """Check feed for new qualifying events. Returns (new_count, near_misses, alert_ids).
+
+    alert_ids are events that became M7+ on this poll: newly queued, previously
+    skipped and now qualifying, or already queued below the alert line and
+    upgraded. USGS often publishes M6.8-6.9 first and M7+ a few minutes later
+    (2022 Abra us6000i5rd: PT M6.8 at 00:54Z, US M7.1 at 00:57Z).
+    """
     features = fetch_feed()
     new_count = 0
     near_misses = []
+    alert_ids = []
     cutoff = datetime.now(timezone.utc) - timedelta(hours=LOOKBACK_HOURS)
+    queued_by_id = {e.get("usgs_id"): e for e in queue.get("events", []) if e.get("usgs_id")}
+    # Watch window matches event_tracker.TRACK_HOURS without importing the tracker.
+    track_cutoff = datetime.now(timezone.utc) - timedelta(hours=30)
 
     for feat in features:
         eid = event_id(feat)
@@ -471,13 +514,42 @@ def check_feed(queue):
         time_ms = props.get("time", 0)
         coords  = geom.get("coordinates", [None, None, None])
 
-        if eid in queue["seen_ids"]:
-            continue
-
         if time_ms:
             event_time = datetime.fromtimestamp(time_ms/1000, tz=timezone.utc)
         else:
             event_time = datetime.now(timezone.utc)
+
+        already_seen = eid in queue["seen_ids"]
+        queued = queued_by_id.get(eid)
+        if already_seen:
+            if queued is not None:
+                if event_time >= track_cutoff:
+                    old_mag = float(queued.get("magnitude") or 0)
+                    _refresh_queued_event(queued, feat)
+                    new_mag = float(queued.get("magnitude") or 0)
+                    if old_mag < ALWAYS_TRACK_MAG <= new_mag:
+                        log.info(f"MAGNITUDE UPGRADE: {eid} Mw{old_mag} -> Mw{new_mag} {queued.get('place')}")
+                        alert_ids.append(eid)
+                continue
+            # Seen but never queued: USGS may upgrade M6.8 strike-slip to M7+,
+            # or a skipped event may later pass the tsunami-type checks.
+            if event_time < cutoff:
+                continue
+            if mag is None or mag < 5.5:
+                continue
+            candidate = assess_event(feat)
+            if candidate:
+                queue["events"].append(candidate)
+                queued_by_id[eid] = candidate
+                new_count += 1
+                if float(candidate.get("magnitude") or 0) >= ALWAYS_TRACK_MAG:
+                    alert_ids.append(eid)
+                log.info(
+                    f"LATE CANDIDATE: Mw{candidate['magnitude']} {candidate['place']} "
+                    f"zones={candidate['zones']} (reassessed after USGS revision)"
+                )
+            continue
+
         # USGS often revises magnitude in the first hours (an M6.4 can become
         # M6.7). Below-threshold quakes stay unmarked while they are young so
         # an upgrade is still caught; everything else is decided once.
@@ -494,7 +566,10 @@ def check_feed(queue):
         candidate = assess_event(feat)
         if candidate:
             queue["events"].append(candidate)
+            queued_by_id[eid] = candidate
             new_count += 1
+            if float(candidate.get("magnitude") or 0) >= ALWAYS_TRACK_MAG:
+                alert_ids.append(eid)
             w = candidate.get("detection_window") or {}
             log.info(
                 f"NEW CANDIDATE: Mw{candidate['magnitude']} {candidate['place']} "
@@ -557,7 +632,7 @@ def check_feed(queue):
                     os.path.join(os.path.dirname(os.path.abspath(__file__)), FAST_POLL_FILE)
                 )
 
-    return new_count, near_misses
+    return new_count, near_misses, alert_ids
 
 def print_status(queue):
     """Print current queue status."""
@@ -647,7 +722,7 @@ def main(once=False):
 
     while True:
         log.info("Checking USGS feed...")
-        new, near_misses = check_feed(queue)
+        new, near_misses, _alert_ids = check_feed(queue)
         save_queue(queue)
         write_poll_log(new, queue, near_misses)
 
