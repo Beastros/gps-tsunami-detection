@@ -345,9 +345,24 @@ def after_poll(queue: dict, new_ids: list, near_misses: list | None = None) -> N
     update trackers, send the quake alert for new events, then any due ladder steps."""
     import event_tracker
     due = event_tracker.run(queue)
+    from datetime import datetime
+    now = _now()
     for ev in queue.get("events", []):
-        if ev.get("usgs_id") in new_ids and float(ev.get("magnitude") or 0) >= quake_min_mag():
-            once(f"queued:{ev['usgs_id']}", quake_alert, ev)
+        mag = float(ev.get("magnitude") or 0)
+        if mag < quake_min_mag() or ev.get("backfilled"):
+            continue
+        eid = ev.get("usgs_id")
+        # New M7+ events, USGS upgrades across the alert line, and any live
+        # M7+ quake whose first text never landed (pipeline saves the queue
+        # before this step). Do not retry events older than the 30 h watch:
+        # alert_state.json prunes sends after 14 days.
+        try:
+            q = datetime.fromisoformat(str(ev.get("quake_utc", "")).replace("Z", "+00:00"))
+            age_h = (now - q).total_seconds() / 3600
+        except Exception:
+            age_h = 999
+        if eid in new_ids or age_h <= 30:
+            once(f"queued:{eid}", quake_alert, ev)
     dispatch(due)
     for nm in near_misses or []:
         try:
